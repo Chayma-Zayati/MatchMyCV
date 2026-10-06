@@ -1,0 +1,22 @@
+matching:
+  weights: {skills: 0.60, projects: 0.20, education: 0.10, global: 0.10}
+
+  skill_weights:
+    required: 2
+    preferred: 1
+
+  semantic:
+    threshold: 0.70
+    candidates: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
+
+  calibration:
+    a: null
+    b: null
+
+  projects:
+    top_k: 2
+
+  education:
+    rules_file: ai-engine/data/education_domains.yaml
+
+  embedding_model: paraphrase-multilingual-MiniLM-L12-v2

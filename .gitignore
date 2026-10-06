@@ -1,0 +1,61 @@
+# ============================================
+# MatchMyCV - Git Ignore
+# ============================================
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Personal / sensitive data
+dataset/cvs/raw/*
+!dataset/cvs/raw/.gitkeep
+
+dataset/cvs/anonymized/*
+!dataset/cvs/anonymized/.gitkeep
+consentements/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node / React
+node_modules/
+dist/
+build/
+.vite/
+
+# Java / Spring Boot
+target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local databases
+*.sqlite
+*.db
+postgres-data/
+
+# Coverage
+coverage/
+htmlcov/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
