@@ -37,7 +37,31 @@ arrête-toi et consigne-le dans `docs/decisions.md`.
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - Java
+  - SQL
+  - JavaScript
+  - Python
+  - SpringBoot
+  - Spring MVC
+  - Hibernate
+  - API REST
+  - HTML
+  - CSS
+  - React.js
+  - MySQL
+  - PostgreSQL
+  - Git
+  - GitHub
+  - Postman
+  - IntelliJ
+  - VS Code
+  - POO
+  - UML
+  - MVC
+  - Scrum
+  - Spring Boot
+  - Axios
+notes: "Python est indiqué avec le niveau bases. Scrum est indiqué comme notions. SpringBoot et Spring Boot sont conservés séparément car les deux graphies apparaissent. Axios apparaît uniquement dans le projet Task Management."
 ```
 
 ---8<--- CVT-02
@@ -47,7 +71,16 @@ notes:
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - HTML
+  - CSS
+  - JavaScript
+  - MySQL
+  - SQL
+  - VS Code
+  - XAMPP
+  - UML
+  - Bootstrap
+notes: "JavaScript est indiqué avec le niveau bases dans la liste de compétences. Bootstrap apparaît uniquement dans le projet Mini site vitrine. Algorithmique retiré."
 ```
 
 ---8<--- CVT-03
@@ -57,7 +90,26 @@ notes:
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - JavaScript
+  - React
+  - HTML
+  - CSS
+  - Bootstrap
+  - Node.js
+  - Express
+  - REST API
+  - MongoDB
+  - MySQL
+  - Git
+  - GitHub
+  - Postman
+  - VS Code
+  - Figma
+  - Agile / Scrum
+  - JWT
+  - localStorage
+  - Chart.js
+notes: "JWT, localStorage et Chart.js apparaissent dans les projets, pas dans la liste Technical Skills. Node apparaît également dans la description du projet EventHub et sous la forme Node backend dans l'expérience."
 ```
 
 ---8<--- CVT-04
@@ -66,7 +118,27 @@ notes:
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - Python
+  - Pandas
+  - NumPy
+  - data visualization
+  - Machine Learning
+  - Jupyter Notebook
+  - Google Colab
+  - Power BI
+  - Excel
+  - SQL
+  - MySQL
+  - Git
+  - HTML
+  - CSS
+  - Matplotlib
+  - Logistic Regression
+  - Random Forest
+  - scikit-learn
+non_skills:
+  - Data cleaning
+notes: "Power BI est indiqué avec le niveau bases. Machine Learning et HTML/CSS sont précédés de la mention notions. Statistiques descriptives, accuracy, confusion matrix et precision/recall retirés."
 ```
 
 ---8<--- CVT-05
@@ -76,7 +148,31 @@ notes:
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - tokenization
+  - TF-IDF
+  - word embeddings
+  - Neural networks
+  - CNN
+  - RNN
+  - LSTM
+  - BiLSTM
+  - transfer learning
+  - Python
+  - Java
+  - SQL
+  - PyTorch
+  - Keras
+  - scikit-learn
+  - NLTK
+  - Jupyter
+  - Google Colab
+  - Git
+  - normalization
+  - Hugging Face tools
+non_skills:
+  - Text preprocessing
+  - text classification
+notes: "CNN est indiqué avec le niveau basics. transfer learning est indiqué avec basic understanding. Java est indiqué sous la forme a little Java. basic evaluation metrics, accuracy, F1-score et cosine similarity retirés."
 ```
 
 ---8<--- CVT-06
@@ -85,7 +181,26 @@ notes:
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - adressage IPv4
+  - subnetting
+  - VLAN
+  - routage statique
+  - DHCP
+  - DNS
+  - TCP/IP
+  - Linux Ubuntu
+  - Windows
+  - Cisco Packet Tracer
+  - VirtualBox
+  - Wireshark
+  - ping
+  - scripts shell
+non_skills:
+  - Configuration routeur / switch
+  - Commandes Linux
+  - Diagnostic réseau
+  - Câblage et équipements réseau
+notes: "Diagnostic réseau et Wireshark sont indiqués avec le niveau de base. notions de sécurité et gestion des utilisateurs et droits retirés. Cisco CCNA est une certification en préparation, pas une compétence."
 ```
 
 ---8<--- CVT-07
@@ -94,7 +209,29 @@ notes:
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - OWASP Top 10
+  - analyse de vulnérabilités
+  - Linux
+  - TCP/IP
+  - DNS
+  - HTTP
+  - Active Directory
+  - Python
+  - Bash
+  - C
+  - Burp Suite
+  - Nmap
+  - Wireshark
+  - Metasploit
+  - Git
+  - Kali Linux
+  - VirtualBox
+  - VS Code
+  - GitHub
+  - sockets
+non_skills:
+  - méthodologie de test d'intrusion
+notes: "OWASP Top 10 et Active Directory sont précédés d'une mention notions. C est indiqué sous la forme un peu de C. Metasploit est indiqué avec le niveau bases. reconnaissance et rédaction de rapports retirés. eJPT est une certification en préparation ; CTF est une activité de compétition."
 ```
 
 ---8<--- CVT-08
@@ -104,7 +241,28 @@ notes:
 ```yaml
 statut: a-faire
 skills:
+  - Flutter
+  - Dart
+  - Kotlin
+  - Android Studio
+  - Java
+  - Python
+  - C
+  - HTML
+  - CSS
+  - JavaScript
+  - SQL
+  - SQLite
+  - Git
+  - GitHub
+  - VS Code
+  - SharedPreferences
+  - API REST
+  - JSON
 notes:
+  - "SharedPreferences apparaît uniquement dans la description du projet Application de recettes."
+  - "API REST et JSON apparaissent dans CONNAISSANCES sous la forme Notions API REST et JSON."
+  - "Bases de programmation orientée objet retiré : formulation générale."
 ```
 
 ---8<--- CVT-09
@@ -114,7 +272,30 @@ notes:
 ```yaml
 statut: a-faire
 skills:
+  - Linux
+  - Windows Server
+  - Ubuntu
+  - Docker
+  - Docker Compose
+  - VirtualBox
+  - AWS
+  - TCP/IP
+  - DNS
+  - DHCP
+  - SSH
+  - Bash
+  - Python
+  - Git
+  - YAML
+  - CI/CD
+  - Windows
+  - adressage IP
 notes:
+  - "AWS est présenté comme Notions AWS."
+  - "CI/CD apparaît sous la forme Notions de CI/CD vues en cours."
+  - "Windows apparaît dans la description du stage ; Windows Server figure dans la liste des compétences."
+  - "adressage IP apparaît dans la description du mini projet réseau."
+  - "machines virtuelles et commandes Linux non ajoutées séparément."
 ```
 
 ---8<--- CVT-10
@@ -124,7 +305,24 @@ notes:
 ```yaml
 statut: a-faire
 skills:
-notes:
+  - Java
+  - Python
+  - C
+  - JavaScript
+  - PHP
+  - HTML
+  - CSS
+  - React
+  - Bootstrap
+  - MySQL
+  - MongoDB
+  - VS Code
+  - IntelliJ
+  - Git
+  - Figma
+  - JSON
+  - Packet Tracer
+notes: "API retiré conformément à la règle de refus. JSON apparaît dans AUTRES CONNAISSANCES sous la forme Travail avec API et JSON. Packet Tracer apparaît uniquement dans la description du mini projet réseau."
 ```
 
 ---8<--- CVT-11
@@ -134,7 +332,33 @@ notes:
 ```yaml
 statut: a-faire
 skills:
+  - C
+  - C++
+  - Assembleur
+  - Arduino
+  - ESP32
+  - STM32
+  - PWM
+  - GPIO
+  - ADC
+  - UART
+  - I2C
+  - SPI
+  - Arduino IDE
+  - STM32CubeIDE
+  - Proteus
+  - Git
+  - RTOS
+  - DHT11
+  - WiFi
+  - LCD
+  - oscilloscope
 notes:
+  - "Assembleur est indiqué sous la forme notions Assembleur."
+  - "RTOS est indiqué sous la forme Bases de RTOS vues en cours."
+  - "DHT11, WiFi et LCD apparaissent dans le projet de mesure de température."
+  - "oscilloscope apparaît dans le projet Commande d'un moteur DC."
+  - "timers et interruptions retirés. ports GPIO est couvert par GPIO."
 ```
 
 ---8<--- CVT-12
@@ -143,7 +367,19 @@ notes:
 ```yaml
 statut: a-faire
 skills:
+  - programmation procédurale
+  - Python
+  - pandas
+  - C++
+  - Java
+  - Jupyter Notebook
+  - Excel
+  - VS Code
 notes:
+  - "pandas apparaît uniquement dans la description du projet d'étude statistique."
+  - "notions Java : niveau explicitement limité."
+  - "Statistiques, probabilités, algèbre linéaire, optimisation, algorithmique et structures de données retirés de la liste des compétences."
+  - "Algorithmes de recherche et de tri, moyenne, médiane, variance et écart-type ne sont pas ajoutés."
 ```
 
 ---8<--- FIN

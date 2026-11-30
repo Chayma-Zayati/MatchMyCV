@@ -1,0 +1,340 @@
+{
+  "note": "Compétences de référence des CV de TEST, écrites à la main avant toute exécution de l'extracteur (sections 22 et 24). Mesure principale de QR3. `skills` contient les identifiants canoniques ; `unresolved_terms` les termes lus dans le CV qu'aucun alias du dictionnaire ne reconnaît : ce sont des faux négatifs attendus, à ne PAS corriger en enrichissant skills.yaml (section 5.3).",
+  "cvs": {
+    "CVT-01": {
+      "skills": [
+        "java",
+        "sql",
+        "javascript",
+        "python",
+        "spring-boot",
+        "spring-framework",
+        "hibernate",
+        "rest-api",
+        "html",
+        "css",
+        "react",
+        "mysql",
+        "postgresql",
+        "git",
+        "github",
+        "postman",
+        "oop",
+        "uml",
+        "agile-scrum"
+      ],
+      "unresolved_terms": [
+        "IntelliJ",
+        "VS Code",
+        "MVC",
+        "Axios"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "Python est indiqué avec le niveau bases. Scrum est indiqué comme notions. SpringBoot et Spring Boot sont conservés séparément car les deux graphies apparaissent. Axios apparaît uniquement dans le projet Task Management."
+    },
+    "CVT-02": {
+      "skills": [
+        "html",
+        "css",
+        "javascript",
+        "mysql",
+        "sql",
+        "uml",
+        "bootstrap"
+      ],
+      "unresolved_terms": [
+        "VS Code",
+        "XAMPP"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "JavaScript est indiqué avec le niveau bases dans la liste de compétences. Bootstrap apparaît uniquement dans le projet Mini site vitrine. Algorithmique retiré."
+    },
+    "CVT-03": {
+      "skills": [
+        "javascript",
+        "react",
+        "html",
+        "css",
+        "bootstrap",
+        "nodejs",
+        "express",
+        "rest-api",
+        "mongodb",
+        "mysql",
+        "git",
+        "github",
+        "postman",
+        "jwt"
+      ],
+      "unresolved_terms": [
+        "VS Code",
+        "Figma",
+        "Agile / Scrum",
+        "localStorage",
+        "Chart.js"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "JWT localStorage et Chart.js apparaissent dans les projets pas dans la liste Technical Skills. Node apparaît également dans la description du projet EventHub et sous la forme Node backend dans l'expérience."
+    },
+    "CVT-04": {
+      "skills": [
+        "python",
+        "pandas",
+        "numpy",
+        "data-visualization",
+        "machine-learning",
+        "jupyter",
+        "power-bi",
+        "excel",
+        "sql",
+        "mysql",
+        "git",
+        "html",
+        "css",
+        "matplotlib",
+        "scikit-learn"
+      ],
+      "unresolved_terms": [
+        "Google Colab",
+        "Logistic Regression",
+        "Random Forest"
+      ],
+      "non_skills": [
+        "Data cleaning"
+      ],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "Power BI est indiqué avec le niveau bases. Machine Learning et HTML/CSS sont précédés de la mention notions. Statistiques descriptives accuracy confusion matrix et precision/recall retirés."
+    },
+    "CVT-05": {
+      "skills": [
+        "python",
+        "java",
+        "sql",
+        "pytorch",
+        "keras",
+        "scikit-learn",
+        "jupyter",
+        "git"
+      ],
+      "unresolved_terms": [
+        "tokenization",
+        "TF-IDF",
+        "word embeddings",
+        "Neural networks",
+        "CNN",
+        "RNN",
+        "LSTM",
+        "BiLSTM",
+        "transfer learning",
+        "NLTK",
+        "Google Colab",
+        "normalization",
+        "Hugging Face tools"
+      ],
+      "non_skills": [
+        "Text preprocessing",
+        "text classification"
+      ],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "CNN est indiqué avec le niveau basics. transfer learning est indiqué avec basic understanding. Java est indiqué sous la forme a little Java. basic evaluation metrics accuracy F1-score et cosine similarity retirés."
+    },
+    "CVT-06": {
+      "skills": [
+        "networking",
+        "windows",
+        "wireshark",
+        "bash"
+      ],
+      "unresolved_terms": [
+        "adressage IPv4",
+        "subnetting",
+        "VLAN",
+        "routage statique",
+        "DHCP",
+        "DNS",
+        "Linux Ubuntu",
+        "Cisco Packet Tracer",
+        "VirtualBox",
+        "ping"
+      ],
+      "non_skills": [
+        "Configuration routeur / switch",
+        "Commandes Linux",
+        "Diagnostic réseau",
+        "Câblage et équipements réseau"
+      ],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "Diagnostic réseau et Wireshark sont indiqués avec le niveau de base. notions de sécurité et gestion des utilisateurs et droits retirés. Cisco CCNA est une certification en préparation pas une compétence."
+    },
+    "CVT-07": {
+      "skills": [
+        "owasp",
+        "vulnerability-assessment",
+        "linux",
+        "networking",
+        "python",
+        "bash",
+        "c",
+        "wireshark",
+        "git",
+        "github"
+      ],
+      "unresolved_terms": [
+        "DNS",
+        "HTTP",
+        "Active Directory",
+        "Burp Suite",
+        "Nmap",
+        "Metasploit",
+        "Kali Linux",
+        "VirtualBox",
+        "VS Code",
+        "sockets"
+      ],
+      "non_skills": [
+        "méthodologie de test d'intrusion"
+      ],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "OWASP Top 10 et Active Directory sont précédés d'une mention notions. C est indiqué sous la forme un peu de C. Metasploit est indiqué avec le niveau bases. reconnaissance et rédaction de rapports retirés. eJPT est une certification en préparation ; CTF est une activité de compétition."
+    },
+    "CVT-08": {
+      "skills": [
+        "flutter",
+        "dart",
+        "kotlin",
+        "android",
+        "java",
+        "python",
+        "c",
+        "html",
+        "css",
+        "javascript",
+        "sql",
+        "sqlite",
+        "git",
+        "github",
+        "rest-api"
+      ],
+      "unresolved_terms": [
+        "VS Code",
+        "SharedPreferences",
+        "JSON"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "SharedPreferences apparaît uniquement dans la description du projet Application de recettes. API REST et JSON apparaissent dans CONNAISSANCES sous la forme Notions API REST et JSON. Bases de programmation orientée objet retiré : formulation générale."
+    },
+    "CVT-09": {
+      "skills": [
+        "linux",
+        "windows",
+        "docker",
+        "aws",
+        "networking",
+        "bash",
+        "python",
+        "git",
+        "ci-cd"
+      ],
+      "unresolved_terms": [
+        "VirtualBox",
+        "DNS",
+        "DHCP",
+        "SSH",
+        "YAML",
+        "adressage IP"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "AWS est présenté comme Notions AWS. CI/CD apparaît sous la forme Notions de CI/CD vues en cours. Windows apparaît dans la description du stage ; Windows Server figure dans la liste des compétences. adressage IP apparaît dans la description du mini projet réseau. machines virtuelles et commandes Linux non ajoutées séparément."
+    },
+    "CVT-10": {
+      "skills": [
+        "java",
+        "python",
+        "c",
+        "javascript",
+        "php",
+        "html",
+        "css",
+        "react",
+        "bootstrap",
+        "mysql",
+        "mongodb",
+        "git"
+      ],
+      "unresolved_terms": [
+        "VS Code",
+        "IntelliJ",
+        "Figma",
+        "JSON",
+        "Packet Tracer"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "API retiré conformément à la règle de refus. JSON apparaît dans AUTRES CONNAISSANCES sous la forme Travail avec API et JSON. Packet Tracer apparaît uniquement dans la description du mini projet réseau."
+    },
+    "CVT-11": {
+      "skills": [
+        "c",
+        "cpp",
+        "arduino",
+        "esp32",
+        "git",
+        "wifi"
+      ],
+      "unresolved_terms": [
+        "Assembleur",
+        "STM32",
+        "PWM",
+        "GPIO",
+        "ADC",
+        "UART",
+        "I2C",
+        "SPI",
+        "Arduino IDE",
+        "STM32CubeIDE",
+        "Proteus",
+        "RTOS",
+        "DHT11",
+        "LCD",
+        "oscilloscope"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "Assembleur est indiqué sous la forme notions Assembleur. RTOS est indiqué sous la forme Bases de RTOS vues en cours. DHT11, WiFi et LCD apparaissent dans le projet de mesure de température. oscilloscope apparaît dans le projet Commande d'un moteur DC. timers et interruptions retirés. ports GPIO est couvert par GPIO."
+    },
+    "CVT-12": {
+      "skills": [
+        "python",
+        "pandas",
+        "cpp",
+        "java",
+        "jupyter",
+        "excel"
+      ],
+      "unresolved_terms": [
+        "programmation procédurale",
+        "VS Code"
+      ],
+      "non_skills": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30",
+      "notes": "pandas apparaît uniquement dans la description du projet d'étude statistique. notions Java : niveau explicitement limité. Statistiques, probabilités, algèbre linéaire, optimisation, algorithmique et structures de données retirés de la liste des compétences. Algorithmes de recherche et de tri, moyenne, médiane, variance et écart-type ne sont pas ajoutés."
+    }
+  }
+}
