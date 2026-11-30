@@ -12,6 +12,58 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-11-30
 
+### D-013 — Le jeu de test est composé de CV synthétiques, et c'est déclaré
+
+**Décision.** Les 12 CV de test sont **synthétiques**, générés par ChatGPT à partir
+de fiches de profil, et non de vrais CV d'étudiants anonymisés comme le prévoyait
+la section 5.2. Ils sont nommés **`CVT-01` à `CVT-12`** — le préfixe `CVT` signale
+le statut dès le nom du fichier.
+
+**Raison.** La collecte de vrais CV exige un consentement écrit (section 27) et un
+formulaire validé par l'encadrant, toujours en attente. Le délai était incompatible
+avec le planning. Plutôt que de retarder l'annotation, qui bloque tout le
+développement du moteur, le test est constitué de CV synthétiques **déclarés comme
+tels**.
+
+**Pourquoi la déclaration est non négociable.** Présenter des CV générés comme de
+vrais CV d'étudiants serait une falsification de données. « Montrez-moi les
+formulaires de consentement » est la première chose qu'un jury demande. Déclaré,
+c'est un choix de méthode défendable assorti d'une limite assumée. Le statut figure
+dans `dataset/metadata/split.json`, dans `dataset/cvs/test/test_cvs_metadata.json`,
+dans les métadonnées de chaque PDF, ici, et devra figurer dans le rapport.
+
+**Ce que ça coûte, honnêtement.** La validité externe baisse. Des CV générés sont
+plus propres et plus réguliers que de vrais CV : le F1 d'extraction et le NDCG
+seront probablement meilleurs que dans la réalité. À écrire dans les limites
+(section 31), à côté du risque R13 qui ne visait jusqu'ici que le développement.
+
+**Ce qui est préservé.**
+
+- **Un générateur différent de celui du développement.** `SYN-01` à `SYN-10`
+  viennent de Claude, `CVT-01` à `CVT-12` de ChatGPT. Le moteur ne peut donc pas
+  être réglé sur un style d'écriture qu'il retrouverait au test.
+- **Aucun accès aux offres ni au dictionnaire.** Le prompt ne contient ni les
+  offres du corpus, ni `skills.yaml`, ni aucun alias. Une première version citait
+  deux alias en exemple (« Spring Boot » / « SpringBoot ») : elle a été corrigée
+  avant la génération, et les CV concernés régénérés.
+- **Le statut synthétique n'apparaît jamais dans le texte du document.**
+  `pdfplumber` lit le texte des pages : une mention « CV synthétique » y serait
+  extraite et fausserait la reconnaissance comme les embeddings. Elle est donc
+  inscrite dans les champs Title, Subject et Keywords du PDF
+  (`evaluation/scripts/tag_test_cvs.py`).
+- **L'annotation de pertinence 0 à 4 et les compétences de référence des CV
+  restent humaines.** Rien ne change de ce côté.
+
+**Bénéfice inattendu.** Des CV sans donnée personnelle peuvent être **versionnés**.
+`dataset/cvs/test/` n'est donc pas dans le `.gitignore`, contrairement à `raw/` et
+`anonymized/`. Toute l'évaluation devient reproductible depuis un clone propre, ce
+qu'exigent les sections 25 et 29 et qui aurait été **impossible** avec de vrais CV.
+
+**Ce qu'il resterait à faire pour regagner de la crédibilité.** Même trois ou quatre
+vrais CV dans le test changeraient beaucoup : on pourrait vérifier si les résultats
+sur les vrais CV ressemblent à ceux sur les synthétiques. Un formulaire d'une page
+envoyé à cinq camarades se règle en deux jours. À tenter si le calendrier le permet.
+
 ### D-012 — Rédaction des `gold_skills` : qui, et sur combien d'offres
 
 **Décision.** Deux voies, par ordre de préférence.

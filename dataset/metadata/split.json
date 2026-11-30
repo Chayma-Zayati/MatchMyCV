@@ -1,6 +1,7 @@
 {
   "dev": ["SYN-01", "SYN-02", "SYN-03", "SYN-04", "SYN-05",
           "SYN-06", "SYN-07", "SYN-08", "SYN-09", "SYN-10"],
-  "test": [],
-  "notes": "Test : 12 vrais CV anonymisés (CV-01 à CV-12), à ajouter avant l'annotation. Ensuite, ce fichier ne change plus."
+  "test": ["CVT-01", "CVT-02", "CVT-03", "CVT-04", "CVT-05", "CVT-06",
+           "CVT-07", "CVT-08", "CVT-09", "CVT-10", "CVT-11", "CVT-12"],
+  "notes": "Découpage figé le 2026-11-30, avant l'annotation. Ce fichier ne change plus (section 5.3). DÉVELOPPEMENT : SYN-01 à SYN-10, CV synthétiques générés par Claude à partir de fiches de profil. TEST : CVT-01 à CVT-12, CV SYNTHÉTIQUES ÉGALEMENT, générés par ChatGPT à partir d'autres fiches de profil, sans accès aux offres ni au dictionnaire. Le préfixe CVT, et non CV, signale ce statut. Le plan initial prévoyait 12 vrais CV anonymisés (CV-01 à CV-12) ; il a été abandonné faute de temps pour la collecte avec consentement écrit, voir docs/decisions.md D-013. Le générateur du test est délibérément différent de celui du développement, afin que le moteur ne puisse pas être réglé sur un style d'écriture qu'il retrouverait au test. Conséquence à déclarer dans le rapport : la validité externe baisse, le F1 d'extraction et le NDCG seront probablement meilleurs que sur de vrais CV (section 31). Les annotations de pertinence 0 à 4 et les compétences de référence des CV restent humaines."
 }

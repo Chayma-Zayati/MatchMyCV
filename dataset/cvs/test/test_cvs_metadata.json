@@ -1,0 +1,140 @@
+{
+  "note": "CV de TEST, synthétiques. Générés le 2026-11-30 à partir de fiches de profil, SANS accès aux offres du corpus ni au dictionnaire skills.yaml. Générateur distinct de celui des CV de développement SYN-01 à SYN-10, de sorte que le moteur ne puisse pas être réglé sur un style d'écriture qu'il retrouverait au test. Le statut synthétique est déclaré ici, dans dataset/metadata/split.json, dans docs/decisions.md (D-013) et dans les métadonnées de chaque PDF — JAMAIS dans le texte du document, qui serait sinon extrait par le pipeline. Voir la limite correspondante en section 31 du CLAUDE.md.",
+  "regle_absolue": "Aucun de ces CV ne sert à modifier skills.yaml, créer un alias, régler τ, modifier les poids, calibrer a ou b, ou modifier une règle (section 5.3). Ils ne sont lus qu'une seule fois, après le gel de frozen.yaml (section 24).",
+  "generateur": "ChatGPT, à partir de fiches de profil rédigées par l'étudiante. Une conversation neuve tous les quelques CV pour éviter l'uniformisation. Prompt conservé dans docs/decisions.md.",
+  "genere_le": "2026-11-30",
+  "cvs": [
+    {
+      "id": "CVT-01",
+      "profile": "Backend Java / Spring, Master 1 Génie Logiciel",
+      "domain": "backend",
+      "formation_domain": "informatique",
+      "formation_level": "master-1",
+      "lang": "fr",
+      "layout": "mixed",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-02",
+      "profile": "Licence 3 Informatique de gestion, débutant, aucun stage",
+      "domain": "fullstack",
+      "formation_domain": "informatique",
+      "formation_level": "licence-3",
+      "lang": "fr",
+      "layout": "two-column",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-03",
+      "profile": "Full-stack JavaScript, élève ingénieur 3e année, CV en anglais",
+      "domain": "fullstack",
+      "formation_domain": "informatique",
+      "formation_level": "ingenieur-3",
+      "lang": "en",
+      "layout": "two-column",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-04",
+      "profile": "Data science et analyse de données, Master 1",
+      "domain": "data",
+      "formation_domain": "informatique-data",
+      "formation_level": "master-1",
+      "lang": "fr",
+      "layout": "single",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-05",
+      "profile": "Intelligence artificielle, Master 2, CV en anglais",
+      "domain": "ia",
+      "formation_domain": "informatique-data",
+      "formation_level": "master-2",
+      "lang": "en",
+      "layout": "two-column",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-06",
+      "profile": "Réseaux et télécommunications, Licence 3",
+      "domain": "reseaux",
+      "formation_domain": "informatique-securite",
+      "formation_level": "licence-3",
+      "lang": "fr",
+      "layout": "single",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-07",
+      "profile": "Sécurité informatique, Master 1",
+      "domain": "cybersecurite",
+      "formation_domain": "informatique-securite",
+      "formation_level": "master-1",
+      "lang": "fr",
+      "layout": "single",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-08",
+      "profile": "Développement mobile Flutter et Android, Master 1",
+      "domain": "mobile",
+      "formation_domain": "informatique",
+      "formation_level": "master-1",
+      "lang": "fr",
+      "layout": "two-column",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-09",
+      "profile": "Administration systèmes, DevOps et cloud, élève ingénieur 2e année",
+      "domain": "devops",
+      "formation_domain": "informatique",
+      "formation_level": "ingenieur-2",
+      "lang": "fr",
+      "layout": "two-column",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-10",
+      "profile": "Profil polyvalent : développement, systèmes et projets collectifs, Master 1",
+      "domain": "fullstack",
+      "formation_domain": "informatique",
+      "formation_level": "master-1",
+      "lang": "fr",
+      "layout": "two-column",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-11",
+      "profile": "Profil voisin : électronique, systèmes embarqués et IoT, Master 1",
+      "domain": "embarque",
+      "formation_domain": "electronique-telecoms",
+      "formation_level": "master-1",
+      "lang": "fr",
+      "layout": "two-column",
+      "synthetic": true,
+      "split": "test"
+    },
+    {
+      "id": "CVT-12",
+      "profile": "Profil voisin : mathématiques et analyse de données, Master 1",
+      "domain": "data",
+      "formation_domain": "mathematiques",
+      "formation_level": "master-1",
+      "lang": "fr",
+      "layout": "single",
+      "synthetic": true,
+      "split": "test"
+    }
+  ]
+}
