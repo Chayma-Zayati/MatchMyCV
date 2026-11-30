@@ -1,0 +1,50 @@
+{
+  "id": "JOB-14",
+  "title": "BioKey-ZK : clé biométrique et vérification d'identité zero-knowledge",
+  "company": "Olindias",
+  "description": "Développement informatique · Développement web (front-end, back-end, full stack)\nStage — Durée non précisée · Temps plein · Monastir, Monastir\nTélétravail non proposé\n\nDescriptif du poste\nOlindias, entreprise d'innovation en intelligence artificielle, propose un PFE en sécurité (PFE-05, BioKey-ZK). L'objectif : se connecter avec son visage sans qu'aucun serveur ne le stocke, la clé étant dérivée sur l'appareil et prouvée à divulgation nulle de connaissance.\nLieu : Knowledge Place, Monastir, Tunisie\nFormat : 1 stagiaire, 4 à 6 mois\nStage à temps plein et sur site\nAvantages : prime mensuelle selon le profil, prime de réalisation, formations recherchées\nMissions\nReconnaissance fine : ArcFace / ViT sur des régions précises du visage\nDérivation de clé : extracteur flou et second facteur détenu par l'appareil\nPreuve zero-knowledge : zk-SNARK, aucune image ni clé ne quitte l'appareil\nÉvaluation de sécurité : tests d'attaques par reconstruction et par empoisonnement\nDéfi clé : un visage seul manque d'entropie, il est donc lié à un secret de l'appareil\nObjectif : au moins 92 % de précision sur des jumeaux identiques, avec FAR/FRR comparés à une référence ArcFace\nModalité : Non précisé\n\nProfil recherché\nInformatique / cybersécurité / IA\nStack : PyTorch, OpenCV, ArcFace, ViT, Circom, SnarkJS, PyCryptodome, FastAPI, React Native\nBon niveau d'anglais écrit et oral\nEnvie d'apprendre et de relever le défi\nCapacité à travailler avec des personnes de tous horizons et disciplines\nDisponibilité pour un engagement à long terme après le stage",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "cybersecurite",
+  "location": "Monastir",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+      "required": [
+        "pytorch",
+        "opencv",
+        "arcface",
+        "vision-transformer",
+        "circom",
+        "snarkjs",
+        "pycryptodome",
+        "fastapi",
+        "react-native",
+        "zk-proof",
+        "biometrics"
+      ],
+      "preferred": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30"
+    },
+    "gold_conditions": {
+      "education_levels": [],
+      "education_fields": [
+        "informatique",
+        "cybersécurité",
+        "IA"
+      ],
+      "min_experience_years": null,
+      "seniority": null,
+      "languages": [
+        {
+          "lang": "en"
+        }
+      ],
+      "other": [
+        "disponibilité pour un engagement à long terme après le stage"
+      ]
+    },
+    "notes": "« Bon niveau d'anglais écrit et oral » sans niveau CECRL. Biométrie : « clé biométrique » (titre)."
+  }

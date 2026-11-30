@@ -1,0 +1,41 @@
+{
+  "id": "JOB-07",
+  "title": "Pipeline CI/CD pour modules Odoo / ERPNext",
+  "company": "NaviTrends",
+  "description": "Développement informatique · Logiciel et applications métier\nStage — 4 à 6 mois · Temps plein · Ariana, Ariana\nTélétravail non proposé\n\nDescriptif du poste\nNaviTrends, spécialiste des ERP, de l'automatisation et de la valorisation des données, propose le sujet CLD2. Les modules sur mesure sont aujourd'hui déployés manuellement, sans tests automatisés ; le but est de fiabiliser et d'accélérer les livraisons.\nSuivi technique régulier, avec une démonstration hebdomadaire\nMissions\nMettre en place un dépôt Git structuré avec tests automatisés sur les modules\nConstruire un pipeline build, test et déploiement (staging puis production)\nPermettre un rollback simple en cas d'échec\nLivrables : pipeline opérationnel sur un module réel, rapport de couverture de tests\nModalité : Non précisé\n\nProfil recherché\nProfil : DevOps / Génie logiciel\nEnvironnement technique : GitLab CI / GitHub Actions, Docker, pytest / Odoo test framework",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "devops",
+  "location": "Ariana",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "git",
+      "ci-cd",
+      "gitlab-ci",
+      "github-actions",
+      "docker",
+      "pytest",
+      "odoo",
+      "erpnext"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "DevOps",
+      "génie logiciel"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "alternative GitLab CI / GitHub Actions ; Odoo / ERPNext (titre) alternative probable. « tests automatisés » trop vague. « Odoo test framework » -> odoo.",
+  "collection_notes": "Première offre DevOps du corpus (domaine qui manquait). Compétences explicites et vérifiables, contrairement aux annonces parapluie. Deux compétences ont été AJOUTÉES à skills.yaml le 2026-11-29 à cause de cette offre : odoo et erpnext (dictionnaire v0.2 -> v0.3, 154 -> 156 compétences). Cas intéressants : (1) le titre contient « Odoo / ERPNext » et l'environnement « GitLab CI / GitHub Actions », « pytest / Odoo test framework » — trois groupes d'ALTERNATIVES séparées par une barre oblique, à rapprocher de la décision ouverte de la section 9.1, avec ici un séparateur différent de JOB-05 et JOB-06 ; (2) « Odoo test framework » n'est pas la même chose qu'Odoo seul ; (3) la plateforme classe l'offre en « Logiciel et applications métier » alors que le profil demandé est « DevOps / Génie logiciel » — domain fixé à devops d'après les missions réelles (pipeline build/test/déploiement, rollback). Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », les deux lignes de candidature contenant l'adresse électronique de contact et le bloc « Comment postuler », bloc « Détails de l'offre »."
+}

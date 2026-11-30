@@ -1,0 +1,35 @@
+{
+  "id": "JOB-05",
+  "title": "QR code business card generator",
+  "company": "The Bridge — 9antra.tn",
+  "description": "Développement informatique · Développement web (front-end, back-end, full stack)\nStage — 4 à 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nDeveloping an application designed to simplify and modernize the exchange of contact information. It offers a convenient way for individuals and professionals to create digital business cards that can be easily shared with others via QR codes.\nLieu : Lac 1, Tunis, ou à distance. 1 ou 2 stagiaires.\nEach project is versatile and you have the possibility to customize it and add a business intelligence or devops automation or artificial intelligence part according to your needs.\nModalité : Télétravail possible\n\nCompétences requises\nSpring Boot - Angular\nReact Js - Node Js\nFlutter",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr-en",
+  "domain": "fullstack",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "spring-boot",
+      "angular",
+      "react",
+      "nodejs",
+      "flutter"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "Liste « Spring Boot - Angular / React Js - Node Js / Flutter » : probablement des alternatives selon le sujet, non tranché.",
+  "collection_notes": "Cas intéressants conservés volontairement dans la description : (1) CONTRADICTION en-tête / texte sur le télétravail (« Télétravail non proposé » contre « ou à distance » et « Modalité : Télétravail possible ») — piège de la section 7.7, le module de conditions doit lire le texte et pas seulement l'en-tête ; (2) COMPÉTENCES ALTERNATIVES : les 5 technologies sont présentées par paires de stack (« Spring Boot - Angular », « React Js - Node Js », « Flutter »), un stagiaire ne les maîtrise manifestement pas toutes — cas d'école pour la décision ouverte de la section 9.1 ; (3) extensions au choix du stagiaire (business intelligence / devops automation / artificial intelligence) : à trancher à la main entre preferred et hors périmètre. Texte bilingue (descriptif en anglais, cadre en français) d'où language = fr-en. Éléments de page retirés : « Publié 2j », « 4 vues · 0 candidature », bloc « Comment postuler » et lien de formulaire, bloc « Détails de l'offre » (doublon de l'en-tête). Offre issue d'une liste de sujets de stage numérotés (« Project 14 ») mais décrivant UN projet précis avec des compétences explicites, contrairement à l'annonce parapluie Amsys écartée du corpus."
+}

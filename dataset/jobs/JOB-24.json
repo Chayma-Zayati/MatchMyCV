@@ -1,0 +1,53 @@
+{
+  "id": "JOB-24",
+  "title": "Medoc 33 : applications Patient & Praticien",
+  "company": "ECMConsulting",
+  "description": "Développement informatique · Développement mobile\nStage — Durée non précisée · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nECMConsulting, groupe d'ingénierie logicielle, de conseil et d'édition de produits technologiques, propose un stage de fin d'études (réf. PFE-2027-MOB-02, Division E-Santé & Solutions Digitales) : refonte mobile-first du portail web Medoc 33, applications natives Patient et Praticien, téléconsultation WebRTC et ordonnances numériques. Medoc 33 est la plateforme d'e-santé éditée par ECMConsulting pour la recherche de praticiens, l'orientation vers les soins non programmés et la prise de rendez-vous en ligne. Son portail web (Laravel) est en production. Patients et praticiens utilisent d'abord leur smartphone. Ce PFE consiste à améliorer le portail web et ses APIs, puis à créer les deux applications mobiles : Patient (géolocalisation, réservation en moins de 30 secondes) et Praticien (agenda, téléconsultation vidéo chiffrée, ordonnances signées). Sujet ouvert à un binôme : un volet Patient et un volet Praticien & APIs.\nLieu : ECMConsulting Tunisia, à Tunis\nDémarrage : en février, pour la promotion 2026-2027\nEncadrement : ECMConsulting Tunisia, Squad Web & Mobile E-Santé Medoc 33, avec un superviseur technique au quotidien, de la conception à la soutenance\nAprès le stage : embauche possible en CDI pour les profils les plus brillants : Développeur Fullstack & Mobile E-Santé Medoc 33\nSélection : entretien RH de 20 minutes en visio, challenge technique (court test ou étude de cas sur les technologies du sujet), puis entretien final avec la Direction Générale\nMissions\nPhase 1 – Audit UX & architecture API : Audit du portail web sur smartphone, refonte ergonomique pensée pour un usage à une main en situation d'urgence. Conception des endpoints REST haute performance communs aux deux applications.\nPhase 2 – Évolutions web & temps réel : Refonte responsive mobile-first (recherche, fiche praticien, tunnel de réservation), Core Web Vitals, agenda praticien web, créneaux d'urgence en 1 clic et salle d'attente virtuelle temps réel (WebSockets).\nPhase 3 – Applications Patient & Praticien : Patient : carte filtrée par spécialité et disponibilité, réservation en 3 clics, rappels push, profils famille. Praticien : agenda mobile et téléconsultation WebRTC chiffrée, adaptée à la 4G/5G, avec chat et partage de documents.\nPhase 4 – Ordonnances, sécurité, stores & mémoire : Ordonnances PDF signées avec QR Code de vérification, chiffrement des documents (AES-256), conformité RGPD, tests sur appareils iOS et Android, soumission aux stores et rédaction du mémoire.\nDévelopper les évolutions web (Laravel / Blade) et les APIs backend partagées\nDévelopper les applications mobiles Patient et Praticien (Flutter ou React Native)\nIntégrer la géolocalisation, l'authentification biométrique et les notifications push\nFiabiliser la téléconsultation vidéo sur réseaux mobiles (adaptation automatique de la qualité)\nGarantir la sécurité des données de santé (chiffrement, contrôle d'accès, RGPD) et rédiger les tests automatisés\nLivrables attendus : Portail web Medoc 33 refondu et fluide sur smartphone, APIs REST complètes ; Application mobile Patient iOS & Android prête pour publication ; Application mobile/tablette Praticien avec agenda et salle d'attente virtuelle ; Module de téléconsultation vidéo chiffré, coffre-fort d'ordonnances numériques et mémoire de fin d'études\nModalité : Non précisé\n\nProfil recherché\nFormation : Étudiant(e) en 3e année de Licence (informatique, génie logiciel, développement web et mobile) : ISI, ISIMS, FST, FSS, ISET…\nCompétences techniques : Flutter ou React Native, PHP / Laravel, APIs REST, intérêt pour WebRTC et la sécurité.\nQualités : Sens de l'expérience utilisateur pour tous les publics, responsabilité sur des flux de santé critiques, esprit de binôme.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "mobile",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "flutter",
+      "react-native",
+      "php",
+      "laravel",
+      "blade",
+      "rest-api",
+      "webrtc",
+      "websocket",
+      "cryptography",
+      "gdpr",
+      "geolocation",
+      "biometrics",
+      "push-notification",
+      "qr-code",
+      "ux-design"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "licence"
+    ],
+    "education_fields": [
+      "informatique",
+      "génie logiciel",
+      "développement web et mobile"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "binôme"
+    ]
+  },
+  "notes": "alternative Flutter/React Native. « intérêt pour WebRTC et la sécurité » : webrtc en required car développé dans les missions. « tests automatisés » trop vague. AES-256 -> cryptography.",
+  "collection_notes": "Référence du sujet PFE-2027-MOB-02 (utile pour le contrôle d'unicité C6). Deuxième offre mobile du corpus (après JOB-15) et la plus longue en nombre de caractères. Quatre compétences ajoutées le 2026-11-29 (v0.19 -> v0.20, 206 -> 210), toutes NOMMÉES : webrtc, qr-code, geolocation, gdpr ; plus les alias « aes-256 » greffés sur cryptography. « aes » NU a été refusé : en français le sigle désigne aussi un métier du social. « Core Web Vitals » n'a pas reçu d'entrée. PREMIER CAS D'ALTERNATIVE EXPLICITE DU CORPUS, avec le mot « ou » écrit noir sur blanc : « Flutter OU React Native ». Les cas précédents étaient implicites : piles séparées par un tiret dans JOB-05 et JOB-06, barres obliques dans JOB-07 et JOB-08. Celui-ci ne laisse aucune place au doute et devrait servir de référence pour trancher la décision ouverte de la section 9.1. L'offre contient AUSSI « PHP / Laravel » et « court test ou étude de cas », donc trois séparateurs différents dans un même texte. PIÈGE DE CONDITIONS MAJEUR, vérifié le 2026-11-29 : la phrase « Après le stage : embauche possible en CDI pour les profils les plus brillants » DÉCLENCHE le motif offer_types de type job, alors qu'il s'agit d'une PERSPECTIVE D'EMBAUCHE APRÈS le stage et non du type de contrat proposé. L'offre est donc détectée à la fois comme internship et comme job — faux positif franc, à distinguer de la fixture IID où « stage + alternance » était une double possibilité réelle. Même famille que « mentor senior » dans la fixture Singleton : le motif se déclenche sur une mention qui ne qualifie pas le poste. DOMAIN : mobile. L'offre est mixte (portail web Laravel plus deux applications natives), mais le titre, la référence MOB-02 et le gros des phases 3 et 4 portent sur le mobile. TROISIÈME offre sur vingt-quatre dont le classement de la plateforme est exact. NIVEAU D'ÉTUDES ATYPIQUE : « Étudiant(e) en 3e année de Licence », donc bac+3 et non ingénieur ou master comme la majorité du corpus. L'offre nomme aussi des établissements tunisiens (ISI, ISIMS, FST, FSS, ISET) : ce ne sont ni des compétences ni des conditions au sens de la section 14. Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », la ligne de candidature contenant l'adresse électronique et le bloc « Comment postuler », le bloc « Livrables » qui répétait mot pour mot la ligne « Livrables attendus » des missions, bloc « Détails de l'offre »."
+}

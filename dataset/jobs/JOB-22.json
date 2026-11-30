@@ -1,0 +1,46 @@
+{
+  "id": "JOB-22",
+  "title": "AUTOSAR ARXML Adapter for Short-Loop",
+  "company": "Ampere Software Technology",
+  "description": "Développement informatique · Logiciel et applications métier\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nAmpere Software Technology Tunisia, filiale de Renault Group chargée du développement, de l'architecture et des diagnostics de la plateforme SDV (Software Defined Vehicle), propose un stage PFE d'ingénieur à Tunis. L'objectif : développer et déployer un outil configurable qui compare, nettoie et fusionne des fichiers ARXML pour assurer leur compatibilité avec l'environnement matériel short-loop et Vector DaVinci.\nIntégration : début février 2027\nMissions\nDévelopper un outil d'automatisation configurable pour comparer, nettoyer, fusionner et adapter les fichiers ARXML générés par MATLAB\nMettre en place des mécanismes de validation garantissant la compatibilité avec la chaîne d'outils DaVinci et l'environnement short-loop\nGénérer des rapports détaillés sur les modifications, les conflits et les recommandations d'intégration\nDéployer et valider la solution dans le workflow d'intégration AUTOSAR\nModalité : Non précisé\n\nProfil recherché\nFormation : diplôme Bac+5 en école d'ingénieur, spécialisation informatique, systèmes embarqués, électronique ou télécommunications\nAUTOSAR\nPython, Java, scripts shell, CI/CD\nExpérience des outils Vector (DaVinci, CANoe) : un atout",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "embarque",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://alliancewd.wd3.myworkdayjobs.com/fr-FR/renault-group-careers/job/Grand-Tunis/PFE27--Development-of-an-AUTOSAR-ARXML-Adaptation-and-Integration-Tool-for-a-Hardware-Short-Loop-Environment-H-F_JOBREQ_50286547",
+  "gold_skills": {
+    "required": [
+      "autosar",
+      "python",
+      "java",
+      "bash",
+      "ci-cd"
+    ],
+    "preferred": [
+      "vector-davinci",
+      "canoe"
+    ],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "bac+5",
+      "ingenieur"
+    ],
+    "education_fields": [
+      "informatique",
+      "systèmes embarqués",
+      "électronique",
+      "télécommunications"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« Expérience des outils Vector (DaVinci, CANoe) : un atout » -> preferred. MATLAB cité seulement comme générateur des fichiers : non annoté (hésitation).",
+  "collection_notes": "COMBLE LE DERNIER MANQUE DE LANGAGE DU CORPUS : c'est la première des 22 offres à nommer Java. Troisième offre embarqué, deuxième offre Ampere Software Technology (après JOB-16). Même employeur et même gabarit d'annonce que JOB-16 (accroche SDV identique, candidature Workday), mais sujet et pile réellement distincts : JOB-16 porte sur le diagnostic UDS/DoIP en C++/Rust sur Android Automotive, celle-ci sur un outil d'adaptation de fichiers ARXML en Python/Java. Pas un quasi-doublon. Trois compétences ajoutées le 2026-11-29 (v0.17 -> v0.18, 200 -> 203), toutes NOMMÉES : autosar, vector-davinci, canoe. Deux choix à connaître : (1) « arxml » est rattaché comme ALIAS à autosar plutôt que de recevoir une entrée distincte — c'est le format XML d'AUTOSAR ; (2) vector-davinci et canoe sont sensibles à la casse ET ambiguous, parce que « canoe » désigne un canoë et « davinci » renvoie aussi à DaVinci Resolve et à Léonard de Vinci. Ce sont les deux entrées les plus risquées du dictionnaire : à vérifier en priorité sur les CV de développement avant le gel. QUATRIÈME OFFRE DU CORPUS À PORTER UN MARQUEUR PREFERRED, et la plus propre : « Expérience des outils Vector (DaVinci, CANoe) : un atout ». Contrairement à JOB-21, aucune contradiction. C'est donc le MEILLEUR CAS DE TEST de la distinction required / preferred du corpus. DOMAIN : embarque, cohérent avec JOB-16. La plateforme classe en « Logiciel et applications métier ». Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », la ligne de candidature en ligne et le bloc « Comment postuler » avec sa référence 27-11 (URL conservée dans source_url), bloc « Détails de l'offre »."
+}

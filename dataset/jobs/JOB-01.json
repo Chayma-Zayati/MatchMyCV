@@ -1,0 +1,58 @@
+{
+  "id": "JOB-01",
+  "title": "Stagiaire Développeur Full Stack",
+  "company": "Responsive Web Systems",
+  "description": "Sousse · Stage · Temps partiel\n\nResponsive Web Systems renforce son équipe et recherche un(e) Stagiaire Développeur Full Stack motivé(e) et passionné(e) par le développement web.\n\nProfil recherché\n- Étudiant(e) en cycle Ingénieur Informatique ou formation équivalente\n- Ou jeune diplômé(e) d'une école d'ingénieur à la recherche d'un stage post-diplôme\n- Motivé(e), curieux(se), autonome et ayant envie de progresser\n\nTechnologies\nBackend :\n- Node.js / Express.js\n- JavaScript / TypeScript\n- MongoDB / Firebase\n- Socket.IO\nFrontend :\n- React.js\n- Next.js\n- HTML / CSS / JavaScript\nDevOps & Cloud :\n- Git / GitHub\n- Docker\n- AWS / EC2\n- Notions de CI/CD et déploiement\n\nMissions\n- Développement d'APIs et d'applications web\n- Développement de fonctionnalités Frontend avec React / Next.js\n- Participation au développement d'applications temps réel avec Socket.IO\n- Participation aux déploiements et à la mise en production sur AWS\n- Tests, documentation et amélioration de la qualité du code\n- Travail en équipe selon une méthodologie Agile\n\nLangues\n- Anglais technique requis\n- Français : un plus\n\nVous êtes passionné(e) par le développement Full Stack et souhaitez travailler sur des projets concrets avec des technologies modernes ?\nRejoignez Responsive Web Systems.\nWeb & Mobile Solutions",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "fullstack",
+  "location": "Sousse",
+  "collected_at": "2026-10-13",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "nodejs",
+      "express",
+      "javascript",
+      "typescript",
+      "mongodb",
+      "firebase",
+      "socket-io",
+      "react",
+      "nextjs",
+      "html",
+      "css",
+      "git",
+      "github",
+      "docker",
+      "aws",
+      "ci-cd",
+      "agile-scrum"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur"
+    ],
+    "education_fields": [
+      "informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "en"
+      },
+      {
+        "lang": "fr"
+      }
+    ],
+    "other": []
+  },
+  "notes": "Langues : « Anglais technique requis », « Français : un plus » (fr optionnel, sans niveau). « Développement d'APIs », « Tests, documentation, qualité du code » trop vagues : non annotés. EC2 -> aws. Alternatives implicites Firebase/MongoDB non tranchées.",
+  "collection_notes": "Même offre publiée sur deux sites (Keejob et une autre plateforme) : un seul exemplaire conservé. Stage aussi ouvert aux jeunes diplômés (stage post-diplôme)."
+}

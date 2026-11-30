@@ -1,0 +1,40 @@
+{
+  "id": "JOB-20",
+  "title": "AxeEditor Custom Rich Text Editor",
+  "company": "Axe Finance",
+  "description": "Développement informatique · Logiciel et applications métier\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail proposé\n\nDescriptif du poste\nMissions\nAnalyze current TinyMCE usage and required features in ACP.\nDesign and develop a reusable Rich Text Editor component.\nImplement core formatting and editing capabilities.\nProvide configurable and extensible editor features.\nEnsure secure HTML handling and content sanitization.\nIntegrate the component with existing ACP applications and APIs.\nDevelop unit and integration tests.\nDocument usage, configuration, and extension guidelines.\nDefine a progressive migration strategy from TinyMCE to the new component.\nModalité : Hybride\n\nProfil recherché\nBackground in software engineering or computer science.\nGood understanding of .NET / C# and RESTful APIs.\nGood understanding of web development.\nFamiliarity with clean architecture and testing frameworks.\nStrong analytical and problem-solving skills.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr-en",
+  "domain": "genie-logiciel",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://axefinance.factorial.com/job_posting/internship-axeeditor-custom-rich-text-editor-330989",
+  "gold_skills": {
+    "required": [
+      "dotnet",
+      "csharp",
+      "rest-api",
+      "tinymce",
+      "clean-architecture",
+      "unit-testing",
+      "integration-testing"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "software engineering",
+      "computer science"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« testing frameworks », « web development » trop vagues. TinyMCE : technologie à remplacer mais nommée (hésitation).",
+  "collection_notes": "Deuxième offre Axe Finance (après JOB-19), plafond C4 à 2/3. Même employeur et même plateforme Factorial, mais sujet réellement distinct : JOB-19 porte sur l'outillage de déploiement, celle-ci sur un composant d'édition de texte riche. Pas un quasi-doublon. Le seuil était déjà franchi sans enrichissement (dotnet, csharp, rest-api via « RESTful », html). FAUX NÉGATIF LINGUISTIQUE REMARQUABLE : l'entrée unit-testing n'est PAS détectée, alors que l'offre dit « Develop unit and integration tests ». Ses alias sont « unit tests », « unit testing », « tests unitaires » — or le texte emploie une construction ELLIPTIQUE, où deux adjectifs partagent un même nom : « unit [tests] and integration tests ». Le mot « unit » n'est jamais suivi de « tests ». Seule integration-testing ressort. C'est une limite structurelle de la correspondance par expressions figées, distincte des bugs d'alias relevés ailleurs (IIoT, YOLOv8) : aucun ajout d'alias ne la corrige, il faudrait résoudre l'ellipse. Motif fréquent dans les annonces : « unit and integration tests », « front and back-end », « C and C++ ». Trois compétences ajoutées le 2026-11-29 (v0.15 -> v0.16, 194 -> 197), toutes NOMMÉES : tinymce, clean-architecture et integration-testing. POINT DE DOCTRINE : clean-architecture est un CONCEPT, pas une bibliothèque. Son ajout reste conforme à la règle C5, dont l'interdiction porte sur les concepts créés POUR FAIRE FRANCHIR LE SEUIL — ce qui n'est pas le cas ici. Elle rejoint design-patterns et agile-scrum en catégorie methodes. DOMAIN : genie-logiciel. L'offre ne porte ni sur le front-end seul ni sur le back-end : c'est de la conception de composant logiciel. La plateforme classe en « Logiciel et applications métier », qui correspond cette fois assez bien. AUCUNE CONDITION DE LANGUE ni de niveau d'études n'est exprimée, contrairement à JOB-19 du même employeur : bon test de non-détection. Éléments de page retirés : « Publié 2j », « 2 vues · 0 candidature », le bloc « Comment postuler » avec l'adresse électronique et le lien (URL conservée dans source_url), bloc « Détails de l'offre »."
+}

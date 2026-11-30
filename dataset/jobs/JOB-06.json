@@ -1,0 +1,35 @@
+{
+  "id": "JOB-06",
+  "title": "Social network for readers",
+  "company": "The Bridge — 9antra.tn",
+  "description": "Développement informatique · Développement web (front-end, back-end, full stack)\nStage — 4 à 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nCreating A platform that allows users to share their opinions on books, create online reading clubs, and discover new readings through a recommendation system.\nLieu : Lac 1, Tunis, ou à distance. 1 ou 2 stagiaires.\nEach project is versatile and you have the possibility to customize it and add a business intelligence or devops automation or artificial intelligence part according to your needs.\nModalité : Télétravail possible\n\nCompétences requises\nSpring Boot - Angular\nReact Js - Node Js\nFlutter",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr-en",
+  "domain": "fullstack",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "spring-boot",
+      "angular",
+      "react",
+      "nodejs",
+      "flutter"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "Identique à JOB-05 : probablement des alternatives selon le sujet, non tranché.",
+  "collection_notes": "ATTENTION — QUASI-DOUBLON DE JOB-05 : même entreprise, même gabarit d'annonce (liste de sujets de stage numérotés, « Project 34 » contre « Project 14 »), MÊMES compétences requises, 13 des 14 lignes de description identiques. Seule la phrase du descriptif diffère. Conséquence : pour un CV donné, S_skills sera EXACTEMENT identique sur JOB-05 et JOB-06 ; seuls S_global et S_projects les distingueront. Ne pas multiplier ce gabarit dans le corpus (critère C4). Mêmes pièges conservés que JOB-05 : contradiction en-tête / texte sur le télétravail (7.7) ; compétences alternatives par piles (décision ouverte 9.1) ; extensions au choix (BI / devops / IA). Spécificité de ce sujet : « recommendation system » est mentionné dans le descriptif mais n'est PAS dans skills.yaml, et ce n'est pas une techno. Éléments de page retirés : « Publié 2j », « 4 vues · 0 candidature », bloc « Comment postuler » et lien de formulaire, bloc « Détails de l'offre »."
+}

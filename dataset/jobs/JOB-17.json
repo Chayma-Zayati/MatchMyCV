@@ -1,0 +1,54 @@
+{
+  "id": "JOB-17",
+  "title": "Cybersécurité des robots autonomes",
+  "company": "Nexor Robotics",
+  "description": "Développement informatique · Logiciel et applications métier\nStage — 6 mois · Temps plein · Sousse, Sousse\nTélétravail non proposé\n\nDescriptif du poste\nNexor Robotics, startup tunisienne de robotique autonome basée à Sousse, propose le sujet PFE CLD-27-02 (chapitre Cloud, IoT & cybersécurité). Concevoir et mettre en place une solution de cybersécurité complète pour les robots autonomes Nexor, afin de protéger leurs communications, leurs données, leurs services et leur infrastructure embarquée contre les menaces et les cyberattaques.\nLieu : Sahloul, Sousse, Tunisie\nÉquipe : binôme (2 étudiants)\nPossibilité de pré-embauche selon vos performances et les besoins de l'entreprise\nAttestation de stage officielle délivrée par Nexor Robotics\nSélection : présélection, entretien et évaluation technique éventuelle, puis réponse finale avec le sujet attribué\nMissions\nAnalyser les risques et les vulnérabilités spécifiques aux robots autonomes.\nConcevoir une architecture de sécurité (embarquée, réseau et cloud).\nSécuriser les communications (ROS 2, MQTT, WebSocket, API).\nMettre en place l'authentification, le contrôle d'accès et le chiffrement des données.\nDétecter et prévenir les intrusions (monitoring, logs, alertes, IDS).\nTester la solution (tests de pénétration) et évaluer son efficacité.\nModalité : Non précisé\n\nProfil recherché\nGénie informatique, réseaux et sécurité, génie logiciel ou spécialité équivalente, avec de bonnes compétences en développement et systèmes (Linux, réseaux, Python) et un intérêt pour la cybersécurité des systèmes robotiques.\nTechnologies et outils : ROS 2, Python, Ubuntu, Wireshark, Prometheus, Grafana, MQTT, TLS/SSL, IDS/IPS (Suricata), Git",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "cybersecurite",
+  "location": "Sousse",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "ros",
+      "python",
+      "linux",
+      "wireshark",
+      "prometheus",
+      "grafana",
+      "mqtt",
+      "websocket",
+      "tls-ssl",
+      "ids-ips",
+      "suricata",
+      "git",
+      "cryptography",
+      "authentication",
+      "access-control",
+      "pentest",
+      "networking",
+      "cybersecurity"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "génie informatique",
+      "réseaux et sécurité",
+      "génie logiciel"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "binôme"
+    ]
+  },
+  "notes": "Ubuntu -> linux. « API » dans « (ROS 2, MQTT, WebSocket, API) » sans REST : non annoté.",
+  "collection_notes": "Offre la plus dense du corpus en technologies nommées. Troisième offre cybersécurité (après JOB-13 et JOB-14). HUIT compétences ajoutées le 2026-11-29 (v0.12 -> v0.13, 184 -> 192), toutes NOMMÉES par l'offre, règle C5 respectée : ros, mqtt, websocket, prometheus, grafana, tls-ssl, suricata, ids-ips. Le seuil était déjà franchi sans elles. Deux ALIAS ajoutés à des entrées existantes à cette occasion (troisième type d'ajout, qui relève de la normalisation de la section 4) : « tests de pénétration » sur pentest, « chiffrement » et « encryption » sur cryptography — l'extraction est passée de 16 à 18 compétences. DOMAIN : cybersecurite, appuyé sur le titre lui-même. La valeur reseaux a été envisagée puis écartée : elle était alors le seul domaine non couvert du corpus, mais la choisir ici aurait été un arbitrage de commodité et non de fidélité au texte. embarque et ia étaient également plausibles : troisième offre dont le domaine réel chevauche plusieurs valeurs, après JOB-12 et JOB-14. La plateforme classe l'offre en « Logiciel et applications métier ». DEUXIÈME OCCURRENCE DU FAUX POSITIF GITHUB ÉVITÉ : la ligne de candidature propose « en option, certificats, portfolio ou GitHub ». Retirée en application de la section 6.2, ce qui empêche github d'être compté comme compétence requise. Même mécanisme que la fixture MarQenti, où le texte collé n'est PAS nettoyé et où le faux positif subsiste : la différence de traitement entre corpus et analyse ponctuelle est confirmée sur deux offres. « réseaux » nu n'est toujours pas reconnu (troisième occurrence). CONDITIONS INHABITUELLES : binôme de 2 étudiants ; « possibilité de pré-embauche » ; attestation de stage officielle ; processus de sélection en trois étapes ; et surtout la consigne « choisissez 3 sujets par ordre de préférence », qui indique que CLD-27-02 fait partie d'un catalogue — mais contrairement à l'annonce parapluie Amsys, CE sujet est entièrement spécifié, donc C3 est satisfait. Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », la ligne de candidature contenant l'adresse électronique et le bloc « Comment postuler », bloc « Détails de l'offre »."
+}

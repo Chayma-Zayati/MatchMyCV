@@ -1,0 +1,53 @@
+{
+  "id": "JOB-23",
+  "title": "Plateforme web full-stack de gestion des formations (Spring Boot & Angular)",
+  "company": "BeeDigital",
+  "description": "Développement informatique · Développement web (front-end, back-end, full stack)\nStage — 4 à 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nBeeDigital Training & Consulting propose un stage PFE (promotion 2027) encadré par un ingénieur full-stack, sur un projet réel : conception et développement d'une plateforme web full-stack de gestion des formations et des apprenants. Le projet comprend une API REST sécurisée avec Spring Boot, une interface Angular moderne et responsive, une base de données relationnelle et un tableau de bord d'administration.\nEncadrement : ingénieur full-stack\nProjet : projet réel en entreprise\nMissions\nObjectif : digitaliser la gestion des formations et des inscriptions.\nObjectif : offrir une interface moderne et responsive.\nObjectif : sécuriser l'accès par rôles (admin, formateur…).\nObjectif : garantir une architecture évolutive.\nAnalyser les besoins et réaliser la conception UML.\nDévelopper l'API REST avec Spring Boot.\nMettre en place la sécurité avec Spring Security et JWT.\nDévelopper le front-end Angular.\nRéaliser les tests unitaires et la documentation Swagger.\nModalité : Non précisé\n\nProfil recherché\nÉtudiant(e) ingénieur ou mastère en informatique.\nBonnes bases en Java et POO, notions d'Angular / TypeScript.\nAutonomie, rigueur, esprit d'équipe.\nEnvironnement technique : Java 17+, Spring Boot, Spring Security, JPA / Hibernate, MySQL, Angular, TypeScript, Angular Material, Swagger, JUnit, Git, Docker.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "fullstack",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "java",
+      "oop",
+      "spring-boot",
+      "spring-security",
+      "jwt",
+      "jpa",
+      "hibernate",
+      "mysql",
+      "angular",
+      "typescript",
+      "angular-material",
+      "openapi",
+      "junit",
+      "unit-testing",
+      "git",
+      "docker",
+      "uml",
+      "rest-api"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "master"
+    ],
+    "education_fields": [
+      "informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« notions d'Angular / TypeScript » : « notions » = niveau, donc required. Swagger -> openapi. « mastère » -> master.",
+  "collection_notes": "SIXIÈME offre fullstack du corpus : le domaine est nettement surreprésenté (6 sur 23, soit 26 %). Retenue malgré cela parce qu'elle est la deuxième offre Java du corpus et la seule à décrire une pile Java d'entreprise complète (Spring Security, JPA/Hibernate, JWT, JUnit, Swagger), là où JOB-05 et JOB-06 se contentaient de nommer « Spring Boot - Angular » sans détail. Son vecteur de compétences est donc réellement distinct. Trois compétences ajoutées le 2026-11-29 (v0.18 -> v0.19, 203 -> 206), toutes NOMMÉES : angular-material, jwt, oop. Points à connaître : (1) jwt applique la note laissée dans JOB-13, où OAuth, JWT, SSO et OpenID Connect n'avaient PAS été fondus dans authentication et devaient recevoir leur entrée dès qu'une offre les nommerait ; (2) angular-material masque « angular » par correspondance la plus longue, et c'est VOULU : c'est une bibliothèque de composants distincte du framework. Le texte écrit « Angular » séparément à trois reprises, donc les deux entrées ressortent — vérifié ; (3) Swagger était déjà couvert par l'entrée openapi. REQUIREMENT GRADUÉ, non exprimable par le modèle actuel : « Bonnes bases en Java et POO, notions d'Angular / TypeScript ». L'offre distingue trois niveaux d'attente alors que la section 7.6 n'en connaît que deux. De plus « notions de » n'était PAS dans la liste des marqueurs preferred, donc Angular et TypeScript recevront required, poids 2. DOMAIN : fullstack, sans ambiguïté. C'est la DEUXIÈME offre sur vingt-trois dont le classement de la plateforme est exact (après JOB-15). Éléments de page retirés : « Publié 2j », « 2 vues · 0 candidature », la ligne de candidature contenant l'adresse électronique et le bloc « Comment postuler », bloc « Détails de l'offre » (libellé tronqué en « étails de l'offre » dans la source)."
+}

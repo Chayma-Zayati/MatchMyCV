@@ -1,0 +1,36 @@
+{
+  "id": "JOB-10",
+  "title": "TT UrbanEco-Link : plateforme IA participative pour la gestion intelligente des déchets urbains",
+  "company": "Tunisie Telecom",
+  "description": "Développement informatique · Développement mobile\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nTT UrbanEco-Link est une plateforme Smart City basée sur l'IA et intégrée à My TT, permettant aux citoyens de signaler les dépôts sauvages via leur smartphone. Elle récompense les signalements validés par des Éco-Points et fournit aux municipalités un tableau de bord de géolocalisation et d'optimisation des itinéraires de collecte, en s'appuyant sur le réseau mobile et le Cloud de Tunisie Telecom. Problématique : Comment optimiser la collecte des déchets urbains grâce à l'IA et à la participation citoyenne, sans investissements lourds en infrastructure ?\nLieu du stage : Direction de la Formation, Tunis.\nMots-clés : Vision par ordinateur (YOLOv8), Optimisation de tournées (VRP), Développement mobile (Flutter/React Native), Cloud et microservices, Gamification, RSE.\nMissions\nRéaliser une étude de l'existant (solutions de gestion des déchets urbains, retours d'expérience Smart City) et cadrer les besoins fonctionnels.\nConcevoir et développer le module citoyen (application mobile intégrée à My TT) permettant la capture et la remontée des signalements.\nDévelopper le modèle de vision par ordinateur (deep learning, YOLOv8) pour la classification et la géolocalisation automatique des déchets signalés.\nConcevoir le système de gamification et de gratification (Éco-Points, règles de conversion en bonus Data/Minutes).\nDévelopper le tableau de bord municipal (cartographie des urgences, optimisation des itinéraires de collecte par algorithme VRP).\nDéployer un prototype sur le Cloud et réaliser les tests fonctionnels de bout en bout.\nLa réalisation d'un prototype de la solution par les stagiaires demeure entièrement à leur charge. En effet, le périmètre de cette action est limité à l'acquisition des connaissances et compétences nécessaires à la conception de la solution, sans inclure les activités de développement, les ressources techniques ou l'accompagnement requis pour la mise en œuvre d'un prototype.\nModalité : Non précisé",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "ia",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://stages-tunisietelecom.jobs.hr.cloud.sap/job/TT-UrbanEco-Link-plateforme-IA-participative-pour-la-gestion-intelligente-des-déchets-urbains/1375201757/",
+  "gold_skills": {
+    "required": [
+      "computer-vision",
+      "yolo",
+      "deep-learning",
+      "flutter",
+      "react-native",
+      "microservices"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "alternative Flutter/React Native. « Cloud » nu, VRP, gamification : non annotés (décision du dictionnaire).",
+  "collection_notes": "Première offre IA du corpus, et première avec une source_url renseignée (traçabilité uniquement : l'application ne visite JAMAIS cette URL, section 6.2). Une compétence a été ajoutée à skills.yaml : yolo (v0.5 -> v0.6, 163 -> 164). Le seuil des 3 compétences était déjà franchi sans elle. Non retenus volontairement : « Cloud » nu (trop générique, aws/azure/gcp existent), « gamification », « VRP » et « RSE ». DOMAIN À VALIDER : la plateforme classe l'offre en « Développement mobile », mais le titre annonce une « plateforme IA » et les deux premiers mots-clés sont la vision par ordinateur et l'optimisation de tournées. J'ai retenu ia. Le choix n'est pas neutre pour le score : dans education_domains.yaml, un profil informatique-data obtient 1.0 sur ia contre 0.5 sur mobile. CONTRADICTION INTERNE MAJEURE conservée telle quelle : les missions demandent de « concevoir et développer » le module citoyen, le modèle YOLOv8 et le tableau de bord, puis le dernier paragraphe déclare que le périmètre « n'inclut pas les activités de développement, les ressources techniques ou l'accompagnement » et que le prototype reste « entièrement à la charge » des stagiaires. C'est le piège de la section 7.7 dans sa forme la plus nette. Ne pas résumer ni arbitrer ce paragraphe. Éléments de page retirés : « Publié 2j », « 2 vues · 0 candidature », bloc « Comment postuler » et son lien (URL conservée dans source_url), bloc « Détails de l'offre »."
+}

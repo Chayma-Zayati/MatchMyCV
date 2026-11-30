@@ -1,0 +1,46 @@
+{
+  "id": "JOB-13",
+  "title": "Conception et développement d'une solution intelligente d'évaluation automatisée de la sécurité API",
+  "company": "Tunisie Telecom",
+  "description": "Développement informatique · Développement web (front-end, back-end, full stack)\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nLes API constituent un point d'accès majeur aux applications et aux données de l'entreprise. Une vulnérabilité ou une mauvaise configuration peut entraîner des accès non autorisés, des fuites de données ou compromettre la sécurité des services exposés. Le projet consiste à concevoir et développer une solution automatisée d'évaluation de la sécurité des API, permettant d'identifier les vulnérabilités, d'évaluer leur criticité et de générer des recommandations de remédiation, en s'appuyant notamment sur les bonnes pratiques de l'OWASP API Security Top\nLieu du stage : DC Qualité Totale, Tunis.\nMots-clés : API REST, Cybersécurité, Sécurité des API, OWASP API Security Top 10, Pentest API, Vulnerability Assessment, Détection des vulnérabilités, Authentification, Autorisation, Contrôle d'accès, Automatisation des tests.\nMissions\nÉtudier les principales vulnérabilités et les recommandations de l'OWASP API Security Top 10.\nDéfinir une méthodologie d'évaluation de la sécurité des API.\nConcevoir et développer le mécanisme de découverte et d'analyse des endpoints.\nAutomatiser les tests d'authentification, d'autorisation et de contrôle d'accès.\nIdentifier les mauvaises configurations et les vulnérabilités liées aux entrées utilisateur et aux headers de sécurité.\nDéfinir un système de classification et de criticité des vulnérabilités.\nGénérer automatiquement des rapports de sécurité et des recommandations de remédiation.\nTester et évaluer la fiabilité de la solution développée.\nModalité : Non précisé\n\nProfil recherché\nFormation : Élève ingénieur ou étudiant(e) en Master (Bac+5) en Cybersécurité ou Sécurité Informatique.\nCompétences : Sécurité des API et applications Web, tests de sécurité, réseaux, authentification et contrôle d'accès. Des connaissances en OWASP, Pentest et Python",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "cybersecurite",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://stages-tunisietelecom.jobs.hr.cloud.sap/job/Conception-et-développement-d'une-solution-intelligente-d'évaluation-automatisée-de-la-sécurité-API/1375800257/",
+  "gold_skills": {
+    "required": [
+      "rest-api",
+      "cybersecurity",
+      "owasp",
+      "pentest",
+      "python",
+      "authentication",
+      "access-control",
+      "vulnerability-assessment",
+      "networking"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "master",
+      "bac+5"
+    ],
+    "education_fields": [
+      "cybersécurité",
+      "sécurité informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« Des connaissances en OWASP, Pentest et Python » : aucun marqueur d'option, donc required (hésitation). « Sécurité des API », « tests de sécurité » trop vagues.",
+  "collection_notes": "PREMIÈRE OFFRE CYBERSÉCURITÉ du corpus. Deuxième offre Tunisie Telecom (après JOB-10), plafond C4 à 2/3 à ce moment-là. Le seuil des 3 compétences était déjà largement franchi sans enrichissement (rest-api, cybersecurity, owasp, pentest, python). Trois compétences ajoutées tout de même à skills.yaml le 2026-11-29 (v0.8 -> v0.9, 166 -> 169) parce que l'offre les nomme explicitement dans ses mots-clés : authentication, access-control, vulnerability-assessment. Ce sont des entrées de niveau « pratique », cohérentes avec cybersecurity, pentest et cryptography qui existaient déjà. OAuth, JWT, SSO et OpenID Connect n'ont PAS été fondus dans authentication : technologies distinctes, à ajouter séparément si une offre les nomme (fait ensuite pour JWT avec JOB-23). OBSERVATION UTILE POUR QR3 : le mot « réseaux » apparaît dans les compétences demandées mais ne déclenche PAS l'entrée networking, dont les alias sont « réseaux informatiques », « administration réseau », « networking », « tcp/ip » — jamais « réseaux » nu. Choix volontairement NON corrigé : « réseaux » seul est trop générique et créerait des faux positifs (« réseaux sociaux », « réseau de partenaires »). C'est un faux négatif assumé, à faire apparaître dans l'analyse d'erreurs de la section 21. DOMAIN : cybersecurite, sans hésitation. À noter que la plateforme classe l'offre en « Développement web », ce qui est faux. TEXTE TRONQUÉ À LA SOURCE, conservé tel quel : le descriptif se termine par « l'OWASP API Security Top » sans le « 10 », qui figure en revanche dans les mots-clés et les missions. Ne pas compléter : le corpus doit refléter le texte réellement publié. Éléments de page retirés : « Publié 2j », « 5 vues · 0 candidature », bloc « Comment postuler » et son lien (URL conservée dans source_url), bloc « Détails de l'offre »."
+}

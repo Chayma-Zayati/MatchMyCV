@@ -1,0 +1,45 @@
+{
+  "id": "JOB-27",
+  "title": "Mise en place d'un tableau de bord intelligent de suivi du trafic mobile Voix/SMS d'interconnexion",
+  "company": "Tunisie Telecom",
+  "description": "Data et intelligence artificielle · Analyse de données et Business Intelligence\nStage — 4 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nDans un contexte d'évolution des échanges de trafic entre opérateurs nationaux et internationaux, le suivi des flux d'interconnexion constitue un enjeu important pour Tunisie Telecom. L'analyse du trafic Voix et SMS permet notamment de suivre la qualité de service, d'identifier les anomalies et d'améliorer le pilotage des accords d'interconnexion. L'objectif du projet est de mettre en place un tableau de bord décisionnel intelligent permettant de collecter, consolider, analyser et visualiser les données relatives au trafic mobile Voix et SMS d'interconnexion nationale et internationale.\nLieu du stage : DCF, Tunis.\nMots-clés : Interconnexion télécom, Trafic Voix et SMS, Data Analytics, Data Visualization, Power BI, KPI télécom, CDR, Oracle, SQL, Python, Airflow.\nMissions\nAnalyser les flux de trafic Voix et SMS d'interconnexion ;\nIdentifier les sources de données et les KPI pertinents ;\nExtraire, nettoyer et structurer les données CDR ;\nAutomatiser la collecte et le traitement des données ;\nAnalyser les volumes, tendances et anomalies du trafic ;\nConcevoir un tableau de bord interactif sous Power BI ;\nMettre en place des indicateurs de suivi et d'alerte ;\nTester la solution et formuler des recommandations.\nModalité : Non précisé\n\nProfil recherché\nFormation : Licence ou Master en Analyse de Données, Business Intelligence, Data Science ou Informatique.\nCompétences : Analyse et traitement des données, SQL, Oracle, Python, Power BI et Data Visualization. Des connaissances en CDR, interconnexion télécom et outils d'orchestration tels qu'Airflow constituent un atout.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "data",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://stages-tunisietelecom.jobs.hr.cloud.sap/job/Mise-en-place-d'un-tableau-de-bord-intelligent-de-suivi-du-trafic-mobile-VoixSMS-d'interconnexion/1375131157/",
+  "gold_skills": {
+    "required": [
+      "data-visualization",
+      "power-bi",
+      "sql",
+      "oracle-db",
+      "python"
+    ],
+    "preferred": [
+      "airflow"
+    ],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "licence",
+      "master"
+    ],
+    "education_fields": [
+      "analyse de données",
+      "business intelligence",
+      "data science",
+      "informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "CDR et interconnexion télécom (« atout ») : pas d'entrée, non annotés. « Analyse et traitement des données » trop vague. Oracle -> oracle-db (alias sensible à la casse).",
+  "collection_notes": "DEUXIÈME OFFRE DATA du corpus, après JOB-11 : comble l'un des deux manques prioritaires restants. Troisième et dernière offre Tunisie Telecom (après JOB-10 et JOB-13) : plafond C4 ATTEINT. AUCUN AJOUT AU DICTIONNAIRE n'a été nécessaire, et c'est notable : avec sept compétences extraites, c'est la deuxième offre du corpus dans ce cas après JOB-19. Trois d'entre elles sont NOUVELLES pour le corpus — airflow, oracle-db, power-bi — ce qui valide le test de redondance de vecteur. Noter qu'Oracle est couvert par l'entrée oracle-db ; une recherche sur l'identifiant « oracle » seul ne la trouve pas. CONTRASTE INSTRUCTIF AVEC NaviTrends IA1, écartée le même jour avec 2 compétences : les deux offres décrivent un pipeline de données aboutissant à un tableau de bord, mais celle-ci NOMME ses outils (Power BI, Oracle, SQL, Python, Airflow) là où l'autre se contentait de « pipeline de données reproductible » et « sources autorisées ». C'est exactement la différence que la règle C5 est censée capturer, et elle la capture. À citer en exemple dans le rapport. SIXIÈME CAS REQUIRED / PREFERRED du corpus : « Des connaissances en CDR, interconnexion télécom et outils d'orchestration tels qu'Airflow constituent un atout. » ATTENTION au CHEVAUCHEMENT, troisième cas après JOB-21 et JOB-26 : Airflow figure à la fois dans la liste de mots-clés du descriptif et dans la phrase de préférence. NON AJOUTÉS faute de nécessité : CDR (Call Detail Record, format de données télécom) et « Data Analytics ». CDR est nommé trois fois et serait un ajout légitime au regard de C5 ; en l'état il comptera comme faux négatif s'il figure dans gold_skills. DOMAIN : data, appuyé sur le classement de la plateforme qui est exact — cinquième classement correct sur vingt-sept offres. NE COMBLE PAS reseaux malgré le sujet télécom : il s'agit d'analyser des données de trafic, pas de concevoir ou d'exploiter un réseau. Éléments de page retirés : « Publié 2j », « 5 vues · 0 candidature », bloc « Comment postuler » et son lien (URL conservée dans source_url), bloc « Détails de l'offre »."
+}

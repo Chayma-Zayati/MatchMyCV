@@ -1,0 +1,48 @@
+{
+  "id": "JOB-29",
+  "title": "Stagiaire PFE développeur(se) Java / Spring Boot (H/F)",
+  "company": "Golden Horizon",
+  "description": "Développement informatique\nStage — Temps plein · Tunis, Tunisie\nMode de travail : Hybride, télétravail\n\nDescription de l'emploi\nLieu : Tunis centre (présentiel 2 jours par semaine, télétravail le reste de la semaine)\nPostes à pourvoir : 3\nDébut : dès que possible\nNotre équipe technique recrute trois stagiaires pour participer au développement de ses applications Java. Vous êtes étudiant(e) en fin d'études ou débutant(e) avec moins d'un an d'expérience ?\n\nExigences de l'emploi\nVos missions :\nDévelopper des API REST avec Spring Boot\nIntégrer des interfaces Angular ou React connectées à ces API\nÉcrire des requêtes SQL et travailler avec la base de données\nRédiger des tests unitaires (JUnit) et corriger des anomalies\nUtiliser Git au quotidien et documenter votre travail\n\nProfil recherché :\nÉtudiant(e) en informatique (stage PFE) ou débutant(e) avec moins d'un an d'expérience\nBonnes bases en Java et en programmation orientée objet\nNotions de Spring Boot, de SQL et de Git appréciées\nNotions d'Angular ou de React (ou de HTML, CSS et JavaScript) appréciées\nSérieux, autonomie et envie d'apprendre rapidement\n\nNous offrons :\nDes projets réels, avec l'accompagnement de développeurs expérimentés\nUn rythme hybride : 2 jours par semaine à Tunis centre, le reste à distance\nUne convention de stage PFE acceptée.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "backend",
+  "location": "Tunis",
+  "collected_at": "2026-11-30",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "java",
+      "oop",
+      "spring-boot",
+      "rest-api",
+      "angular",
+      "react",
+      "sql",
+      "junit",
+      "unit-testing",
+      "git"
+    ],
+    "preferred": [
+      "html",
+      "css",
+      "javascript"
+    ],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "informatique"
+    ],
+    "min_experience_years": 0,
+    "seniority": "junior",
+    "languages": [],
+    "other": [
+      "stage PFE"
+    ]
+  },
+  "notes": "alternative Angular/React. « Notions de Spring Boot, SQL, Git appréciées » : gardés en required car exigés dans les missions (hésitation). HTML/CSS/JavaScript = repli « ou de » : preferred. « moins d'un an d'expérience » -> 0, « débutant(e) » -> junior.",
+  "collection_notes": "DEUXIÈME OFFRE BACKEND du corpus, après JOB-03 (Python) : comble le dernier manque prioritaire. AUCUN AJOUT AU DICTIONNAIRE n'a été nécessaire — treize compétences extraites, toutes déjà couvertes. RETENUE MALGRÉ UNE REDONDANCE DE VECTEUR TOTALE : zéro compétence nouvelle pour le corpus, ce qui aurait justifié un rejet sous C4 comme Ampere « SDV Automotive Gadget » et Integration Objects « NodeSet2 ». La différence, inscrite dans dataset/README.md le 2026-11-30 : ces deux-là étaient des QUATRIÈMES offres d'un domaine déjà bien pourvu (embarque), tandis que celle-ci double le domaine le plus mince du corpus. La couverture de domaine est un objectif de collecte explicite ; la redondance de vecteur ne l'emporte donc que lorsque le domaine est déjà représenté. DOMAIN : backend, appuyé sur le titre et sur la première mission. L'offre comporte une part front (intégration d'interfaces Angular ou React) qui aurait permis fullstack, mais ce serait le septième du corpus et ce n'est pas ce que le texte met en avant. Le vecteur recouvre largement celui de JOB-23, qui est fullstack Java/Spring. MARQUEUR PREFERRED NON RECONNU, lacune corrigée à cette occasion : l'offre emploie deux fois « appréciées », or la liste de marqueurs de la section 7.6 ne contenait que « souhaité », « un plus », « atout », « nice to have », « preferred ». « apprécié » y a été ajouté le 2026-11-30. CONTRADICTION INTERNE : les missions placent Spring Boot au cœur du poste alors que le profil n'en demande que des « notions appréciées ». L'écart est interne à l'offre. SECONDE CONTRADICTION, sur le nombre de postes : l'en-tête annonçait « 1 poste ouvert » et le corps « Postes à pourvoir : 3 ». Seul le corps est conservé. TROISIÈME ALTERNATIVE EXPLICITE avec « ou » : « Angular ou React ». FRONTIÈRE STAGE / EMPLOI DÉBUTANT : l'offre vise les étudiants en fin d'études « ou débutant(e) avec moins d'un an d'expérience ». Elle reste internship, mais « moins d'un an » n'est pas une exigence d'expérience, c'est une limite supérieure. SALAIRE RETIRÉ conformément à la section 6.2 : le titre publié comportait « – 3 postes, 600 DT par mois | Tunis » et le corps le répétait deux fois. Autres éléments retirés : « Il y a 2 semaines », « Plus de 50 candidats pour 1 poste ouvert », « N'attendez pas pour vous garantir ce poste ! », « Postes vacants : 1 poste ouvert », « Date d'expiration », « Mots clés ». C'est l'offre dont le texte publié comportait le plus d'éléments promotionnels du corpus."
+}

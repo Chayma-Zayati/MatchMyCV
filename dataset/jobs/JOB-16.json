@@ -1,0 +1,48 @@
+{
+  "id": "JOB-16",
+  "title": "Cockpit Diagnostic Stack Integration",
+  "company": "Ampere Software Technology",
+  "description": "Développement informatique · Logiciel et applications métier\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nAmpere Software Technology Tunisia, filiale de Renault Group chargée du développement, de l'architecture et des diagnostics de la plateforme SDV (Software Defined Vehicle), propose un stage PFE d'ingénieur à Tunis. L'objectif : porter, intégrer et valider la nouvelle pile client et serveur de diagnostic d'Ampere sur la plateforme Cockpit, en garantissant compatibilité, performance et fiabilité des communications UDS sur DoIP.\nIntégration : début février 2027\nMissions\nIntégrer la nouvelle pile client et serveur de diagnostic d'Ampere dans la plateforme Cockpit\nAdapter les couches de communication et les services de la plateforme pour prendre en charge UDS, DoIP et le diagnostic sur Ethernet\nValider les workflows de diagnostic de bout en bout et mesurer les performances dans des conditions automobiles représentatives\nLivrer un package d'intégration industrialisé avec ses guides de déploiement et de validation\nModalité : Non précisé\n\nProfil recherché\nFormation : diplôme Bac+5 en école d'ingénieur, spécialisation informatique, systèmes embarqués, électronique ou télécommunications\nEmbedded Linux, Android, Android Automotive\nC++, Rust, Python\nNotions de base en réseaux",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "embarque",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://alliancewd.wd3.myworkdayjobs.com/fr-FR/renault-group-careers/job/Grand-Tunis/PFE27---Integration-and-Industrialization-of-an-Automotive-Diagnostic-Stack-on-an-Embedded-Platform-QNX-Android-H-F_JOBREQ_50286439",
+  "gold_skills": {
+    "required": [
+      "linux",
+      "android",
+      "android-automotive",
+      "cpp",
+      "rust",
+      "python",
+      "networking",
+      "uds",
+      "doip",
+      "ethernet"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "bac+5",
+      "ingenieur"
+    ],
+    "education_fields": [
+      "informatique",
+      "systèmes embarqués",
+      "électronique",
+      "télécommunications"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "Embedded Linux -> linux (pas d'entrée séparée). « Notions de base en réseaux » -> networking en required.",
+  "collection_notes": "Deuxième offre embarqué du corpus (après JOB-12), et la plus industrielle : diagnostic automobile sur plateforme SDV, filiale de Renault Group. Le seuil des 3 compétences était déjà largement franchi sans enrichissement (linux, android, cpp, rust, python). Cinq compétences ajoutées le 2026-11-29 (v0.11 -> v0.12, 179 -> 184), TOUTES NOMMÉES par l'offre : uds, doip, qnx, android-automotive (catégorie embarque) et ethernet (catégorie reseaux). qnx ne figure PAS dans la description : le nom apparaît dans l'intitulé d'origine porté par source_url (« on an Embedded Platform QNX Android »). L'entrée a été créée parce que QNX est un système temps réel réel et reviendra dans d'autres offres embarquées, mais elle ne se déclenche pas sur cette offre-ci. ENTRÉE VOLONTAIREMENT NON CRÉÉE : embedded-linux. L'alias « embedded linux » aurait battu « linux » par correspondance la plus longue prioritaire et masqué l'entrée linux, faisant perdre la correspondance à tout candidat connaissant Linux sans mention de l'embarqué. C'est l'application de la règle anti-masquage affinée le 2026-11-29 : le masquage est VOULU quand le terme long est une compétence différente, NUISIBLE quand c'est une spécialisation qui contient réellement la compétence courte. android-automotive présentait le même risque, mais le texte écrit « Android, Android Automotive » : l'occurrence isolée permet aux deux entrées d'être reconnues — vérifié. TROISIÈME RAPPEL du même faux négatif : « Notions de base en réseaux » ne déclenche pas networking. Déjà constaté sur JOB-13. Choix maintenu. DOMAIN : embarque, appuyé sur le texte et cohérent avec la formation demandée. La plateforme classe l'offre en « Logiciel et applications métier », ce qui est inexact. Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », la ligne de candidature en ligne et le bloc « Comment postuler » avec sa référence (URL conservée dans source_url), bloc « Détails de l'offre » (dont le libellé était tronqué en « omaine » dans la source)."
+}

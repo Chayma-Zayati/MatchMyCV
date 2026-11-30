@@ -1,0 +1,50 @@
+{
+  "id": "JOB-30",
+  "title": "Python & Data Science : analyse prédictive et tableau de bord",
+  "company": "BeeDigital",
+  "description": "Développement informatique · Data et intelligence artificielle\nStage PFE — 4 à 6 mois · Présentiel · Tunis, Tunisie\nNiveau : ingénierie ou master\n\nLe sujet\nBeeDigital Training & Consulting propose un stage PFE (promotion 2027) encadré par un data scientist, sur un projet réel : analyse prédictive et tableau de bord décisionnel pour le suivi des formations et la réussite des apprenants. Le stagiaire collectera et préparera les données, construira des modèles de machine learning et restituera les résultats dans un tableau de bord interactif.\n\nMissions\nObjectif : exploiter les données pour aider à la décision.\nObjectif : prédire les risques d'abandon ou d'échec.\nObjectif : identifier les facteurs de réussite.\nObjectif : suivre les indicateurs clés en temps réel.\nCollecter, nettoyer et préparer les données.\nRéaliser l'analyse exploratoire et la visualisation.\nConstruire des modèles de machine learning.\nÉvaluer et interpréter les modèles.\nDévelopper le tableau de bord et une API de prédiction.\n\nProfil recherché\nÉtudiant(e) ingénieur ou mastère en informatique.\nBonnes bases en Python et statistiques, notions de machine learning.\nEsprit d'analyse, rigueur.\nEnvironnement technique : Python, Pandas, NumPy, Scikit-learn, XGBoost, Matplotlib, Seaborn, Jupyter, SQL, Streamlit, Power BI, Git.\n\nConditions du stage\nDurée : 4 à 6 mois\nEncadrement : data scientist\nProjet : projet réel en entreprise",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "data",
+  "location": "Tunis",
+  "collected_at": "2026-11-30",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "python",
+      "statistics",
+      "machine-learning",
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "xgboost",
+      "matplotlib",
+      "seaborn",
+      "jupyter",
+      "sql",
+      "streamlit",
+      "power-bi",
+      "git",
+      "data-visualization"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "master"
+    ],
+    "education_fields": [
+      "informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« API de prédiction » sans REST : non annoté. « tableau de bord » -> data-visualization.",
+  "collection_notes": "TRENTIÈME ET DERNIÈRE OFFRE DU CORPUS. Troisième offre data, deuxième offre BeeDigital après JOB-23, et de loin le meilleur apport de la collecte : SEIZE compétences extraites dont DIX NOUVELLES pour le corpus — jupyter, machine-learning, matplotlib, numpy, pandas, scikit-learn, seaborn, statistics, streamlit, xgboost. COLLECTÉE POUR COMBLER UN TROU MESURÉ, pas un domaine manquant. L'analyse de couverture du 2026-11-30 avait montré qu'aucune des 29 offres précédentes ne demandait la pile data classique : les deux offres data existantes (JOB-11, JOB-27) portent sur Power BI, Oracle et Airflow, et les deux offres ia (JOB-10, JOB-21) sur YOLO, LLM, RAG et NLP. Conséquence mesurée sur les CV de développement : SYN-08 (profil voisin mathématiques et statistiques) n'avait que 2 de ses 6 compétences demandées quelque part, et SYN-04 (data et IA Python) 9 sur 14. Les orphelines étaient précisément pandas, numpy, scikit-learn, matplotlib, spark, statistics, r-lang et excel. Cette offre en couvre cinq — seuls spark, r-lang et excel restent sans débouché dans le corpus. L'enjeu n'était pas cosmétique : SYN-08 est l'un des deux PROFILS VOISINS délibérés de la section 5.4, destinés à tester la reconnaissance d'une proximité partielle. Sans offre interrogeant ses compétences, son S_skills aurait été proche de zéro sur les 30 offres et son classement décidé par S_projects et S_global seuls, soit 0,30 du score : le test aurait perdu son sens. Après son ajout, SYN-04 passe à 93 % de compétences couvertes et SYN-08 à 67 %. Trois compétences ajoutées à skills.yaml (v0.23 -> v0.24, 228 -> 231), toutes NOMMÉES : seaborn, jupyter, streamlit. DOMAIN : data, sans ambiguïté. Le sujet est de l'analyse prédictive classique — collecte, nettoyage, analyse exploratoire, modèles, restitution — et non de l'IA générative ou de la vision. REQUIREMENT GRADUÉ, comme JOB-23 du même employeur : « Bonnes bases en Python et statistiques, NOTIONS de machine learning ». « notions de » n'est pas dans la liste des marqueurs preferred de la section 7.6 : si le marqueur est ajouté, vérifier l'effet sur JOB-23 et JOB-30 ensemble. Éléments de page retirés : « Publié le 13 novembre 2026 », boutons « Postuler chez BeeDigital » et « Voir le PFE Book », barre d'onglets, bloc « Autres sujets », et la ligne de candidature contenant l'adresse électronique et l'objet du message."
+}

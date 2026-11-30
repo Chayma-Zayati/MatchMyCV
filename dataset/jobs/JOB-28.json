@@ -1,0 +1,47 @@
+{
+  "id": "JOB-28",
+  "title": "IoT & télécommunications",
+  "company": "Trinovatech",
+  "description": "Télécoms, électronique et systèmes embarqués · Réseaux télécoms et mobiles\nStage — 4 mois · Temps plein · Monastir, Monastir\nTélétravail non proposé\n\nDescriptif du poste\nTrinovatech, startup technologique de Monastir, propose un PFE IoT & télécommunications (référence PFE-IOT-01, pôle Hardware & systèmes intelligents). Concevoir des solutions de communication fiables entre équipements embarqués et plateformes distantes pour des applications industrielles.\nNiveau : de bac+3 à bac+5\nSujet précis et moyens techniques confirmés lors de l'entretien\nProcessus : candidature, entretien, puis validation du sujet individuel avant la convention\nMissions\nComparer les protocoles et définir l'architecture réseau.\nIntégrer la connectivité et sécuriser les échanges.\nMesurer portée, consommation, latence et fiabilité.\nLivrables attendus : Architecture de communication, prototype connecté et bilan de performances.\nModalité : Non précisé\n\nProfil recherché\nIoT, télécommunications, réseaux ou systèmes embarqués.\nEnvironnement indicatif : MQTT, BLE, Wi-Fi, LoRaWAN, 4G, TCP/IP, ESP32",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "reseaux",
+  "location": "Monastir",
+  "collected_at": "2026-11-30",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "iot",
+      "mqtt",
+      "bluetooth",
+      "wifi",
+      "lorawan",
+      "mobile-network",
+      "networking",
+      "esp32"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "bac+3",
+      "bac+4",
+      "bac+5"
+    ],
+    "education_fields": [
+      "IoT",
+      "télécommunications",
+      "réseaux",
+      "systèmes embarqués"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« Environnement indicatif » : sens possible d'optionnel, laissé en required faute de marqueur explicite (hésitation). TCP/IP -> networking.",
+  "collection_notes": "PREMIÈRE ET SEULE OFFRE DU DOMAINE reseaux. Elle INVALIDE la décision D-011 prise le matin même, qui concluait, après cinq offres réseaux écartées, que le domaine resterait vide faute de couverture du dictionnaire. La différence tient à une seule chose : les offres Orange (DRS 003 et DRS 010) décrivaient des architectures télécom sans nommer d'outil — PS Core, APN, FH, FO — tandis que celle-ci NOMME ses protocoles. Le diagnostic de D-011 était donc trop général : ce n'est pas le domaine réseaux qui échappe au dictionnaire, ce sont les offres d'ingénierie d'infrastructure, quel que soit leur domaine. D-011 a été corrigée en conséquence. Première offre du corpus où networking se déclenche, via l'alias « tcp/ip » — rappel : « réseaux » nu reste volontairement non aliasé. CINQ compétences ajoutées le 2026-11-30 (v0.22 -> v0.23, 223 -> 228), toutes NOMMÉES : wifi, bluetooth, lorawan, mobile-network (catégorie reseaux) et esp32 (catégorie embarque). L'extraction passe de 3 à 8. « 4G » et « 5G » partagent une entrée : deux générations du même réseau mobile, qu'aucune offre du corpus n'oppose. Six des huit compétences sont NOUVELLES pour le corpus. DOMAIN : reseaux, appuyé sur le texte — les missions sont « comparer les protocoles », « définir l'architecture réseau », « intégrer la connectivité », et six des sept technologies de l'environnement sont des protocoles réseau. embarque était défendable mais minoritaire. La plateforme classe en « Télécoms, électronique et systèmes embarqués › Réseaux télécoms et mobiles », ce qui concorde : sixième classement exact sur vingt-huit offres. POINT DE VIGILANCE SUR C3 : c'est l'offre la plus faiblement spécifiée du corpus retenu. Le texte annonce que le « sujet précis et les moyens techniques [seront] confirmés lors de l'entretien » et qualifie sa pile d'« environnement INDICATIF ». Elle satisfait C3 — un seul poste, des missions concrètes, des technologies nommées — mais de justesse. À surveiller lors de l'annotation : noter sur les exigences écrites, sans suppléer ce que l'entretien précisera. NIVEAU D'ÉTUDES le plus large du corpus : « de bac+3 à bac+5 ». Éléments de page retirés : « Publié 3j », « 7 vues · 0 candidature », la ligne de candidature contenant l'adresse électronique et le bloc « Comment postuler », le bloc « Livrables » redondant, bloc « Détails de l'offre »."
+}

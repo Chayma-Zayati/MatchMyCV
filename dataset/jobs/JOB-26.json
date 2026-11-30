@@ -1,0 +1,53 @@
+{
+  "id": "JOB-26",
+  "title": "Mise en place d'un SOC cloud-native avec Microsoft Sentinel et Defender XDR : détection unifiée, réduction des faux positifs et réponse automatisée",
+  "company": "Aiventu",
+  "description": "Systèmes, réseaux, cloud et cybersécurité · Cloud et DevOps\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nLe projet couvre l'ensemble de la chaîne : collecte des journaux (Azure Activity, Entra ID, Microsoft 365, Defender for Endpoint/Identity/Office/Cloud Apps, Syslog et CEF des serveurs OVH via Azure Arc et l'agent Azure Monitor), écriture et réglage des règles de détection en KQL, puis automatisation des réponses par des playbooks Logic Apps. Une attention particulière sera portée à l'optimisation des coûts d'ingestion (tables Basic/Auxiliary, règles de transformation DCR) et à la mesure de la qualité de détection.\nMissions\nRéaliser un état des lieux des sources de journaux et une cartographie des menaces selon MITRE ATT&CK.\nDéployer l'espace de travail Log Analytics et Sentinel, puis connecter Defender XDR, Entra ID, M365, Azure et les 3 serveurs OVH (via Azure Arc).\nMettre en place des règles analytiques adaptées : règles planifiées, NRT, Fusion, UEBA et analyse comportementale.\nRéduire les faux positifs d'au moins 40 % grâce aux listes de surveillance (watchlists), règles d'automatisation, seuils, exclusions et enrichissement Threat Intelligence.\nDévelopper au moins 5 playbooks SOAR : isolement d'un poste compromis, désactivation d'un compte à risque, révocation des sessions, blocage d'une IP, notification Teams et création de ticket.\nConstruire des workbooks de supervision : tableau de bord SOC, KPI (MTTD, MTTR, volume d'alertes, taux de faux positifs) et suivi des coûts d'ingestion.\nRédiger les procédures de réponse aux incidents (runbooks) et tester le dispositif par des simulations d'attaque.\nModalité : Non précisé\n\nProfil recherché\nÉtudiant(e) en dernière année d'école d'ingénieur ou Master en cybersécurité, réseaux ou cloud computing.\nConnaissances en sécurité des systèmes et réseaux, notions de SOC et d'analyse de logs.\nUne première pratique d'Azure, de KQL ou de PowerShell est un plus.\nRigueur, esprit d'analyse et goût pour l'investigation.\n\nCompétences requises\nMicrosoft Sentinel\nLogic Apps\nMicrosoft Defender XDR\nMicrosoft Entra ID Protection\nDefender for Cloud\nLog Analytics\nMITRE ATT&CK\nKQL\nAtomic Red Team\nAzure Arc\nMicrosoft Defender Threat Intelligence\nAzure Monitor Agent\nAzure DevOps\nDCR\nGitHub",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "cybersecurite",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "microsoft-sentinel",
+      "logic-apps",
+      "defender-xdr",
+      "entra-id",
+      "log-analytics",
+      "mitre-attack",
+      "kql",
+      "azure-arc",
+      "azure-devops",
+      "github",
+      "threat-intelligence",
+      "soar",
+      "soc"
+    ],
+    "preferred": [
+      "azure",
+      "powershell"
+    ],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "master"
+    ],
+    "education_fields": [
+      "cybersécurité",
+      "réseaux",
+      "cloud computing"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« première pratique d'Azure, de KQL ou de PowerShell est un plus » : kql reste en required car listé sous « Compétences requises ». Sans entrée : Atomic Red Team, Azure Monitor Agent, DCR (voir ajouts). Defender for Cloud -> defender-xdr.",
+  "collection_notes": "Quatrième offre cybersécurité du corpus, mais la PREMIÈRE orientée SOC / blue team : JOB-13 (sécurité des API), JOB-14 (biométrie et zero-knowledge) et JOB-17 (robotique) sont toutes orientées développement. Profil entièrement nouveau pour le corpus. CAS LE PLUS INSTRUCTIF DE LA COLLECTE SUR LA COUVERTURE DU DICTIONNAIRE. Avant enrichissement, l'offre n'obtenait que 4 compétences (azure, github, cybersecurity, data-visualization) et ZÉRO nouvelle pour le corpus, alors qu'elle liste 15 « Compétences requises ». Elle paraissait donc redondante au test de redondance de vecteur, exactement comme Ampere « SDV Automotive Gadget » écartée le même jour — mais pour une raison opposée : Ampere l'était réellement, celle-ci l'était seulement parce que skills.yaml ignorait TOUT l'écosystème Microsoft sécurité. Décision prise le 2026-11-29 : enrichir, puisque toutes les entrées manquantes sont NOMMÉES par l'offre et que le seuil C5 était déjà franchi sans elles. TREIZE compétences ajoutées (v0.20 -> v0.21, 210 -> 223) : powershell et kql en langages ; microsoft-sentinel, defender-xdr, entra-id, mitre-attack, soc, soar, threat-intelligence en sécurité ; log-analytics, logic-apps, azure-arc en cloud ; azure-devops en devops. L'extraction passe de 4 à 17 compétences. NON RETENUS faute de certitude sur leur statut : Atomic Red Team, DCR, Azure Monitor Agent, UEBA, Syslog, CEF, NRT. MASQUAGES CRÉÉS, tous vérifiés et VOULUS : huit alias « Azure X » masquent « azure », et « power shell » masque « shell » de bash. Ce sont des produits distincts, pas des spécialisations au sens de « Embedded Linux ». Un CV ne mentionnant qu'« Azure » face à une exigence « Azure Arc » sera rattrapé par la branche SEMANTIC du matching, conformément à la section 8. CINQUIÈME ET MEILLEUR CAS REQUIRED / PREFERRED du corpus : en-tête explicite « Compétences requises » avec quinze entrées, ET marqueur « est un plus ». Comme JOB-21, il y a CHEVAUCHEMENT — azure et kql figurent dans les deux listes. La phrase contient en outre une ALTERNATIVE explicite avec « ou », deuxième cas après JOB-24. DOMAIN : cybersecurite. NE COMBLE PAS le domaine reseaux : les missions portent sur la détection et la réponse à incident, pas sur l'infrastructure réseau. Éléments de page retirés : « Publié 2j », « 3 vues · 0 candidature », la ligne de candidature contenant l'adresse électronique et le bloc « Comment postuler » avec son lien raccourci, bloc « Détails de l'offre »."
+}

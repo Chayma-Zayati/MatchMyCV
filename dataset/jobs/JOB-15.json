@@ -1,0 +1,41 @@
+{
+  "id": "JOB-15",
+  "title": "Application mobile compagnon élève et parent",
+  "company": "Hone VR",
+  "description": "Développement informatique · Développement mobile\nStage — 4 à 6 mois · Temps plein · Sousse, Sousse\nTélétravail non proposé\n\nDescriptif du poste\nHone VR, startup de Sousse spécialisée dans les laboratoires immersifs, propose un PFE en développement mobile. Il s'agit d'une application qui accompagne l'élève et informe ses parents : progression, résultats, planning et échanges avec les enseignants.\nFormat : monôme ou binôme\nEncadrement direct par les co-fondateurs, revues de code et points réguliers\nMissions\nConcevoir les parcours et les maquettes UX (élève / parent)\nAfficher la progression, les compétences et les retours de l'IA\nGérer planning, rappels et notifications push\nMettre en place une messagerie élève–parent–enseignant\nSécuriser l'accès et lier les comptes parents et élèves\nGérer le français, l'arabe et l'anglais\nLivrables : application Android / iOS, API connectée à la plateforme, maquettes et guide utilisateur\nModalité : Non précisé\n\nProfil recherché\nGénie logiciel, développement mobile\nTechnologies : React Native (Expo), TypeScript, Node.js, MongoDB, Firebase Cloud Messaging",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "mobile",
+  "location": "Sousse",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "react-native",
+      "expo",
+      "typescript",
+      "nodejs",
+      "mongodb",
+      "firebase",
+      "push-notification",
+      "ux-design"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "génie logiciel",
+      "développement mobile"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« Gérer le français, l'arabe et l'anglais » = fonctionnalité de l'application, pas une condition candidat. Firebase Cloud Messaging -> firebase.",
+  "collection_notes": "PREMIÈRE OFFRE MOBILE du corpus. Deuxième offre Hone VR (après JOB-09, réalité virtuelle) — et contrairement aux séries The Bridge et NaviTrends, les deux sujets sont réellement différents (XR Unity/C# contre mobile React Native). Le seuil des 3 compétences était déjà franchi sans enrichissement (react-native, typescript, nodejs, mongodb, firebase). Trois ajouts le 2026-11-29 (v0.10 -> v0.11, 176 -> 179) : expo (nommé dans la pile), push-notification et ux-design (nommés dans les missions). PIÈGE DE MASQUAGE ÉVITÉ, documenté dans skills.yaml : « firebase cloud messaging » n'a PAS été pris comme alias de push-notification. La règle de la correspondance la plus longue prioritaire l'aurait fait gagner contre l'entrée firebase, qui aurait alors disparu de l'extraction de cette offre. Règle générale : ne jamais créer un alias long qui contient le nom d'une autre compétence — règle affinée ensuite (voir JOB-16 et dataset/README.md). PIÈGE DE CONDITIONS, le plus important de cette offre : la mission « Gérer le français, l'arabe et l'anglais » décrit une FONCTIONNALITÉ MULTILINGUE DE L'APPLICATION À DÉVELOPPER, ce n'est PAS une exigence linguistique faite au candidat. Les motifs languages de conditions.yaml v0.1 vont pourtant y détecter fr, ar et en : trois faux positifs. Même nature que « montant en lettres (fr/ar) » dans JOB-08 et que « évaluation par IA » dans JOB-09. Motif récurrent du corpus : le module de conditions confond ce que l'application doit faire avec ce que le candidat doit savoir. DOMAIN : mobile, sans ambiguïté, et c'est la PREMIÈRE offre sur quinze dont le classement de la plateforme est exact. Éléments de page retirés : « Publié 2j », « 2 vues · 0 candidature », les lignes de candidature contenant l'adresse électronique et l'objet d'e-mail, le bloc « Comment postuler », bloc « Détails de l'offre »."
+}

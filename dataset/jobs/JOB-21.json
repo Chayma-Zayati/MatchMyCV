@@ -1,0 +1,47 @@
+{
+  "id": "JOB-21",
+  "title": "Développement d'un assistant intelligent basé sur l'IA pour l'automatisation et l'optimisation du support IT via GLPI",
+  "company": "Wevioo",
+  "description": "Développement informatique · Développement web (front-end, back-end, full stack)\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nDévelopper un assistant conversationnel intelligent intégré à GLPI proposant deux niveaux d'assistance :\nUtilisateurs finaux : réponses aux questions fréquentes, accompagnement dans la création des tickets et suivi de leur traitement.\nÉquipes support (SD, MO et RSX) : assistance au diagnostic et à la résolution des incidents et demandes, en exploitant une base de connaissances issue de GLPI et/ou SharePoint.\nLa solution devra proposer des recommandations techniques, faciliter l'accès aux procédures et contribuer à la capitalisation des connaissances\nThématique du PFE Book : Services managés.\nModalité : Non précisé\n\nProfil recherché\nÉtudiant en dernière année de cycle ingénieur ou Master en informatique, développement logiciel ou Intelligence Artificielle. Bonnes connaissances en Python et API REST. Des notions en LLM, RAG et développement web sont souhaitées.\n\nCompétences requises\nPython\nAPI REST GLPI\nAPI SharePoint\nLLM\nRAG\nNLP\nSQL\nVector Database\nJavaScript",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "ia",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://www.linkedin.com/posts/wevioo_wemakeitmeaningful-pfe2027-nextchapter-activity-7525845119351132160-cisu",
+  "gold_skills": {
+    "required": [
+      "python",
+      "rest-api",
+      "glpi",
+      "sharepoint",
+      "llm",
+      "rag",
+      "nlp",
+      "sql",
+      "vector-database",
+      "javascript"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "master"
+    ],
+    "education_fields": [
+      "informatique",
+      "développement logiciel",
+      "intelligence artificielle"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« Notions en LLM, RAG et développement web souhaitées » mais ces termes figurent aussi sous « Compétences requises » : tout en required (hésitation).",
+  "collection_notes": "Deuxième offre IA du corpus (après JOB-10). Trois compétences ajoutées le 2026-11-29 (v0.16 -> v0.17, 197 -> 200), toutes NOMMÉES : vector-database, glpi, sharepoint. Le seuil était déjà franchi sans elles. OFFRE LA PLUS IMPORTANTE DU CORPUS POUR LA DISTINCTION REQUIRED / PREFERRED, et la raison tient à un comptage fait le 2026-11-29 : sur les 20 offres précédentes, SEULES DEUX contenaient un marqueur preferred dans leur description (JOB-01 « Français : un plus », JOB-04). Les 18 autres n'en avaient aucun, donc la règle par défaut de la section 7.6 leur attribue required à tout, poids 2. Conséquence : le paramètre skill_weights {required: 2, preferred: 1} est presque INERTE sur ce corpus. Celle-ci porte un en-tête explicite « Compétences requises » suivi de neuf compétences, ET une phrase de préférence « Des notions en LLM, RAG et développement web sont souhaitées ». ATTENTION À LA CONTRADICTION INTERNE : LLM et RAG figurent à la fois dans la liste « Compétences requises » et dans la phrase « sont souhaitées ». La même compétence est donc simultanément requise et souhaitée ; la règle de la section 7.6 ne dit pas laquelle l'emporte. Décision ouverte, à trancher avant la semaine 6. DOMAIN : ia. La plateforme classe en « Développement web ». CONDITION DE CANDIDATURE INHABITUELLE : « Chaque étudiant peut choisir 2 références maximum. Toute référence supplémentaire entraîne automatiquement la disqualification. » C'est une règle de PROCÉDURE, pas une condition d'éligibilité du candidat : le module de conditions ne doit PAS la présenter comme un critère de profil, et le vocabulaire autorisé de la section 14 interdit de toute façon « disqualification ». source_url est une publication LinkedIn et non une page d'offre : conservée pour la traçabilité. Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », la ligne de candidature contenant l'adresse électronique et le bloc « Comment postuler »."
+}

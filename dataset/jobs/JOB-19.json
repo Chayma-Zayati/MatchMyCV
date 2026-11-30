@@ -1,0 +1,52 @@
+{
+  "id": "JOB-19",
+  "title": "AI-Powered Packaging & Automated Deployment",
+  "company": "Axe Finance",
+  "description": "Développement informatique · Logiciel et applications métier\nStage — 6 mois · Temps plein · Tunis, Tunis\nTélétravail proposé\n\nDescriptif du poste\nMissions\nAutomatic Application Packaging: identify the files and folders that have been added or modified; determine which files are required for the deployment; exclude irrelevant files such as temporary files, development files, logs, or local configuration; automatically build the appropriate deployment package; provide a clear summary of the files included in the package.\nDatabase Schema & Data Change Detection: the tool should analyze database changes between two versions/environments and identify new/changes in Tables/SP/Triggers…\nMulti-Environment Deployment: select the target environment; validate the deployment package; execute the application deployment; execute database scripts; apply configuration changes; monitor deployment progress; handle deployment errors; provide a deployment status for each environment.\nModalité : Hybride\n\nProfil recherché\nFinal-year engineering or master's student in Software Engineering, Computer Science or DevOps.\nC# / .NET\nSQL Server and SQL\nGit\nWeb development\nSoftware deployment concepts\nAPIs and automation\nBasic understanding of CI/CD\nInterest in Artificial Intelligence and LLMs\nAutonomous, curious, and a good communicator in French and English.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr-en",
+  "domain": "devops",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": "https://axefinance.factorial.com/job_posting/internship-ai-powered-packaging-automated-deployment-331016",
+  "gold_skills": {
+    "required": [
+      "csharp",
+      "dotnet",
+      "sql-server",
+      "sql",
+      "git",
+      "ci-cd"
+    ],
+    "preferred": [
+      "llm"
+    ],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "master"
+    ],
+    "education_fields": [
+      "software engineering",
+      "computer science",
+      "DevOps"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "fr"
+      },
+      {
+        "lang": "en"
+      }
+    ],
+    "other": []
+  },
+  "notes": "« Interest in AI and LLMs » : llm en preferred (hésitation, intérêt et non exigence). « APIs and automation », « Web development », « Software deployment concepts » trop vagues.",
+  "collection_notes": "COMBLE LE MANQUE .NET PUR du corpus, un tour après l'écartement de la fixture IID (qui l'aurait comblé mais ne réunissait que 2 compétences). Deuxième offre devops (après JOB-07). AUCUN AJOUT AU DICTIONNAIRE n'a été nécessaire : c'est la première offre depuis JOB-04 dont toutes les technologies étaient déjà couvertes, llm compris. Bon signe sur la maturité de skills.yaml. DOMAIN : devops, appuyé sur le texte — l'ensemble des missions porte sur le packaging, le déploiement multi-environnement et la détection de changements de schéma, et le profil mentionne « Software Engineering, Computer Science or DevOps ». genie-logiciel était plausible ; la plateforme classe l'offre en « Logiciel et applications métier ». LANGUE : fr-en. Le descriptif et le profil sont intégralement en anglais, seul le cadre de la page est en français. Deuxième offre bilingue du corpus après JOB-05, et première dont le CORPS est entièrement anglophone : utile pour vérifier que l'extraction et les embeddings multilingues se comportent bien dans les deux sens. CONDITION DE LANGUE AUTHENTIQUE, à contraster avec JOB-15 : « a good communicator in French and English » est une vraie exigence faite au candidat. Dans JOB-15 au contraire, « Gérer le français, l'arabe et l'anglais » décrivait une fonctionnalité de l'application. Les deux offres forment une paire de test idéale pour la section 26 : même motif déclenché, statut opposé. PREMIÈRE OFFRE SANS CONTRADICTION SUR LE TÉLÉTRAVAIL des dix-neuf : en-tête, détail et corps concordent, alors que JOB-05, JOB-06, JOB-10 et la fixture Singleton se contredisaient. Autres points : « Web development », « Software deployment concepts » et « APIs and automation » sont des formulations génériques non captées, et « APIs » nu reste volontairement non reconnu. Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », le bloc « Comment postuler » avec l'adresse électronique et le lien (URL conservée dans source_url), bloc « Détails de l'offre »."
+}

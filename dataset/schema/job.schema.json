@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matchmycv/job.schema.json",
+  "title": "Opportunité MatchMyCV",
+  "description": "Format d'une opportunité enregistrée : corpus expérimental (origin = CORPUS, stages uniquement) ou catalogue (origin = PUBLISHED : stage, alternance ou emploi, quel que soit le niveau). Les textes collés pour une analyse ponctuelle ne sont pas enregistrés et n'utilisent pas ce schéma. Le moteur de matching ne lit QUE le champ 'description' (avec 'title'). Le champ 'gold_skills' est une vérité terrain réservée à l'évaluation de l'extraction : il ne doit JAMAIS être transmis au moteur. Les conditions d'éligibilité (niveau d'études, expérience, séniorité, langues) ne modifient jamais le score : elles sont extraites séparément (P1) et affichées comme points de vigilance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "company",
+    "description",
+    "origin",
+    "language",
+    "offer_type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^JOB-[0-9]{2,3}$",
+      "description": "Identifiant stable, par exemple JOB-01."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Intitulé de l'offre, tel que publié."
+    },
+    "company": {
+      "type": "string",
+      "description": "Nom de l'entreprise. Peut être remplacé par 'Entreprise A' si l'on préfère anonymiser."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 200,
+      "description": "Texte complet de l'offre, copié tel quel. SEULE entrée du moteur avec le titre."
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "CORPUS",
+        "PUBLISHED"
+      ],
+      "description": "CORPUS : offre du dataset scientifique, chargée par script. PUBLISHED : offre publiée par une entreprise via le formulaire. Seules les offres CORPUS entrent dans l'évaluation."
+    },
+    "offer_type": {
+      "type": "string",
+      "enum": [
+        "internship",
+        "apprenticeship",
+        "junior_job",
+        "job"
+      ],
+      "description": "internship = stage ; apprenticeship = alternance ; junior_job = emploi débutant (0 à 2 ans) ; job = emploi qui demande davantage d'expérience. Le corpus expérimental ne contient que des internship destinés à des étudiants. L'expérience demandée n'influence jamais le score : elle est signalée par le module de conditions."
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "fr",
+        "en",
+        "fr-en"
+      ],
+      "description": "Langue principale du texte."
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "backend",
+        "frontend",
+        "fullstack",
+        "data",
+        "ia",
+        "cybersecurite",
+        "mobile",
+        "devops",
+        "genie-logiciel",
+        "reseaux",
+        "embarque",
+        "autre"
+      ],
+      "description": "Domaine principal de l'offre, attribué à la main. Sert à équilibrer le corpus et à calculer S_education (voir 06_education_domains.yaml)."
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ville ou « à distance ». Optionnel, utilisé seulement pour filtrer le catalogue (P2). N'intervient jamais dans le score."
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de collecte (CORPUS) ou de publication (PUBLISHED)."
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "CORPUS uniquement, traçabilité de la provenance. Jamais lue par l'application, jamais utilisée pour récupérer du contenu."
+    },
+    "gold_skills": {
+      "type": "object",
+      "description": "VÉRITÉ TERRAIN, rédigée à la main AVANT d'exécuter l'extracteur. Réservée au calcul précision / rappel / F1. Ne jamais l'envoyer au moteur.",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "preferred"
+      ],
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Identifiant canonique de skills.yaml, par exemple 'spring-boot'."
+          },
+          "uniqueItems": true
+        },
+        "preferred": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "annotated_by": {
+          "type": "string"
+        },
+        "annotated_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "gold_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "VÉRITÉ TERRAIN des conditions d'éligibilité écrites dans l'offre, rédigée à la main. Sert uniquement à évaluer le module de conditions (P1). Jamais transmise au moteur de matching, n'influence jamais le score. Laisser vide ou null si l'offre ne mentionne rien.",
+      "properties": {
+        "education_levels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "bac+2",
+              "bac+3",
+              "bac+4",
+              "bac+5",
+              "licence",
+              "master",
+              "ingenieur",
+              "doctorat"
+            ]
+          },
+          "description": "Niveaux acceptés par l'offre, par exemple ['master','ingenieur']."
+        },
+        "education_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Domaines de formation cités, par exemple ['informatique']."
+        },
+        "min_experience_years": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Ancienneté minimale demandée, null si non mentionnée."
+        },
+        "seniority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "junior",
+            "confirme",
+            "senior",
+            null
+          ]
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lang"
+            ],
+            "properties": {
+              "lang": {
+                "type": "string",
+                "enum": [
+                  "ar",
+                  "de",
+                  "en",
+                  "es",
+                  "fr",
+                  "it",
+                  "pt"
+                ]
+              },
+              "level": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "A1",
+                  "A2",
+                  "B1",
+                  "B2",
+                  "C1",
+                  "C2",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Autres conditions textuelles (permis, disponibilité, etc.), conservées telles quelles."
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Décisions d'ANNOTATION prises en rédigeant gold_skills et gold_conditions : hésitations, alternatives « X ou Y », termes trop vagues écartés, chevauchements required/preferred. Alimente l'analyse d'erreurs de QR3 (section 21). Le contexte de COLLECTE va dans 'collection_notes'."
+    },
+    "collection_notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Comment l'offre a été collectée : doublons écartés, compétences ajoutées au dictionnaire à cause d'elle, contradictions internes du texte, justification du domaine retenu, éléments de page retirés. Alimente la section « Données » du rapport. À ne pas confondre avec 'notes', qui porte les décisions d'ANNOTATION (hésitations, alternatives) et alimente l'analyse d'erreurs de QR3. Jamais transmis au moteur : celui-ci ne lit que 'title' et 'description'."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "CORPUS"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      },
+      "then": {
+        "required": [
+          "gold_skills",
+          "domain",
+          "offer_type"
+        ],
+        "properties": {
+          "offer_type": {
+            "const": "internship"
+          }
+        }
+      }
+    }
+  ]
+}

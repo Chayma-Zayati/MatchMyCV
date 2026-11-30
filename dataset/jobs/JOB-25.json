@@ -1,0 +1,42 @@
+{
+  "id": "JOB-25",
+  "title": "DevOps / MLOps Engineer",
+  "company": "Contractzlab",
+  "description": "Systèmes, réseaux, cloud et cybersécurité · Cloud et DevOps\nStage — Durée non précisée · Temps plein · Tunis, Tunis\nTélétravail proposé\n\nDescriptif du poste\nContractzlab, éditeur de Jessica, une suite d'agents d'IA pour les entreprises, propose un PFE DevOps / MLOps. Vous industrialisez le cycle de vie des modèles et le déploiement de Jessica dans le cloud et sur site.\nLieu : Tunis, en mode hybride\n1 à 2 postes de PFE\nSélection : présélection sur CV, court entretien, étude de cas ou échange technique, entretien final\nMissions\nLLMOps & Model Lifecycle : industrialiser les releases de modèles et de prompts (versioning, seuils d'évaluation, suivi des artefacts, rollback, déploiements reproductibles)\nAI Observability : superviser la qualité des modèles, la latence, la consommation de tokens, les erreurs et la santé de l'infrastructure, avec tableaux de bord, alertes et contrôles automatisés\nCloud & On-Prem AI : automatiser les déploiements sécurisés de Jessica dans le cloud et sur site (conteneurs, orchestration, CI/CD, automatisation de l'infrastructure)\nModalité : Hybride\n\nProfil recherché\nProfils cloud, DevOps, MLOps ou génie logiciel\nStack : Docker, Kubernetes, CI/CD, MLflow, Azure / AWS, Monitoring, Linux / APIs",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "devops",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "docker",
+      "kubernetes",
+      "ci-cd",
+      "mlops",
+      "azure",
+      "aws",
+      "linux"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "cloud",
+      "DevOps",
+      "MLOps",
+      "génie logiciel"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "MLflow nommé mais sans entrée (voir ajouts). « Monitoring », « APIs » trop vagues. alternative Azure/AWS.",
+  "collection_notes": "Troisième offre devops du corpus (après JOB-07 et JOB-19), première offre Contractzlab. RETENUE SUR LE TEST DE REDONDANCE DE VECTEUR, contrairement à deux offres écartées le même jour : elle apporte TROIS compétences que le corpus ne contenait pas — azure, kubernetes et mlops. Les cinq autres (docker, ci-cd, linux, aws, data-visualization) étaient déjà couvertes. À comparer avec Ampere « SDV Automotive Gadget » (0 compétence nouvelle, écartée) et NaviTrends CLD4 (1 seule, et plafond C4 atteint, écartée). AUCUN AJOUT AU DICTIONNAIRE, conformément à la consigne de ne rien ajouter d'inutile : le seuil était franchi sans enrichissement. CONSÉQUENCE ASSUMÉE : MLflow, qui est l'outil le plus caractéristique du sujet, N'EST PAS reconnu — il n'a pas d'entrée dans skills.yaml. S'il figure dans les gold_skills, il comptera comme faux négatif d'extraction et pèsera sur le F1 de QR3. C'est volontaire et c'est même plus honnête : le dictionnaire n'a pas été ajusté à cette offre. PREMIÈRE OFFRE DU CORPUS HORS CATÉGORIE « Développement informatique » : la plateforme la classe en « Systèmes, réseaux, cloud et cybersécurité › Cloud et DevOps », ce qui correspond bien au contenu — quatrième classement exact sur vingt-cinq offres. ELLE NE COMBLE PAS le domaine reseaux, malgré ce libellé de catégorie : les missions portent sur l'industrialisation de modèles, l'observabilité et le déploiement, pas sur du routage ni des protocoles. NOTER pour l'annotation : « LLMOps » déclenche l'entrée mlops (c'est un de ses alias), et « agents d'IA », « prompts », « consommation de tokens » situent le sujet dans l'IA générative sans qu'aucune compétence IA ne soit extraite. Décalage entre le thème et les compétences extractibles, du même ordre que JOB-18. Éléments de page retirés : « Publié 2j », « 4 vues · 0 candidature », la ligne de candidature contenant l'adresse électronique et le bloc « Comment postuler », bloc « Détails de l'offre »."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "JOB-04",
+  "title": "Stagiaire PFE Développeur Web WordPress / Elementor - Télétravail",
+  "company": "Alirna",
+  "description": "Tunis · Stage · Temps plein\n\nAlirna est une agence digitale spécialisée dans la création de sites internet professionnels pour des clients français. Dans le cadre de notre développement, nous recherchons un(e) stagiaire PFE en développement web pour participer à la création de sites internet WordPress à partir de modèles déjà existants. Le stage se déroule à 100 % en télétravail. Vous serez accompagné(e), formé(e) à notre méthode de travail et intégré(e) à un processus de production simple, clair et structuré.\n\nVos missions\n- Créer des sites internet WordPress à partir de modèles existants.\n- Adapter les contenus, images, textes et sections selon les besoins du client.\n- Utiliser Elementor pour modifier et personnaliser les pages.\n- Vérifier l’affichage responsive sur ordinateur, tablette et mobile.\n- Effectuer les corrections demandées avant livraison.\n- Respecter les consignes de qualité, de design et de structure.\n- Travailler avec des outils de suivi de projet et de communication à distance.\n- Participer progressivement à l’amélioration des modèles existants.\n\nVos compétences\n- Être étudiant(e) en développement web, informatique, multimédia, digital ou domaine équivalent.\n- Rechercher un stage PFE ou un stage conventionné.\n- Avoir des bases solides en WordPress.\n- Connaître Elementor ou être capable de l’apprendre rapidement.\n- Avoir un bon sens du détail et du design.\n- Être sérieux(se), autonome et rigoureux(se).\n- Disposer d’un ordinateur personnel et d’une connexion Internet stable.\n\nAvantages\n- Stage à 100 % en télétravail.\n- Formation à une méthode de production concrète.\n- Participation à des projets réels pour des clients français.\n- Modèles de sites déjà prêts.\n- Accompagnement et montée en compétence.\n- Possibilité de collaboration après le stage selon les résultats.\n- Indemnité de stage possible selon profil et convention.\n\nCe stage est idéal pour un(e) étudiant(e) souhaitant progresser rapidement sur WordPress, Elementor et la création de sites professionnels. Merci de nous transmettre :\n- votre CV ;\n- quelques exemples de projets ou réalisations si vous en avez ;\n- la durée souhaitée du stage ;\n- la période de disponibilité ;\n- la possibilité de fournir une convention de stage.\n\nAlirna travaille sur des projets concrets de mise en relation et de suivi opérationnel, où l’objectif est simple : transformer une demande réelle en un projet qui avance. L’approche repose sur des processus clairs, une information structurée et un suivi rigoureux. Comprendre un besoin, organiser les échanges entre les bons interlocuteurs et accompagner les dossiers jusqu’à leur aboutissement. Le travail porte autant sur la qualification des projets que sur leur coordination dans le temps. Chaque étape compte : prise de contact, transmission, suivi, avancement. Rien n’est laissé au hasard. Pas de volume artificiel, pas de promesses inutiles. Uniquement des projets réels, un cadre structuré et une exécution précise.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "frontend",
+  "location": "Tunis",
+  "collected_at": "2026-10-13",
+  "source_url": "https://www.optioncarriere.tn/job/tn493c36a3fda11d1d63c3e1e763a39ab8/eaa",
+  "gold_skills": {
+    "required": [
+      "wordpress",
+      "elementor"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "développement web",
+      "informatique",
+      "multimédia",
+      "digital"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "stage PFE ou stage conventionné",
+      "ordinateur personnel et connexion Internet stable"
+    ]
+  },
+  "notes": "« Vérifier l'affichage responsive » : pas « responsive design » écrit tel quel, non annoté. Elementor : « ou être capable de l'apprendre rapidement » laissé en required (hésitation).",
+  "collection_notes": "Offre frontière (création de sites WordPress, peu de code). Stage 100 % en télétravail. ATTENTION — EXCEPTION ANTÉRIEURE AUX CRITÈRES : cette offre n'obtient que 2 compétences extraites (wordpress, elementor) et ne satisfait donc pas le critère C5 adopté le 2026-11-29. Elle est conservée en l'état et l'exception est déclarée dans dataset/README.md plutôt que corrigée en silence. Trois options restent ouvertes avant le gel : la garder en déclarant que les critères ont été adoptés en cours de collecte (recommandé), la retirer vers les fixtures, ou enrichir le dictionnaire (ce que C5 interdit désormais)."
+}

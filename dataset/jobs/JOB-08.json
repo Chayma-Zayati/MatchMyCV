@@ -1,0 +1,41 @@
+{
+  "id": "JOB-08",
+  "title": "Gestion complète des traites & lettres de change (Kembiala)",
+  "company": "NaviTrends",
+  "description": "Développement informatique · ERP et CRM\nStage — 4 à 6 mois · Temps plein · Ariana, Ariana\nTélétravail non proposé\n\nDescriptif du poste\nNaviTrends, spécialiste des ERP, de l'automatisation et de la valorisation des données, propose le sujet DEV1, qui répond à un besoin prioritaire de l'entreprise. La traite a repris une place centrale dans les transactions commerciales en Tunisie ; l'objectif est une application qui égale les solutions du marché et les dépasse par l'intégration comptable à l'ERP Odoo.\nSuivi technique régulier, avec une démonstration hebdomadaire\nMissions\nParité fonctionnelle : saisie complète, multi-comptes bancaires, échéances multiples, suivi des statuts, montant en lettres (fr/ar), impression calibrée toutes imprimantes\nPortefeuille d'effets à recevoir et à payer, avec échéancier, rappels et trésorerie prévisionnelle\nLettrage traite et facture, et comptabilisation automatique des effets dans Odoo\nRemises bancaires : bordereaux d'escompte ou d'encaissement par banque, gestion des impayés et renouvellements\nLivrables : application testée sur imprimante réelle, intégration comptable validée dans Odoo, note comparative face aux produits existants\nModalité : Non précisé\n\nProfil recherché\nProfil : Développement full-stack\nEnvironnement technique : Application web et API, Odoo Accounting, moteur d'impression PDF calibré, base de données relationnelle",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "fullstack",
+  "location": "Ariana",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+      "required": [
+        "odoo",
+        "relational-database",
+        "pdf-generation"
+      ],
+      "preferred": [],
+      "annotated_by": "A1",
+      "annotated_at": "2026-11-30"
+    },
+    "gold_conditions": {
+      "education_levels": [],
+      "education_fields": [
+        "développement full-stack"
+      ],
+      "min_experience_years": null,
+      "seniority": null,
+      "languages": [
+        {
+          "lang": "fr"
+        },
+        {
+          "lang": "ar"
+        }
+      ],
+      "other": []
+    },
+    "notes": "« Application web et API » : APIs sans REST, non annoté. Langues fr/ar = montant en lettres de l'application, pas une exigence candidat : à retirer si tu le juges ainsi (hésitation)."
+  }

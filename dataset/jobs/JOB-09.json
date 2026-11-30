@@ -1,0 +1,40 @@
+{
+  "id": "JOB-09",
+  "title": "Laboratoire scientifique en réalité virtuelle",
+  "company": "Hone VR",
+  "description": "Développement informatique · Technologies émergentes (blockchain, AR/VR, 3D temps réel)\nStage — 4 à 6 mois · Temps plein · Sousse, Sousse\nTélétravail non proposé\n\nDescriptif du poste\nHone VR, startup de Sousse spécialisée dans les laboratoires immersifs, propose un PFE en réalité virtuelle. Il s'agit de concevoir un laboratoire de sciences (physique, chimie ou électronique) où l'étudiant réalise des expériences complètes sur casque Meta Quest.\nFormat : monôme ou binôme\nEncadrement direct par les co-fondateurs, revues de code et points réguliers\nMissions\nModéliser le laboratoire et ses instruments (verrerie, multimètre, oscilloscope…)\nDévelopper des interactions naturelles : saisir, verser, brancher, mesurer\nSimuler des phénomènes physiques fiables et des résultats cohérents\nOptimiser les performances pour un casque autonome (72–90 FPS)\nCréer un moteur de scénarios d'expériences guidées étape par étape\nJournaliser les actions de l'étudiant pour l'évaluation par IA\nLivrables : application VR Meta Quest, 2 expériences complètes, documentation technique\nModalité : Non précisé\n\nProfil recherché\nGénie logiciel, multimédia, génie informatique\nTechnologies : Unity 6, C#, XR Interaction Toolkit, OpenXR, Meta Quest, Blender",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "genie-logiciel",
+  "location": "Sousse",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "unity",
+      "csharp",
+      "openxr",
+      "meta-quest",
+      "blender",
+      "virtual-reality"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [
+      "génie logiciel",
+      "multimédia",
+      "génie informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« XR Interaction Toolkit » nommé mais sans entrée (voir liste des ajouts). « Journaliser pour évaluation par IA » : pas de compétence nommée.",
+  "collection_notes": "Première offre XR du corpus. Cinq compétences ont été AJOUTÉES à skills.yaml le 2026-11-29 à cause de cette offre : unity, blender, openxr, meta-quest, virtual-reality, dans une nouvelle catégorie « xr » (v0.4 -> v0.5, 158 -> 163 compétences). Sans elles l'extracteur n'aurait trouvé que csharp, soit 1 compétence, et l'offre aurait été refusée (section 7.6). « VR » nu n'a PAS été accepté comme alias, même prudence que pour « api ». DOMAIN À VALIDER : l'énumération de job.schema.json n'a aucune valeur pour la réalité virtuelle ou la 3D temps réel. J'ai retenu genie-logiciel parce que l'offre nomme elle-même « Génie logiciel, multimédia, génie informatique » comme profil recherché. La valeur « autre » a été écartée volontairement : dans education_domains.yaml la colonne « autre » vaut 0.0 pour TOUS les domaines de formation, donc S_education serait nul pour n'importe quel candidat. Voir la décision ouverte sur l'ajout d'un domaine xr. Autres points : « évaluation par IA » décrit une fonctionnalité de l'application à développer, pas une compétence demandée au stagiaire ; « monôme ou binôme » et « 72–90 FPS » sont des éléments de contexte. Éléments de page retirés : « Publié 2j », « 1 vues · 0 candidature », les lignes de candidature contenant l'adresse électronique et l'objet d'e-mail, le bloc « Comment postuler », bloc « Détails de l'offre »."
+}

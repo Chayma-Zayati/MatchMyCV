@@ -1,0 +1,37 @@
+{
+  "id": "JOB-12",
+  "title": "Unified Plant Connectivity: Secure OPC UA Aggregation Server",
+  "company": "Integration Objects",
+  "description": "Développement informatique · Logiciel et applications métier\nStage — Durée non précisée · Temps plein · Tunis, Tunis\nTélétravail non proposé\n\nDescriptif du poste\nAu sein de son département Développement, qui fait évoluer la plateforme industrielle IT-OT-IoT SIOTH® et ses services d'IA, Integration Objects propose un stage de fin d'études. Le sujet vise à concevoir et réaliser un serveur d'agrégation OPC UA qui regroupe plusieurs serveurs en un espace d'adressage unique et sécurisé.\nType : stage de fin d'études (PFE), année 2026-2027\nDépartement : Développement\nLivrables : Code source et installation du serveur d'agrégation ; Interface de configuration des serveurs sources ; Documentation : guide utilisateur, rapport et rapports de tests\nMissions\nÉtudier les spécifications OPC UA et les modèles d'agrégation\nConcevoir l'architecture d'agrégation et le mapping des nœuds\nImplémenter le serveur avec la pile OPC UA .NET\nAjouter la sécurité, la mise en tampon et la gestion des reconnexions\nValider l'interopérabilité, les performances et la conformité\nModalité : Non précisé\n\nProfil recherché\nTechnologies et notions clés du sujet : OPC UA, Aggregation Server, Information Model, Cybersecurity, IIoT, .NET/C#",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "embarque",
+  "location": "Tunis",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "opc-ua",
+      "iot",
+      "dotnet",
+      "csharp",
+      "cybersecurity"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [],
+    "education_fields": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "stage de fin d'études (PFE)"
+    ]
+  },
+  "notes": "« Aggregation Server » et « Information Model » : notions de conception, non annotées. IIoT -> iot.",
+  "collection_notes": "Première offre embarqué / industriel du corpus, et première à mobiliser .NET. Le seuil des 3 compétences était déjà franchi sans enrichissement (csharp, dotnet, cybersecurity). Deux corrections apportées tout de même à skills.yaml le 2026-11-29 (v0.7 -> v0.8, 165 -> 166) : (1) nouvelle entrée opc-ua, protocole standard de l'automatisation industrielle, nommé quatre fois dans l'offre, rangé en catégorie embarque aux côtés de plc, scada et mes ; (2) BUG D'ALIAS CORRIGÉ : l'alias « iot » ne reconnaissait PAS « IIoT », parce qu'une frontière de mot stricte refuse un alias précédé d'une lettre. Les alias « iiot » et « industrial iot » ont été ajoutés. Ce bug est de la même famille que « C » dans « C# » et que « yolo » dans « YOLOv8 » : tout sigle qui peut recevoir un préfixe ou un suffixe collé doit être listé explicitement. Non retenus volontairement : « Aggregation Server » et « Information Model » (notions de conception propres au sujet). DOMAIN GENUINEMENT AMBIGU, À VALIDER : j'ai retenu embarque parce que le sujet porte sur une plateforme industrielle IT-OT-IoT, que « IIoT » figure dans les notions clés, et que skills.yaml range déjà iot, plc, scada et mes dans cette catégorie. Mais le travail demandé est du développement serveur en .NET, ce qui plaide pour backend. L'ENJEU EST IMPORTANT : dans education_domains.yaml, un profil electronique-telecoms obtient 1.0 sur embarque et 0.0 sur backend. Le choix fait basculer le score de tous les CV d'électronique sur cette offre, de rien à tout. La valeur juste serait vraisemblablement 0.5, que la matrice ne permet pas d'exprimer : à verser au dossier de validation de education_domains.yaml. Éléments de page retirés : « Publié 2j », « 2 vues · 0 candidature », les deux lignes de candidature contenant l'adresse électronique et le bloc « Comment postuler », bloc « Détails de l'offre »."
+}

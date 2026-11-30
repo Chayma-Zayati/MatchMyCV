@@ -1,0 +1,52 @@
+{
+  "id": "JOB-02",
+  "title": "Stage Pré-embauche en Dev Web Angular (SPDW020)",
+  "company": "Smart Conseil",
+  "description": "Type d'emploi désiré : CDI, CDD, Temps plein, SIVP, Stage\nMode de travail : Hybride\nExpérience : 0 à 1 an\nNiveau d'étude : Ingénieur\nLangue : Français, Anglais\n\nDescription de l'emploi\nÀ propos de SMART Conseil\nSMART Conseil est une entreprise spécialisée dans les services et solutions technologiques. Elle accompagne ses clients dans la conception et la réalisation de leurs projets en leur proposant des solutions innovantes, performantes et adaptées à leurs besoins.\nNous recherchons un(e) Développeur(se) Web Angular en stage pré-embauche pour rejoindre notre équipe technique et participer au développement et à l’amélioration d’applications web. Le/la stagiaire contribuera à la conception d’interfaces modernes et responsives, au développement de nouvelles fonctionnalités, à l’intégration d’API REST et à la connexion avec les services backend. Il/elle travaillera en collaboration avec l’équipe technique sur des projets concrets, avec une possibilité d’embauche à l’issue du stage.\n\nExigences de l'emploi\n- Bac+3 à Bac+5 en Informatique ou domaine similaire.\n- Très bonne maîtrise d’Angular et TypeScript.\n- Expérience pratique avec Angular : composants, services, routing, formulaires et gestion des données.\n- Bonne maîtrise de HTML5, CSS3 et JavaScript.\n- Bonne connaissance des API REST et de leur intégration avec Angular.\n- Maîtrise de Git et des bonnes pratiques de développement.\n- Connaissance du responsive design.\n- Esprit logique, rigueur et capacité à résoudre des problèmes.\n- Autonomie, esprit d’équipe et motivation.\n- ⭐ Une expérience académique ou personnelle significative en Angular est fortement appréciée.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "frontend",
+  "location": "Tunis",
+  "collected_at": "2026-10-13",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "angular",
+      "typescript",
+      "html",
+      "css",
+      "javascript",
+      "rest-api",
+      "git",
+      "responsive-design"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "bac+3",
+      "bac+4",
+      "bac+5",
+      "ingenieur"
+    ],
+    "education_fields": [
+      "informatique"
+    ],
+    "min_experience_years": 0,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "fr"
+      },
+      {
+        "lang": "en"
+      }
+    ],
+    "other": []
+  },
+  "notes": "« Bac+3 à Bac+5 » développé en bac+3, bac+4, bac+5 (à confirmer) + « Niveau d'étude : Ingénieur ». Expérience « 0 à 1 an » -> 0. « Expérience significative en Angular fortement appréciée » : angular reste en required (déjà exigé par « très bonne maîtrise »).",
+  "collection_notes": "NOTES DE COLLECTE PERDUES. Le champ `notes` de cette offre a été écrasé le 2026-11-30 en remplissant les gold_skills à la main, avant la création de `collection_notes`. Contrairement aux autres offres, son contenu d'origine n'a pu être retrouvé : aucune sauvegarde, et le dépôt n'avait pas encore été committé. Ce qui est connu par ailleurs : offre collectée en octobre 2026, frontend Angular, même entreprise que JOB-03 (Smart Conseil), stage pré-embauche référencé SPDW020."
+}

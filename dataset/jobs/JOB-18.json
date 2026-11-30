@@ -1,0 +1,52 @@
+{
+  "id": "JOB-18",
+  "title": "Développeur Fullstack Laravel",
+  "company": "Sud HT",
+  "description": "Développement informatique · Développement web (front-end, back-end, full stack)\nStage — Durée non précisée · Temps plein · Gabes, Gabès\nTélétravail non proposé\n\nDescriptif du poste\nSud HT, éditeur de logiciels et société de services numériques implantée à Gabès, propose un stage PFE de Développeur Fullstack Laravel au sein de son pôle Développement Web & Logiciel. Le sujet consiste à mettre en place un outil de calcul d'indicateurs de risque de toxicité des contenus publiés sur les réseaux sociaux.\nMissions\nCréer des API et gérer la logique serveur avec Laravel (MySQL, PostgreSQL, authentification)\nConstruire des interfaces dynamiques intégrées au back-end avec Blade, le moteur de templates de Laravel\nÉcrire des tests unitaires (PHPUnit), automatiser le déploiement via CI/CD et déployer l'application (AWS, Docker)\nModalité : Non précisé\n\nProfil recherché\nBac+3/5 en développement web ou informatique\nConnaissances en PHP et Laravel (ou forte motivation pour les acquérir)\nBonne maîtrise du front-end : HTML, CSS, JavaScript\nÀ l'aise avec Git pour le versioning",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "fullstack",
+  "location": "Gabès",
+  "collected_at": "2026-11-29",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "php",
+      "laravel",
+      "blade",
+      "mysql",
+      "postgresql",
+      "authentication",
+      "phpunit",
+      "unit-testing",
+      "ci-cd",
+      "aws",
+      "docker",
+      "html",
+      "css",
+      "javascript",
+      "git"
+    ],
+    "preferred": [],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "bac+3",
+      "bac+4",
+      "bac+5"
+    ],
+    "education_fields": [
+      "développement web",
+      "informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": []
+  },
+  "notes": "« Bac+3/5 » développé en bac+3, bac+4, bac+5. « Créer des API » sans REST : non annoté. « ou forte motivation pour les acquérir » : php/laravel laissés en required (hésitation).",
+  "collection_notes": "CINQUIÈME offre fullstack du corpus, retenue pour une raison précise : avant elle, PHP n'était couvert par AUCUNE des 17 offres (vérifié par comptage des extractions). Les quatre fullstack existantes reposent sur Node/React (JOB-01), Spring Boot/Angular (JOB-05, JOB-06) et Odoo (JOB-08). La diversité de PILE compte autant que celle de domaine : contrairement aux quasi-doublons JOB-05 / JOB-06, cette offre apporte un vecteur de compétences réellement nouveau. Deux compétences ajoutées le 2026-11-29 (v0.14 -> v0.15, 192 -> 194), toutes deux nommées : blade et phpunit. Précautions prises sur blade : (1) « laravel blade » n'a PAS été pris comme alias, il aurait masqué l'entrée laravel ; (2) l'entrée est marquée ambiguous, car « blade » désigne aussi un serveur lame (« blade server ») — à vérifier sur les CV de développement avant le gel du dictionnaire. SUJET À NOTER pour l'annotation : l'intitulé du poste (« Développeur Fullstack Laravel ») et le sujet réel (« calcul d'indicateurs de risque de toxicité des contenus publiés sur les réseaux sociaux ») ne décrivent pas le même travail. Les compétences demandées sont bien celles d'un développeur web : l'annotatrice doit noter sur les EXIGENCES, donc sur la pile Laravel, et non sur le thème du sujet. Cas utile, moins caricatural que la fixture Singleton. CONDITION la plus souple du corpus : « Connaissances en PHP et Laravel (ou forte motivation pour les acquérir) » — l'offre accepte explicitement l'absence de la compétence principale. Le moteur, lui, comptera php et laravel comme requis : écart assumé entre le texte et la formule. Éléments de page retirés : « Publié 2j », « 4 vues · 0 candidature », les deux lignes de candidature contenant l'adresse électronique et le bloc « Comment postuler », bloc « Détails de l'offre »."
+}
