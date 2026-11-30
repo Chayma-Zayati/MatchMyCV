@@ -1,0 +1,55 @@
+Ingénieur Logiciel Mobile et Web – Concierge App
+MarQenti  ·  Sfax, Sfax
+
+Développement informatique
+Développement mobile
+Stage
+Stage — Non précisé
+Télétravail non proposé
+Durée
+Non précisé
+Temps de travail
+Temps plein
+Lieu
+Sfax, Sfax
+Adresse
+Sfax
+Publié 2j
+1 vues  ·  0 candidature
+Descriptif du poste
+CA MarQenti propose un PFE d'ingénieur sur Concierge App, une application web et mobile de conciergerie privée et d'hôtellerie haut de gamme. Elle gère les demandes clients VIP, les réservations d'exception et le dispatch de services personnalisés.
+Poste : 1 ingénieur, référence PFE 07
+Dossier : CV actualisé et portfolio (lien Behance, Figma, GitHub, réalisations ou démos de projets) si vous en possédez
+Candidature : par email à career@marqenti.tn, en indiquant impérativement la référence du projet dans l'objet : [Candidature PFE 2026–2027] — PFE 07 — [Nom & Prénom]
+Missions
+Espace résident / client VIP : catalogue de services de prestige (tables VIP, transferts privés, room service, blanchisserie, bien-être, sur-mesure)
+Messagerie et ticketing temps réel : chat direct avec le concierge dédié et statut de la demande en temps réel
+Back-office concierges et partenaires : dispatch des requêtes vers les prestataires vérifiés, gestion des disponibilités et plannings
+Paiement sécurisé et commissions : devis instantané, passerelle de paiement en ligne, gestion des commissions et pourboires
+Livrer une application mobile / PWA VIP à l'interface soignée, un back-office web de pilotage et un module de messagerie avec notifications push multi-supports
+Objectifs : prise en charge d'une demande VIP en moins de 5 minutes, satisfaction client supérieure à 98 %, 100 % des facturations et commissions automatisées
+Modalité : Non précisé
+
+Comment postuler
+Envoyer CV et relevés à career@marqenti.tn
+
+Profil recherché
+Élève ingénieur logiciel, profil Mobile et Web, UI haut de gamme et chat temps réel
+
+Détails de l'offre
+Domaine
+Développement informatique
+Développement mobile
+Contrat
+Stage
+Durée
+Non précisé
+Temps
+Temps plein
+Présence
+Télétravail non proposé
+Lieu
+Sfax
+Sfax
+Publiée le
+27/11/2026

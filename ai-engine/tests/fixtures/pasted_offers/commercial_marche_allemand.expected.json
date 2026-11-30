@@ -1,0 +1,23 @@
+{
+  "file": "commercial_marche_allemand.txt",
+  "usage": "Texte collé de test (analyse ponctuelle, module de conditions). Jamais dans le corpus ni dans le catalogue.",
+  "expected_result": "analyse refusée ou score très faible : poste commercial, hors informatique",
+  "expected_conditions": {
+    "offer_type_detected": "job",
+    "education_levels": [
+      "bac+3"
+    ],
+    "min_experience_years": 1,
+    "languages": [
+      "de (B2)",
+      "ar"
+    ],
+    "other": [
+      "Contrat CDI",
+      "Sur site",
+      "Passeport valide"
+    ]
+  },
+  "why": "Offre hors domaine. Contradiction utile : l'en-tête indique la langue « Arabe », le texte exige l'allemand B2 : le module doit lire le texte, pas seulement l'en-tête.",
+  "status": "brouillon à vérifier"
+}

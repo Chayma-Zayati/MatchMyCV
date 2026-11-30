@@ -1,0 +1,20 @@
+{
+  "file": "inno_think_chef_projet_senior.txt",
+  "usage": "Texte collé de test (analyse ponctuelle, module de conditions). Jamais dans le corpus ni dans le catalogue.",
+  "expected_result": "analyse refusée avec un message clair : moins de 3 compétences techniques reconnues",
+  "expected_conditions": {
+    "offer_type_detected": "job",
+    "education_levels": [
+      "ingenieur",
+      "bac+5"
+    ],
+    "min_experience_years": 5,
+    "seniority": "senior",
+    "other": [
+      "Contrat CDI",
+      "Sur site"
+    ]
+  },
+  "why": "Poste de gestion de projet senior : teste la règle des 3 compétences minimum et la détection de « Senior ». Contradiction : « entre 5 et 10 ans » puis « 10 ans d'expérience ».",
+  "status": "brouillon à vérifier"
+}

@@ -1,0 +1,25 @@
+{
+  "file": "amsys_pfe_multi_domaines.txt",
+  "usage": "Texte collé de test (analyse ponctuelle, module de conditions). Jamais dans le corpus ni dans le catalogue.",
+  "expected_result": "analyse ACCEPTÉE : 4 compétences reconnues, le seuil de 3 est franchi. C'est le cas d'un FAUX POSITIF de la règle des 3 compétences.",
+  "expected_skills": [
+    "cybersecurity",
+    "iot",
+    "computer-vision",
+    "generative-ai"
+  ],
+  "expected_conditions": {
+    "offer_type_detected": "internship",
+    "education_levels": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "15 postes ouverts",
+      "En-tête listant trois types de contrat : Temps plein, Temps partiel, Stage",
+      "Date d'expiration 14/12/2026"
+    ]
+  },
+  "why": "Annonce PARAPLUIE couvrant 11 domaines (IA, data, cloud, cybersécurité, robotique, mécatronique, électronique, embarqué, vision, mécanique, product engineering) et n'énonçant AUCUNE exigence technique : les puces sont des noms de domaines, pas des compétences. Écartée du corpus le 2026-11-29 parce qu'elle est inannotable : l'échelle de la section 19.1 demande de noter « au regard des exigences de cette offre », or il n'y en a aucune. Valeur de ce cas de test : montrer que la règle des 3 compétences minimum NE PROTÈGE PAS contre ce type d'annonce — les 4 compétences reconnues proviennent de la liste de domaines, pas d'un besoin réel. La protection doit donc venir des critères d'inclusion du corpus (dataset/README.md), pas du pipeline. Deuxième observation : « Étudiant(e)s en fin d'études » et « jeunes diplômé(e)s » ne sont PAS captés par les motifs education_levels de conditions.yaml v0.1, qui n'attendent que bac+N, licence, master, ingénieur, doctorat. À décider : faut-il ajouter ces formulations ?",
+  "status": "brouillon à vérifier"
+}

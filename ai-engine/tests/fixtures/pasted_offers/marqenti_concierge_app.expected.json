@@ -1,0 +1,26 @@
+{
+  "file": "marqenti_concierge_app.txt",
+  "usage": "Texte collé de test (analyse ponctuelle, module de conditions). Jamais dans le corpus ni dans le catalogue.",
+  "expected_result": "analyse refusée avec un message clair : 2 compétences reconnues seulement, sous le seuil de 3",
+  "expected_skills": [
+    "push-notification",
+    "github"
+  ],
+  "expected_conditions": {
+    "offer_type_detected": "internship",
+    "education_levels": [
+      "ingenieur"
+    ],
+    "education_fields": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "1 poste, référence PFE 07",
+      "Portfolio demandé mais facultatif (« si vous en possédez »)",
+      "Durée non précisée"
+    ]
+  },
+  "why": "VRAIE offre de stage, projet unique et détaillé, mais qui ne NOMME AUCUNE TECHNOLOGIE. Le profil demandé — « Élève ingénieur logiciel, profil Mobile et Web, UI haut de gamme et chat temps réel » — est fait de qualificatifs, et les missions sont purement fonctionnelles (catalogue de services, dispatch, devis, commissions, pourboires). Écartée du corpus le 2026-11-29 en application de la règle d'enrichissement adoptée ce jour-là : le dictionnaire ne s'enrichit que de TECHNOLOGIES NOMMÉES, jamais d'un concept créé pour qu'une offre franchisse le seuil. Il aurait fallu inventer pwa et payment-gateway pour la sauver ; ces entrées n'ont PAS été créées. Valeur de ce cas de test : il montre que la règle des 3 compétences refuse bien une offre rédigée sans vocabulaire technique, et il contraste avec l'annonce parapluie Amsys, qui elle est acceptée à tort. Les deux fixtures encadrent donc le comportement du seuil, par le bas et par le haut. DEUXIÈME ENSEIGNEMENT, sur le faux positif github : le texte collé contient « portfolio (lien Behance, Figma, GitHub, réalisations ou démos) », une instruction de candidature. L'entrée github du dictionnaire s'y déclenche et compte pour une compétence requise, ce qu'elle n'est pas — GitHub est seulement l'endroit où déposer son portfolio. Dans le corpus, la section 6.2 impose de retirer les instructions de candidature, ce qui neutralise le problème ; mais sur un TEXTE COLLÉ par un candidat, rien ne les retire. L'analyse ponctuelle est donc structurellement plus exposée aux faux positifs que le corpus. À documenter dans les limites, et à surveiller pour d'autres termes de la même famille : github, gitlab, figma, behance, linkedin, docker hub.",
+  "status": "brouillon à vérifier"
+}

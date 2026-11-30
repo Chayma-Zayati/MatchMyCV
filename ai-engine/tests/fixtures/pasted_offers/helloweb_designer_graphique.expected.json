@@ -1,0 +1,24 @@
+{
+  "file": "helloweb_designer_graphique.txt",
+  "usage": "Texte collé de test (analyse ponctuelle, module de conditions). Jamais dans le corpus ni dans le catalogue.",
+  "expected_result": "analyse refusée avec un message clair : 0 compétence technique reconnue, très loin du seuil de 3",
+  "expected_skills": [],
+  "expected_conditions": {
+    "offer_type_detected": null,
+    "education_levels": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [
+      "fr",
+      "en",
+      "ar"
+    ],
+    "other": [
+      "Rémunération proposée entre 500 DT et 1000 DT",
+      "Portfolio de réalisations obligatoire",
+      "Date d'expiration 25/12/2026"
+    ]
+  },
+  "why": "Poste de design graphique : hors du domaine informatique. Photoshop, Illustrator et InDesign ne sont pas dans skills.yaml et n'y entreront pas (le dictionnaire couvre l'informatique, voir la limite de la section 31). Cas de refus le plus net de la série. TROIS LACUNES DE conditions.yaml v0.1 que ce texte révèle, toutes volontairement reflétées ci-dessus : (1) offer_type_detected est null car « SIVP » n'est dans aucun motif offer_types — contrat tunisien très courant, décision en attente sur son rattachement (internship ? junior_job ? nouvelle valeur ?) ; (2) education_levels est vide car « Bac Professionnel, BEP, CAP » n'est capté par aucun motif — le motif bac+2 attend 'bac\\s*\\+\\s*2' et ne reconnaît pas « Bac Professionnel » ; (3) min_experience_years est null bien que l'en-tête annonce « 1 à 3 ans », car les motifs experience exigent la forme « N ans d'expérience » ou « au moins N ans », jamais la fourchette « N à M ans ». Ces trois valeurs nulles sont le comportement ATTENDU de la version 0.1 : si une version ultérieure de conditions.yaml les corrige, ce fichier devra être mis à jour.",
+  "status": "brouillon à vérifier"
+}

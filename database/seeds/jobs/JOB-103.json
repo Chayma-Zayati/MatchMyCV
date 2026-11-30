@@ -1,0 +1,40 @@
+{
+  "id": "JOB-103",
+  "title": "Ingénieur QA - Automatisation",
+  "company": "AVIDEA",
+  "description": "Type d'emploi désiré : CDI\nMode de travail : Hybride\nExpérience : 3 à 5 ans\nNiveau d'étude : Ingénieur\nLangue : Français, Anglais, Arabe\n\nDescription de l'emploi\nAvidea est une insurtech spécialisée dans l’édition des solutions à forte valeur ajoutée dans le secteur d’assurance.\nNous travaillons sur des projets stratégiques de nouvelle génération dans lesquels des Agents IA sont intégrés au cœur du produit pour automatiser et fiabiliser des processus complexes.\nDans le cadre de l'extension de notre équipe Produit, nous cherchons un Ingénieur QA - Automatisation.\n\nVotre mission :\n- Définir et piloter la stratégie de test : plans de test, couverture fonctionnelle et non fonctionnelle, critères d’acceptation, stratégie de non-régression.\n- Concevoir, développer et maintenir des tests automatisés (UI, API, intégration, end-to-end) intégrés aux pipelines CI/CD.\n- Tester des agents IA : valider le comportement d’agents orchestrant des outils et des workflows automatisés. Vous vérifiez la justesse du tool calling, la cohérence du raisonnement, la fiabilité des automatisations, la robustesse, etc.\n- Utiliser l’IA agentique pour améliorer vos propres pratiques de test : génération assistée de cas de test et de données de test, création et maintenance automatisées de scripts, analyse des échecs et triage des anomalies, auto-réparation de tests instables, synthèse des résultats.\n- Mettre en place des indicateurs de qualité et de suivi : taux de réussite, couverture, flakiness, régression des performances, coût et latence des agents.\n- Collaborer étroitement avec les développeurs, les ingénieurs IA et les équipes produit pour intégrer la qualité dès la conception.\n- Contribuer à la veille sur les méthodes et outils d’évaluation des systèmes IA.\n\nExigences de l'emploi\n- Expérience confirmée en automatisation de tests sur des applications web et API (Selenium, Playwright, Cypress, Postman, REST Assured ou équivalents).\n- Maîtrise d’au moins un langage de programmation pour l’automatisation (Python, Java, etc.)\n- Bonne connaissance des méthodologies de test et des pratiques agiles : tests fonctionnels, non-régression, tests de contrat, gestion des anomalies.\n- Expérience d’intégration des tests dans des pipelines CI/CD (GitLab CI, GitHub Actions, Jenkins, etc.).\n- Première expérience du test de systèmes IA / LLM : évaluation de réponses, jeux de données de référence, détection d’hallucinations, tests de robustesse.\n- Pratique de l’IA agentique appliquée au test : usage d’agents ou d’assistants IA pour générer, maintenir ou analyser des tests, avec un esprit critique sur la fiabilité de leurs résultats.",
+  "origin": "PUBLISHED",
+  "offer_type": "job",
+  "language": "fr",
+  "domain": "genie-logiciel",
+  "location": "Tunis",
+  "collected_at": "2026-10-12",
+  "source_url": null,
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur"
+    ],
+    "education_fields": [],
+    "min_experience_years": 3,
+    "seniority": "confirme",
+    "languages": [
+      {
+        "lang": "fr",
+        "level": null
+      },
+      {
+        "lang": "en",
+        "level": null
+      },
+      {
+        "lang": "ar",
+        "level": null
+      }
+    ],
+    "other": [
+      "Contrat CDI",
+      "Mode de travail hybride"
+    ]
+  },
+  "notes": "Offre réelle, catalogue de démonstration (pas dans le corpus scientifique). Même texte que ai-engine/tests/fixtures/pasted_offers/avidea_qa_automatisation.txt : sert au test de cohérence « texte collé = offre du catalogue = même score ». gold_conditions = brouillon à vérifier."
+}

@@ -1,0 +1,38 @@
+{
+  "file": "avidea_qa_automatisation.txt",
+  "usage": "Texte collé pour tester l'analyse ponctuelle et le module de conditions. La même offre existe dans le catalogue (JOB-103, offer_type job) : test de cohérence, les deux doivent produire exactement le même score.",
+  "expected_conditions": {
+    "offer_type_detected": "job",
+    "education_levels": [
+      "ingenieur"
+    ],
+    "min_experience_years": 3,
+    "languages": [
+      "fr",
+      "en",
+      "ar"
+    ],
+    "other": [
+      "Contrat CDI",
+      "Mode de travail hybride"
+    ]
+  },
+  "expected_skills_hint": [
+    "selenium",
+    "cypress",
+    "postman",
+    "python",
+    "java",
+    "ci-cd",
+    "gitlab-ci",
+    "github-actions",
+    "jenkins",
+    "agile-scrum",
+    "llm"
+  ],
+  "missing_from_skills_yaml": [
+    "playwright",
+    "rest-assured"
+  ],
+  "status": "brouillon à vérifier"
+}

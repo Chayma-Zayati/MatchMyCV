@@ -1,0 +1,42 @@
+{
+  "id": "JOB-104",
+  "title": "Développeur Python AI/ML",
+  "company": "TNT",
+  "description": "Type d'emploi désiré : CDI, Temps plein, SIVP\nExpérience : 1 à 3 ans\nNiveau d'étude : DESS, DEA, Master, Bac + 5, Grandes Ecoles\nLangue : Français, Anglais\n\nDescription de l'emploi\nDans le cadre du développement de nos activités autour de l’Intelligence Artificielle, de la Data et de la transformation digitale, nous recherchons un profil Développeur IA / Machine Learning disposant également de bonnes compétences en Data Science et analyse métier.\n\nLes candidat auront pour mission à :\n- La conception, le développement et l’entraînement de modèles de Machine Learning et Deep Learning.\n- L’analyse et la préparation de jeux de données structurés et non structurés.\n- La réalisation d’analyses statistiques et exploratoires.\n- La conception de modèles prédictifs et de systèmes d’aide à la décision.\n- Le développement de solutions basées sur les LLM et l’IA générative\n- L’intégration des modèles IA dans des applications métiers.\n- Le développement d’API et de services d’exposition des modèles.\n- L’évaluation, l’optimisation et le suivi des performances des modèles.\n- La participation à l’industrialisation et au déploiement des solutions IA.\n- La compréhension et la formalisation des besoins métiers,\n- La rédaction de documents d’analyse, de spécifications, de comptes rendus et de présentations.\n- La présentation et l’interprétation des résultats auprès des équipes techniques et métiers.\n\nExigences de l'emploi\nBonne maîtrise de :\n- Python\n- Pandas, NumPy\n- SQL\n- Scikit-learn\n- XGBoost / LightGBM\n- PyTorch et/ou TensorFlow\n- Statistiques et probabilités\n- Préparation et nettoyage des données\n- Feature Engineering\n- Data Visualization\n- APIs REST\n- Git\n\nProfil recherché\n- Formation supérieure en informatique, intelligence artificielle, Data Science, mathématiques appliquées ou domaine équivalent.\n- Profil pouvant être issu du développement IA / Machine Learning, avec une volonté forte d’évoluer également vers la Data Science.\n- Bonnes capacités d’analyse et de résolution de problèmes.\n- Capacité à comprendre rapidement les problématiques métiers.\n- Capacité à transformer un besoin métier en problématique Data/IA.\n- Bon niveau de rédaction et de communication.\nLe poste nécessite un très bon niveau de français, aussi bien à l’oral qu’à l’écrit.\nLe candidat doit être capable de :\n- S’exprimer de manière claire, fluide et professionnelle en français.\n- Comprendre et reformuler des besoins métiers complexes.\n- Participer activement à des réunions et ateliers avec les clients.\n- Rédiger des documents professionnels de qualité : analyses, spécifications, rapports, comptes rendus et présentations.\n- Présenter et défendre une analyse ou une solution devant des interlocuteurs métiers et techniques.\n- Bon niveau d’anglais technique.",
+  "origin": "PUBLISHED",
+  "offer_type": "junior_job",
+  "language": "fr",
+  "domain": "ia",
+  "location": "Tunis",
+  "collected_at": "2026-10-13",
+  "source_url": null,
+  "gold_conditions": {
+    "education_levels": [
+      "master",
+      "bac+5"
+    ],
+    "education_fields": [
+      "informatique",
+      "intelligence artificielle",
+      "data science",
+      "mathématiques appliquées"
+    ],
+    "min_experience_years": 1,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "fr",
+        "level": null
+      },
+      {
+        "lang": "en",
+        "level": null
+      }
+    ],
+    "other": [
+      "Contrat CDI ou SIVP",
+      "Très bon niveau de français exigé, à l'oral et à l'écrit"
+    ]
+  },
+  "notes": "Offre réelle, catalogue de démonstration. junior_job à la limite (1 à 3 ans). Compétences absentes de skills.yaml : xgboost, lightgbm, feature-engineering, ia-generative. gold_conditions = brouillon à vérifier."
+}

@@ -1,0 +1,24 @@
+{
+  "file": "singleton_marketing_b2b.txt",
+  "usage": "Texte collé de test (analyse ponctuelle, module de conditions). Jamais dans le corpus ni dans le catalogue.",
+  "expected_result": "analyse refusée avec un message clair : 0 compétence technique reconnue, alors que toutes les métadonnées annoncent de l'informatique",
+  "expected_skills": [],
+  "expected_conditions": {
+    "offer_type_detected": "internship",
+    "education_levels": [
+      "bac+3"
+    ],
+    "min_experience_years": null,
+    "seniority": "senior",
+    "languages": [
+      "en"
+    ],
+    "other": [
+      "Sujet réalisé en binôme",
+      "Stage 100 % à distance, en contradiction avec « Télétravail non proposé » en en-tête",
+      "Mise en production au 5e mois, soutenance au 6e mois"
+    ]
+  },
+  "why": "LE CAS LE PLUS RETORS DE LA SÉRIE. Tous les signaux périphériques annoncent l'informatique : la plateforme classe l'offre en « Développement informatique › Logiciel et applications métier », l'entreprise est un studio logiciel, le texte parle de « revues de code », de « choix techniques », de « mise en production » et d'« anglais technique », et c'est un vrai stage PFE destiné à des étudiants. Mais le poste est du MARKETING B2B : stratégie de contenu, calendrier éditorial, diffusion YouTube / LinkedIn / Instagram, génération de demandes clients. Aucune compétence technique n'est exigée, et l'environnement annoncé (« YouTube, LinkedIn, Analytics, CRM ») n'est pas informatique. Ce cas teste donc la règle des 3 compétences minimum contre une offre que les métadonnées valideraient : le pipeline doit refuser sur le CONTENU, pas sur le classement de la plateforme. DEUX PIÈGES SUPPLÉMENTAIRES, volontairement reflétés ci-dessus : (1) seniority = senior est un FAUX POSITIF : le motif '\\bsenior\\b' se déclenche sur « Encadrement par un mentor senior », qui décrit l'encadrant et non une exigence faite au candidat. À corriger ou à documenter : le module de conditions doit-il regarder le contexte de l'occurrence ? (2) contradiction en-tête / texte sur le télétravail, comme JOB-05, JOB-06 et JOB-10 : « Télétravail non proposé » contre « stage 100 % à distance » et « Modalité : Télétravail ». Enfin, « sprints de deux semaines » ne déclenche PAS agile-scrum, dont les alias sont scrum, agile, méthode agile — « sprint » n'en fait pas partie. À décider.",
+  "status": "brouillon à vérifier"
+}

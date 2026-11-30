@@ -1,0 +1,47 @@
+{
+  "id": "JOB-101",
+  "title": "Agents de Support Technique (Niveau I)",
+  "company": "Oxahost",
+  "description": "Type d'emploi désiré : CDI, SIVP\nExpérience : 1 à 3 ans\nNiveau d'étude : Licence, Bac + 3\nLangue : Français, Anglais, Arabe\n\nDescription de l'emploi\nVous êtes passionné(e) par le web, les systèmes, les nouvelles technologies et la relation client ? Vous recherchez une opportunité au sein d'une entreprise dynamique offrant de réelles perspectives d’évolution ?\nPour soutenir notre croissance, OXAHOST recrute 2 Agents de Support Technique Niveau I.\nQue vous soyez débutant(e) motivé(e) ou doté(e) d’une première expérience, si vous faites preuve de curiosité, de rigueur et résidez à Sousse, nous serions ravis de vous intégrer à notre équipe !\n\nProfil recherché\nExpérience & Formation\n- Formation : diplôme en informatique, réseaux, systèmes, développement web ou tout domaine équivalent.\n- Expérience : débutant(e) avec de solides bases informatiques ou jusqu’à 2 ans d’expérience dans : le support technique / assistance client ; le développement web ou l’administration système / serveurs ; la relation client dans un environnement technologique.\n\nExigences de l'emploi\n- Compétences techniques :\n  - Notions de base : HTML, PHP, MySQL, FTP.\n  - Environnements : Windows, Ubuntu, CentOS.\n  - CMS : WordPress, Joomla, PrestaShop, etc.\n- Aptitudes personnelles :\n  - Aisance téléphonique et sens aigu du service client.\n  - Esprit d’analyse, rigueur, autonomie et capacité à travailler en équipe.\n  - Capacité d’apprentissage et d'adaptation rapides.\n  - Résidence à Sousse obligatoire.\n\nVos missions\n- Accompagner les clients au quotidien par ticket, téléphone ou prise en main à distance.\n- Diagnostiquer et résoudre les incidents techniques.\n- Rédiger et mettre à jour la documentation technique tout en testant nos outils internes.\n- Participer activement à l’amélioration continue de la qualité de service.\n- Conseiller les clients et promouvoir nos solutions d'hébergement et de services web.\n\nCe que nous vous offrons\n- Formation interne rémunérée dès votre prise de poste.\n- Contrat adapté (CDI ou SIVP selon votre profil).\n- Rémunération fixe évolutive selon vos performances et votre implication.\n- Opportunités d’évolution au sein d’une entreprise en forte croissance.\n- Cadre de travail collaboratif, humain et accompagnement managérial de proximité.\n- Organisation en shifts tournants (matin, après-midi, nuit selon planning).\n\nÀ propos d’OXAHOST\nDepuis 2017, OXAHOST figure parmi les acteurs majeurs de l’hébergement web en Tunisie. S'appuyant sur une infrastructure performante et une équipe passionnée, nous offrons à nos clients des solutions fiables, sécurisées et innovantes.",
+  "origin": "PUBLISHED",
+  "offer_type": "junior_job",
+  "language": "fr",
+  "domain": "autre",
+  "location": "Sousse",
+  "collected_at": "2026-10-12",
+  "source_url": null,
+  "gold_conditions": {
+    "education_levels": [
+      "licence",
+      "bac+3"
+    ],
+    "education_fields": [
+      "informatique",
+      "réseaux",
+      "systèmes",
+      "développement web"
+    ],
+    "min_experience_years": null,
+    "seniority": "junior",
+    "languages": [
+      {
+        "lang": "fr",
+        "level": null
+      },
+      {
+        "lang": "en",
+        "level": null
+      },
+      {
+        "lang": "ar",
+        "level": null
+      }
+    ],
+    "other": [
+      "Contrat CDI ou SIVP",
+      "Résidence à Sousse obligatoire",
+      "Organisation en shifts tournants (matin, après-midi, nuit)"
+    ]
+  },
+  "notes": "Offre réelle, catalogue de démonstration (pas dans le corpus scientifique). Contradiction volontairement conservée : l'en-tête indique « 1 à 3 ans », le texte accepte un débutant et « jusqu'à 2 ans » ; d'où min_experience_years = null. Domaine 'autre' : support technique, offre frontière. gold_conditions = brouillon à vérifier."
+}

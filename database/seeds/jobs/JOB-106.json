@@ -1,0 +1,35 @@
+{
+  "id": "JOB-106",
+  "title": "Développeur(se) FullStack & Mobile (H/F)",
+  "company": "MOMSOFT",
+  "description": "Type de contrat : CDI\nLieu de travail : Tunisie\nMode de travail : Hybride\nExpérience requise : Entre 2 et 5 ans\nNiveau d'études : Bac + 5\nDisponibilité : Plein temps\n\nDescription de l'annonce\nMOMSOFT recrute pour le compte d’un éditeur français de logiciels dédiés à la police municipale et à la sécurité publique. Des progiciels qui équipent au quotidien les collectivités territoriales et leurs agents sur le terrain en France. Pour accompagner sa croissance, l’éditeur renforce son Delivery Center en Tunisie.\n\nVotre mission\nAu sein de l'équipe de développement du Delivery Center, vous concevez, développez et faites évoluer les applications web et mobiles qui équipent les agents de sécurité urbaine sur le terrain. Vous intervenez sur l'ensemble de la chaîne, du back-end aux interfaces web et mobiles, en garantissant la qualité, la performance et la maintenabilité du code avec une utilisation intensive de IA Claude.\nConcrètement, vous serez amené(e) à :\n- Développer et maintenir des applications web front-end en Angular et des applications mobiles avec Angular / Capacitor (iOS et Android) et autres technologies plus classiques\n- Adapter les services back-end en Java / JEE : API, logique métier et intégrations\n- Participer à la conception technique des fonctionnalités, du recueil du besoin jusqu'à la mise en production\n- Écrire un code testé, documenté et conforme aux standards de qualité et de sécurité de l'équipe\n- Diagnostiquer et corriger les anomalies et optimiser les performances des applications en production.\n- Collaborer avec les équipes en France et en Tunisie dans un mode agile : revues de code, cérémonies et suivi avec utilisation collaborative de IA Claude.\n\nLe profil que nous recherchons\n- Une formation d'ingénieur en informatique ou équivalent (Bac+5)\n- Une expérience réussie d'au moins deux ans en développement FullStack et mobile\n- Une bonne maîtrise d'Angular, d'Angular / Capacitor pour le mobile et de Java / JEE côté back-end\n- Une bonne culture des développements mobile est exigée.\n- Une connaissance des bonnes pratiques de développement : tests, versioning Git, CI/CD et sécurité applicative\n- De la rigueur, de l'autonomie et un vrai esprit d'équipe\n- Une bonne communication en français, à l'écrit comme à l'oral, pour collaborer avec les équipes en France",
+  "origin": "PUBLISHED",
+  "offer_type": "job",
+  "language": "fr",
+  "domain": "fullstack",
+  "location": null,
+  "collected_at": "2026-10-13",
+  "source_url": null,
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "bac+5"
+    ],
+    "education_fields": [
+      "informatique"
+    ],
+    "min_experience_years": 2,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "fr",
+        "level": null
+      }
+    ],
+    "other": [
+      "Contrat CDI",
+      "Mode de travail hybride"
+    ]
+  },
+  "notes": "Offre réelle, catalogue de démonstration. Compétence absente de skills.yaml : capacitor. Le texte cite « IA Claude » comme outil : ne doit pas être extrait comme compétence IA. gold_conditions = brouillon à vérifier."
+}

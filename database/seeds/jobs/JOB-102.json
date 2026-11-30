@@ -1,0 +1,41 @@
+{
+  "id": "JOB-102",
+  "title": "Ingénieur AI - Agentic AI",
+  "company": "AVIDEA",
+  "description": "Type d'emploi désiré : CDI\nMode de travail : Hybride\nExpérience : 1 à 3 ans\nNiveau d'étude : Ingénieur\nLangue : Français, Anglais, Arabe\n\nDescription de l'emploi\nAvidea est une insurtech spécialisée dans l’édition des solutions à forte valeur ajoutée dans le secteur d’assurance.\nNous travaillons sur des projets stratégiques de nouvelle génération dans lesquels des Agents IA sont intégrés au cœur du produit pour automatiser et fiabiliser des processus complexes.\nDans le cadre de l'extension de notre équipe AI, nous cherchons un Ingénieur AI - Agentic AI.\n\nVotre mission :\n- Concevoir et développer des agents IA (orchestration multi-agents, appels d’outils, mémoire, planification) répondant à des cas d’usage métier concrets : analyse de documents, détection d’anomalies, conversation avec les utilisateurs, automatisation de workflows, etc.\n- Optimiser les prompts et les chaînes d’agents pour réduire la latence et le coût par exécution (gestion du contexte, caching, routage entre modèles, compression de prompts, réduction des appels inutiles).\n- Mettre en place l’évaluation et la fiabilité des agents : jeux de tests, métriques de qualité, garde-fous, gestion des hallucinations, traçabilité des décisions.\n- Industrialiser et déployer les solutions en production : pipelines CI/CD, monitoring, observabilité, versioning des prompts et des modèles, suivi des coûts.\n- Intégrer les agents aux différents modules de la plateforme via API et services backend, en lien avec les équipes développement et produit.\n- Maintenir et améliorer des modèles IA locales.\n\nExigences de l'emploi\n- Première expérience concrète en Agentic AI : conception d’agents, orchestration multi-agents, tool calling, RAG.\n- Au moins un projet IA livré et exploité en production, dont vous pouvez décrire les choix techniques, les difficultés rencontrées et les résultats.\n- Expérience avérée en optimisation de prompts, avec des gains mesurables sur le temps d’exécution et le coût (tokens, choix de modèles, caching, etc.).\n- Aisance avec les pratiques MLOps / LLMOps : CI/CD, conteneurisation (Docker, Kubernetes), monitoring, suivi d’expériences, gestion du cycle de vie des modèles.\n- Très bonne maîtrise de Python et des API REST.",
+  "origin": "PUBLISHED",
+  "offer_type": "junior_job",
+  "language": "fr",
+  "domain": "ia",
+  "location": "Tunis",
+  "collected_at": "2026-10-12",
+  "source_url": null,
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur"
+    ],
+    "education_fields": [],
+    "min_experience_years": 1,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "fr",
+        "level": null
+      },
+      {
+        "lang": "en",
+        "level": null
+      },
+      {
+        "lang": "ar",
+        "level": null
+      }
+    ],
+    "other": [
+      "Contrat CDI",
+      "Mode de travail hybride",
+      "Au moins un projet IA livré et exploité en production"
+    ]
+  },
+  "notes": "Offre réelle, catalogue de démonstration (pas dans le corpus scientifique). Classée junior_job à la limite (1 à 3 ans). gold_conditions = brouillon à vérifier."
+}

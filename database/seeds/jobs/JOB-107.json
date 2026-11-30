@@ -1,0 +1,33 @@
+{
+  "id": "JOB-107",
+  "title": "Responsable automatisme",
+  "company": "POULINA GROUP HOLDING",
+  "description": "Type de contrat : CDI\nLieu de travail : Ezzahra, Ben Arous, Tunisie\nMode de travail : Sur site\nExpérience requise : Entre 5 et 10 ans\nNiveau d'études : Bac + 5\nDisponibilité : Plein temps\nMobilité : Locale\n\nDescription de l'annonce\n🚀 𝗡𝗼𝘂𝘀 𝗿𝗲𝗰𝗿𝘂𝘁𝗼𝗻𝘀 !\nVous êtes ingénieur(e) en Automatisme, Électricité, Informatique Industrielle ou équivalent, et vous disposez d’une expérience de 5 ans au plus dans le domaine de l’automatisme ?\nVous souhaitez contribuer à la performance des systèmes automatisés, participer à des projets techniques innovants et accompagner la transformation digitale des processus industriels ?\n👉 Cette opportunité est faite pour vous !\n\n💼 𝗣𝗼𝘀𝘁𝗲 : Responsable Automatisme\n📍 Poulina Siège – Ezzahra (Ben Arous)\n\n𝗩𝗼𝘂𝘀 𝗮𝘂𝗿𝗲𝘇 𝗽𝗼𝘂𝗿 𝗺𝗶𝘀𝘀𝗶𝗼𝗻𝘀 𝗽𝗿𝗶𝗻𝗰𝗶𝗽𝗮𝗹𝗲𝘀 :\n• Gérer et superviser les systèmes d’automatisation et d’informatique industrielle : PLC, DCS, SCADA, MES.\n• Contribuer à l’amélioration continue des processus et de la performance des systèmes automatisés.\n• Conduire et participer à des projets techniques liés à l’automatisation et à l’informatique industrielle.\n• Participer au déploiement de solutions digitales innovantes : IoT, MES, robotique, IA.\n• Analyser les besoins techniques et contribuer à la définition et à la mise en œuvre de solutions adaptées.\n• Assurer une veille technologique sur les évolutions des technologies d’automatisation, d’informatique industrielle et de digitalisation.\n• Participer à l’intégration de nouvelles technologies et à leur déploiement au sein des unités industrielles.\n\n🎯 𝗣𝗿𝗼𝗳𝗶𝗹 𝗿𝗲𝗰𝗵𝗲𝗿𝗰𝗵é :\n• Diplôme d’Ingénieur en Automatisme, Électricité, Informatique Industrielle ou équivalent.\n• Expérience professionnelle de 5 ans au plus dans le domaine de l’automatisme.\n• Bonne connaissance des systèmes d’automatisation et d’informatique industrielle : PLC, DCS, SCADA, MES.\n• Intérêt pour les nouvelles technologies et les solutions de digitalisation industrielle.\n\n🔑 𝗤𝘂𝗮𝗹𝗶𝘁é𝘀 𝗽𝗲𝗿𝘀𝗼𝗻𝗻𝗲𝗹𝗹𝗲𝘀 𝗮𝘁𝘁𝗲𝗻𝗱𝘂𝗲𝘀 :\n• Rigueur et esprit d’analyse.\n• Capacité à communiquer efficacement avec différents interlocuteurs.\n• Esprit d’équipe et aptitude à collaborer avec les équipes techniques et opérationnelles.\n• Autonomie, sens des responsabilités et Leadership.\n• Esprit d’initiative et capacité à résoudre des problématiques techniques.\n• Curiosité technique et intérêt pour l’innovation et l’amélioration continue.",
+  "origin": "PUBLISHED",
+  "offer_type": "job",
+  "language": "fr",
+  "domain": "embarque",
+  "location": "Ben Arous",
+  "collected_at": "2026-10-13",
+  "source_url": null,
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "bac+5"
+    ],
+    "education_fields": [
+      "automatisme",
+      "électricité",
+      "informatique industrielle"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "Contrat CDI",
+      "Sur site",
+      "Mobilité locale"
+    ]
+  },
+  "notes": "Offre réelle, catalogue de démonstration, à la frontière de l'informatique (informatique industrielle). Contradiction conservée : l'en-tête indique « entre 5 et 10 ans », le texte « 5 ans au plus » ; d'où min_experience_years = null. Le texte contient des caractères Unicode « gras mathématiques » (𝗡𝗼𝘂𝘀) : le pipeline doit normaliser le texte (NFKC) avant l'extraction. Compétences absentes de skills.yaml : plc, dcs, scada, mes, robotique ; sans elles, l'offre aurait moins de 3 compétences et serait refusée. gold_conditions = brouillon à vérifier."
+}

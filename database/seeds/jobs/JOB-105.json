@@ -1,0 +1,47 @@
+{
+  "id": "JOB-105",
+  "title": "Ingénieur informatique",
+  "company": "KROMBERG & SCHUBERT TUNISIE",
+  "description": "Type de contrat : CDI, SIVP\nLieu de travail : Beja Nord, Béja, Tunisie\nExpérience requise : Aucune expérience\nNiveau d'études : Bac + 5\nDisponibilité : Plein temps\nLangues : Arabe, Français, Anglais, Allemand\n\nDescription de l'annonce\nMission :\n- Maintenir les serveurs et le réseau informatique.\n- Assurer l’intégrité et la protection des données.\n- Surveiller et vérifier les systèmes informatiques.\n- Installer et maintenir l’équipement informatique.\n- Assister les utilisateurs des systèmes informatiques.\n\nProfil :\n- Diplôme d’ingénieur en réseaux et sécurité informatique.\n- Une première expérience dans un poste similaire est un atout.\n- Connaissance du réseau et de l’infrastructure informatique (LAN, SAN...).\n- Connaissance des systèmes d’exploitation UNIX et Windows.\n- Connaissance des systèmes de base des données.\n- Sens de responsabilité, conscience de la sécurité informatique et de la protection des données\n- Disponibilité de travailler en 3 postes.",
+  "origin": "PUBLISHED",
+  "offer_type": "junior_job",
+  "language": "fr",
+  "domain": "reseaux",
+  "location": "Béja",
+  "collected_at": "2026-10-13",
+  "source_url": null,
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "bac+5"
+    ],
+    "education_fields": [
+      "réseaux et sécurité informatique"
+    ],
+    "min_experience_years": 0,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "ar",
+        "level": null
+      },
+      {
+        "lang": "fr",
+        "level": null
+      },
+      {
+        "lang": "en",
+        "level": null
+      },
+      {
+        "lang": "de",
+        "level": null
+      }
+    ],
+    "other": [
+      "Contrat CDI ou SIVP",
+      "Disponibilité pour travailler en 3 postes"
+    ]
+  },
+  "notes": "Offre réelle, catalogue de démonstration. Aucune expérience requise : emploi débutant. Texte court, compétences peu nommées : vérifier qu'au moins 3 compétences sont extraites (networking, linux/unix, windows, bases de données) ; ajouter si besoin 'windows', 'unix' et 'san' au dictionnaire. gold_conditions = brouillon à vérifier."
+}

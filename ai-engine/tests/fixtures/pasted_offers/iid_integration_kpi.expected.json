@@ -1,0 +1,27 @@
+{
+  "file": "iid_integration_kpi.txt",
+  "usage": "Texte collé de test (analyse ponctuelle, module de conditions). Jamais dans le corpus ni dans le catalogue.",
+  "expected_result": "analyse refusée avec un message clair : 2 compétences reconnues seulement, sous le seuil de 3",
+  "expected_skills": [
+    "csharp",
+    "dotnet"
+  ],
+  "expected_conditions": {
+    "offer_type_detected": "internship",
+    "education_levels": [
+      "bac+3"
+    ],
+    "education_fields": [],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [],
+    "other": [
+      "Stage de pré-embauche",
+      "Alternance possible pour les étudiants en licence",
+      "Sélection : tri des CV, test technique, entretien RH et technique",
+      "Évaluation mensuelle, pré-soutenance et soutenance"
+    ]
+  },
+  "why": "Stage de fin d'études réel, bien encadré, mais dont la pile technique tient en DEUX noms : « Technologies : C#, .NET ». Le reste des missions est fonctionnel (gérer et consolider des KPI, « utilisation des outils du groupe » — outils internes jamais nommés). Écartée du corpus le 2026-11-29 en application de la règle C5 : le dictionnaire ne s'enrichit que de technologies NOMMÉES, et il aurait fallu inventer kpi ou business-intelligence pour la faire passer à 3. COÛT ASSUMÉ DE CETTE DÉCISION, à connaître : c'était la seule offre collectée dont la pile est .NET pur, l'un des deux manques de langage identifiés du corpus (avec Java). L'écarter laisse donc .NET non couvert comme pile principale — JOB-12 l'utilise mais dans un contexte embarqué industriel. Si l'étudiante préfère la conserver au corpus, le choix lui appartient, mais revenir sur la règle un tour après l'avoir adoptée l'affaiblirait : mieux vaut chercher une autre offre .NET. DEUX PIÈGES DE CONDITIONS, les plus intéressants de cette fixture : (1) TYPE D'OPPORTUNITÉ DOUBLE — le texte déclenche à la fois les motifs internship (« Stage », « stage de fin d'études », « stagiaire ») ET apprenticeship (« Alternance possible pour les étudiants en licence »). Le champ offer_type_detected de conditions.yaml v0.1 ne contient qu'UNE valeur et ne peut pas exprimer cette double possibilité, pourtant réelle et avantageuse pour le candidat. À trancher : le champ doit-il devenir une liste ? (2) « ingénierie » N'EST PAS CAPTÉ par le motif education_levels du niveau ingenieur, qui attend '\\bing[ée]nieurs?\\b' — « ingénierie » se termine en -ie, pas en -ur. Le texte dit « Étudiant(e) en licence ou ingénierie en informatique » : seul bac+3 est détecté, le niveau ingénieur est perdu. Lacune de même nature que « Bac Professionnel » dans la fixture Helloweb.",
+  "status": "brouillon à vérifier"
+}
