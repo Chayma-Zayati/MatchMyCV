@@ -12,6 +12,105 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-11-30
 
+### D-015 — Règles anti-fuite de l'annotation et de la référence des CV
+
+**Décision.** Les fichiers d'annotation et la feuille des compétences de référence
+sont construits pour qu'aucune sortie du moteur ne puisse atteindre l'annotatrice.
+
+**Fichiers de paires** (`evaluation/scripts/make_annotation_files.py`) :
+
+- colonnes limitées à `pair_id, cv, job, split, annotator, score, comment` —
+  aucune colonne de score, de similarité ni de classement ;
+- les offres sont désignées par leur identifiant : l'annotatrice lit leur
+  `description`, **jamais** leurs `gold_skills` ;
+- l'ordre des offres est tiré au hasard **pour chaque CV**, par hachage SHA-256 de
+  la graine `matchmycv-annot-2026`, donc reproductible et sans générateur
+  pseudo-aléatoire ;
+- le fichier de la seconde annotatrice ne contient que ses 100 paires, sans aucune
+  note de la première. Aucune comparaison avant qu'elle ait terminé.
+
+**Feuille des compétences de référence des CV**
+(`evaluation/scripts/make_cv_gold_worksheet.py`) :
+
+- elle ne contient **aucun texte de CV**. Sept des douze CV de test sont sur deux
+  colonnes : le texte extrait en mélange l'ordre et ne reflète pas ce que lit un
+  humain. L'annotatrice ouvre le PDF ;
+- elle ne contient **aucune sortie de l'extracteur** : ni compétence détectée, ni
+  suggestion, ni surlignage ;
+- elle ne donne **aucun exemple de technologie**. Une première version citait deux
+  graphies du dictionnaire en exemple de rédaction : retirée, pour la même raison
+  que dans le prompt de génération des CV (D-013) ;
+- un terme inconnu du dictionnaire est **signalé, jamais supprimé ni remplacé** par
+  un terme connu. C'est l'annotatrice qui tranche. Ce sont ces cas que le F1 de QR3
+  doit révéler, comme « réseaux » du côté des offres ;
+- `skills.yaml` **ne change pas** à cause de ce qui est lu dans un CV de test
+  (section 5.3).
+
+**Séquence imposée.** `evaluation/gold/cv_skills_gold.json` est **commité avant**
+que l'extracteur ne tourne sur un seul CVT, et le hash de ce commit est noté ici.
+Jusqu'à la fin de l'annotation : aucun lancement du moteur ni des baselines sur les
+CV de test, aucun score regardé. Si un outil affiche malgré tout un résultat
+d'extraction ou de matching sur un CVT, l'incident est consigné dans ce journal.
+
+> Hash du commit de `cv_skills_gold.json` : _à compléter_
+
+### D-014 — Coupes de périmètre décidées le 2026-11-30, et ce qui attend le 2 décembre
+
+**Contexte.** Date de rendu fixée au **20 décembre 2026**, soit 20 jours. Le
+planning initial en prévoyait 12 semaines, dont 9 restantes à ce stade.
+
+**Décision en deux temps, parce que les deux questions n'ont pas la même nature.**
+
+**Coupé dès maintenant, sans attendre** — ces choix ne dépendent pas de la vitesse
+d'annotation, et les différer reviendrait à commencer des travaux qui seront
+abandonnés :
+
+| Prévu | Retenu |
+|---|---|
+| 4 pages d'interface | **1 seule page** |
+| Publication d'offres par formulaire | **script uniquement** |
+| Module de conditions à vérifier (P1) | **abandonné** |
+| LLM local (P1) | **abandonné** |
+| Réglage des jeux de poids A, B et C | **poids A fixes** ; on ne règle que τ et les bornes de calibration |
+
+**Reporté au 2 décembre au soir** — le volume d'annotation, qui dépend du rythme
+réel et qu'il ne coûte rien d'observer 48 heures : 7 ou 6 CV de développement,
+150 ou 100 paires doubles.
+
+Critères fixés d'avance, pour que la décision soit une mesure et non une
+impression. Deux critères au rouge sur trois déclenchent le MVP de secours
+(section 33) :
+
+| Mesure le 2 décembre au soir | Périmètre tenu | MVP de secours |
+|---|---|---|
+| Paires annotées en 2 jours | ≥ 100 | < 60 |
+| Extraction fonctionnelle sur les `SYN-*` et les fixtures | oui | non |
+| Créneau de calibration calé avec la seconde annotatrice | oui | non |
+
+**CV de développement retirés de l'annotation**, choisis le 2026-11-30 **sur leurs
+fiches et la répartition des domaines, sans avoir regardé le moindre score** :
+
+- **`SYN-05`** (cybersécurité) : ce CV n'obtiendrait presque que des 0 et des 1, et
+  aide donc peu à régler le classement ;
+- **`SYN-06`** (mobile) : profil proche de `SYN-03`, et le mobile est déjà
+  représenté au test par `CVT-08` ;
+- **`SYN-10`** (hors domaine) : exclu des moyennes de toute façon ; son rôle de
+  contrôle de robustesse n'a besoin que du score du moteur, pas d'une annotation.
+
+**Conservés délibérément** : `SYN-02`, seul profil faible du développement — sans
+lui, τ serait réglé uniquement sur de bons profils alors que le test en contient
+plusieurs faibles (`CVT-02`, `CVT-12`) ; `SYN-07` et `SYN-09`, les deux CV sur deux
+colonnes ; `SYN-08` et `SYN-09`, les deux profils voisins.
+
+**Volume retenu : 19 CV × 30 offres = 570 paires.** Le nombre d'offres par CV n'est
+pas réduit : le NDCG@5 suppose que chaque CV est noté face aux 30 offres. On retire
+des CV, jamais des paires isolées.
+
+> **Précision d'honnêteté** sur le choix de `SYN-05` et `SYN-06` : il s'appuyait sur
+> la répartition *prévue* des domaines du corpus, pas sur les 30 offres finales.
+> Il reste sans fuite — aucun score, aucune annotation, aucun résultat de test
+> n'est entré dans ce choix.
+
 ### D-013 — Le jeu de test est composé de CV synthétiques, et c'est déclaré
 
 **Décision.** Les 12 CV de test sont **synthétiques**, générés par ChatGPT à partir
