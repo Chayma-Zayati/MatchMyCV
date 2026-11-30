@@ -1,0 +1,38 @@
+{
+  "note": "Échantillon d'offres retenues pour la rédaction des gold_skills, si la voie du sous-ensemble est choisie plutôt que les 30 offres. Voir docs/decisions.md, D-012.",
+  "plan_de_sondage": "STRATIFIÉ PAR DOMAINE : une offre par domaine au minimum, puis les places restantes aux domaines les plus fournis. Dans chaque domaine, les offres sont ordonnées par sha256(\"graine:id\") et la première est retenue. Aucun générateur pseudo-aléatoire : le résultat est identique en Python et en JavaScript, et reproductible à l'infini.",
+  "pourquoi_stratifie": "Un tirage simple de même taille laissait data, frontend et reseaux sans aucune offre. Le corpus compte 11 domaines pour 30 offres : sans stratification, les domaines à une ou deux offres sortent souvent vides et le F1 ne dit rien à leur sujet. Le tirage simple est conservé ci-dessous pour la traçabilité.",
+  "graine": "matchmycv-gold-2026",
+  "taille": 12,
+  "total_offres": 30,
+  "tire_le": "2026-11-30",
+  "tire_avant_toute_lecture": true,
+  "offres": [
+    "JOB-03",
+    "JOB-04",
+    "JOB-05",
+    "JOB-07",
+    "JOB-09",
+    "JOB-13",
+    "JOB-16",
+    "JOB-21",
+    "JOB-23",
+    "JOB-24",
+    "JOB-27",
+    "JOB-28"
+  ],
+  "tirage_simple_ecarte": [
+    "JOB-03",
+    "JOB-07",
+    "JOB-09",
+    "JOB-13",
+    "JOB-16",
+    "JOB-20",
+    "JOB-21",
+    "JOB-22",
+    "JOB-23",
+    "JOB-24",
+    "JOB-26",
+    "JOB-29"
+  ]
+}

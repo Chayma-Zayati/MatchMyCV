@@ -1,0 +1,221 @@
+# Journal des décisions — MatchMyCV
+
+Une ligne par décision : **date, décision, raison**. Annoncé par la section 35 du
+`CLAUDE.md`. Ne consigner ici que ce qui engage le projet : un choix qu'on pourrait
+remettre en cause plus tard et qu'il faudra pouvoir justifier devant l'encadrant ou
+le jury.
+
+Les décisions encore **ouvertes** restent dans la section 36 du `CLAUDE.md` ; elles
+ne descendent ici qu'une fois tranchées.
+
+---
+
+## 2026-11-30
+
+### D-012 — Rédaction des `gold_skills` : qui, et sur combien d'offres
+
+**Décision.** Deux voies, par ordre de préférence.
+
+1. **La seconde annotatrice rédige les `gold_skills` des 30 offres.** C'est la
+   meilleure option : elle résout à la fois le temps et l'indépendance, puisqu'elle
+   n'a pas vu les sorties de l'extracteur affichées pendant la collecte.
+2. **À défaut, un sous-ensemble de 12 offres**, tiré d'avance et figé dans
+   `evaluation/gold/gold_offers_sample.json`.
+
+**Raison du sous-ensemble.** La section 22 désigne la mesure côté **CV** comme
+principale pour QR3 : les `gold_skills` des offres « permettent la même mesure côté
+offres », c'est-à-dire un complément. Couvrir 12 offres sur 30 donne une mesure
+valable pour un tiers du travail, à condition que l'échantillon soit tiré avant
+toute lecture et déclaré tel quel.
+
+**Plan de sondage : stratifié par domaine**, une offre par domaine au minimum puis
+les places restantes aux domaines les plus fournis. Le tirage repose sur
+`sha256("graine:id")` et non sur un générateur pseudo-aléatoire : il est identique
+en Python et en JavaScript et se reproduit à l'infini
+(`python evaluation/scripts/sample_gold_offers.py --verifier`).
+
+**Pourquoi pas un tirage simple.** Un tirage simple de même taille a été calculé en
+premier ; il laissait **data, frontend et reseaux sans aucune offre**. Avec 11
+domaines pour 30 offres, les domaines à une ou deux offres sortent souvent vides et
+le F1 ne dit alors rien à leur sujet. Le tirage simple écarté est conservé dans le
+fichier d'échantillon, sous `tirage_simple_ecarte`, pour que le changement de plan
+soit vérifiable.
+
+> **Point d'honnêteté.** Le plan a été changé **après** avoir vu le résultat du
+> tirage simple. Le motif est méthodologique — la couverture des domaines — et non
+> un choix d'offres plus faciles : aucune offre n'avait été lue à ce stade, et les
+> deux tirages sont publiés côte à côte. Mais la séquence est consignée ici pour que
+> personne n'ait à la deviner.
+
+**Répartition des rôles, dans les deux voies.** Le **jugement** reste humain :
+qu'est-ce qui est une compétence, est-elle requise ou souhaitée, qu'est-ce qui
+relève des conditions. La **recherche de l'identifiant canonique** est mécanique et
+revient à `evaluation/scripts/apply_gold_worksheet.py`. Claude ne rédige aucun
+`gold_skills` : il a construit le dictionnaire et exécuté l'extraction sur ces
+offres, donc sa lecture ne peut pas servir de référence pour mesurer sa propre
+extraction (sections 0.2 et 6.3).
+
+**Outillage livré.** `evaluation/gold/gold_worksheet.md` (les 30 offres, texte mis
+en forme et champs vides), `sample_gold_offers.py` (tirage reproductible),
+`apply_gold_worksheet.py` (conversion et injection), `check_gold_ids.py` (contrôle).
+
+### D-010 — `skills.yaml` : la casse devient une propriété de l'alias, plus de l'entrée
+
+**Décision.** Suppression du drapeau `case_sensitive`. Deux listes désormais :
+`aliases` (comparaison insensible à la casse) et `aliases_cs` (sensible). Format
+v0.22.
+
+**Raison.** Le drapeau s'appliquait à l'entrée entière. L'activer pour un sigle
+court cassait tous les alias longs de la même entrée : `machine-learning` portait
+`case_sensitive: true` à cause de « ML », si bien que **« Machine Learning » n'était
+pas reconnu**. Neuf entrées et dix-huit alias longs étaient touchés (`go`/« Golang »,
+`rag`/« Retrieval-Augmented Generation », `oracle-db`/« Oracle Database »,
+`vision-transformer`/« Vision Transformer », `c`, `r-lang`, `express`, `tableau`).
+
+**Impact mesuré.** Une seule occurrence perdue sur les 27 offres du corpus
+(`Express.js` dans JOB-01), parce que les offres écrivent surtout des noms propres
+déjà capitalisés. Le risque réel portait sur les **CV**, où les sections compétences
+capitalisent couramment « Machine Learning » ou « Apprentissage Automatique » :
+autant de faux négatifs directs sur le F1 de QR3, non rattrapables après le gel.
+
+**Conséquence.** `matching_engine` n'implémente plus qu'une seule règle de casse.
+Le format du dictionnaire est fixé avant l'écriture du code, ce qui était le moment
+le moins coûteux pour le changer.
+
+### D-011 — ~~Le domaine `reseaux` restera vide~~ → **RÉVISÉE le 2026-11-30**
+
+> **Révision (même jour).** `JOB-28` (Trinovatech, IoT & télécommunications) a été
+> retenue en `reseaux` avec 8 compétences. **Le diagnostic ci-dessous était trop
+> général.** Ce n'est pas le domaine réseaux qui échappe au dictionnaire : ce sont
+> les offres d'**ingénierie d'infrastructure**, quel que soit leur domaine. Les deux
+> offres Orange décrivaient des architectures télécom sans nommer d'outil (PS Core,
+> APN, FH, FO) ; Trinovatech nomme ses protocoles (MQTT, BLE, Wi-Fi, LoRaWAN, 4G,
+> TCP/IP, ESP32) et franchit le seuil sans difficulté.
+>
+> **Ce qui reste vrai, et qui est la vraie limite à déclarer** : une offre qui décrit
+> une architecture au lieu de nommer des outils n'est pas extractible, et le corpus
+> en exclut donc une classe entière — y compris des offres techniquement riches. La
+> formulation corrigée figure dans la section 31 du `CLAUDE.md` et dans
+> `dataset/README.md`.
+>
+> **Leçon de méthode** : le diagnostic a été posé sur cinq cas tous issus du même
+> type d'employeur (opérateurs télécom). Un échantillon homogène donne une
+> explication qui paraît solide et qui généralise mal.
+
+**Décision initiale (conservée pour la trace).** Cesser de chercher des offres pour
+le domaine `reseaux` et documenter son absence comme une limite de couverture du
+dictionnaire.
+
+**Raison.** Cinq offres réseaux ou télécom examinées, cinq échecs. Les deux seules
+véritables offres réseaux obtiennent **0 compétence extraite** : Orange Tunisie
+DRS 010 (supervision des APN du réseau PS Core) et DRS 003 (inventaire FH/FO). Les
+trois autres n'étaient pas des offres réseaux malgré le libellé de leur catégorie.
+Le dictionnaire est un dictionnaire de technologies de **développement logiciel** ;
+les offres d'ingénierie réseau décrivent des **architectures** (FH, FO, PS Core,
+APN), pas des outils. Les faire entrer supposerait de créer des entrées de concepts,
+ce que la règle C5 interdit.
+
+**Alternative écartée.** Remplir `reseaux` avec des offres DevOps ou cybersécurité
+mal étiquetées. Un jury accepte une limite de périmètre mesurée ; il n'accepte pas
+un corpus où les étiquettes de domaine sont arrangées.
+
+---
+
+## 2026-11-29
+
+### D-001 — Critères d'inclusion du corpus C1 à C6
+
+**Décision.** Six critères écrits dans `dataset/README.md`, avec journal de collecte
+et taux de rétention.
+
+**Raison.** Plusieurs annonces réelles passaient les contrôles formels tout en étant
+inutilisables : annonce parapluie sans exigences, offre hors domaine, série
+d'annonces clonées, doublons entre plateformes. Documenter les exclusions transforme
+un tri silencieux en élément de méthode.
+
+### D-002 — C3 : écarter les annonces parapluie
+
+**Décision.** Une offre doit décrire **un** poste avec des exigences techniques
+identifiables.
+
+**Raison.** L'annonce Amsys couvrait 11 domaines sans énoncer aucune exigence.
+L'échelle d'annotation de la section 19.1 demande de noter « au regard des exigences
+de cette offre » : sans exigences, l'annotatrice devrait en inventer, ce que la
+section 19.2 interdit. **La règle des 3 compétences ne protège pas de ce cas** —
+l'annonce en obtient 4, tirées de sa liste de domaines. Conservée en fixture comme
+faux positif documenté du seuil.
+
+### D-003 — C4 : plafond de 3 offres par entreprise et par gabarit
+
+**Décision.** Au plus 3 offres par entreprise, et 3 par gabarit d'annonce. Étendu
+ensuite à la **redondance de vecteur** : une offre qui n'apporte aucune compétence
+absente du corpus est écartée même si elle est textuellement originale.
+
+**Raison.** The Bridge publie des sujets numérotés partageant les mêmes compétences
+requises. Pour un CV donné, `S_skills` et `S_education` y sont identiques : seuls
+`S_projects` et `S_global` les distinguent, soit 0,30 du score. Avec 30 places,
+chaque clone coûte une place à un domaine non couvert.
+
+### D-004 — C5 : n'enrichir le dictionnaire que de technologies nommées
+
+**Décision.** `skills.yaml` ne s'enrichit que de technologies que l'offre **nomme**.
+Jamais d'un concept créé pour qu'une offre franchisse le seuil des 3 compétences.
+
+**Raison.** Trois offres de suite n'avaient franchi le seuil que grâce à un ajout.
+Sans cette règle, C5 ne refuse plus jamais rien : il suffit d'élargir le dictionnaire
+jusqu'à ce que l'offre passe. La règle rend le seuil à nouveau contraignant.
+
+**Cas antérieurs à la règle, à déclarer tels quels.** `JOB-08` et `JOB-11` ne
+franchissent le seuil que grâce à `relational-database`, `pdf-generation` et
+`data-science`, ajoutés avant son adoption. Décision en attente : les garder en
+déclarant que la règle a été adoptée en cours de collecte (recommandé), ou les
+retirer.
+
+### D-005 — C6 : contrôle d'unicité et `source_url` systématique
+
+**Décision.** Vérifier qu'une offre n'est pas déjà au corpus, par la référence de la
+source, à défaut par le titre et l'entreprise.
+
+**Raison.** Quatre doublons en une session, soit 10 % des offres examinées. Les pages
+changent entre deux consultations (compteur de vues, « Publié 2j »), donc rien ne
+les signale visuellement. Les deux voies du critère ont servi : référence SAP pour
+le doublon Tunisie Telecom, titre + entreprise pour le doublon Nexor, faute d'URL.
+
+### D-006 — Règle anti-masquage affinée
+
+**Décision.** Le masquage d'un alias court par un alias long est **voulu** quand le
+terme long est une compétence différente (`React Native` masque `React`, `C#` masque
+`C`). Il est **nuisible** quand le terme long est une spécialisation qui contient
+réellement la compétence courte : l'entrée `embedded-linux` n'a donc pas été créée.
+
+**Raison.** Audit des 476 alias : 41 couples de masquage, dont 38 préexistants. La
+première formulation de la règle — « ne jamais créer un alias long contenant le nom
+d'une autre compétence » — aurait interdit des masquages corrects, ceux-là mêmes qui
+appliquent la section 3 (« une compétence n'en implique jamais une autre »).
+
+### D-007 — « api » nu refusé comme alias de `rest-api`
+
+**Décision.** Ne jamais ajouter « api » seul aux alias de `rest-api`. Avertissement
+permanent inscrit dans `skills.yaml`.
+
+**Raison.** En français, « API » désigne aussi l'Automate Programmable Industriel,
+déjà présent en alias de `plc`. Un alias nu créerait des faux positifs sur toutes les
+offres d'automatisme et dégraderait le F1 d'extraction. Même raisonnement pour « VR »,
+« Cloud », « réseaux » et « anomalies » nus.
+
+### D-008 — Nouvelle catégorie `xr` dans `skills.yaml`
+
+**Décision.** Créer la catégorie `xr` pour `unity`, `blender`, `openxr`,
+`meta-quest`, `virtual-reality`.
+
+**Raison.** Aucune liste de catégories n'est figée ailleurs dans le dépôt et la
+catégorie n'intervient dans aucune formule de score (sections 9 et 16). Le coût est
+nul, la lisibilité y gagne.
+
+### D-009 — Gel du dictionnaire avec `frozen.yaml`
+
+**Décision.** `skills.yaml` sera figé en même temps que `config/frozen.yaml`, à la
+fin de la semaine 6, et plus modifié ensuite.
+
+**Raison.** Le dictionnaire est passé de 154 à 223 compétences en une session. Sans
+date de gel, on ne peut pas dire quelle version a produit les résultats rapportés.

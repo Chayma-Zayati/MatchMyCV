@@ -1,0 +1,45 @@
+{
+  "id": "JOB-01",
+  "title": "Stage PFE Développeur Back-end Java (exemple fictif)",
+  "company": "Entreprise Exemple",
+  "description": "EXEMPLE FICTIF — ce fichier ne fait pas partie du corpus et ne doit jamais être copié dans dataset/jobs/. Il illustre uniquement la façon de remplir gold_skills et gold_conditions (voir docs/annotation/guide_gold_skills.md).\n\nTunis · Stage · Temps plein\n\nEntreprise Exemple recherche un(e) stagiaire PFE pour renforcer son équipe back-end.\n\nMissions\nConcevoir et développer des services métier en Java avec Spring Boot.\nÉcrire les requêtes SQL et optimiser les accès aux données.\nParticiper aux revues de code et à la documentation technique.\n\nProfil recherché\nÉtudiant(e) en dernière année de cycle ingénieur ou Master en informatique.\nMaîtrise de Java, Spring Boot et SQL.\nAnglais technique (B2) souhaité.\nUne connaissance de Docker serait un plus.\nDes notions de Kafka sont un atout.\nRigueur, autonomie et esprit d'équipe.",
+  "origin": "CORPUS",
+  "offer_type": "internship",
+  "language": "fr",
+  "domain": "backend",
+  "location": "Tunis",
+  "collected_at": "2026-11-30",
+  "source_url": null,
+  "gold_skills": {
+    "required": [
+      "java",
+      "spring-boot",
+      "sql"
+    ],
+    "preferred": [
+      "docker",
+      "kafka"
+    ],
+    "annotated_by": "A1",
+    "annotated_at": "2026-11-30"
+  },
+  "gold_conditions": {
+    "education_levels": [
+      "ingenieur",
+      "bac+5"
+    ],
+    "education_fields": [
+      "informatique"
+    ],
+    "min_experience_years": null,
+    "seniority": null,
+    "languages": [
+      {
+        "lang": "en",
+        "level": "B2"
+      }
+    ],
+    "other": []
+  },
+  "notes": "EXEMPLE FICTIF, jamais dans dataset/jobs/ (section 35 du CLAUDE.md). Points illustrés : (1) « Anglais technique (B2) souhaité » ne va PAS dans gold_skills.preferred — c'est une CONDITION, même marquée comme souhaitée, donc gold_conditions.languages avec son niveau CECRL ; (2) « serait un plus » et « sont un atout » sont des marqueurs preferred, donc docker et kafka pèsent 1 et non 2 ; (3) « Rigueur, autonomie et esprit d'équipe » ne produit RIEN : ce sont des qualités, pas des compétences techniques ; (4) les compétences citées dans les MISSIONS comptent autant que celles du profil — java, spring-boot et sql apparaissent aux deux endroits ; (5) annotated_by et annotated_at sont renseignés, ils font partie du schéma."
+}
