@@ -1,0 +1,73 @@
+# =====================================================================
+# MatchMyCV — conditions d'éligibilité de l'offre (fonctionnalité P1)
+# ---------------------------------------------------------------------
+# COMPATIBILITÉ ≠ ÉLIGIBILITÉ
+#  - Le score de matching mesure l'adéquation : compétences, projets,
+#    formation (domaine), similarité globale.
+#  - Ce module, SÉPARÉ du moteur de matching, repère dans le texte de
+#    l'offre les conditions d'éligibilité et les affiche comme points
+#    de vigilance. Il ne modifie JAMAIS le score.
+#  - Ces termes ne sont jamais des compétences : ils ne figurent pas
+#    dans 04_skills.yaml et ne doivent pas y être ajoutés.
+#
+# Périmètre :
+#  P1 = détecter les conditions dans l'offre ; comparer seulement le
+#       niveau de diplôme (section Formation du CV) et la présence ou
+#       l'absence d'une expérience professionnelle mentionnée.
+#  P2 = calculer des durées d'expérience, comparer les niveaux de langue.
+#
+# Expressions régulières Python, insensibles à la casse.
+# =====================================================================
+version: "0.1"
+
+education_levels:
+  - {level: bac+2,     patterns: ['bac\s*\+\s*2', '\bbts\b', '\bdut\b']}
+  - {level: bac+3,     patterns: ['bac\s*\+\s*3', '\blicence\b', "\\bbachelor'?s?\\b"]}
+  - {level: bac+4,     patterns: ['bac\s*\+\s*4', '\bmaster\s*1\b', '\bm1\b']}
+  - {level: bac+5,     patterns: ['bac\s*\+\s*5', '\bmaster\s*2\b', '\bm2\b', "\\bmaster'?s? degree\\b"]}
+  - {level: master,    patterns: ['\bmast[eè]re?\b']}
+  - {level: ingenieur, patterns: ['\bing[ée]nieurs?\b', "cycle d'ing[ée]nieurs?", "[ée]cole d'ing[ée]nieurs?", '\bengineering degree\b']}
+  - {level: doctorat,  patterns: ['\bdoctorat\b', '\bph\.?\s?d\b']}
+
+# capture le nombre d'années demandé
+experience:
+  - "(\\d+)\\s*(?:\\+|ou plus)?\\s*ans? d['’]exp[ée]rience"
+  - "(?:au moins|minimum|min\\.?)\\s*(\\d+)\\s*ans?"
+  - "(\\d+)\\+?\\s*years? (?:of )?experience"
+  - "exp[ée]rience (?:de|d['’]au moins|minimum)\\s*(\\d+)\\s*ans?"
+
+seniority:
+  - {level: junior,   patterns: ['\bjunior\b', '\bd[ée]butant(?:e|s)?\b']}
+  - {level: confirme, patterns: ['\bconfirm[ée](?:e|s)?\b', '\bexp[ée]riment[ée](?:e|s)?\b']}
+  - {level: senior,   patterns: ['\bsenior\b']}
+
+# type d'opportunité détecté dans un texte collé (affiché, jamais utilisé dans le score)
+offer_types:
+  - {type: internship,     patterns: ['\bstages?\b', '\bstagiaires?\b', '\binternships?\b', '\bintern\b', '\bpfe\b']}
+  - {type: apprenticeship, patterns: ['\balternance\b', '\balternant(?:e|s)?\b', '\bapprentissage\b', '\bapprentice(?:ship)?\b']}
+  - {type: job,            patterns: ['\bcdi\b', '\bcdd\b', "\\bcontrat [àa] dur[ée]e (?:in)?d[ée]termin[ée]e\\b", '\bfull[- ]time position\b', '\bpermanent contract\b']}
+
+languages:
+  - {lang: fr, patterns: ['\bfran[cç]ais\b', '\bfrench\b']}
+  - {lang: en, patterns: ['\banglais\b', '\benglish\b', '\btoeic\b', '\btoefl\b', '\bielts\b']}
+  - {lang: ar, patterns: ['\barabe\b', '\barabic\b']}
+  - {lang: de, patterns: ['\ballemand\b', '\bgerman\b']}
+  - {lang: it, patterns: ['\bitalien(?:ne|s)?\b', '\bitalian\b']}
+  - {lang: es, patterns: ['\bespagnol(?:e|s)?\b', '\bspanish\b']}
+  - {lang: pt, patterns: ['\bportugais(?:e|es)?\b', '\bportuguese\b']}
+language_level: '\b([ABC][12])\b'
+
+# Vocabulaire autorisé à l'affichage. Le système ne décide jamais.
+messages:
+  offer_type:    "Type d'opportunité détecté : {type}."
+  detected:      "Condition indiquée par l'offre : « {texte} »."
+  to_check:      "À vérifier."
+  not_mentioned: "Non mentionné dans votre CV."
+  different:     "Niveau différent de celui indiqué par l'offre."
+  match:         "Correspond à votre CV."
+  decision:      "Vous restez seul(e) juge de l'opportunité de postuler."
+forbidden_wording:
+  - "non éligible"
+  - "candidature impossible"
+  - "vous ne pouvez pas postuler"
+  - "rejeté"

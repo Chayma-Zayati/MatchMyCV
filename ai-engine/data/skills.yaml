@@ -1,0 +1,418 @@
+# =====================================================================
+# MatchMyCV — dictionnaire de compétences, version 0.1 (amorce)
+# ---------------------------------------------------------------------
+# Rôle : extraction et normalisation déterministes (pipeline P0).
+# Chaque entrée = une compétence canonique (id) + ses alias.
+#
+# Règles d'application (à implémenter dans matching_engine) :
+#  1. DEUX LISTES D'ALIAS, une seule règle de casse :
+#       aliases     -> comparaison INSENSIBLE à la casse
+#       aliases_cs  -> comparaison SENSIBLE à la casse (sigles courts)
+#     L'une ou l'autre peut être vide. Le drapeau case_sensitive de la
+#     version 0.21 a été SUPPRIMÉ le 2026-11-30 : il s'appliquait à
+#     l'entrée entière, si bien qu'activer la casse pour le sigle « ML »
+#     empêchait aussi de reconnaître « Machine Learning ». Neuf entrées
+#     et dix-huit alias longs étaient cassés. Voir dataset/README.md.
+#  2. Limites de mots strictes : un alias ne correspond que s'il n'est
+#     ni précédé ni suivi d'une lettre, d'un chiffre ou de + # . -
+#     (ainsi « Java » ne correspond jamais dans « JavaScript », et « C »
+#     jamais dans « C# » ni « C++ »).
+#  3. Correspondance la plus longue prioritaire : « Spring Boot » est
+#     reconnu avant « Spring », « React Native » avant « React ».
+#     Conséquence voulue : un alias long MASQUE l'alias court d'une autre
+#     compétence. Ne jamais créer d'alias long qui soit une simple
+#     SPÉCIALISATION d'une autre entrée (« Embedded Linux » implique
+#     Linux : pas d'entrée séparée). Voir dataset/README.md.
+#  4. ambiguous: true = alias très court ou mot courant (R, Go, C,
+#     Tableau, Express...). À surveiller pendant le développement :
+#     compter les faux positifs sur les CV de développement.
+#  5. Une compétence n'en implique jamais une autre : PostgreSQL ne
+#     produit pas automatiquement SQL. Le rapprochement éventuel est
+#     laissé à l'étape sémantique (seuil τ).
+#
+# Règle anti-fuite : on enrichit ce fichier UNIQUEMENT à partir des
+# offres du corpus et des 8 CV de développement. Jamais à partir des
+# CV de test. Le versionner dans Git à chaque modification.
+#
+# esco_uri : à compléter si un concept ESCO correspondant existe.
+#
+# NE SONT PAS DES COMPÉTENCES : diplômes et niveaux (Licence, Master,
+# ingénieur, Bac+5), années d'expérience, séniorité (junior, senior) et
+# langues (anglais B2...). Ils relèvent des conditions d'éligibilité
+# (07_conditions.yaml), traitées à part et sans effet sur le score.
+# Ne jamais les ajouter dans ce fichier.
+# =====================================================================
+version: "0.24"
+skills:
+
+  # ---------------- Langages ----------------
+  - {id: java, label: Java, category: langage, aliases: [java, java se, java 8, java 17, java 21], esco_uri: null}
+  - {id: javascript, label: JavaScript, category: langage, aliases: [javascript, js, ecmascript, es6], esco_uri: null}
+  - {id: typescript, label: TypeScript, category: langage, aliases: [typescript], esco_uri: null}
+  - {id: python, label: Python, category: langage, aliases: [python, python 3, python3], esco_uri: null}
+  - {id: c, label: C, category: langage, aliases: [langage c, c language], aliases_cs: [C], ambiguous: true, esco_uri: null}
+  - {id: cpp, label: C++, category: langage, aliases: [c++, cpp], esco_uri: null}
+  - {id: csharp, label: "C#", category: langage, aliases: ["c#", csharp, c sharp], esco_uri: null}
+  - {id: php, label: PHP, category: langage, aliases: [php, php 8], esco_uri: null}
+  - {id: kotlin, label: Kotlin, category: langage, aliases: [kotlin], esco_uri: null}
+  - {id: swift, label: Swift, category: langage, aliases: [swift], esco_uri: null}
+  - {id: dart, label: Dart, category: langage, aliases: [dart], esco_uri: null}
+  - {id: go, label: Go, category: langage, aliases: [golang], aliases_cs: [Go], ambiguous: true, esco_uri: null}
+  - {id: rust, label: Rust, category: langage, aliases: [rust], esco_uri: null}
+  - {id: r-lang, label: R, category: langage, aliases: [langage r, r language], aliases_cs: [R], ambiguous: true, esco_uri: null}
+  - {id: scala, label: Scala, category: langage, aliases: [scala], esco_uri: null}
+  - {id: sql, label: SQL, category: langage, aliases: [sql, langage sql], esco_uri: null}
+  - {id: plsql, label: PL/SQL, category: langage, aliases: [pl/sql, plsql], esco_uri: null}
+  - {id: bash, label: Bash, category: langage, aliases: [bash, shell, shell scripting, scripts shell], esco_uri: null}
+  # Ajoutés le 2026-11-29 depuis le corpus (JOB-26, Aiventu). Langages NOMMÉS.
+  - {id: powershell, label: PowerShell, category: langage, aliases: [powershell, power shell], esco_uri: null}
+  - {id: kql, label: "KQL (Kusto Query Language)", category: langage, aliases: [kql, kusto, kusto query language], esco_uri: null}
+  - {id: matlab, label: MATLAB, category: langage, aliases: [matlab], esco_uri: null}
+
+  # ---------------- Backend ----------------
+  - {id: spring-boot, label: Spring Boot, category: backend, aliases: [spring boot, springboot, spring-boot], esco_uri: null}
+  - {id: spring-framework, label: Spring, category: backend, aliases: [spring, spring framework, spring mvc], esco_uri: null}
+  - {id: spring-security, label: Spring Security, category: backend, aliases: [spring security], esco_uri: null}
+  - {id: jakarta-ee, label: Jakarta EE, category: backend, aliases: [jakarta ee, java ee, j2ee, jee], esco_uri: null}
+  - {id: jpa, label: JPA, category: backend, aliases: [jpa, jakarta persistence, java persistence api], esco_uri: null}
+  - {id: hibernate, label: Hibernate, category: backend, aliases: [hibernate], esco_uri: null}
+  - {id: nodejs, label: Node.js, category: backend, aliases: [node.js, nodejs, node js], esco_uri: null}
+  - {id: express, label: Express, category: backend, aliases: [express.js, expressjs], aliases_cs: [Express], ambiguous: true, esco_uri: null}
+  - {id: nestjs, label: NestJS, category: backend, aliases: [nestjs, nest.js], esco_uri: null}
+  - {id: django, label: Django, category: backend, aliases: [django, django rest framework, drf], esco_uri: null}
+  - {id: flask, label: Flask, category: backend, aliases: [flask], esco_uri: null}
+  - {id: fastapi, label: FastAPI, category: backend, aliases: [fastapi], esco_uri: null}
+  - {id: laravel, label: Laravel, category: backend, aliases: [laravel], esco_uri: null}
+  # Ajoutée le 2026-11-29 depuis le corpus (JOB-18, Sud HT).
+  # « laravel blade » n'est PAS un alias : il masquerait l'entrée laravel.
+  # ambiguous car « blade » désigne aussi un serveur lame (« blade server ») :
+  # à vérifier sur les CV de développement avant le gel.
+  - {id: blade, label: Blade (Laravel), category: frontend, aliases: [blade], ambiguous: true, esco_uri: null}
+  - {id: symfony, label: Symfony, category: backend, aliases: [symfony], esco_uri: null}
+  - {id: dotnet, label: .NET, category: backend, aliases: [.net, dotnet, .net core, asp.net, asp.net core], esco_uri: null}
+  - {id: rest-api, label: API REST, category: backend, aliases: [rest, rest api, api rest, apis rest, restful, api restful, web services rest], esco_uri: null}
+  - {id: graphql, label: GraphQL, category: backend, aliases: [graphql], esco_uri: null}
+  - {id: microservices, label: Microservices, category: backend, aliases: [microservices, micro-services, architecture microservices, microservice], esco_uri: null}
+  - {id: kafka, label: Apache Kafka, category: backend, aliases: [kafka, apache kafka], esco_uri: null}
+  - {id: rabbitmq, label: RabbitMQ, category: backend, aliases: [rabbitmq], esco_uri: null}
+
+  # ---------------- Frontend ----------------
+  - {id: html, label: HTML, category: frontend, aliases: [html, html5], esco_uri: null}
+  - {id: css, label: CSS, category: frontend, aliases: [css, css3], esco_uri: null}
+  - {id: react, label: React, category: frontend, aliases: [react, react.js, reactjs, react js], esco_uri: null}
+  - {id: nextjs, label: Next.js, category: frontend, aliases: [next.js, nextjs], esco_uri: null}
+  - {id: redux, label: Redux, category: frontend, aliases: [redux, redux toolkit], esco_uri: null}
+  - {id: angular, label: Angular, category: frontend, aliases: [angular, angular 2+], esco_uri: null}
+  # Ajoutée le 2026-11-29 depuis le corpus (JOB-23, BeeDigital). Bibliothèque de
+  # composants DISTINCTE d'Angular, donc le masquage d'« angular » est voulu
+  # (règle affinée du 2026-11-29). JOB-23 écrit « Angular » séparément ailleurs,
+  # les deux entrées ressortent donc.
+  - {id: angular-material, label: Angular Material, category: frontend, aliases: [angular material], esco_uri: null}
+  - {id: angularjs, label: AngularJS, category: frontend, aliases: [angularjs, angular.js], esco_uri: null}
+  - {id: vuejs, label: Vue.js, category: frontend, aliases: [vue.js, vuejs, vue js, vue 3], esco_uri: null}
+  - {id: tailwind, label: Tailwind CSS, category: frontend, aliases: [tailwind, tailwind css, tailwindcss], esco_uri: null}
+  - {id: bootstrap, label: Bootstrap, category: frontend, aliases: [bootstrap], esco_uri: null}
+  - {id: sass, label: Sass, category: frontend, aliases: [sass, scss], esco_uri: null}
+  - {id: jquery, label: jQuery, category: frontend, aliases: [jquery], esco_uri: null}
+
+  # ---------------- Mobile ----------------
+  - {id: android, label: Android, category: mobile, aliases: [android, android sdk, android studio], esco_uri: null}
+  - {id: ios, label: iOS, category: mobile, aliases: [ios], esco_uri: null}
+  - {id: flutter, label: Flutter, category: mobile, aliases: [flutter], esco_uri: null}
+  - {id: react-native, label: React Native, category: mobile, aliases: [react native, react-native], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-15, Hone VR).
+  # ATTENTION au masquage : « firebase cloud messaging » n'est PAS un alias de
+  # push-notification. La correspondance la plus longue prioritaire l'aurait fait
+  # gagner contre l'entrée firebase, qui aurait alors disparu de l'extraction.
+  #
+  # RÈGLE AFFINÉE le 2026-11-29 après audit des 476 alias (41 couples de masquage).
+  # Le masquage est le comportement VOULU quand le terme long est une compétence
+  # DIFFÉRENTE : « React Native » doit masquer « React », « C# » doit masquer « C »,
+  # « GitHub Actions » doit masquer « GitHub ». C'est ce qui applique la règle de la
+  # section 3 : une compétence n'en implique jamais une autre.
+  # Le masquage est NUISIBLE quand le terme long est une SPÉCIALISATION qui contient
+  # réellement la compétence courte : « Embedded Linux » implique Linux, donc
+  # l'entrée embedded-linux n'a pas été créée (voir JOB-16).
+  # Avant d'ajouter un alias long, se demander : est-ce autre chose, ou est-ce la
+  # même chose en plus précis ? Autre chose -> masquage souhaitable. Plus précis
+  # -> ne pas créer l'entrée.
+  - {id: expo, label: Expo, category: mobile, aliases: [expo, expo go, react native expo], esco_uri: null}
+  - {id: push-notification, label: Notifications push, category: mobile, aliases: [notifications push, notification push, push notifications, push notification], esco_uri: null}
+  - {id: ux-design, label: Conception UX, category: frontend, aliases: [ux design, ui/ux design, conception ux], aliases_cs: [UX, UI/UX, UX/UI], ambiguous: true, esco_uri: null}
+
+  # ---------------- Bases de données ----------------
+  - {id: postgresql, label: PostgreSQL, category: base-de-donnees, aliases: [postgresql, postgres, postgre sql, postgre], esco_uri: null}
+  - {id: mysql, label: MySQL, category: base-de-donnees, aliases: [mysql], esco_uri: null}
+  - {id: mariadb, label: MariaDB, category: base-de-donnees, aliases: [mariadb], esco_uri: null}
+  - {id: oracle-db, label: Oracle Database, category: base-de-donnees, aliases: [oracle database, oracle db, base oracle], aliases_cs: [Oracle], ambiguous: true, esco_uri: null}
+  - {id: sql-server, label: SQL Server, category: base-de-donnees, aliases: [sql server, mssql, microsoft sql server], esco_uri: null}
+  - {id: mongodb, label: MongoDB, category: base-de-donnees, aliases: [mongodb, mongo db, mongo], esco_uri: null}
+  - {id: redis, label: Redis, category: base-de-donnees, aliases: [redis], esco_uri: null}
+  - {id: firebase, label: Firebase, category: base-de-donnees, aliases: [firebase, firestore], esco_uri: null}
+  - {id: sqlite, label: SQLite, category: base-de-donnees, aliases: [sqlite], esco_uri: null}
+  - {id: elasticsearch, label: Elasticsearch, category: base-de-donnees, aliases: [elasticsearch, elastic search], esco_uri: null}
+  - {id: neo4j, label: Neo4j, category: base-de-donnees, aliases: [neo4j], esco_uri: null}
+  - {id: cassandra, label: Cassandra, category: base-de-donnees, aliases: [cassandra, apache cassandra], esco_uri: null}
+  - {id: nosql, label: NoSQL, category: base-de-donnees, aliases: [nosql, bases nosql], esco_uri: null}
+
+  # ---------------- Data et IA ----------------
+  - {id: pandas, label: pandas, category: data, aliases: [pandas], esco_uri: null}
+  - {id: numpy, label: NumPy, category: data, aliases: [numpy], esco_uri: null}
+  - {id: scikit-learn, label: scikit-learn, category: ia, aliases: [scikit-learn, scikit learn, sklearn], esco_uri: null}
+  - {id: tensorflow, label: TensorFlow, category: ia, aliases: [tensorflow], esco_uri: null}
+  - {id: pytorch, label: PyTorch, category: ia, aliases: [pytorch, torch], esco_uri: null}
+  - {id: keras, label: Keras, category: ia, aliases: [keras], esco_uri: null}
+  - {id: machine-learning, label: Machine learning, category: ia, aliases: [machine learning, apprentissage automatique, apprentissage machine], aliases_cs: [ML], esco_uri: null}
+  - {id: deep-learning, label: Deep learning, category: ia, aliases: [deep learning, apprentissage profond], esco_uri: null}
+  - {id: nlp, label: Traitement du langage naturel, category: ia, aliases: [nlp, traitement du langage naturel, traitement automatique du langage, traitement automatique des langues, taln, natural language processing], esco_uri: null}
+  - {id: computer-vision, label: Vision par ordinateur, category: ia, aliases: [computer vision, vision par ordinateur], esco_uri: null}
+  - {id: opencv, label: OpenCV, category: ia, aliases: [opencv], esco_uri: null}
+  - {id: llm, label: LLM, category: ia, aliases: [llm, llms, large language models, large language model, grands modèles de langage], esco_uri: null}
+  - {id: spark, label: Apache Spark, category: data, aliases: [apache spark, spark, pyspark], esco_uri: null}
+  - {id: hadoop, label: Hadoop, category: data, aliases: [hadoop], esco_uri: null}
+  - {id: airflow, label: Apache Airflow, category: data, aliases: [airflow, apache airflow], esco_uri: null}
+  - {id: etl, label: ETL, category: data, aliases: [etl, pipelines etl], esco_uri: null}
+  - {id: power-bi, label: Power BI, category: data, aliases: [power bi, powerbi], esco_uri: null}
+  - {id: tableau, label: Tableau, category: data, aliases: [tableau software], aliases_cs: [Tableau], ambiguous: true, esco_uri: null}
+  - {id: excel, label: Excel, category: data, aliases: [excel, microsoft excel], esco_uri: null}
+  - {id: statistics, label: Statistiques, category: data, aliases: [statistiques, statistics, statistique], esco_uri: null}
+  # alias « tableau de bord » / « dashboard » ajoutés le 2026-11-29 (JOB-11)
+  - {id: data-visualization, label: Visualisation de données, category: data, aliases: [visualisation de données, visualisation des données, visualisation de donnees, visualisation des donnees, data visualization, dataviz, tableau de bord, tableaux de bord, dashboard, dashboards], esco_uri: null}
+  - {id: matplotlib, label: Matplotlib, category: data, aliases: [matplotlib], esco_uri: null}
+  # Ajoutés le 2026-11-30 depuis le corpus (JOB-30, BeeDigital). Tous NOMMÉS.
+  # Complètent la pile data classique, qu'aucune des 29 offres précédentes
+  # ne demandait (voir dataset/README.md, couverture du corpus).
+  - {id: seaborn, label: Seaborn, category: data, aliases: [seaborn], esco_uri: null}
+  - {id: jupyter, label: Jupyter, category: data, aliases: [jupyter, jupyter notebook, notebook jupyter, jupyterlab], esco_uri: null}
+  - {id: streamlit, label: Streamlit, category: data, aliases: [streamlit], esco_uri: null}
+
+  # ---------------- DevOps et cloud ----------------
+  - {id: docker, label: Docker, category: devops, aliases: [docker, docker compose, docker-compose], esco_uri: null}
+  - {id: kubernetes, label: Kubernetes, category: devops, aliases: [kubernetes, k8s], esco_uri: null}
+  - {id: ci-cd, label: CI/CD, category: devops, aliases: [ci/cd, cicd, ci cd, intégration continue, continuous integration, déploiement continu], esco_uri: null}
+  - {id: jenkins, label: Jenkins, category: devops, aliases: [jenkins], esco_uri: null}
+  - {id: gitlab-ci, label: GitLab CI, category: devops, aliases: [gitlab ci, gitlab-ci, gitlab ci/cd], esco_uri: null}
+  - {id: github-actions, label: GitHub Actions, category: devops, aliases: [github actions], esco_uri: null}
+  - {id: aws, label: AWS, category: cloud, aliases: [aws, amazon web services], esco_uri: null}
+  - {id: azure, label: Microsoft Azure, category: cloud, aliases: [azure, microsoft azure], esco_uri: null}
+  - {id: gcp, label: Google Cloud, category: cloud, aliases: [gcp, google cloud, google cloud platform], esco_uri: null}
+  - {id: linux, label: Linux, category: devops, aliases: [linux, ubuntu, debian, unix], esco_uri: null}
+  - {id: nginx, label: Nginx, category: devops, aliases: [nginx], esco_uri: null}
+  - {id: terraform, label: Terraform, category: devops, aliases: [terraform], esco_uri: null}
+  - {id: ansible, label: Ansible, category: devops, aliases: [ansible], esco_uri: null}
+
+  # ---------------- Outils et méthodes ----------------
+  - {id: git, label: Git, category: outils, aliases: [git], esco_uri: null}
+  - {id: github, label: GitHub, category: outils, aliases: [github], esco_uri: null}
+  - {id: gitlab, label: GitLab, category: outils, aliases: [gitlab], esco_uri: null}
+  - {id: jira, label: Jira, category: outils, aliases: [jira], esco_uri: null}
+  - {id: agile-scrum, label: Agile / Scrum, category: methodes, aliases: [scrum, agile, méthode agile, méthodes agiles, méthodologie agile, agile scrum], esco_uri: null}
+  - {id: uml, label: UML, category: methodes, aliases: [uml], esco_uri: null}
+  - {id: merise, label: Merise, category: methodes, aliases: [merise], esco_uri: null}
+  - {id: design-patterns, label: Design patterns, category: methodes, aliases: [design patterns, patrons de conception, design pattern], esco_uri: null}
+  # Ajoutée le 2026-11-29 depuis le corpus (JOB-23, BeeDigital), nommée « POO ».
+  - {id: oop, label: Programmation orientée objet, category: methodes, aliases: [poo, "programmation orientée objet", "programmation orientee objet", oop, object-oriented programming, object oriented programming], esco_uri: null}
+  # Ajoutée le 2026-11-29 depuis le corpus (JOB-20, Axe Finance). Approche NOMMÉE
+  # par l'offre ; le seuil C5 était déjà franchi sans elle, donc la règle C5 sur
+  # les concepts ne s'applique pas ici.
+  - {id: clean-architecture, label: Clean architecture, category: methodes, aliases: [clean architecture, architecture hexagonale, hexagonal architecture], esco_uri: null}
+  - {id: maven, label: Maven, category: outils, aliases: [maven], esco_uri: null}
+  - {id: gradle, label: Gradle, category: outils, aliases: [gradle], esco_uri: null}
+  - {id: postman, label: Postman, category: outils, aliases: [postman], esco_uri: null}
+  - {id: openapi, label: OpenAPI / Swagger, category: outils, aliases: [swagger, openapi], esco_uri: null}
+
+  # ---------------- Tests ----------------
+  - {id: unit-testing, label: Tests unitaires, category: tests, aliases: [tests unitaires, test unitaire, unit testing, unit tests], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-20, Axe Finance).
+  - {id: integration-testing, label: Tests d'intégration, category: tests, aliases: ["tests d'intégration", "test d'intégration", "tests d'integration", integration testing, integration tests], esco_uri: null}
+  - {id: tinymce, label: TinyMCE, category: frontend, aliases: [tinymce, tiny mce], esco_uri: null}
+  - {id: junit, label: JUnit, category: tests, aliases: [junit, junit 5], esco_uri: null}
+  - {id: mockito, label: Mockito, category: tests, aliases: [mockito], esco_uri: null}
+  - {id: pytest, label: pytest, category: tests, aliases: [pytest], esco_uri: null}
+  - {id: phpunit, label: PHPUnit, category: tests, aliases: [phpunit], esco_uri: null}
+  - {id: jest, label: Jest, category: tests, aliases: [jest], esco_uri: null}
+  - {id: selenium, label: Selenium, category: tests, aliases: [selenium], esco_uri: null}
+  - {id: cypress, label: Cypress, category: tests, aliases: [cypress], esco_uri: null}
+
+  # ---------------- Sécurité et réseaux ----------------
+  - {id: cybersecurity, label: Cybersécurité, category: securite, aliases: [cybersécurité, cybersecurite, cybersecurity, sécurité informatique, sécurité des systèmes d'information], esco_uri: null}
+  # alias « test(s) de pénétration » ajoutés le 2026-11-29 (JOB-17)
+  - {id: pentest, label: Tests d'intrusion, category: securite, aliases: [pentest, pentesting, test d'intrusion, tests d'intrusion, penetration testing, test de pénétration, tests de pénétration, test de penetration, tests de penetration], esco_uri: null}
+  - {id: owasp, label: OWASP, category: securite, aliases: [owasp, owasp top 10], esco_uri: null}
+  - {id: siem, label: SIEM, category: securite, aliases: [siem], esco_uri: null}
+  # ---- Écosystème Microsoft sécurité et SOC ----
+  # Ajouté le 2026-11-29 depuis le corpus (JOB-26, Aiventu). Toutes NOMMÉES par
+  # l'offre. Le corpus n'avait aucune couverture du profil SOC / blue team.
+  # Masquages VOULUS : « microsoft sentinel » et « microsoft defender ... » ne
+  # contiennent aucun alias d'une autre entrée (azure reste détecté par ailleurs).
+  - {id: microsoft-sentinel, label: Microsoft Sentinel, category: securite, aliases: [microsoft sentinel, azure sentinel, sentinel], esco_uri: null}
+  - {id: defender-xdr, label: Microsoft Defender XDR, category: securite, aliases: [defender xdr, microsoft defender xdr, microsoft defender, defender for endpoint, defender for cloud, defender for identity], esco_uri: null}
+  - {id: entra-id, label: Microsoft Entra ID, category: securite, aliases: [entra id, microsoft entra id, azure active directory, azure ad], esco_uri: null}
+  - {id: log-analytics, label: Azure Log Analytics, category: cloud, aliases: [log analytics, azure log analytics], esco_uri: null}
+  - {id: logic-apps, label: Azure Logic Apps, category: cloud, aliases: [logic apps, azure logic apps], esco_uri: null}
+  - {id: azure-arc, label: Azure Arc, category: cloud, aliases: [azure arc], esco_uri: null}
+  - {id: azure-devops, label: Azure DevOps, category: devops, aliases: [azure devops], esco_uri: null}
+  - {id: mitre-attack, label: "MITRE ATT&CK", category: securite, aliases: ["mitre att&ck", mitre attack, "att&ck"], esco_uri: null}
+  - {id: soc, label: "SOC (centre opérationnel de sécurité)", category: securite, aliases: [soc, security operations center, "centre opérationnel de sécurité"], esco_uri: null}
+  - {id: soar, label: SOAR, category: securite, aliases: [soar], esco_uri: null}
+  - {id: threat-intelligence, label: Threat Intelligence, category: securite, aliases: [threat intelligence, renseignement sur les menaces, cyber threat intelligence], esco_uri: null}
+  - {id: wireshark, label: Wireshark, category: securite, aliases: [wireshark], esco_uri: null}
+  # alias « chiffrement » / « encryption » ajoutés le 2026-11-29 (JOB-17)
+  # alias « aes-256 » ajoutés le 2026-11-29 (JOB-24). « aes » NU est volontairement
+  # refusé : en français le sigle désigne aussi un métier du social.
+  - {id: cryptography, label: Cryptographie, category: securite, aliases: [cryptographie, cryptography, chiffrement, chiffrement des données, chiffrement de données, encryption, data encryption, "aes-256", aes 256, aes256], esco_uri: null}
+  # Ajoutée le 2026-11-29 depuis le corpus (JOB-24, ECMConsulting).
+  - {id: gdpr, label: RGPD, category: securite, aliases: [rgpd, gdpr, "règlement général sur la protection des données", general data protection regulation], esco_uri: null}
+  - {id: networking, label: Réseaux, category: reseaux, aliases: [réseaux informatiques, administration réseau, networking, tcp/ip, réseau tcp/ip], esco_uri: null}
+  - {id: firewall, label: Pare-feu, category: reseaux, aliases: [pare-feu, firewall, firewalls], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-13, Tunisie Telecom). Entrées de
+  # niveau « pratique », cohérentes avec cybersecurity, pentest et cryptography qui
+  # existaient déjà. OAuth, JWT, SSO et OpenID Connect n'ont PAS été fondus dans
+  # authentication : ce sont des technologies distinctes, à ajouter séparément si
+  # une offre les nomme.
+  - {id: authentication, label: Authentification, category: securite, aliases: [authentification, authentication, authentification forte, multi-factor authentication], esco_uri: null}
+  # Ajoutée le 2026-11-29 (JOB-23, BeeDigital), conformément à la note de JOB-13 :
+  # JWT n'avait pas été fondu dans authentication et devait recevoir sa propre
+  # entrée dès qu'une offre le nommerait. C'est le cas ici.
+  - {id: jwt, label: JWT, category: securite, aliases: [jwt, json web token, json web tokens], esco_uri: null}
+  - {id: access-control, label: Contrôle d'accès, category: securite, aliases: ["contrôle d'accès", "controle d'acces", access control, autorisation, authorization, "gestion des droits d'accès"], esco_uri: null}
+  - {id: vulnerability-assessment, label: Évaluation de vulnérabilités, category: securite, aliases: [vulnerability assessment, évaluation de vulnérabilités, evaluation de vulnerabilites, analyse de vulnérabilités, détection des vulnérabilités, detection des vulnerabilites, scan de vulnérabilités], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-14, Olindias). Toutes nommées
+  # explicitement dans la pile annoncée par l'offre.
+  - {id: biometrics, label: Biométrie, category: securite, aliases: [biométrie, biometrie, biométrique, biometrique, biometrics, reconnaissance faciale, facial recognition, face recognition], esco_uri: null}
+  - {id: zk-proof, label: Preuve zero-knowledge, category: securite, aliases: [zk-snark, zk snark, zksnark, zk-snarks, zero-knowledge, zero knowledge, "preuve à divulgation nulle de connaissance", "divulgation nulle de connaissance"], esco_uri: null}
+  - {id: circom, label: Circom, category: securite, aliases: [circom], esco_uri: null}
+  - {id: snarkjs, label: SnarkJS, category: securite, aliases: [snarkjs, snark.js], esco_uri: null}
+  - {id: pycryptodome, label: PyCryptodome, category: securite, aliases: [pycryptodome, pycrypto], esco_uri: null}
+
+  # ---------------- Systèmes embarqués et IoT ----------------
+  # alias « iiot » / « industrial iot » ajoutés le 2026-11-29 (JOB-12) : avec une
+  # frontière de mot stricte, l'alias « iot » ne reconnaît PAS « IIoT ».
+  - {id: iot, label: IoT, category: embarque, aliases: [iot, iiot, industrial iot, iiot industriel, internet des objets, internet of things], esco_uri: null}
+  - {id: arduino, label: Arduino, category: embarque, aliases: [arduino], esco_uri: null}
+  - {id: raspberry-pi, label: Raspberry Pi, category: embarque, aliases: [raspberry pi, raspberry], esco_uri: null}
+
+  # ---------------- Ajouts v0.2 (offres collectées le 2026-10-12/13) ----------------
+  - {id: socket-io, label: Socket.IO, category: backend, aliases: [socket.io, socketio], esco_uri: null}
+  - {id: wordpress, label: WordPress, category: frontend, aliases: [wordpress], esco_uri: null}
+  - {id: elementor, label: Elementor, category: frontend, aliases: [elementor], esco_uri: null}
+  - {id: joomla, label: Joomla, category: frontend, aliases: [joomla], esco_uri: null}
+  - {id: prestashop, label: PrestaShop, category: frontend, aliases: [prestashop], esco_uri: null}
+  - {id: responsive-design, label: Responsive design, category: frontend, aliases: [responsive design, design responsive, responsive web design], esco_uri: null}
+  - {id: capacitor, label: Capacitor, category: mobile, aliases: [], aliases_cs: [Capacitor], ambiguous: true, esco_uri: null}
+  - {id: playwright, label: Playwright, category: tests, aliases: [playwright], esco_uri: null}
+  - {id: rest-assured, label: REST Assured, category: tests, aliases: [rest assured, rest-assured, restassured], esco_uri: null}
+  - {id: xgboost, label: XGBoost, category: ia, aliases: [xgboost], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-14, Olindias). « ViT » est un sigle
+  # de trois lettres : il va dans aliases_cs et l entree est ambiguous, comme RAG,
+  # MES et Capacitor.
+  - {id: arcface, label: ArcFace, category: ia, aliases: [arcface, arc face], esco_uri: null}
+  - {id: vision-transformer, label: Vision Transformer, category: ia, aliases: [vision transformer, vision transformers], aliases_cs: [ViT], ambiguous: true, esco_uri: null}
+  - {id: lightgbm, label: LightGBM, category: ia, aliases: [lightgbm], esco_uri: null}
+  - {id: feature-engineering, label: Feature engineering, category: data, aliases: [feature engineering, ingénierie des caractéristiques], esco_uri: null}
+  - {id: generative-ai, label: IA générative, category: ia, aliases: [ia générative, generative ai, genai], esco_uri: null}
+  - {id: rag, label: RAG, category: ia, aliases: [retrieval-augmented generation, retrieval augmented generation], aliases_cs: [RAG], esco_uri: null}
+  - {id: mlops, label: MLOps, category: ia, aliases: [mlops, llmops], esco_uri: null}
+  - {id: windows, label: Windows, category: devops, aliases: [windows, windows server], esco_uri: null}
+  - {id: centos, label: CentOS, category: devops, aliases: [centos], esco_uri: null}
+  - {id: ftp, label: FTP, category: reseaux, aliases: [ftp, sftp], esco_uri: null}
+  - {id: plc, label: Automates programmables (PLC), category: embarque, aliases: [plc, automates programmables, api industriels], esco_uri: null}
+  - {id: scada, label: SCADA, category: embarque, aliases: [scada], esco_uri: null}
+  - {id: mes, label: MES, category: embarque, aliases: [], aliases_cs: [MES], ambiguous: true, esco_uri: null}
+  # Ajoutée le 2026-11-29 depuis le corpus (JOB-12, Integration Objects). Protocole
+  # standard de l'automatisation industrielle, aux côtés de plc, scada et mes.
+  # Non retenus dans cette offre : « Aggregation Server » et « Information Model »
+  # (notions de conception propres au sujet, pas des technologies).
+  - {id: opc-ua, label: OPC UA, category: embarque, aliases: [opc ua, opc-ua, opcua, opc unified architecture], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-16, Ampere / Renault Group).
+  # Toutes NOMMÉES par l'offre : règle C5 de dataset/README.md respectée.
+  # « embedded-linux » n'a PAS été créée : l'alias « embedded linux » aurait masqué
+  # l'entrée linux par correspondance la plus longue prioritaire, et un candidat
+  # connaissant Linux aurait perdu la correspondance.
+  - {id: uds, label: "UDS (Unified Diagnostic Services)", category: embarque, aliases: [uds, unified diagnostic services], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-22, Ampere / Renault Group).
+  # « arxml » est rattaché à autosar plutôt qu'à une entrée distincte : c'est le
+  # format XML d'AUTOSAR, le connaître revient à connaître AUTOSAR.
+  # CANoe et DaVinci vont dans aliases_cs et sont ambiguous : « canoe » désigne un canoë
+  # et « davinci » renvoie aussi à DaVinci Resolve et à Léonard de Vinci.
+  - {id: autosar, label: AUTOSAR, category: embarque, aliases: [autosar, arxml, autosar xml], esco_uri: null}
+  - {id: vector-davinci, label: Vector DaVinci, category: embarque, aliases: [], aliases_cs: [DaVinci, Vector DaVinci], ambiguous: true, esco_uri: null}
+  - {id: canoe, label: Vector CANoe, category: embarque, aliases: [], aliases_cs: [CANoe], ambiguous: true, esco_uri: null}
+  - {id: doip, label: "DoIP (Diagnostics over IP)", category: embarque, aliases: [doip, diagnostics over ip, diagnostic sur ip], esco_uri: null}
+  - {id: qnx, label: QNX, category: embarque, aliases: [qnx, qnx neutrino], esco_uri: null}
+  - {id: android-automotive, label: Android Automotive, category: embarque, aliases: [android automotive, android automotive os, aaos], esco_uri: null}
+  - {id: ethernet, label: Ethernet, category: reseaux, aliases: [ethernet], esco_uri: null}
+  # ---- Protocoles sans fil et connectivité IoT ----
+  # Ajoutés le 2026-11-30 depuis le corpus (JOB-28, Trinovatech). Tous NOMMÉS.
+  # Première offre du corpus à relever réellement du domaine reseaux.
+  # « 4G » et « 5G » partagent une entrée : ce sont deux générations du même
+  # réseau mobile, et aucune offre ne les oppose.
+  - {id: wifi, label: Wi-Fi, category: reseaux, aliases: [wi-fi, wifi, 802.11], esco_uri: null}
+  - {id: bluetooth, label: "Bluetooth / BLE", category: reseaux, aliases: [bluetooth, ble, bluetooth low energy], esco_uri: null}
+  - {id: lorawan, label: LoRaWAN, category: reseaux, aliases: [lorawan, lora, lora-wan], esco_uri: null}
+  - {id: mobile-network, label: "Réseaux mobiles (4G / 5G)", category: reseaux, aliases: [4g, 5g, lte, "4g/5g", réseau mobile, réseaux mobiles], esco_uri: null}
+  - {id: esp32, label: ESP32, category: embarque, aliases: [esp32, esp-32, esp8266], esco_uri: null}
+
+  # ---------------- Robotique, supervision, protocoles ----------------
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-17, Nexor Robotics). Toutes
+  # NOMMÉES par l'offre : règle C5 de dataset/README.md respectée.
+  # Aucun alias ne contient le nom d'une autre compétence (règle anti-masquage).
+  - {id: ros, label: "ROS (Robot Operating System)", category: embarque, aliases: [ros, ros 2, ros2, robot operating system], esco_uri: null}
+  - {id: mqtt, label: MQTT, category: reseaux, aliases: [mqtt], esco_uri: null}
+  - {id: websocket, label: WebSocket, category: backend, aliases: [websocket, websockets, web socket], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-24, ECMConsulting). Toutes NOMMÉES.
+  - {id: webrtc, label: WebRTC, category: backend, aliases: [webrtc, web rtc], esco_uri: null}
+  - {id: qr-code, label: QR Code, category: outils, aliases: [qr code, qr-code, qrcode, code qr], esco_uri: null}
+  - {id: geolocation, label: Géolocalisation, category: mobile, aliases: [géolocalisation, geolocalisation, geolocation, gps], esco_uri: null}
+  - {id: prometheus, label: Prometheus, category: devops, aliases: [prometheus], esco_uri: null}
+  - {id: grafana, label: Grafana, category: devops, aliases: [grafana], esco_uri: null}
+  - {id: tls-ssl, label: TLS / SSL, category: securite, aliases: [tls, ssl, "tls/ssl", "ssl/tls"], esco_uri: null}
+  - {id: suricata, label: Suricata, category: securite, aliases: [suricata], esco_uri: null}
+  - {id: ids-ips, label: "IDS / IPS (détection d'intrusion)", category: securite, aliases: [ids, ips, "ids/ips", "ips/ids", "détection d'intrusion", "detection d'intrusion", intrusion detection system, intrusion prevention system], esco_uri: null}
+  # ---------------- ERP et applications métier ----------------
+  # Ajoutés le 2026-11-29 depuis le corpus (JOB-07, NaviTrends). Enrichissement
+  # autorisé depuis les offres et le développement uniquement (R5), jamais depuis
+  # les CV de test.
+  - {id: odoo, label: Odoo, category: backend, aliases: [odoo, openerp], esco_uri: null}
+  # ATTENTION : ne JAMAIS ajouter « api » nu comme alias de rest-api. En français
+  # « API » désigne aussi l'Automate Programmable Industriel, déjà présent en alias
+  # de plc ci-dessus. Un alias nu créerait des faux positifs sur toutes les offres
+  # d'automatisme et dégraderait le F1 d'extraction (QR3).
+  #
+  # Entrées ci-dessous ajoutées le 2026-11-29 depuis le corpus (JOB-08, NaviTrends,
+  # sujet DEV1) : offre rédigée en langage métier, sans nom de framework. Seules des
+  # formulations explicites sont acceptées comme alias, jamais les sigles nus.
+  - {id: relational-database, label: Base de données relationnelle, category: base-de-donnees, aliases: [base de données relationnelle, bases de données relationnelles, base de donnees relationnelle, relational database, relational databases, sgbd relationnel, rdbms], esco_uri: null}
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-21, Wevioo). Toutes NOMMÉES.
+  - {id: vector-database, label: Base de données vectorielle, category: base-de-donnees, aliases: [vector database, vector databases, "base de données vectorielle", "bases de données vectorielles", "base de donnees vectorielle", pgvector, vector store], esco_uri: null}
+  - {id: glpi, label: GLPI, category: outils, aliases: [glpi], esco_uri: null}
+  - {id: sharepoint, label: SharePoint, category: outils, aliases: [sharepoint, share point], esco_uri: null}
+  - {id: pdf-generation, label: Génération de PDF, category: outils, aliases: [génération de pdf, generation de pdf, génération pdf, impression pdf, pdf generation, pdf printing], esco_uri: null}
+
+  # ---------------- Réalité virtuelle, 3D temps réel (XR) ----------------
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-09, Hone VR). Nouvelle catégorie
+  # « xr » : aucune liste de catégories n'est figée ailleurs dans le dépôt, et la
+  # catégorie n'intervient dans aucune formule de score (sections 9 et 16).
+  # « VR » nu n'est volontairement PAS un alias : sigle de deux lettres, même
+  # prudence que pour « api ». « XR Interaction Toolkit » et « Meta Quest SDK »
+  # n'ont pas d'entrée : à ajouter seulement s'ils reviennent dans d'autres offres.
+  - {id: unity, label: Unity, category: xr, aliases: [unity, unity 3d, unity3d, unity 6, unity engine], esco_uri: null}
+  - {id: blender, label: Blender, category: xr, aliases: [blender], esco_uri: null}
+  - {id: openxr, label: OpenXR, category: xr, aliases: [openxr, open xr], esco_uri: null}
+  - {id: meta-quest, label: Meta Quest, category: xr, aliases: [meta quest, oculus quest, quest 2, quest 3], esco_uri: null}
+  - {id: virtual-reality, label: Réalité virtuelle, category: xr, aliases: [réalité virtuelle, realite virtuelle, virtual reality, réalité augmentée, realite augmentee, augmented reality], esco_uri: null}
+  - {id: erpnext, label: ERPNext, category: backend, aliases: [erpnext, erp next], esco_uri: null}
+
+  # Ajoutée le 2026-11-29 depuis le corpus (JOB-10, Tunisie Telecom). Les numéros
+  # de version sont des alias distincts : « yolo » avec frontière de mot stricte ne
+  # reconnaît PAS « YOLOv8 ». Non retenus volontairement dans cette offre :
+  # « Cloud » nu (trop générique, aws/azure/gcp existent déjà), « gamification »
+  # et « VRP » (concepts de conception, pas des technologies).
+  - {id: yolo, label: YOLO, category: ia, aliases: [yolo, yolov3, yolov5, yolov7, yolov8, yolov11, you only look once], esco_uri: null}
+
+  # Ajoutées le 2026-11-29 depuis le corpus (JOB-11, NaviTrends, sujet IA3).
+  # Non retenus volontairement : « industrie 4.0 » (domaine, pas compétence),
+  # « anomalies » nu (trop générique ; n'ajouter « détection d'anomalies » que si
+  # la formulation complète apparaît dans une offre), « qualité des données »
+  # (à rediscuter : frontière floue entre compétence et livrable).
+  - {id: data-science, label: Data science, category: data, aliases: [data science, datascience, science des données, science des donnees], esco_uri: null}

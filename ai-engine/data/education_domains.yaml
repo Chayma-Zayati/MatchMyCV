@@ -1,0 +1,45 @@
+# =====================================================================
+# MatchMyCV — règle de S_education, BROUILLON v0
+# ---------------------------------------------------------------------
+# S_education = correspondance entre le DOMAINE DE FORMATION du candidat
+# et le DOMAINE DE L'OFFRE (champ `domain` de l'offre).
+#   1.0 = même domaine   0.5 = domaine voisin   0.0 = sans lien
+#
+# Pourquoi : une valeur qui ne dépend que du CV serait identique pour
+# toutes les offres et ne changerait jamais le classement.
+#
+# Le NIVEAU du diplôme (Licence, Master, ingénieur) n'entre PAS ici :
+# il relève des conditions d'éligibilité (07_conditions.yaml), affichées
+# à part, sans effet sur le score.
+#
+# À valider avec l'encadrant puis FIGER avant la semaine 6.
+# Ne jamais modifier ce tableau après avoir regardé les résultats du test.
+# Si un CV cumule deux formations, on retient la valeur la plus haute.
+# =====================================================================
+version: "0.1-brouillon"
+
+formation_domains:
+  informatique:          "Informatique, génie logiciel, sciences de l'informatique (généraliste)"
+  informatique-data:     "Spécialité data science, IA, big data"
+  informatique-securite: "Spécialité sécurité informatique, réseaux et sécurité"
+  mathematiques:         "Mathématiques, mathématiques appliquées, statistique"
+  electronique-telecoms: "Électronique, télécommunications, systèmes embarqués, automatique"
+  gestion:               "Gestion, management, marketing, finance"
+  autre:                 "Tout autre domaine"
+
+# lignes : domaine de formation ; colonnes : domaine de l'offre
+matrix:
+  informatique:
+    {backend: 1.0, frontend: 1.0, fullstack: 1.0, mobile: 1.0, devops: 1.0, genie-logiciel: 1.0, data: 1.0, ia: 1.0, cybersecurite: 0.5, reseaux: 0.5, embarque: 0.5, autre: 0.0}
+  informatique-data:
+    {backend: 0.5, frontend: 0.5, fullstack: 0.5, mobile: 0.5, devops: 0.5, genie-logiciel: 0.5, data: 1.0, ia: 1.0, cybersecurite: 0.5, reseaux: 0.5, embarque: 0.5, autre: 0.0}
+  informatique-securite:
+    {backend: 0.5, frontend: 0.5, fullstack: 0.5, mobile: 0.5, devops: 1.0, genie-logiciel: 0.5, data: 0.5, ia: 0.5, cybersecurite: 1.0, reseaux: 1.0, embarque: 0.5, autre: 0.0}
+  mathematiques:
+    {backend: 0.0, frontend: 0.0, fullstack: 0.0, mobile: 0.0, devops: 0.0, genie-logiciel: 0.0, data: 0.5, ia: 0.5, cybersecurite: 0.0, reseaux: 0.0, embarque: 0.0, autre: 0.0}
+  electronique-telecoms:
+    {backend: 0.0, frontend: 0.0, fullstack: 0.0, mobile: 0.0, devops: 0.0, genie-logiciel: 0.0, data: 0.0, ia: 0.0, cybersecurite: 0.0, reseaux: 0.5, embarque: 1.0, autre: 0.0}
+  gestion:
+    {backend: 0.0, frontend: 0.0, fullstack: 0.0, mobile: 0.0, devops: 0.0, genie-logiciel: 0.0, data: 0.0, ia: 0.0, cybersecurite: 0.0, reseaux: 0.0, embarque: 0.0, autre: 0.0}
+  autre:
+    {backend: 0.0, frontend: 0.0, fullstack: 0.0, mobile: 0.0, devops: 0.0, genie-logiciel: 0.0, data: 0.0, ia: 0.0, cybersecurite: 0.0, reseaux: 0.0, embarque: 0.0, autre: 0.0}
