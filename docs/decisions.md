@@ -12,6 +12,52 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-02
 
+### D-026 — Grille de τ étendue à 0,85, et règle de correction des faux rapprochements
+
+**Contexte.** Le premier appariement réel, `SYN-01 × JOB-01`, a produit un faux
+rapprochement franc : `aws` apparié à `UML` avec une similarité de **0,7293**, donc
+au-dessus du τ initial de 0,70. Cause identifiée : deux sigles de trois lettres,
+encodés hors contexte, se ressemblent par leur forme et non par leur sens.
+
+**Le trou que ce cas révèle.** L'étape 3 de la section 11 dit de « vérifier à la main
+une vingtaine de paires étiquetées SEMANTIC pour repérer les faux rapprochements
+évidents », mais elle ne dit **pas ce qu'on fait quand on en trouve**. Décider après
+avoir vu les paires reviendrait à choisir la correction qui arrange le score. La règle
+est donc fixée **maintenant**, avant le calcul des bornes et avant toute mesure de τ.
+
+**Décision, en trois points.**
+
+1. **La grille de τ est étendue** de `{0,50 ; 0,55 ; 0,60 ; 0,65 ; 0,70 ; 0,75}` à
+   `{0,50 ; 0,55 ; 0,60 ; 0,65 ; 0,70 ; 0,75 ; 0,80 ; 0,85}`. Justification écrite
+   d'avance : sur le développement, des sigles courts atteignent des similarités de
+   l'ordre de 0,73 sans aucun lien de sens, et une grille qui s'arrêtait à 0,75
+   n'aurait pas permis de les éliminer.
+
+2. **Règle de l'étape 3.** Si la vérification à la main trouve, au τ retenu par le
+   NDCG@5, des faux rapprochements évidents, on retient **le plus petit τ de la grille
+   qui les élimine tous**. Chaque paire jugée et chaque décision sont consignées, avec
+   la similarité mesurée, dans `evaluation/results/`.
+
+3. **Ce qui compte comme « faux ».** Deux compétences **sans lien de sens** —
+   `aws` et `UML`. Deux compétences **proches** — `github` et `gitlab` — ne sont **pas**
+   des erreurs : c'est exactement ce que l'étiquette `SEMANTIC` doit capturer, avec un
+   crédit partiel mᵢ = simᵢ. La règle « proche n'est pas présent » de la section 19.2
+   s'adresse aux **annotatrices**, pas au moteur ; les confondre viderait la branche
+   sémantique de sa raison d'être et ferait perdre d'avance la question QR1.
+
+**Option écartée pour l'instant : l'encodage contextuel.** Encoder « AWS (cloud) »
+plutôt que « AWS », en utilisant la catégorie déjà présente dans `skills.yaml`, serait
+plus juste sur le fond. Mais c'est un **nouveau choix de conception**, qui demanderait
+d'être testé, et le tester ferait un cinquième réglage sur 6 CV (voir D-021). Reporté
+en perspective, ou variante à essayer **seulement** s'il reste du temps après le
+13 décembre, et **sur le développement uniquement**.
+
+**Ce que la décision coûte.** Un τ élevé réduit le nombre d'étiquettes `SEMANTIC`,
+donc rapproche l'hybride d'un matching exact et alias. Si le τ retenu était 0,85,
+il faudrait l'écrire au rapport : la branche sémantique contribuerait peu, et la
+réponse à QR1 porterait alors surtout sur la normalisation. C'est un résultat
+possible, à rapporter tel quel, pas à éviter.
+
 ### D-025 — Note gardée pour SYN-09 × JOB-19 : 0
 
 **Contexte.** `annotations_A1.csv` a contenu deux lignes pour `SYN-09__JOB-19` avec des

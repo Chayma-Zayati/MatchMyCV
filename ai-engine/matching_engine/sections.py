@@ -351,3 +351,49 @@ def _fusionner_sections_vides(
     # garde telle quelle, elle est simplement sans contenu.
     sortie.extend(en_attente)
     return sortie, avertissements
+
+
+def projets(segmentation: "Segmentation") -> tuple[str, ...]:
+    """Les projets du CV, un par entrée, pour S_projects (section 9.2).
+
+    POURQUOI UN DÉCOUPAGE EST NÉCESSAIRE
+    ------------------------------------
+    La section 9.2 calcule cos(e_p, e_offre) pour CHAQUE projet p, puis garde les
+    k = 2 meilleurs. Encoder toute la section « Projets » en un seul bloc
+    donnerait un vecteur moyen : un projet très pertinent serait dilué par les
+    autres, et k = 2 n'aurait plus aucun effet. L'ablation `- S_projects` de la
+    section 23 ne mesurerait alors plus ce qu'elle annonce.
+
+    RÈGLE : LA PUCE, PAS LA LONGUEUR
+    --------------------------------
+    Un projet est un titre SANS puce suivi de ses descriptions À PUCE. C'est la
+    forme réelle des CV de développement, et `text.normaliser` conserve pour
+    cela les puces sous la forme canonique « - ».
+
+    Une première version se fondait sur la longueur des lignes. Elle se trompait
+    sur trois des huit CV ayant des projets, parce qu'une description peut être
+    courte : « Tests unitaires avec JUnit 5 et Mockito » (38 caractères) est
+    plus courte que le titre « Bibliothèque en ligne (projet de fin de
+    licence) » (47). Aucun seuil ne sépare les deux cas ; la puce, si.
+
+    FIABILITÉ
+    ---------
+    Sur un CV à deux colonnes, la section « Projets » est mixte (voir
+    `Section.fiable`) et ce découpage produit des projets mélangés avec le
+    contenu de l'autre colonne. On ne le cache pas : `Segmentation.est_fiable`
+    reste False et l'avertissement correspondant est déjà enregistré.
+    """
+    texte = segmentation.texte_de(PROJETS)
+    if not texte:
+        return ()
+
+    groupes: list[list[str]] = []
+    for ligne in (l.strip() for l in texte.splitlines()):
+        if not ligne:
+            continue
+        description = ligne.startswith("- ")
+        if description and groupes:
+            groupes[-1].append(ligne)
+        else:
+            groupes.append([ligne])
+    return tuple("\n".join(g) for g in groupes)

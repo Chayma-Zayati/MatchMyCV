@@ -75,6 +75,11 @@ _TRADUCTION_SIGNES = {ord(k): v for k, v in _SIGNES.items()}
 #: ne porte aucune information et gêne le repérage des sections.
 _PUCES = "•‣▪●◦⁃⁌⁍∙"
 
+#: Forme canonique d'une puce de liste conservee en debut de ligne. Voir
+#: l'etape 4 de `normaliser` : cette marque porte l'information « ceci est une
+#: description, pas un titre », dont `sections.projets` a besoin.
+MARQUEUR_PUCE = "-"
+
 
 class PdfInexploitable(ValueError):
     """Levée quand un PDF ne rend pas assez de texte (probablement scanné).
@@ -106,16 +111,43 @@ def normaliser(texte: str) -> str:
     # 2. et 3. Une seule passe de translation, c'est équivalent et plus rapide.
     texte = texte.translate(_TRADUCTION_ESPACES).translate(_TRADUCTION_SIGNES)
 
-    # 4. Puces en début de ligne (ailleurs, un « • » séparant deux mots devient
-    #    un espace, ce qui est le comportement voulu).
+    # 4. Puces en début de ligne : RAMENÉES À UNE FORME CANONIQUE « - », et non
+    #    supprimées.
+    #
+    #    Pourquoi on les garde. Une première version les retirait. Elle
+    #    détruisait une information structurelle réelle : dans les CV, un projet
+    #    est un titre SANS puce suivi de descriptions À PUCE.
+    #
+    #        Bibliothèque en ligne (projet de fin de licence)   <- titre
+    #        – Conception d'une API REST ...                    <- description
+    #        – Tests unitaires avec JUnit 5 et Mockito          <- description
+    #        Gestion de stock                                   <- titre
+    #
+    #    Sans la puce, « Tests unitaires avec JUnit 5 et Mockito » est une ligne
+    #    courte indiscernable d'un titre, et le découpage en projets de
+    #    `sections.projets` se trompe — donc S_projects aussi (section 9.2).
+    #    Aucune longueur de ligne ne sépare les deux cas : les titres observés
+    #    vont de 11 à 47 caractères, les descriptions courtes de 38 à 52.
+    #
+    #    La forme canonique « - » ne gêne pas l'extraction des compétences : le
+    #    caractère qui précède le premier mot est une espace, donc la frontière
+    #    de `skills.py` reste libre. Et `sections._cle` retire déjà la
+    #    ponctuation de tête, donc un titre à puce reste reconnu.
+    #    Ailleurs qu'en début de ligne, un « • » séparant deux mots devient une
+    #    espace, ce qui est le comportement voulu.
     lignes = []
     for ligne in texte.split("\n"):
         ligne = ligne.lstrip()
-        while ligne[:1] in tuple(_PUCES) or ligne[:1] in ("-", "*") and ligne[1:2] == " ":
+        a_une_puce = False
+        while ligne[:1] in tuple(_PUCES) or (
+            ligne[:1] in ("-", "*") and ligne[1:2] in (" ", "\t")
+        ):
+            a_une_puce = True
             ligne = ligne[1:].lstrip()
         for p in _PUCES:
             ligne = ligne.replace(p, " ")
-        lignes.append(ligne.rstrip())
+        ligne = ligne.rstrip()
+        lignes.append(f"{MARQUEUR_PUCE} {ligne}" if a_une_puce and ligne else ligne)
     texte = "\n".join(lignes)
 
     # 5. Blancs. On garde les sauts de ligne : sections.py en a besoin pour

@@ -1,0 +1,124 @@
+{
+  "note": "Étape 1 de la section 11. Centiles 5 et 95 des similarités cosinus mesurées sur les 10 CV de DÉVELOPPEMENT et les 30 offres du corpus. Bornes séparées : décision D-019. Aucun CV de test n'est lu, aucune annotation n'intervient.",
+  "modele": {
+    "nom": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "environnement": {
+    "systeme": "Windows 11",
+    "machine": "AMD64",
+    "python": "3.14.0",
+    "paquets": {
+      "torch": "2.11.0",
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0"
+    },
+    "revision_modele": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "empreinte": "b85e6c3133c4"
+  },
+  "cv_developpement": [
+    "SYN-01",
+    "SYN-02",
+    "SYN-03",
+    "SYN-04",
+    "SYN-05",
+    "SYN-06",
+    "SYN-07",
+    "SYN-08",
+    "SYN-09",
+    "SYN-10"
+  ],
+  "offres": 30,
+  "distribution_global": {
+    "paires": 300,
+    "min": 0.1772,
+    "max": 0.6079,
+    "moyenne": 0.4309,
+    "ecart_type": 0.0846,
+    "mediane": 0.4427,
+    "a": 0.2736,
+    "b": 0.5516
+  },
+  "distribution_projets": {
+    "paires": 600,
+    "min": 0.0176,
+    "max": 0.6221,
+    "moyenne": 0.2543,
+    "ecart_type": 0.0981,
+    "mediane": 0.2534,
+    "a": 0.1014,
+    "b": 0.4258
+  },
+  "bornes": {
+    "a_global": 0.2736,
+    "b_global": 0.5516,
+    "a_proj": 0.1014,
+    "b_proj": 0.4258
+  },
+  "par_cv": {
+    "SYN-01": {
+      "projets": 2,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.2055,
+      "cos_cv_offre_max": 0.5968
+    },
+    "SYN-02": {
+      "projets": 2,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.2785,
+      "cos_cv_offre_max": 0.6079
+    },
+    "SYN-03": {
+      "projets": 2,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.1772,
+      "cos_cv_offre_max": 0.5022
+    },
+    "SYN-04": {
+      "projets": 2,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.2527,
+      "cos_cv_offre_max": 0.554
+    },
+    "SYN-05": {
+      "projets": 2,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.22,
+      "cos_cv_offre_max": 0.5656
+    },
+    "SYN-06": {
+      "projets": 2,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.336,
+      "cos_cv_offre_max": 0.5516
+    },
+    "SYN-07": {
+      "projets": 3,
+      "segmentation_fiable": false,
+      "cos_cv_offre_min": 0.2522,
+      "cos_cv_offre_max": 0.6079
+    },
+    "SYN-08": {
+      "projets": 2,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.219,
+      "cos_cv_offre_max": 0.5947
+    },
+    "SYN-09": {
+      "projets": 3,
+      "segmentation_fiable": false,
+      "cos_cv_offre_min": 0.3708,
+      "cos_cv_offre_max": 0.5424
+    },
+    "SYN-10": {
+      "projets": 0,
+      "segmentation_fiable": true,
+      "cos_cv_offre_min": 0.3092,
+      "cos_cv_offre_max": 0.5914
+    }
+  }
+}

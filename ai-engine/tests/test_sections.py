@@ -225,3 +225,63 @@ def test_aucun_contenu_n_est_perdu_au_decoupage():
             assert all(mot in recolte for mot in ligne.split()), (
                 f"{cv_id} : contenu perdu dans « {ligne} »"
             )
+
+
+# --- découpage en projets (section 9.2) --------------------------------------
+
+
+def test_un_titre_nu_ouvre_un_projet_et_les_puces_le_decrivent():
+    """Forme réelle des CV de développement : titre sans puce, descriptions à
+    puce. C'est la puce qui décide, pas la longueur de la ligne."""
+    seg = sections.decouper(text.normaliser(
+        "accroche\nProjets\n"
+        "Bibliothèque en ligne (projet de fin de licence)\n"
+        "– Conception d'une API REST avec Spring Boot\n"
+        "– Tests unitaires avec JUnit 5 et Mockito\n"
+        "Gestion de stock\n"
+        "– Application web Java EE avec JSP et MySQL"
+    ))
+    p = sections.projets(seg)
+    assert len(p) == 2
+    assert p[0].startswith("Bibliothèque en ligne")
+    assert "JUnit 5" in p[0]
+    assert p[1].startswith("Gestion de stock")
+
+
+def test_une_description_courte_n_ouvre_pas_un_projet():
+    """LE cas qui a fait abandonner la règle fondée sur la longueur : « Tests
+    unitaires avec JUnit 5 et Mockito » (38 caractères) est PLUS COURT que le
+    titre « Bibliothèque en ligne (projet de fin de licence) » (47)."""
+    seg = sections.decouper(text.normaliser(
+        "accroche\nProjets\nBibliothèque en ligne (projet de fin de licence)\n"
+        "– Tests unitaires avec JUnit 5 et Mockito"
+    ))
+    assert len(sections.projets(seg)) == 1
+
+
+def test_aucun_projet_quand_la_section_est_absente():
+    """Section 9.2 : S_projects = 0 si le CV n'a aucun projet. Cas normal."""
+    seg = sections.decouper(text.normaliser("accroche\nCompétences\nExcel"))
+    assert sections.projets(seg) == ()
+
+
+def test_le_decoupage_en_projets_est_exact_sur_les_cv_a_une_colonne():
+    """Mesure du 2026-12-02 : les 8 CV de développement à une colonne portent
+    exactement 2 projets chacun, sauf SYN-10 qui n'en a aucun. Si ce nombre
+    change, c'est que la règle a dérivé."""
+    attendu = {
+        "SYN-01": 2, "SYN-02": 2, "SYN-03": 2, "SYN-04": 2,
+        "SYN-05": 2, "SYN-06": 2, "SYN-08": 2, "SYN-10": 0,
+    }
+    for cv_id, nombre in attendu.items():
+        seg = sections.decouper(text.depuis_pdf(split.cv_path(cv_id)))
+        assert len(sections.projets(seg)) == nombre, cv_id
+
+
+def test_les_projets_des_cv_a_deux_colonnes_restent_signales():
+    """SYN-07 et SYN-09 : le découpage produit des projets mélangés avec la
+    colonne voisine. On ne le cache pas — la segmentation reste non fiable."""
+    for cv_id in ("SYN-07", "SYN-09"):
+        seg = sections.decouper(text.depuis_pdf(split.cv_path(cv_id)))
+        assert sections.projets(seg), cv_id
+        assert not seg.est_fiable, cv_id

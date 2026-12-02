@@ -109,8 +109,30 @@ def test_au_plus_une_ligne_vide():
 # --- puces ------------------------------------------------------------------
 
 
-def test_les_puces_de_liste_sont_retirees():
-    assert text.normaliser("• Java\n- Python\n* SQL") == "Java\nPython\nSQL"
+def test_les_puces_sont_ramenees_a_une_forme_canonique():
+    """Les puces ne sont PAS supprimées : elles portent l'information « ceci est
+    une description, pas un titre », dont `sections.projets` a besoin pour
+    découper les projets (section 9.2). Toutes les variantes deviennent « - ».
+    """
+    assert text.normaliser("• Java\n- Python\n* SQL") == "- Java\n- Python\n- SQL"
+    assert text.normaliser("– Java") == "- Java"      # tiret demi-cadratin, cas réel
+    assert text.normaliser("● Java") == "- Java"
+
+
+def test_une_ligne_sans_puce_n_en_recoit_pas():
+    """C'est la distinction qui fait tout : un titre de projet reste nu."""
+    assert text.normaliser("Gestion de stock") == "Gestion de stock"
+    assert text.normaliser("Java-Spring") == "Java-Spring"
+
+
+def test_la_puce_ne_gene_pas_l_extraction_des_competences():
+    """Le caractère qui précède le premier mot est une espace, donc la frontière
+    de `skills.py` reste libre."""
+    from matching_engine import skills as mod_skills
+
+    dico = mod_skills.Dictionnaire.charger()
+    trouvees = [s for _, _, _, s in dico.occurrences(text.normaliser("• Java et Docker"))]
+    assert trouvees == ["java", "docker"]
 
 
 def test_un_tiret_interne_n_est_pas_retire():

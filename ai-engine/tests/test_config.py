@@ -33,7 +33,9 @@ def test_la_configuration_de_reglage_se_lit():
 
 def test_les_seuils_candidats_sont_ceux_de_la_section_11():
     cfg = config.charger(gelee=False)
-    assert cfg.seuils_candidats == [0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
+    # Grille étendue à 0,85 par D-026, AVANT toute mesure : des sigles courts
+    # atteignent 0,73 de similarité sans lien de sens (aws ← UML).
+    assert cfg.seuils_candidats == [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85]
 
 
 def test_le_fichier_education_existe():

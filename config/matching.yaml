@@ -7,17 +7,21 @@ matching:
 
   semantic:
     threshold: 0.70
-    candidates: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
+    # Grille etendue a 0.85 par la decision D-026 du 2026-12-02, AVANT toute
+    # mesure : sur le developpement, des sigles courts atteignent 0.73 de
+    # similarite sans aucun lien de sens (aws vs UML). Une grille s'arretant
+    # a 0.75 n'aurait pas permis de les eliminer.
+    candidates: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85]
 
   # Bornes séparées — décision D-019 du 2026-12-02 (section 9.5).
   # Centiles 5 et 95 des similarités mesurées sur le DÉVELOPPEMENT uniquement.
   # null tant que l'étape 1 de la section 11 n'a pas été exécutée : le moteur
   # doit dire qu'elles manquent, jamais inventer une valeur par défaut.
   calibration:
-    a_global: null    # CV entier  x  offre entière
-    b_global: null
-    a_proj: null      # projet     x  offre entière
-    b_proj: null
+    a_global: 0.2736    # CV entier  x  offre entière
+    b_global: 0.5516
+    a_proj: 0.1014    # projet     x  offre entière
+    b_proj: 0.4258
 
   projects:
     top_k: 2
