@@ -195,16 +195,22 @@ def test_chaque_cv_a_une_section_competences_et_une_formation(cv_id: str):
     assert seg.avec(sections.FORMATION), "aucune section de formation"
 
 
-def test_seuls_les_deux_cv_sur_deux_colonnes_sont_signales():
-    """Mesure du 2026-12-02 : exactement SYN-07 et SYN-09 portent le piège de la
-    mise en page sur deux colonnes (section 5.4). Si un autre CV se met à être
-    signalé, c'est que la règle a dérivé — ce test le dira."""
+def test_plus_aucun_cv_de_developpement_n_est_signale():
+    """Depuis le correctif D-027, les DIX CV de developpement se decoupent
+    proprement, SYN-07 et SYN-09 compris : l'extraction lit chaque colonne
+    separement au lieu de les entrelacer.
+
+    Avant le correctif, ces deux CV produisaient des sections mixtes. Le
+    changement n'est pas cosmetique : il supprime un decalage entre
+    developpement (20 % de CV a deux colonnes) et test (67 %), qui aurait fait
+    regler le poids de S_projects sur une mise en page absente du test.
+    """
     non_fiables = {
         cv
         for cv in split.cv_ids("dev")
         if not sections.decouper(text.depuis_pdf(split.cv_path(cv))).est_fiable
     }
-    assert non_fiables == {"SYN-07", "SYN-09"}
+    assert non_fiables == set(), f"segmentation encore incertaine : {non_fiables}"
 
 
 def test_aucun_contenu_n_est_perdu_au_decoupage():
@@ -265,23 +271,71 @@ def test_aucun_projet_quand_la_section_est_absente():
     assert sections.projets(seg) == ()
 
 
-def test_le_decoupage_en_projets_est_exact_sur_les_cv_a_une_colonne():
+def test_le_decoupage_en_projets_est_exact_sur_les_dix_cv():
     """Mesure du 2026-12-02 : les 8 CV de développement à une colonne portent
     exactement 2 projets chacun, sauf SYN-10 qui n'en a aucun. Si ce nombre
     change, c'est que la règle a dérivé."""
+    # Les DIX CV depuis le correctif D-027, et non plus les huit a une colonne.
     attendu = {
-        "SYN-01": 2, "SYN-02": 2, "SYN-03": 2, "SYN-04": 2,
-        "SYN-05": 2, "SYN-06": 2, "SYN-08": 2, "SYN-10": 0,
+        "SYN-01": 2, "SYN-02": 2, "SYN-03": 2, "SYN-04": 2, "SYN-05": 2,
+        "SYN-06": 2, "SYN-07": 2, "SYN-08": 2, "SYN-09": 2, "SYN-10": 0,
     }
     for cv_id, nombre in attendu.items():
         seg = sections.decouper(text.depuis_pdf(split.cv_path(cv_id)))
         assert len(sections.projets(seg)) == nombre, cv_id
 
 
-def test_les_projets_des_cv_a_deux_colonnes_restent_signales():
-    """SYN-07 et SYN-09 : le découpage produit des projets mélangés avec la
-    colonne voisine. On ne le cache pas — la segmentation reste non fiable."""
-    for cv_id in ("SYN-07", "SYN-09"):
+def test_les_cv_a_deux_colonnes_donnent_les_bons_projets():
+    """SYN-07 et SYN-09, apres le correctif D-027. Avant lui, leurs projets
+    etaient melanges avec la colonne voisine et la section « Competences »
+    contenait des morceaux de descriptions de projets.
+    """
+    attendu = {
+        "SYN-07": ("Chaine d'integration continue", "Infrastructure as code"),
+        "SYN-09": ("Station meteo connectee", "Traitement du signal"),
+    }
+    import unicodedata
+
+    def sans_accents(x: str) -> str:
+        x = unicodedata.normalize("NFD", x)
+        return "".join(c for c in x if unicodedata.category(c) != "Mn")
+
+    for cv_id, titres in attendu.items():
         seg = sections.decouper(text.depuis_pdf(split.cv_path(cv_id)))
-        assert sections.projets(seg), cv_id
-        assert not seg.est_fiable, cv_id
+        obtenus = [sans_accents(p.splitlines()[0]) for p in sections.projets(seg)]
+        assert obtenus == list(titres), f"{cv_id} : {obtenus}"
+
+
+def test_les_competences_des_cv_a_deux_colonnes_ne_contiennent_plus_de_projets():
+    """Controle complementaire : avant D-027, la section « Competences » de
+    SYN-09 contenait « Capteurs relies a un Arduino, envoi des mesures en MQTT
+    vers un Raspberry », qui est une description de projet.
+    """
+    seg = sections.decouper(text.depuis_pdf(split.cv_path("SYN-09")))
+    competences = seg.texte_de(sections.COMPETENCES)
+    assert "Capteurs" not in competences
+    assert "C/C++" in competences and "MATLAB" in competences
+
+
+def test_une_ligne_de_continuation_ne_cree_pas_un_projet():
+    """Cas reels apres le passage en deux colonnes (D-027) : une ligne revenue a
+    la ligne ne doit pas passer pour un titre de projet.
+    """
+    # Minuscule initiale : cas réel de SYN-07.
+    seg = sections.decouper(text.normaliser(
+        "accroche\nProjets\nChaîne d'intégration continue\n"
+        "- Pipeline de build et de déploiement d'une application Java\n"
+        "sur un cluster Kubernetes local"
+    ))
+    projets_trouves = sections.projets(seg)
+    assert len(projets_trouves) == 1
+    assert "Kubernetes" in projets_trouves[0]
+
+    # Fragment très court : cas réel de SYN-09, où « Pi » est le reste de
+    # « Raspberry Pi » coupé en fin de ligne.
+    seg = sections.decouper(text.normaliser(
+        "accroche\nProjets\nStation météo connectée\n"
+        "- Capteurs reliés à un Arduino, mesures envoyées vers un Raspberry\n"
+        "Pi\n- Affichage des données sur une page web"
+    ))
+    assert len(sections.projets(seg)) == 1

@@ -158,6 +158,164 @@ def normaliser(texte: str) -> str:
     return texte.strip()
 
 
+# =============================================================================
+# Détection des colonnes (décision D-027)
+# =============================================================================
+
+#: Zone de la page où une gouttière peut se trouver. Plus à gauche ou plus à
+#: droite, ce serait une marge, pas une séparation de colonnes.
+ZONE_GOUTTIERE = (0.10, 0.80)
+
+#: Écart minimal entre deux débuts de colonne, en fraction de la largeur de page.
+#: En dessous, c'est une variation d'indentation, pas une colonne.
+ECART_MIN_COLONNES = 0.08
+
+#: Part minimale des lignes que chaque colonne doit porter. C'est le garde-fou
+#: décisif : sans lui, un CV à une colonne dont trois dates sont alignées à
+#: droite passerait pour un CV à deux colonnes, et le texte des huit CV à une
+#: colonne changerait sans raison (garde-fou 2 de D-027).
+PART_MIN_PAR_COLONNE = 0.20
+
+#: Écart horizontal, en fraction de la largeur, à partir duquel un blanc entre
+#: deux mots d'une même ligne visuelle sépare deux colonnes et non deux mots.
+BLANC_SEPARATEUR = 0.08
+
+#: Tolérance verticale pour regrouper des mots sur une même ligne, en points.
+TOLERANCE_LIGNE = 3.0
+
+
+def _lignes_de_mots(page) -> list[dict]:
+    """Les lignes visuelles de la page, reconstruites depuis les mots.
+
+    pdfplumber rend les mots avec leurs coordonnées. On les regroupe par
+    ordonnée pour retrouver des lignes, puis on trie chaque ligne de gauche à
+    droite. Attention : une « ligne visuelle » d'un CV à deux colonnes contient
+    les mots des DEUX colonnes — c'est précisément le problème à résoudre.
+    """
+    mots = page.extract_words(use_text_flow=False, keep_blank_chars=False)
+    if not mots:
+        return []
+    mots.sort(key=lambda m: (round(m["top"] / TOLERANCE_LIGNE), m["x0"]))
+
+    lignes: list[dict] = []
+    for mot in mots:
+        if lignes and abs(mot["top"] - lignes[-1]["top"]) <= TOLERANCE_LIGNE:
+            lignes[-1]["mots"].append(mot)
+        else:
+            lignes.append({"top": mot["top"], "mots": [mot]})
+    for ligne in lignes:
+        ligne["mots"].sort(key=lambda m: m["x0"])
+        ligne["x0"] = ligne["mots"][0]["x0"]
+        ligne["x1"] = max(m["x1"] for m in ligne["mots"])
+        ligne["texte"] = " ".join(m["text"] for m in ligne["mots"])
+    return lignes
+
+
+def _gouttiere(lignes: list[dict], largeur: float) -> float | None:
+    """L'abscisse qui sépare deux colonnes, ou None s'il n'y en a qu'une.
+
+    MÉTHODE, ET POURQUOI CELLE-LÀ
+    -----------------------------
+    Une première version cherchait une bande verticale que ne traverse aucune
+    ligne. Elle échouait sur SYN-07 et SYN-09 : dans ces PDF, les lignes longues
+    de la colonne de gauche DÉBORDENT par-dessus la zone de droite, si bien
+    qu'aucune bande n'est vide.
+
+        x0= 45.4 x1=103.3  « • Docker, k8s »                      (gauche)
+        x0=219.8 x1=347.0  « Chaîne d'intégration continue »      (droite)
+        x0= 45.4 x1=534.3  « • Jenkins, GitLab CI - Pipeline ... » (gauche, déborde)
+
+    On regarde donc les DÉBUTS de ligne, qui restent nets : ici deux groupes,
+    autour de 45 et de 220. La gouttière est au milieu du plus grand écart entre
+    deux débuts consécutifs.
+    """
+    if len(lignes) < 6:
+        return None
+
+    debuts = sorted({round(l["x0"], 1) for l in lignes})
+    borne_min, borne_max = ZONE_GOUTTIERE[0] * largeur, ZONE_GOUTTIERE[1] * largeur
+
+    meilleur_ecart, centre = 0.0, None
+    for gauche, droite in zip(debuts, debuts[1:]):
+        milieu = (gauche + droite) / 2
+        if not (borne_min <= milieu <= borne_max):
+            continue
+        if (droite - gauche) > meilleur_ecart:
+            meilleur_ecart, centre = droite - gauche, milieu
+
+    if centre is None or meilleur_ecart < ECART_MIN_COLONNES * largeur:
+        return None
+
+    a_gauche = sum(1 for l in lignes if l["x0"] < centre)
+    a_droite = len(lignes) - a_gauche
+    if min(a_gauche, a_droite) < PART_MIN_PAR_COLONNE * len(lignes):
+        return None
+    return centre
+
+
+def _scinder_ligne(ligne: dict, centre: float, largeur: float) -> tuple[str, str]:
+    """Scinde une ligne visuelle en (partie gauche, partie droite).
+
+    La scission n'a lieu que s'il existe un BLANC franc entre deux mots
+    consécutifs, de part et d'autre de la gouttière. C'est ce qui distingue les
+    deux cas observés :
+
+      « Outils            Projets »   -> deux titres de colonnes, un blanc de
+                                         135 points : on scinde ;
+      « • Jenkins, GitLab CI - Pipeline de build, tests et ... »
+                                      -> texte continu qui déborde : on ne
+                                         scinde pas, tout reste à gauche.
+    """
+    mots = ligne["mots"]
+    for precedent, suivant in zip(mots, mots[1:]):
+        blanc = suivant["x0"] - precedent["x1"]
+        # Le blanc doit être franc, et le mot de droite doit commencer dans la
+        # zone de droite. On n'exige PAS que le blanc encadre la gouttière : une
+        # entrée longue de la colonne de gauche peut dépasser la gouttière avant
+        # le blanc. Cas réel, SYN-09 : « Arduino, Raspberry Pi » s'étend jusqu'à
+        # 180 points, au-delà de la gouttière à 135,6, et le blanc de 12,6 % qui
+        # le sépare de la colonne de droite commence donc après elle.
+        if blanc >= BLANC_SEPARATEUR * largeur and suivant["x0"] >= centre:
+            coupe = mots.index(suivant)
+            return (
+                " ".join(m["text"] for m in mots[:coupe]),
+                " ".join(m["text"] for m in mots[coupe:]),
+            )
+    if ligne["x0"] < centre:
+        return ligne["texte"], ""
+    return "", ligne["texte"]
+
+
+def _texte_en_colonnes(page) -> str | None:
+    """Le texte d'une page à deux colonnes, dans l'ordre de lecture humaine.
+
+    Retourne None si la page n'a pas deux colonnes — l'appelant garde alors
+    `extract_text()`, ce qui garantit zéro changement sur les CV à une colonne
+    (garde-fou 2 de D-027).
+
+    On rend la colonne de gauche entière, puis celle de droite, chacune de haut
+    en bas. C'est l'ordre de lecture humain d'un CV à deux colonnes, et c'est ce
+    qui permet à `sections.py` de retrouver des sections cohérentes.
+    """
+    lignes = _lignes_de_mots(page)
+    if not lignes:
+        return None
+    largeur = float(page.width)
+    centre = _gouttiere(lignes, largeur)
+    if centre is None:
+        return None
+
+    gauche: list[str] = []
+    droite: list[str] = []
+    for ligne in lignes:
+        g, d = _scinder_ligne(ligne, centre, largeur)
+        if g:
+            gauche.append(g)
+        if d:
+            droite.append(d)
+    return "\n".join(gauche + droite)
+
+
 def depuis_pdf(chemin: str | Path) -> str:
     """Le texte normalisé d'un PDF. Lève PdfInexploitable s'il est trop pauvre.
 
@@ -174,7 +332,12 @@ def depuis_pdf(chemin: str | Path) -> str:
     morceaux: list[str] = []
     with pdfplumber.open(chemin) as pdf:
         for page in pdf.pages:
-            morceaux.append(page.extract_text() or "")
+            # D-027 : on n'utilise la reconstruction par coordonnées QUE si deux
+            # colonnes sont détectées. Sinon on garde `extract_text()`, ce qui
+            # garantit que le texte des CV à une colonne ne change pas d'un
+            # caractère. Un correctif qui améliorerait deux CV en abîmant les
+            # huit autres serait une perte nette.
+            morceaux.append(_texte_en_colonnes(page) or page.extract_text() or "")
 
     texte = normaliser("\n\n".join(morceaux))
 

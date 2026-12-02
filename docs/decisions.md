@@ -12,6 +12,58 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-02
 
+### D-027 — Extraction sensible aux colonnes, développée sur SYN-07 et SYN-09 seulement
+
+**Le décalage constaté.** La mise en page des CV n'est pas répartie de la même façon
+entre les deux ensembles. Vérifié le 2026-12-02 en ne lisant **que** le champ `layout`
+des métadonnées, sans ouvrir aucun CV de test, et l'accès est journalisé :
+
+| | une colonne | deux colonnes | mixte |
+|---|---|---|---|
+| Développement (10) | 8 | 2 (`SYN-07`, `SYN-09`) | 0 |
+| Test (12) | 4 | **7** | **1** (`CVT-01`) |
+
+Soit **20 % au développement contre 67 % au test**. Ce n'est pas une fuite : l'information
+vient de la façon dont les PDF ont été produits, pas d'une analyse de leur contenu.
+
+**Pourquoi il faut corriger avant l'étape 4.** `sections.py` découpe mal les CV à deux
+colonnes — pdfplumber entrelace les colonnes, et `sections.projets` produit alors des
+projets mélangés avec la colonne voisine. Régler le poids de `S_projects` sur un
+ensemble où 80 % des CV sont proprement découpés, puis évaluer sur un ensemble où 67 %
+ne le sont pas, donnerait un poids ajusté à une mise en page qui n'est pas celle du
+test. Pire, l'ablation `- S_projects` de la section 23 mesurerait surtout l'effet de la
+mise en page, et non la contribution des projets — elle répondrait à côté de QR2.
+
+**Décision : option 1, rendre l'extraction sensible aux colonnes.** pdfplumber fournit
+la position de chaque mot ; on détecte une gouttière verticale par les coordonnées
+horizontales et on lit chaque colonne séparément, dans l'ordre.
+
+**Garde-fous du développement de ce correctif.**
+1. Il est développé et validé **uniquement sur `SYN-07` et `SYN-09`**, jamais sur un CV
+   de test. Le garde-fou de `split.py` l'empêche par construction.
+2. **Contrôle de non-régression obligatoire** : le texte extrait des 8 CV à une colonne
+   doit rester **identique au caractère près**. Pour cela, la reconstruction par
+   coordonnées ne s'active QUE si deux colonnes sont détectées ; sinon on garde
+   `extract_text()` inchangé. Un correctif qui améliorerait deux CV en abîmant les huit
+   autres serait une perte nette.
+3. Le correctif ne supprime pas les avertissements de `sections.py` : si une
+   segmentation reste mixte après correction, elle continue d'être signalée.
+
+**Conséquence sur les bornes.** Les projets de `SYN-07` et `SYN-09` changent, donc les
+600 similarités projet × offre changent. Les quatre bornes de calibration sont
+**recalculées** après le correctif, et `calibration.json` est remplacé. Les bornes du
+2026-12-02 d'avant correctif ne doivent pas servir.
+
+**Bénéfice au-delà de l'évaluation.** Beaucoup de vrais CV sont sur deux colonnes.
+C'est donc aussi une amélioration du produit, pas seulement une correction
+méthodologique — et elle atténue en partie la limite R13 (CV synthétiques trop
+propres), puisque le moteur saura lire une mise en page réelle courante.
+
+**Ce que la décision ne résout pas.** Même sensible aux colonnes, l'extraction reste
+dépendante de la régularité du PDF. Si le correctif échouait sur un CV de test, on ne
+le découvrirait qu'à l'évaluation finale, après le gel, et il faudrait le rapporter
+tel quel sans retoucher le moteur (section 24).
+
 ### D-026 — Grille de τ étendue à 0,85, et règle de correction des faux rapprochements
 
 **Contexte.** Le premier appariement réel, `SYN-01 × JOB-01`, a produit un faux

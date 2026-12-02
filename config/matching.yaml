@@ -18,10 +18,10 @@ matching:
   # null tant que l'étape 1 de la section 11 n'a pas été exécutée : le moteur
   # doit dire qu'elles manquent, jamais inventer une valeur par défaut.
   calibration:
-    a_global: 0.2736    # CV entier  x  offre entière
-    b_global: 0.5516
-    a_proj: 0.1014    # projet     x  offre entière
-    b_proj: 0.4258
+    a_global: 0.2868    # CV entier  x  offre entière
+    b_global: 0.5596
+    a_proj: 0.1093    # projet     x  offre entière
+    b_proj: 0.4207
 
   projects:
     top_k: 2

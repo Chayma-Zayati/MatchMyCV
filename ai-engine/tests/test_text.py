@@ -212,3 +212,69 @@ def test_aucun_cv_de_test_n_est_lu_ici():
     """Garde-fou croisé : lire un CVT depuis ce module doit rester refusé."""
     with pytest.raises(split.TestDataLocked):
         text.depuis_pdf(split.cv_path("CVT-01"))
+
+
+# --- détection des colonnes (décision D-027) ---------------------------------
+
+
+CV_UNE_COLONNE = ("SYN-01", "SYN-02", "SYN-03", "SYN-04", "SYN-05", "SYN-06", "SYN-08", "SYN-10")
+CV_DEUX_COLONNES = ("SYN-07", "SYN-09")
+
+
+def _texte_sans_detection(cv_id: str) -> str:
+    """Le texte qu'on obtiendrait sans le correctif D-027."""
+    import pdfplumber
+
+    with pdfplumber.open(split.cv_path(cv_id)) as pdf:
+        return text.normaliser("\n\n".join(p.extract_text() or "" for p in pdf.pages))
+
+
+@pytest.mark.parametrize("cv_id", CV_UNE_COLONNE)
+def test_un_cv_a_une_colonne_n_est_pas_touche(cv_id: str):
+    """GARDE-FOU 2 DE D-027, le plus important de ce correctif.
+
+    Le texte des CV à une colonne doit rester identique AU CARACTÈRE PRÈS. Un
+    correctif qui améliorerait deux CV en abîmant les huit autres serait une
+    perte nette. C'est pour cela que la reconstruction par coordonnées ne
+    s'active que si deux colonnes sont détectées.
+    """
+    assert text.depuis_pdf(split.cv_path(cv_id)) == _texte_sans_detection(cv_id)
+
+
+@pytest.mark.parametrize("cv_id", CV_DEUX_COLONNES)
+def test_un_cv_a_deux_colonnes_est_reordonne(cv_id: str):
+    assert text.depuis_pdf(split.cv_path(cv_id)) != _texte_sans_detection(cv_id)
+
+
+@pytest.mark.parametrize("cv_id", CV_UNE_COLONNE + CV_DEUX_COLONNES)
+def test_la_detection_de_colonnes_ne_se_trompe_sur_aucun_cv(cv_id: str):
+    """Le risque réel : un CV à une colonne dont les dates sont alignées à
+    droite ressemble à un CV à deux colonnes. C'est le contrôle de part minimale
+    par colonne qui l'écarte."""
+    import pdfplumber
+
+    with pdfplumber.open(split.cv_path(cv_id)) as pdf:
+        detecte = any(text._texte_en_colonnes(p) is not None for p in pdf.pages)
+    assert detecte == (cv_id in CV_DEUX_COLONNES)
+
+
+def test_les_titres_de_colonnes_accoles_sont_separes():
+    """« Outils Projets » et « Compétences Projets » étaient deux titres de
+    colonnes fusionnés sur une ligne. Après D-027, chaque colonne a son titre."""
+    for cv_id, attendus in (
+        ("SYN-07", ("Outils", "Projets")),
+        ("SYN-09", ("Compétences", "Projets")),
+    ):
+        lignes = text.depuis_pdf(split.cv_path(cv_id)).splitlines()
+        for titre in attendus:
+            assert titre in lignes, f"{cv_id} : « {titre} » n'est pas une ligne à part"
+
+
+def test_une_entree_longue_qui_deborde_reste_dans_sa_colonne():
+    """Cas qui a fait abandonner la détection par bande vide : dans SYN-07, la
+    ligne « - Jenkins, GitLab CI » appartient à la colonne de gauche alors
+    qu'elle s'étend jusqu'à 82 % de la largeur de page."""
+    lignes = text.depuis_pdf(split.cv_path("SYN-07")).splitlines()
+    i_outils, i_projets = lignes.index("Outils"), lignes.index("Projets")
+    gauche = lignes[i_outils:i_projets]
+    assert any("Jenkins" in l for l in gauche), "l'entrée longue a basculé à droite"

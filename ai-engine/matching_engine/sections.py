@@ -391,9 +391,36 @@ def projets(segmentation: "Segmentation") -> tuple[str, ...]:
     for ligne in (l.strip() for l in texte.splitlines()):
         if not ligne:
             continue
-        description = ligne.startswith("- ")
-        if description and groupes:
+        if groupes and _est_une_suite(ligne):
             groupes[-1].append(ligne)
         else:
             groupes.append([ligne])
     return tuple("\n".join(g) for g in groupes)
+
+
+#: En dessous de cette longueur, une ligne sans puce est un reste de retour à la
+#: ligne, pas un titre de projet. Les titres observés sur les CV de
+#: développement font de 11 à 47 caractères.
+LONGUEUR_MIN_TITRE_PROJET = 4
+
+
+def _est_une_suite(ligne: str) -> bool:
+    """La ligne appartient-elle au projet en cours plutôt que d'en ouvrir un ?
+
+    Trois cas, tous observés sur les CV de développement :
+
+    1. **Une puce** : c'est une description du projet en cours.
+    2. **Une minuscule initiale** : un titre de projet ne commence pas par une
+       minuscule. C'est la fin d'une ligne revenue à la ligne. Cas réel,
+       `SYN-07` après le passage en deux colonnes : « sur un cluster Kubernetes
+       local » prolonge « - Pipeline de build, tests et déploiement automatique
+       d'une application Java ».
+    3. **Une ligne très courte** : même raison, quand le fragment commence par
+       une majuscule. Cas réel, `SYN-09` : « Pi » est le reste de « Raspberry
+       Pi » coupé en fin de ligne, et ce n'est évidemment pas un projet.
+    """
+    if ligne.startswith("- "):
+        return True
+    if ligne[:1].islower():
+        return True
+    return len(ligne) < LONGUEUR_MIN_TITRE_PROJET
