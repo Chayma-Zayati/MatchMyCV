@@ -13,10 +13,23 @@
 #     l'entrée entière, si bien qu'activer la casse pour le sigle « ML »
 #     empêchait aussi de reconnaître « Machine Learning ». Neuf entrées
 #     et dix-huit alias longs étaient cassés. Voir dataset/README.md.
-#  2. Limites de mots strictes : un alias ne correspond que s'il n'est
-#     ni précédé ni suivi d'une lettre, d'un chiffre ou de + # . -
-#     (ainsi « Java » ne correspond jamais dans « JavaScript », et « C »
-#     jamais dans « C# » ni « C++ »).
+#  2. Limites de mots strictes. Un alias ne correspond PAS si le
+#     caractère qui le touche est :
+#       - une lettre ou un chiffre        -> « Java » jamais dans
+#                                            « JavaScript », « JavaFX »
+#       - « + » ou « # »                  -> « C » jamais dans « C++ »
+#                                            ni « C# »
+#       - « . », « - » ou « _ » LUI-MÊME collé à une lettre ou à un
+#         chiffre du même côté            -> « Node » jamais dans
+#                                            « Node.js », « commerce »
+#                                            jamais dans « e-commerce »
+#     Reformulée le 2026-12-02 pour correspondre au code. La version
+#     précédente disait « ni précédé ni suivi d'une lettre, d'un chiffre
+#     ou de + # . - », ce qui, appliqué à la lettre, empêchait de
+#     reconnaître « java » dans « Développeur Java. » : le point final
+#     bloquait la frontière. La forme ci-dessus conserve les quatre
+#     protections visées et laisse passer la ponctuation ordinaire.
+#     Implémentation : matching_engine/skills.py, _frontiere_libre.
 #  3. Correspondance la plus longue prioritaire : « Spring Boot » est
 #     reconnu avant « Spring », « React Native » avant « React ».
 #     Conséquence voulue : un alias long MASQUE l'alias court d'une autre

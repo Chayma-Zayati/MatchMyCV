@@ -24,7 +24,11 @@ def test_la_configuration_de_reglage_se_lit():
     assert cfg.skill_weights == {"required": 2, "preferred": 1}
     assert cfg.seuil_semantique == 0.70
     assert cfg.top_k_projets == 2
-    assert cfg.modele_embeddings == "paraphrase-multilingual-MiniLM-L12-v2"
+    # Le nom porte desormais le depot complet, et la revision est figee (D-021).
+    assert cfg.modele_embeddings == (
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    )
+    assert cfg.revision_embeddings == "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 
 
 def test_les_seuils_candidats_sont_ceux_de_la_section_11():

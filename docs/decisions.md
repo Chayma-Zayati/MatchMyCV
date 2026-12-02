@@ -12,6 +12,136 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-02
 
+### D-025 — Note gardée pour SYN-09 × JOB-19 : 0
+
+**Contexte.** `annotations_A1.csv` a contenu deux lignes pour `SYN-09__JOB-19` avec des
+notes **différentes**, 0 et 1, et deux commentaires distincts. Le conflit a été détecté
+le 2026-12-02 par le contrôle de complétude, et non au moment de la saisie.
+
+**Décision.** La note **0** est retenue, avec son commentaire : « Aucune compétence
+C#/.NET, SQL Server, Git, développement web ou automatisation du déploiement n'est
+mentionnée. »
+
+**Raison.** `SYN-09` est un profil électronique (C/C++, MATLAB, traitement du signal) ;
+`JOB-19` est un stage DevOps .NET centré sur le packaging et le déploiement. Aucune
+exigence principale de l'offre n'est présente dans le CV. L'échelle de la section 19.1
+réserve la note 1 au cas « quelques éléments transférables » : la seconde ligne
+invoquait « C/C++ et systèmes connectés », qui ne sont transférables vers aucune des
+exigences nommées par `JOB-19`. La règle de la section 19.2 — en cas d'hésitation,
+retenir la note la plus basse — conduit au même choix.
+
+**Point de méthode.** Cette résolution est postérieure à la campagne d'annotation.
+Elle porte sur **une** paire de développement, qui n'entre dans aucune mesure d'accord
+(la paire n'est pas doublement annotée) et ne change donc pas le kappa de 0,8613. Les
+deux lignes d'origine sont conservées dans l'historique Git, conformément à la section
+19.3 qui veut que les notes brutes ne soient jamais perdues.
+
+### D-024 — JOB-04 est évaluée dans le corpus bien qu'elle ne nomme que 2 compétences
+
+**Décision.** `JOB-04` (stage WordPress / Elementor) reste dans les 30 offres du
+corpus et sera classée comme les autres, alors que le même texte, collé dans
+l'analyse ponctuelle, serait **refusé** par la règle des 3 compétences.
+
+**Lecture de la règle.** La section 7.6 écrit : une offre de moins de 3 compétences
+« est refusée **à la publication**, ou **l'analyse ponctuelle** renvoie un message ».
+Elle ne parle pas du corpus, qui est figé et chargé par script. Le moteur applique
+donc le seuil sur les deux parcours nommés, et le chargement du corpus passe
+explicitement `exiger_minimum=False`.
+
+**Pourquoi c'est défendable.** L'extracteur trouve sur `JOB-04` **exactement** ses
+deux `gold_skills`, `wordpress` et `elementor` : précision et rappel valent 1 sur
+cette offre. Le seuil des 3 compétences n'est pas un contrôle de qualité de
+l'extraction, c'est un garde-fou d'expérience utilisateur — il évite de rendre un
+score trompeur à quelqu'un qui a collé une offre non technique. Retirer `JOB-04` du
+corpus pour satisfaire une règle qui ne la visait pas ferait passer le corpus à 29
+offres et changerait toutes les métriques, sans gain de validité. L'offre était déjà
+signalée comme « offre frontière » dans la section 36.
+
+**Incohérence apparente assumée, à écrire au rapport.** La règle d'identité de la
+section 17.1 — même texte, même score, quel que soit le parcours — n'est pas violée :
+quand `JOB-04` est scorée, elle l'est de façon identique dans les deux cas. Ce qui
+diffère, c'est l'autorisation de la scorer. C'est une différence de **politique**, pas
+de calcul. Un test le vérifie : `JOB-04` est la seule offre du corpus sous le seuil,
+et si une autre s'y ajoutait, c'est que le dictionnaire ou les frontières auraient
+dérivé.
+
+### D-023 — Pas de métrique supplémentaire : NDCG@5 reste la seule métrique de rang
+
+**Décision.** On **renonce** au NDCG sur le classement complet (NDCG@30), envisagé
+comme métrique supplémentaire. Les métriques restent exactement celles de la section
+21 : P@5, R@5, NDCG@5.
+
+**Raison.** Avec 30 offres par CV et au plus 4 offres pertinentes, un NDCG@30 est
+dominé par le rang des 26 offres non pertinentes, dont les notes sont massivement 0 et
+1 (72 % du corpus annoté). Il mesurerait donc surtout la capacité à ordonner des
+offres qui ne conviennent pas, question qui n'intéresse pas un candidat et qui ne
+figure dans aucune des questions de recherche. Il serait aussi mécaniquement très
+élevé et très peu discriminant, ce qui donnerait une impression de succès sans
+contenu.
+
+**Raison de forme, au moins aussi importante.** La décision est prise **avant toute
+exécution**. Ajouter une métrique après avoir vu les résultats de P@5, R@5 et NDCG@5
+serait du choix de métrique a posteriori, c'est-à-dire la façon la plus simple de
+fabriquer un résultat favorable. Fixer la liste maintenant et ne plus y toucher est ce
+qui rend les trois chiffres interprétables.
+
+**Réversible jusqu'au gel seulement.** Si l'étudiante veut finalement un NDCG@30, la
+décision doit être prise et consignée **avant** `frozen.yaml`, jamais après.
+
+### D-022 — NDCG@5 sur 12 CV de test, P@5 et R@5 sur 10
+
+**Décision.** Les trois métriques de la section 21 ne portent pas sur le même nombre
+de CV, et les tableaux du rapport doivent l'écrire explicitement :
+
+| Métrique | CV de test | Raison |
+|---|---|---|
+| NDCG@5 | **12** | calculable dès qu'une note est non nulle |
+| P@5 | **10** | `CVT-02` et `CVT-08` exclus (section 21) |
+| R@5 | **10** | idem |
+
+**Vérification du 2026-12-02.** `CVT-02` et `CVT-08` n'ont aucune offre de note ≥ 3,
+donc aucune offre « pertinente » au sens de P@5 et R@5, et la section 21 les exclut de
+ces deux moyennes. Mais leurs notes ne sont pas toutes nulles — `CVT-02` porte des 1 et
+des 2, `CVT-08` des 0,5 à 2 — donc leur IDCG@5 est strictement positif et **NDCG@5 est
+bien défini**. Vérifié par le calcul : `ndcg_score` rend 1,000 sur leur classement
+idéal, ce qui confirme que le dénominateur n'est pas nul.
+
+Les exclure du NDCG@5 serait une perte d'information : pour ces deux CV, la question
+« le moteur met-il en tête les offres notées 2 plutôt que celles notées 0 ? » a un sens
+et une réponse. Côté développement, `SYN-02` est dans le même cas.
+
+**Conséquence sur la lecture.** Les comparaisons avec B1 et B2, le décompte des CV
+gagnés / à égalité / perdus et le test de Wilcoxon indicatif portent sur **12 CV** pour
+le NDCG@5 et sur **10** pour P@5 et R@5. Un tableau qui mélangerait les deux effectifs
+serait faux.
+
+### D-021 — Aucune comparaison de modèle d'embeddings : le modèle prévu est gardé tel quel
+
+**Décision.** On **renonce** à la comparaison de la section 12 avec une alternative de
+même dimension (`multilingual-e5-small` était l'exemple cité). Le modèle
+`paraphrase-multilingual-MiniLM-L12-v2` est gardé sans mise en concurrence. Décision
+prise **avant tout téléchargement**.
+
+**Raison principale, et ce n'est pas le temps.** Le réglage porte déjà sur trois
+familles de paramètres — les quatre bornes de calibration, τ, et les jeux de poids
+A/B/C rétablis par D-020 — toutes ajustées sur les **6 CV de développement** qui
+gardent au moins une offre pertinente. Choisir en plus le modèle sur ces mêmes 6 CV
+serait un quatrième réglage sur un échantillon minuscule : la probabilité de retenir
+celui qui gagne par hasard devient élevée, et l'on ne pourrait pas distinguer un
+meilleur modèle d'un meilleur ajustement au bruit. Renoncer à ce choix **réduit** le
+surapprentissage au lieu de l'augmenter.
+
+**Raison technique.** Les modèles de la famille e5 attendent des préfixes
+(`query:` et `passage:`) appliqués différemment selon le rôle de chaque texte. Un
+oubli ou une inversion de préfixe dégrade silencieusement les similarités, sans erreur
+ni message. C'est une source de faux résultats difficile à détecter, pour un gain
+incertain.
+
+**Limite à écrire au rapport.** Les résultats dépendent d'un modèle d'embeddings unique
+et non comparé. On ne sait donc pas quelle part des performances lui revient, et la
+section 12 annonçait une comparaison qui n'a pas eu lieu. C'est une limite déclarée,
+pas un oubli.
+
 ### D-020 — Réglage des poids A, B et C rétabli ; autres coupes de D-014 maintenues
 
 **Décision.** L'étape 4 de la section 11 — essayer les trois jeux de poids

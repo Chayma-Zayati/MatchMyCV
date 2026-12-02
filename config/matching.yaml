@@ -25,4 +25,14 @@ matching:
   education:
     rules_file: ai-engine/data/education_domains.yaml
 
-  embedding_model: paraphrase-multilingual-MiniLM-L12-v2
+  # Modele d'embeddings - nom ET revision figes (section 12).
+  # La revision est le sha du depot Hugging Face, releve le 2026-12-02.
+  # Sans elle, une mise a jour du modele en ligne entre le reglage et
+  # l'evaluation changerait les similarites, donc les scores, SANS QU'AUCUN
+  # MESSAGE NE LE SIGNALE : les resultats cesseraient d'etre reproductibles et
+  # on ne pourrait pas le savoir. embeddings.py verifie la revision chargee.
+  # Aucune comparaison avec un modele alternatif : decision D-021.
+  embedding_model:
+    name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+    dimensions: 384
