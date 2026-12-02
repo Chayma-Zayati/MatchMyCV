@@ -1,0 +1,8 @@
+{
+  "note": "Quatre contrôles sur l'annotation, produits par evaluation/scripts/check_annotations.py. Aucun score du moteur n'intervient. Alertes à traiter avant le réglage.",
+  "alertes": [
+    "1 paire(s) attendue(s) et absente(s)",
+    "CVT-02 (test) n'a aucune offre pertinente : à signaler au rapport",
+    "CVT-08 (test) n'a aucune offre pertinente : à signaler au rapport"
+  ]
+}

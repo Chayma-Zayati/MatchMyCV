@@ -12,6 +12,42 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-02
 
+### D-020 — Réglage des poids A, B et C rétabli ; autres coupes de D-014 maintenues
+
+**Décision.** L'étape 4 de la section 11 — essayer les trois jeux de poids
+**A** = 60/20/10/10, **B** = 70/15/5/10, **C** = 50/25/10/15 et retenir le meilleur
+NDCG@5 moyen sur le développement — est **rétablie**. D-014 l'avait coupée au profit
+de « poids A fixes ». Toutes les autres coupes de D-014 restent en vigueur : une seule
+page d'interface, publication par script, module de conditions abandonné, LLM local
+abandonné.
+
+**Prochain point d'étape : le 13 décembre.** C'est à cette date qu'on décide si le
+réglage des poids est terminé ou si l'on retombe sur les poids A, qui restent la
+solution de repli documentée.
+
+**Raison du rétablissement.** Les trois jalons d'annotation de la section 19 sont
+franchis, mesurés le 2026-12-02 par `evaluation/scripts/check_annotations.py` :
+570 paires sur 570 attendues, 100 paires doubles, kappa quadratique 0,8613. Le
+chemin critique n'est donc plus l'annotation mais le code, et l'étape 4 ne coûte que
+deux exécutions supplémentaires du classement sur le développement — pas de travail
+humain. La couper privait l'évaluation d'une information que la question de recherche
+QR2 réclame : sans elle, on ne peut rien dire sur la sensibilité du classement à la
+pondération, et les poids retenus resteraient des valeurs posées a priori.
+
+**Ce qui ne change pas.** Le réglage se fait **sur le développement uniquement**
+(section 11), sans optimisation automatique ni grid search : trois jeux de poids
+nommés d'avance, pas une recherche. En cas d'égalité de NDCG@5, on garde **A**, qui
+est le jeu de référence du cahier des charges. Si le temps manque le 13 décembre, on
+garde A et on le documente, exactement comme la section 11 le prévoyait.
+
+**Limite introduite, à écrire au rapport.** Le réglage des poids s'ajoute à celui de
+τ et des quatre bornes de calibration, tous sur le **même** ensemble de
+développement. Et le contrôle 4 du 2026-12-02 montre que cet ensemble est plus mince
+qu'annoncé : sur 7 CV de développement annotés, **6 seulement** gardent au moins une
+offre pertinente (`SYN-02` n'en a aucune). Trois familles d'hyperparamètres réglées
+sur 6 CV, c'est un risque de surapprentissage réel, et c'est la raison pour laquelle
+le test reste intouché jusqu'au gel.
+
 ### D-019 — Bornes de calibration séparées pour le global et les projets
 
 **Décision.** La section 9.5 est tranchée dans le sens des **bornes séparées** :

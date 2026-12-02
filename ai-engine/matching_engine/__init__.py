@@ -13,4 +13,4 @@ Ordre de lecture des modules :
   evidence    preuves rattachées à chaque compétence trouvée
 """
 
-__all__ = ["split", "config", "text", "sections"]
+__all__ = ["split", "config", "text", "sections", "skills"]
