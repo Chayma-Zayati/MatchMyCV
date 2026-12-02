@@ -60,7 +60,6 @@ SYN-02__JOB-10,SYN-02,JOB-10,dev,A1,0,"Le CV ne présente pas les compétences p
 SYN-02__JOB-09,SYN-02,JOB-09,dev,A1,0,"Aucune compétence en réalité virtuelle, Unity, C#, XR, OpenXR, Meta Quest ou modélisation 3D n’est mentionnée."
 SYN-02__JOB-04,SYN-02,JOB-04,dev,A1,1,"Les compétences HTML, CSS, JavaScript et React sont transférables pour la création et l’adaptation de pages web. Cependant, WordPress et Elementor, qui sont au cœur de l’offre, ne sont pas mentionnés."
 SYN-03__JOB-02,SYN-03,JOB-02,dev,A1,2,"TypeScript, HTML/CSS/JavaScript implicites dans le développement React, API REST et Git correspondent à plusieurs exigences de l’offre. React est une compétence front-end transférable, mais ne remplace pas Angular, qui est la technologie centrale demandée. Hésitation entre 1 et 2."
-SYN-03__JOB-02,SYN-03,JOB-02,dev,A1,2,"TypeScript, HTML/CSS/JavaScript implicites dans le développement React, API REST et Git correspondent à plusieurs exigences de l’offre. React est une compétence front-end transférable, mais ne remplace pas Angular, qui est la technologie centrale demandée. Hésitation entre 1 et 2."
 SYN-03__JOB-12,SYN-03,JOB-12,dev,A1,1,"Node.js, TypeScript, API REST et Docker constituent des compétences de développement transférables. Toutefois, les exigences principales en OPC UA, .NET/C#, agrégation industrielle, IIoT et cybersécurité ne sont pas présentes."
 SYN-03__JOB-29,SYN-03,JOB-29,dev,A1,1,"Les compétences en API REST, Git et développement backend sont transférables. Cependant, Java, Spring Boot, SQL relationnel avancé et JUnit, qui constituent le cœur de l’offre, ne sont pas mentionnés."
 SYN-03__JOB-07,SYN-03,JOB-07,dev,A1,2,"Git et Docker sont directement présents dans le CV, et les projets démontrent une pratique du développement logiciel. Toutefois, les compétences essentielles en CI/CD, tests automatisés, GitLab CI/GitHub Actions et pytest ou framework de test Odoo ne sont pas mentionnées."
@@ -92,7 +91,7 @@ SYN-03__JOB-24,SYN-03,JOB-24,dev,A1,2,"React, Node.js, TypeScript, API REST, JWT
 SYN-03__JOB-15,SYN-03,JOB-15,dev,A1,2,"Node.js, TypeScript, MongoDB et la conception d’API sont directement pertinents pour le backend de l’application. Le projet de réservation et l’application de chat démontrent une expérience full-stack. Cependant, React Native/Expo et Firebase Cloud Messaging, essentiels au développement mobile, ne sont pas mentionnés."
 SYN-04__JOB-29,SYN-04,JOB-29,dev,A1,1,"SQL et Git sont présents, mais Java, Spring Boot et les API REST ne sont pas mentionnés."
 SYN-04__JOB-02,SYN-04,JOB-02,dev,A1,1,"Git est présent, mais Angular, TypeScript et les compétences frontend demandées sont absents."
-SYN-04__JOB-04,SYN-04,JOB-04,dev,A1,0,"Aucune compétence WordPress ou Elementor ni expérience de création de sites web n'est mentionnée."
+SYN-04__JOB-04,SYN-04,JOB-04,dev,A1,0,Aucune compétence WordPress ou Elementor ni expérience de création de sites web n'est mentionnée.
 SYN-04__JOB-21,SYN-04,JOB-21,dev,A1,2,"Python et SQL sont présents, avec un projet de classification de tweets pertinent pour l'IA. Les API REST, LLM, RAG et bases vectorielles ne sont pas mentionnés."
 SYN-04__JOB-20,SYN-04,JOB-20,dev,A1,1,"Git est présent, mais .NET/C#, API REST, développement web et frameworks de tests ne sont pas indiqués."
 SYN-04__JOB-30,SYN-04,JOB-30,dev,A1,4,"Correspondance directe : Python, Pandas, NumPy, Scikit-learn, Matplotlib, Jupyter et SQL. Projet de classification avec apprentissage automatique et tableau de bord de ventes avec visualisation."
@@ -154,7 +153,7 @@ SYN-08__JOB-05,SYN-08,JOB-05,dev,A1,0,"Aucune compétence Spring Boot, Angular, 
 SYN-08__JOB-25,SYN-08,JOB-25,dev,A1,0,"Aucune compétence Docker, Kubernetes, CI/CD, cloud ou MLOps n'est indiquée."
 SYN-08__JOB-24,SYN-08,JOB-24,dev,A1,0,"Aucune compétence Flutter, React Native, PHP/Laravel, API REST ou WebRTC n'est mentionnée."
 SYN-08__JOB-21,SYN-08,JOB-21,dev,A1,2,"Python et SQL sont présents, avec des projets d'analyse de données, mais les API REST, LLM, RAG, NLP et bases vectorielles sont absents."
-SYN-08__JOB-06,SYN-08,JOB-06,dev,A1,0,"Aucune compétence de développement web ou mobile ni technologie de plateforme sociale n'est mentionnée."
+SYN-08__JOB-06,SYN-08,JOB-06,dev,A1,0,Aucune compétence de développement web ou mobile ni technologie de plateforme sociale n'est mentionnée.
 SYN-08__JOB-15,SYN-08,JOB-15,dev,A1,0,"Aucune compétence React Native, TypeScript, Node.js, MongoDB ou développement mobile n'est indiquée."
 SYN-08__JOB-09,SYN-08,JOB-09,dev,A1,0,"Aucune compétence Unity, C#, XR, OpenXR ou Blender n'est mentionnée."
 SYN-08__JOB-13,SYN-08,JOB-13,dev,A1,1,"Python est présent, mais les compétences principales en sécurité des API, OWASP, pentest et authentification sont absentes."
@@ -209,6 +208,7 @@ SYN-09__JOB-01,SYN-09,JOB-01,dev,A1,1,"Une page web simple est mentionnée dans 
 SYN-09__JOB-05,SYN-09,JOB-05,dev,A1,0,"Aucune compétence Spring Boot, Angular, React, Node.js ou Flutter n'est indiquée."
 SYN-09__JOB-28,SYN-09,JOB-28,dev,A1,4,"Correspondance directe : formation en systèmes embarqués et télécommunications, Arduino, Raspberry Pi, I2C, SPI et MQTT. Le projet de station météo connectée correspond directement aux missions IoT et communication entre équipements."
 SYN-09__JOB-19,SYN-09,JOB-19,dev,A1,0,"Aucune compétence C#/.NET, SQL Server, Git, développement web ou automatisation du déploiement n'est mentionnée."
+SYN-09__JOB-02,SYN-09,JOB-02,dev,A1,0,"Aucune compétence en Angular, TypeScript, HTML, CSS ou intégration d'API REST ; la page web simple du projet ne démontre pas ces compétences."
 CVT-01__JOB-11,CVT-01,JOB-11,test,A1,1,"SQL et développement d'applications web transférables, mais aucune compétence en IA industrielle ou ERP."
 CVT-01__JOB-27,CVT-01,JOB-27,test,A1,1,"SQL présent, mais Python avancé, Oracle, Power BI, Airflow et analyse de données absents."
 CVT-01__JOB-10,CVT-01,JOB-10,test,A1,0,"Aucune compétence en vision par ordinateur, YOLO, optimisation de tournées ou développement mobile."
@@ -220,7 +220,7 @@ CVT-01__JOB-12,CVT-01,JOB-12,test,A1,0,"Aucune compétence en OPC UA, .NET/C# ou
 CVT-01__JOB-02,CVT-01,JOB-02,test,A1,2,"HTML, CSS, JavaScript, React et API REST présents, mais Angular et TypeScript absents."
 CVT-01__JOB-26,CVT-01,JOB-26,test,A1,0,"Aucune compétence en Microsoft Sentinel, Defender XDR, Azure ou KQL."
 CVT-01__JOB-23,CVT-01,JOB-23,test,A1,3,"Java, Spring Boot, Hibernate, MySQL, API REST et gestion des utilisateurs présents dans les projets, mais Angular et Spring Security non explicitement indiqués."
-CVT-01__JOB-05,CVT-01,JOB-05,test,A1,4,"Spring Boot et React.js directement maîtrisés et utilisés dans des projets universitaires."
+CVT-01__JOB-05,CVT-01,JOB-05,test,A1,4,Spring Boot et React.js directement maîtrisés et utilisés dans des projets universitaires.
 CVT-01__JOB-22,CVT-01,JOB-22,test,A1,1,"Java et SQL présents, mais AUTOSAR, ARXML, Python d'automatisation et Vector absents."
 CVT-01__JOB-30,CVT-01,JOB-30,test,A1,1,"Python de base et SQL présents, mais statistiques, machine learning, Pandas et Scikit-learn non démontrés."
 CVT-01__JOB-14,CVT-01,JOB-14,test,A1,1,"Python de base présent, mais PyTorch, OpenCV, reconnaissance biométrique et preuves cryptographiques absents."
@@ -231,7 +231,7 @@ CVT-01__JOB-08,CVT-01,JOB-08,test,A1,1,"SQL et application de gestion de stock p
 CVT-01__JOB-21,CVT-01,JOB-21,test,A1,2,"API REST, SQL, JavaScript et Python de base présents, mais LLM, RAG, NLP et bases vectorielles absents."
 CVT-01__JOB-15,CVT-01,JOB-15,test,A1,1,"JavaScript, React et API présents, mais React Native, TypeScript, Node.js et MongoDB absents."
 CVT-01__JOB-13,CVT-01,JOB-13,test,A1,2,"API REST, Java et tests avec Postman présents, mais sécurité des API, OWASP et pentest absents."
-CVT-01__JOB-04,CVT-01,JOB-04,test,A1,0,"Aucune compétence en WordPress ou Elementor."
+CVT-01__JOB-04,CVT-01,JOB-04,test,A1,0,Aucune compétence en WordPress ou Elementor.
 CVT-01__JOB-28,CVT-01,JOB-28,test,A1,0,"Aucune compétence explicite en IoT, télécommunications, protocoles ou systèmes embarqués."
 CVT-01__JOB-09,CVT-01,JOB-09,test,A1,0,"Aucune compétence en Unity, C#, XR Interaction Toolkit ou OpenXR."
 CVT-01__JOB-16,CVT-01,JOB-16,test,A1,1,"Java et Python de base transférables, mais C++, Linux embarqué, Android Automotive et réseaux absents."
@@ -263,7 +263,7 @@ CVT-02__JOB-03,CVT-02,JOB-03,test,A1,0,"Aucune compétence en Python, Django, Fl
 CVT-02__JOB-10,CVT-02,JOB-10,test,A1,0,"Aucune compétence en YOLO, vision par ordinateur, optimisation de tournées ou développement mobile."
 CVT-02__JOB-15,CVT-02,JOB-15,test,A1,1,"JavaScript et développement web présents, mais React Native, TypeScript, Node.js et MongoDB absents."
 CVT-02__JOB-18,CVT-02,JOB-18,test,A1,2,"HTML, CSS, JavaScript et MySQL présents et utilisés dans des projets web, mais PHP et Laravel absents."
-CVT-02__JOB-04,CVT-02,JOB-04,test,A1,0,"Aucune compétence en WordPress ou Elementor."
+CVT-02__JOB-04,CVT-02,JOB-04,test,A1,0,Aucune compétence en WordPress ou Elementor.
 CVT-02__JOB-19,CVT-02,JOB-19,test,A1,1,"SQL et développement web de base transférables, mais C#/.NET, SQL Server et automatisation absents."
 CVT-02__JOB-25,CVT-02,JOB-25,test,A1,0,"Aucune compétence en Docker, Kubernetes, CI/CD ou MLOps."
 CVT-02__JOB-26,CVT-02,JOB-26,test,A1,0,"Aucune compétence en Microsoft Sentinel, Defender XDR, Azure ou KQL."
@@ -303,7 +303,7 @@ CVT-04__JOB-12,CVT-04,JOB-12,test,A1,0,"Aucune compétence en OPC UA, .NET/C# ou
 CVT-04__JOB-24,CVT-04,JOB-24,test,A1,0,"Aucune compétence en Flutter, React Native, PHP/Laravel ou WebRTC."
 CVT-04__JOB-11,CVT-04,JOB-11,test,A1,2,"Python, SQL et analyse de données présents, mais IA industrielle et intégration ERP absentes."
 CVT-04__JOB-23,CVT-04,JOB-23,test,A1,1,"SQL et MySQL présents, mais Java, Spring Boot, Angular et Hibernate absents."
-CVT-04__JOB-04,CVT-04,JOB-04,test,A1,0,"Aucune compétence en WordPress ou Elementor."
+CVT-04__JOB-04,CVT-04,JOB-04,test,A1,0,Aucune compétence en WordPress ou Elementor.
 CVT-04__JOB-26,CVT-04,JOB-26,test,A1,1,"Python et analyse de données transférables, mais Sentinel, Defender XDR, Azure et KQL absents."
 CVT-04__JOB-05,CVT-04,JOB-05,test,A1,0,"Aucune compétence en Spring Boot, Angular, React ou Node.js."
 CVT-04__JOB-21,CVT-04,JOB-21,test,A1,2,"Python, SQL et machine learning présents, mais API REST, LLM, RAG, NLP et bases vectorielles absents."
@@ -335,7 +335,7 @@ CVT-05__JOB-03,CVT-05,JOB-03,test,A1,3,"Python, projets académiques et manipula
 CVT-05__JOB-06,CVT-05,JOB-06,test,A1,1,"Compétences Python et IA, mais technologies de développement de réseau social absentes."
 CVT-05__JOB-23,CVT-05,JOB-23,test,A1,1,"Bases en programmation et SQL, mais Java, Spring Boot et Angular absents."
 CVT-05__JOB-12,CVT-05,JOB-12,test,A1,0,"Aucune compétence en OPC UA, .NET ou IIoT."
-CVT-05__JOB-02,CVT-05,JOB-02,test,A1,0,"Aucune compétence Angular ou TypeScript."
+CVT-05__JOB-02,CVT-05,JOB-02,test,A1,0,Aucune compétence Angular ou TypeScript.
 CVT-05__JOB-14,CVT-05,JOB-14,test,A1,3,"Python, deep learning et classification de texte ; technologies spécifiques de vision et preuve cryptographique absentes."
 CVT-05__JOB-16,CVT-05,JOB-16,test,A1,1,"Python présent, mais compétences embarquées, C++ et Android absentes."
 CVT-05__JOB-25,CVT-05,JOB-25,test,A1,1,"Git et expérience IA, mais Docker, Kubernetes, CI/CD et MLOps absents."
@@ -355,7 +355,7 @@ CVT-05__JOB-07,CVT-05,JOB-07,test,A1,1,"Git et expérience de projets académiqu
 CVT-05__JOB-15,CVT-05,JOB-15,test,A1,0,"Aucune compétence en React Native, TypeScript ou développement mobile."
 CVT-05__JOB-21,CVT-05,JOB-21,test,A1,4,"Python, NLP, classification de texte, deep learning et recherche documentaire directement pertinents pour un assistant IA."
 CVT-05__JOB-11,CVT-05,JOB-11,test,A1,2,"IA, Python et analyse de données présents, mais intégration ERP et données industrielles absentes."
-CVT-05__JOB-04,CVT-05,JOB-04,test,A1,0,"Aucune compétence WordPress ou Elementor."
+CVT-05__JOB-04,CVT-05,JOB-04,test,A1,0,Aucune compétence WordPress ou Elementor.
 CVT-05__JOB-17,CVT-05,JOB-17,test,A1,1,"Python et notions de deep learning, mais ROS2, cybersécurité et réseaux absents."
 CVT-05__JOB-29,CVT-05,JOB-29,test,A1,1,"Python et un peu de Java, mais Spring Boot et développement backend Java absents."
 CVT-05__JOB-19,CVT-05,JOB-19,test,A1,1,"Compétences en IA et Python, mais C#/.NET, SQL Server et déploiement logiciel absents."
@@ -365,7 +365,7 @@ CVT-06__JOB-01,CVT-06,JOB-01,test,A1,1,"Notions réseau et Linux, mais stack Jav
 CVT-06__JOB-18,CVT-06,JOB-18,test,A1,0,"Aucune compétence en PHP, Laravel ou développement web."
 CVT-06__JOB-09,CVT-06,JOB-09,test,A1,0,"Aucune compétence en Unity, C# ou XR."
 CVT-06__JOB-07,CVT-06,JOB-07,test,A1,1,"Linux et scripts shell simples, mais Docker, CI/CD et tests automatisés absents."
-CVT-06__JOB-04,CVT-06,JOB-04,test,A1,0,"Aucune compétence WordPress ou Elementor."
+CVT-06__JOB-04,CVT-06,JOB-04,test,A1,0,Aucune compétence WordPress ou Elementor.
 CVT-06__JOB-10,CVT-06,JOB-10,test,A1,1,"Connaissances en réseaux et systèmes, mais IA, YOLOv8 et développement mobile absents."
 CVT-06__JOB-24,CVT-06,JOB-24,test,A1,0,"Aucune compétence en développement mobile, Laravel ou WebRTC."
 CVT-06__JOB-28,CVT-06,JOB-28,test,A1,3,"Formation directement liée aux réseaux et télécommunications, avec TCP/IP, VLAN, routage, DHCP et DNS."
@@ -385,8 +385,8 @@ CVT-06__JOB-17,CVT-06,JOB-17,test,A1,3,"Linux, réseaux, Wireshark et notions de
 CVT-06__JOB-16,CVT-06,JOB-16,test,A1,1,"Linux et réseaux présents, mais C++, Android Automotive et systèmes embarqués non démontrés."
 CVT-06__JOB-14,CVT-06,JOB-14,test,A1,0,"Aucune compétence en vision par ordinateur, deep learning ou technologies cryptographiques."
 CVT-06__JOB-26,CVT-06,JOB-26,test,A1,2,"Réseaux, Linux et notions de sécurité pertinents, mais Azure, Sentinel, Defender XDR et KQL absents."
-CVT-06__JOB-05,CVT-06,JOB-05,test,A1,0,"Aucune compétence dans les technologies de développement demandées."
-CVT-06__JOB-06,CVT-06,JOB-06,test,A1,0,"Aucune compétence en développement web ou mobile."
+CVT-06__JOB-05,CVT-06,JOB-05,test,A1,0,Aucune compétence dans les technologies de développement demandées.
+CVT-06__JOB-06,CVT-06,JOB-06,test,A1,0,Aucune compétence en développement web ou mobile.
 CVT-06__JOB-20,CVT-06,JOB-20,test,A1,0,"Aucune compétence en .NET, C# ou développement d'API."
 CVT-06__JOB-02,CVT-06,JOB-02,test,A1,0,"Aucune compétence en Angular, TypeScript ou développement frontend."
 CVT-07__JOB-22,CVT-07,JOB-22,test,A1,1,"Python, Bash et Git présents, mais AUTOSAR, ARXML et outils Vector absents."
@@ -394,7 +394,7 @@ CVT-07__JOB-12,CVT-07,JOB-12,test,A1,2,"Réseaux et sécurité informatique pert
 CVT-07__JOB-27,CVT-07,JOB-27,test,A1,1,"Python présent, mais SQL, Oracle, Power BI et analyse de données absents."
 CVT-07__JOB-09,CVT-07,JOB-09,test,A1,0,"Aucune compétence en Unity, C# ou XR."
 CVT-07__JOB-10,CVT-07,JOB-10,test,A1,1,"Python présent, mais YOLOv8, développement mobile et optimisation VRP absents."
-CVT-07__JOB-02,CVT-07,JOB-02,test,A1,0,"Aucune compétence en Angular ou TypeScript."
+CVT-07__JOB-02,CVT-07,JOB-02,test,A1,0,Aucune compétence en Angular ou TypeScript.
 CVT-07__JOB-23,CVT-07,JOB-23,test,A1,1,"Bases en programmation, mais Java, Spring Boot et Angular absents."
 CVT-07__JOB-25,CVT-07,JOB-25,test,A1,2,"Linux, Python et Git pertinents, mais Docker, Kubernetes, CI/CD et MLflow absents."
 CVT-07__JOB-18,CVT-07,JOB-18,test,A1,1,"Bases en programmation, mais PHP, Laravel et bases de données relationnelles non démontrés."
@@ -402,13 +402,13 @@ CVT-07__JOB-26,CVT-07,JOB-26,test,A1,2,"Sécurité informatique, Linux et analys
 CVT-07__JOB-01,CVT-07,JOB-01,test,A1,1,"Python et Git présents, mais stack JavaScript full-stack, Node.js et React absente."
 CVT-07__JOB-03,CVT-07,JOB-03,test,A1,3,"Python, scripts réseau et notions d'API, mais frameworks web et bases SQL/NoSQL non démontrés."
 CVT-07__JOB-17,CVT-07,JOB-17,test,A1,3,"Python, Linux, réseaux, Wireshark et sécurité directement pertinents ; ROS2, MQTT et monitoring absents."
-CVT-07__JOB-06,CVT-07,JOB-06,test,A1,0,"Aucune compétence en développement d'applications sociales ou mobile."
+CVT-07__JOB-06,CVT-07,JOB-06,test,A1,0,Aucune compétence en développement d'applications sociales ou mobile.
 CVT-07__JOB-30,CVT-07,JOB-30,test,A1,2,"Python présent, mais statistiques, machine learning et bibliothèques de data science absents."
-CVT-07__JOB-04,CVT-07,JOB-04,test,A1,0,"Aucune compétence WordPress ou Elementor."
+CVT-07__JOB-04,CVT-07,JOB-04,test,A1,0,Aucune compétence WordPress ou Elementor.
 CVT-07__JOB-07,CVT-07,JOB-07,test,A1,1,"Git, Linux et scripts présents, mais Docker, pipelines CI/CD et tests automatisés absents."
 CVT-07__JOB-13,CVT-07,JOB-13,test,A1,4,"OWASP, tests d'intrusion, audit web, Python, Burp Suite et analyse de vulnérabilités directement pertinents."
 CVT-07__JOB-11,CVT-07,JOB-11,test,A1,1,"Python et systèmes présents, mais ERP, données industrielles et intégration absents."
-CVT-07__JOB-05,CVT-07,JOB-05,test,A1,0,"Aucune compétence dans les technologies de développement demandées."
+CVT-07__JOB-05,CVT-07,JOB-05,test,A1,0,Aucune compétence dans les technologies de développement demandées.
 CVT-07__JOB-24,CVT-07,JOB-24,test,A1,0,"Aucune compétence en développement mobile, Laravel ou WebRTC."
 CVT-07__JOB-08,CVT-07,JOB-08,test,A1,0,"Aucune compétence en Odoo, ERP ou développement d'applications web."
 CVT-07__JOB-20,CVT-07,JOB-20,test,A1,1,"Bases en programmation et sécurité web, mais .NET, C# et développement d'API absents."
@@ -421,7 +421,7 @@ CVT-07__JOB-14,CVT-07,JOB-14,test,A1,1,"Python présent, mais vision par ordinat
 CVT-07__JOB-28,CVT-07,JOB-28,test,A1,3,"Réseaux, TCP/IP, DNS et sécurité directement pertinents pour l'IoT et les télécommunications."
 CVT-08__JOB-12,CVT-08,JOB-12,test,A1,0,"Aucune compétence en OPC UA, .NET/C# ou IIoT."
 CVT-08__JOB-21,CVT-08,JOB-21,test,A1,1,"Python et notions d'API REST présents, mais NLP, LLM, RAG et bases vectorielles absents."
-CVT-08__JOB-04,CVT-08,JOB-04,test,A1,0,"Aucune compétence WordPress ou Elementor."
+CVT-08__JOB-04,CVT-08,JOB-04,test,A1,0,Aucune compétence WordPress ou Elementor.
 CVT-08__JOB-30,CVT-08,JOB-30,test,A1,1,"Python présent, mais machine learning, statistiques et bibliothèques de data science absents."
 CVT-08__JOB-19,CVT-08,JOB-19,test,A1,0,"Aucune compétence en C#/.NET, SQL Server ou déploiement logiciel."
 CVT-08__JOB-10,CVT-08,JOB-10,test,A1,2,"Flutter et développement mobile présents, mais YOLOv8, VRP et architecture cloud absents."
@@ -463,7 +463,7 @@ CVT-09__JOB-26,CVT-09,JOB-26,test,A1,2,"Linux, réseaux et administration systè
 CVT-09__JOB-20,CVT-09,JOB-20,test,A1,1,"Python et notions de développement présents, mais .NET, C# et API REST non démontrés."
 CVT-09__JOB-29,CVT-09,JOB-29,test,A1,1,"Python et Git présents, mais Java, Spring Boot et SQL absents."
 CVT-09__JOB-22,CVT-09,JOB-22,test,A1,2,"Python, Bash, Git et notions de CI/CD pertinents, mais AUTOSAR, ARXML et Vector absents."
-CVT-09__JOB-18,CVT-09,JOB-18,test,A1,1,"Bases en développement et SQL non démontrées ; PHP et Laravel absents."
+CVT-09__JOB-18,CVT-09,JOB-18,test,A1,1,Bases en développement et SQL non démontrées ; PHP et Laravel absents.
 CVT-09__JOB-21,CVT-09,JOB-21,test,A1,1,"Python et notions d'automatisation présents, mais NLP, LLM, RAG et bases vectorielles absents."
 CVT-09__JOB-19,CVT-09,JOB-19,test,A1,2,"Docker, Python, Git et notions de déploiement pertinents, mais C#/.NET et SQL Server absents."
 CVT-09__JOB-25,CVT-09,JOB-25,test,A1,3,"Docker, Linux, Git, virtualisation et notions de cloud/CI-CD directement pertinents ; Kubernetes et MLflow absents."
@@ -475,8 +475,8 @@ CVT-09__JOB-14,CVT-09,JOB-14,test,A1,1,"Python présent, mais vision par ordinat
 CVT-09__JOB-28,CVT-09,JOB-28,test,A1,2,"Réseaux, TCP/IP, DNS et DHCP présents, mais IoT, télécommunications et systèmes embarqués non démontrés."
 CVT-09__JOB-27,CVT-09,JOB-27,test,A1,1,"Python présent, mais SQL, Oracle, Power BI et analyse de données absents."
 CVT-09__JOB-17,CVT-09,JOB-17,test,A1,2,"Linux, Python, réseaux et notions de sécurité pertinents, mais ROS2, MQTT et outils de monitoring absents."
-CVT-09__JOB-02,CVT-09,JOB-02,test,A1,0,"Aucune compétence en Angular ou TypeScript."
-CVT-09__JOB-04,CVT-09,JOB-04,test,A1,0,"Aucune compétence WordPress ou Elementor."
+CVT-09__JOB-02,CVT-09,JOB-02,test,A1,0,Aucune compétence en Angular ou TypeScript.
+CVT-09__JOB-04,CVT-09,JOB-04,test,A1,0,Aucune compétence WordPress ou Elementor.
 CVT-09__JOB-09,CVT-09,JOB-09,test,A1,0,"Aucune compétence en Unity, C# ou développement XR."
 CVT-09__JOB-08,CVT-09,JOB-08,test,A1,1,"SQL et administration systèmes présents, mais Odoo, ERP et intégration comptable absents."
 CVT-10__JOB-06,CVT-10,JOB-06,test,A1,2,"React, PHP, MySQL et projets web présents, mais technologies backend demandées et contexte réseau social absents."
@@ -513,7 +513,7 @@ CVT-11__JOB-09,CVT-11,JOB-09,test,A1,2,"C, C++ et systèmes embarqués pertinent
 CVT-11__JOB-03,CVT-11,JOB-03,test,A1,1,"C et C++ présents, mais Python, frameworks web et API REST absents."
 CVT-11__JOB-20,CVT-11,JOB-20,test,A1,1,"C et C++ présents, mais .NET, C# et développement d'API absents."
 CVT-11__JOB-25,CVT-11,JOB-25,test,A1,1,"Git et notions de RTOS présents, mais Docker, Kubernetes, CI/CD et MLflow absents."
-CVT-11__JOB-04,CVT-11,JOB-04,test,A1,0,"Aucune compétence WordPress ou Elementor."
+CVT-11__JOB-04,CVT-11,JOB-04,test,A1,0,Aucune compétence WordPress ou Elementor.
 CVT-11__JOB-27,CVT-11,JOB-27,test,A1,1,"Acquisition de données et programmation présentes, mais Python, SQL et Power BI absents."
 CVT-11__JOB-07,CVT-11,JOB-07,test,A1,1,"Git et programmation présents, mais Docker, CI/CD et tests automatisés absents."
 CVT-11__JOB-12,CVT-11,JOB-12,test,A1,2,"C, C++, UART, I2C et SPI pertinents pour les systèmes industriels connectés, mais OPC UA et .NET absents."
@@ -535,11 +535,11 @@ CVT-11__JOB-26,CVT-11,JOB-26,test,A1,1,"Notions de réseaux et systèmes présen
 CVT-11__JOB-10,CVT-11,JOB-10,test,A1,2,"ESP32, capteurs, acquisition de données et C pertinents pour l'IoT, mais YOLOv8, VRP et développement mobile absents."
 CVT-11__JOB-28,CVT-11,JOB-28,test,A1,4,"Formation en électronique et systèmes embarqués, ESP32, STM32, capteurs et protocoles de communication directement liés à l'IoT."
 CVT-11__JOB-06,CVT-11,JOB-06,test,A1,1,"C et C++ présents, mais technologies de développement web et mobile absentes."
-CVT-11__JOB-02,CVT-11,JOB-02,test,A1,0,"Aucune compétence en Angular ou TypeScript."
+CVT-11__JOB-02,CVT-11,JOB-02,test,A1,0,Aucune compétence en Angular ou TypeScript.
 CVT-11__JOB-14,CVT-11,JOB-14,test,A1,1,"C et C++ présents, mais Python, PyTorch, OpenCV et technologies cryptographiques absents."
 CVT-11__JOB-16,CVT-11,JOB-16,test,A1,3,"C, C++, programmation bas niveau et systèmes embarqués directement pertinents ; Android Automotive et Linux embarqué non démontrés."
-CVT-11__JOB-01,CVT-11,JOB-01,test,A1,0,"Aucune compétence dans la stack JavaScript full-stack demandée."
-CVT-12__JOB-04,CVT-12,JOB-04,test,A1,0,"Aucune compétence en WordPress ou Elementor."
+CVT-11__JOB-01,CVT-11,JOB-01,test,A1,0,Aucune compétence dans la stack JavaScript full-stack demandée.
+CVT-12__JOB-04,CVT-12,JOB-04,test,A1,0,Aucune compétence en WordPress ou Elementor.
 CVT-12__JOB-19,CVT-12,JOB-19,test,A1,1,"Python et algorithmique présents, mais C#/.NET, SQL Server et déploiement absents."
 CVT-12__JOB-23,CVT-12,JOB-23,test,A1,1,"Algorithmique et notions Java présentes, mais Spring Boot, Angular et Hibernate absents."
 CVT-12__JOB-15,CVT-12,JOB-15,test,A1,1,"Python et programmation présents, mais React Native, TypeScript et Node.js absents."
@@ -548,7 +548,7 @@ CVT-12__JOB-01,CVT-12,JOB-01,test,A1,1,"Python et algorithmique présents, mais 
 CVT-12__JOB-09,CVT-12,JOB-09,test,A1,0,"Aucune compétence en Unity, C# ou développement XR."
 CVT-12__JOB-26,CVT-12,JOB-26,test,A1,0,"Aucune compétence en Azure, Microsoft Sentinel, Defender XDR ou KQL."
 CVT-12__JOB-17,CVT-12,JOB-17,test,A1,1,"Python et algorithmique présents, mais ROS2, réseaux et outils de cybersécurité absents."
-CVT-12__JOB-06,CVT-12,JOB-06,test,A1,0,"Aucune compétence dans les technologies web ou mobiles demandées."
+CVT-12__JOB-06,CVT-12,JOB-06,test,A1,0,Aucune compétence dans les technologies web ou mobiles demandées.
 CVT-12__JOB-27,CVT-12,JOB-27,test,A1,3,"Python, Pandas, statistiques et visualisation de données directement pertinents ; SQL, Oracle et Power BI non démontrés."
 CVT-12__JOB-11,CVT-12,JOB-11,test,A1,1,"Analyse de données et programmation Python présentes, mais ERP industriel et intégration Odoo absents."
 CVT-12__JOB-02,CVT-12,JOB-02,test,A1,0,"Aucune compétence en Angular, TypeScript ou développement frontend."
@@ -565,7 +565,7 @@ CVT-12__JOB-13,CVT-12,JOB-13,test,A1,1,"Python présent, mais sécurité API, OW
 CVT-12__JOB-05,CVT-12,JOB-05,test,A1,1,"Notions Java et algorithmique présentes, mais Spring Boot, Angular, React, Node.js et Flutter absents."
 CVT-12__JOB-14,CVT-12,JOB-14,test,A1,2,"Python et bases mathématiques pertinentes pour l'IA, mais PyTorch, OpenCV, vision par ordinateur et cryptographie absents."
 CVT-12__JOB-18,CVT-12,JOB-18,test,A1,0,"Aucune compétence en PHP, Laravel ou développement web."
-CVT-12__JOB-03,CVT-12,JOB-03,test,A1,3,"Python et Pandas utilisés dans un projet d'analyse de données ; SQL et frameworks web non démontrés."
+CVT-12__JOB-03,CVT-12,JOB-03,test,A1,3,Python et Pandas utilisés dans un projet d'analyse de données ; SQL et frameworks web non démontrés.
 CVT-12__JOB-16,CVT-12,JOB-16,test,A1,1,"Algorithmique et C++ présents, mais Linux embarqué, Android Automotive et réseaux automobiles absents."
 CVT-12__JOB-08,CVT-12,JOB-08,test,A1,0,"Aucune compétence en Odoo, ERP ou développement d'applications web."
 CVT-12__JOB-24,CVT-12,JOB-24,test,A1,0,"Aucune compétence en développement mobile, PHP/Laravel ou WebRTC."

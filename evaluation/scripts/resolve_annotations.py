@@ -43,10 +43,54 @@ RESULTATS = RACINE / "evaluation" / "results"
 SEUIL_ALERTE = 0.60
 
 
+class AnnotationIncoherente(ValueError):
+    """Levée quand un fichier d'annotation ne peut pas être lu sans perte."""
+
+
 def lire(nom: str) -> dict[str, dict]:
+    """Les lignes d'un fichier d'annotation, indexées par `pair_id`.
+
+    DÉFAUT CORRIGÉ LE 2026-12-02. Cette fonction faisait
+    `{r["pair_id"]: r for r in ...}`, ce qui écrasait silencieusement une
+    annotation quand un `pair_id` apparaissait deux fois. Le cas s'est produit :
+    `annotations_A1.csv` comptait 571 lignes pour 569 identifiants distincts, et
+    `relevance.csv` en sortait avec 569 paires sans qu'aucun message ne le dise.
+    Une note humaine perdue en silence est exactement ce qu'un journal
+    d'annotation ne doit jamais permettre (section 19.3 : « notes brutes toujours
+    conservées »).
+
+    Désormais :
+      - deux lignes IDENTIQUES sur tous les champs -> signalées, une seule gardée ;
+      - deux lignes de MÊME `pair_id` mais de contenu différent -> ERREUR, parce
+        que choisir laquelle garder est une décision d'annotation, pas de code.
+    """
     chemin = ANNOT / nom
     with chemin.open(encoding="utf-8") as f:
-        return {r["pair_id"]: r for r in csv.DictReader(f)}
+        lignes = list(csv.DictReader(f))
+
+    par_id: dict[str, dict] = {}
+    doublons_exacts: list[str] = []
+    conflits: list[str] = []
+    for r in lignes:
+        pid = r["pair_id"]
+        if pid not in par_id:
+            par_id[pid] = r
+        elif par_id[pid] == r:
+            doublons_exacts.append(pid)
+        else:
+            conflits.append(pid)
+
+    if doublons_exacts:
+        print(f"  ATTENTION {nom} : {len(doublons_exacts)} ligne(s) en double "
+              f"exact, une seule retenue : {sorted(set(doublons_exacts))}")
+    if conflits:
+        raise AnnotationIncoherente(
+            f"{nom} : {len(conflits)} identifiant(s) présents deux fois avec des "
+            f"contenus DIFFÉRENTS : {sorted(set(conflits))}. "
+            "Choisir laquelle garder est une décision d'annotation. Corrigez le "
+            "fichier à la main ; aucun script ne tranchera à votre place."
+        )
+    return par_id
 
 
 def main() -> int:
