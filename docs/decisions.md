@@ -10,6 +10,40 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-02
+
+### D-016 — Aucune validation par l'encadrant : ce qui est figé l'est sans relecture
+
+**Décision.** L'encadrant ne relira pas les documents avant la version finale.
+Trois éléments que la spécification annonçait comme « à valider » sont donc figés
+**sans validation externe**, et le rapport doit le dire ainsi.
+
+| Élément | Statut réel |
+|---|---|
+|  | figé en l'état, brouillon v0.1, **non relu** |
+| Guide d'annotation | utilisé tel quel ; l'annotation est de toute façon terminée |
+| Formulaire de consentement | sans objet depuis D-013 |
+
+**Pourquoi ça compte pour .** Ce fichier est la source
+unique de , l'un des quatre sous-scores (section 9.3). Sa matrice de
+7 domaines de formation × 12 domaines d'offre a été écrite d'un seul jet et n'a
+jamais été discutée. Deux faiblesses déjà identifiées pendant la collecte :
+
+- la colonne  vaut 0.0 pour les sept domaines de formation, ce qui rend
+  toute offre ainsi classée invisible pour  ;
+- le modèle « un domaine par offre » ne sait pas exprimer les cas à cheval, repérés
+  sur ,  et , où une valeur de 0,5 aurait été plus juste.
+
+**Conséquence, à écrire dans les limites.**  repose sur une matrice
+rédigée par l'étudiante seule, sans relecture par un tiers. Elle pèse 0,10 du score
+final, donc l'effet reste borné, mais la limite doit être déclarée plutôt que
+passée sous silence.
+
+**Ce qui est explicitement interdit** : écrire ou laisser entendre que l'encadrant
+a validé quoi que ce soit (section 0.2).
+
+---
+
 ## 2026-11-30
 
 ### D-015 — Règles anti-fuite de l'annotation et de la référence des CV
