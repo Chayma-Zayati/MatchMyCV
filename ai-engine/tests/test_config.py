@@ -108,10 +108,18 @@ def test_requis_ne_peut_pas_peser_moins_que_souhaite():
 # --- bornes de calibration : la décision 9.5 reste ouverte --------------------
 
 
-def test_les_bornes_non_calculees_valent_none():
-    """Avant l'étape 1 de la section 11, a et b sont null : le moteur doit le
-    dire, pas inventer une valeur par défaut."""
-    assert config.charger(gelee=False).bornes("global") is None
+def test_des_bornes_non_calculees_valent_none():
+    """Tant que l'étape 1 de la section 11 n'a pas tourné, le moteur doit DIRE
+    que les bornes manquent, pas inventer une valeur par défaut.
+
+    Le cas est désormais construit à la main : `config/matching.yaml` porte les
+    bornes mesurées depuis le 2026-12-02 (voir le test suivant).
+    """
+    doc = _doc_valide()
+    doc["matching"]["calibration"] = {k: None for k in config.CLES_BORNES}
+    cfg = config._construire(doc, "essai", gelee=False)
+    assert cfg.bornes("global") is None
+    assert cfg.bornes("proj") is None
 
 
 def test_les_bornes_communes_sont_acceptees():
@@ -238,10 +246,50 @@ def test_les_quatre_bornes_separees_passent_le_gel():
     assert cfg.bornes("proj") == (0.20, 0.75)
 
 
-def test_les_bornes_du_reglage_valent_none_et_c_est_normal():
-    """Avant l'étape 1 de la section 11, les quatre bornes sont null dans
-    config/matching.yaml : le moteur doit le dire, pas inventer un défaut."""
+def test_les_quatre_bornes_mesurees_sont_en_configuration():
+    """Étape 1 de la section 11, exécutée le 2026-12-02 sur les 10 CV de
+    DÉVELOPPEMENT et les 30 offres (evaluation/results/calibration.json).
+
+    Les valeurs sont contrôlées contre le fichier de résultats plutôt que
+    recopiées ici : un chiffre écrit en dur dans un test se désynchroniserait du
+    jour où les bornes seraient recalculées, et le test passerait en validant
+    une valeur périmée.
+    """
+    import json
+
+    mesure = json.loads(
+        (config.RACINE / "evaluation" / "results" / "calibration.json").read_text(
+            encoding="utf-8"
+        )
+    )["bornes"]
+
     cfg = config.charger(gelee=False)
     assert set(config.CLES_BORNES) <= set(cfg.calibration)
-    assert cfg.bornes("global") is None
-    assert cfg.bornes("proj") is None
+    assert cfg.bornes("global") == (mesure["a_global"], mesure["b_global"])
+    assert cfg.bornes("proj") == (mesure["a_proj"], mesure["b_proj"])
+    # D-019 : les deux paires doivent être DIFFÉRENTES, sinon la décision de
+    # séparer les bornes n'aurait rien changé et il faudrait le dire.
+    assert cfg.bornes("global") != cfg.bornes("proj")
+
+
+def test_les_bornes_separees_changent_reellement_les_sous_scores():
+    """D-019 confirmée par la mesure : avec les bornes du global appliquées aux
+    projets, la MÉDIANE des similarités projet calibrerait à 0, donc plus de la
+    moitié des projets auraient un sous-score nul et S_projects, qui pèse 0,20,
+    ne discriminerait plus rien.
+    """
+    import json
+
+    from matching_engine import scoring
+
+    mesure = json.loads(
+        (config.RACINE / "evaluation" / "results" / "calibration.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    mediane_projet = mesure["distribution_projets"]["mediane"]
+    communes = (mesure["bornes"]["a_global"], mesure["bornes"]["b_global"])
+    separees = (mesure["bornes"]["a_proj"], mesure["bornes"]["b_proj"])
+
+    assert scoring.calibrer(mediane_projet, communes) == 0.0
+    assert scoring.calibrer(mediane_projet, separees) > 0.3
