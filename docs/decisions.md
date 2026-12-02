@@ -20,21 +20,21 @@ Trois éléments que la spécification annonçait comme « à valider » sont do
 
 | Élément | Statut réel |
 |---|---|
-|  | figé en l'état, brouillon v0.1, **non relu** |
+| `ai-engine/data/education_domains.yaml` | figé en l'état, brouillon v0.1, **non relu** |
 | Guide d'annotation | utilisé tel quel ; l'annotation est de toute façon terminée |
 | Formulaire de consentement | sans objet depuis D-013 |
 
-**Pourquoi ça compte pour .** Ce fichier est la source
-unique de , l'un des quatre sous-scores (section 9.3). Sa matrice de
+**Pourquoi ça compte pour `education_domains.yaml`.** Ce fichier est la source
+unique de `S_education`, l'un des quatre sous-scores (section 9.3). Sa matrice de
 7 domaines de formation × 12 domaines d'offre a été écrite d'un seul jet et n'a
 jamais été discutée. Deux faiblesses déjà identifiées pendant la collecte :
 
-- la colonne  vaut 0.0 pour les sept domaines de formation, ce qui rend
-  toute offre ainsi classée invisible pour  ;
+- la colonne `autre` vaut 0.0 pour les sept domaines de formation, ce qui rend
+  toute offre ainsi classée invisible pour `S_education` ;
 - le modèle « un domaine par offre » ne sait pas exprimer les cas à cheval, repérés
-  sur ,  et , où une valeur de 0,5 aurait été plus juste.
+  sur `JOB-12`, `JOB-14` et `JOB-17`, où une valeur de 0,5 aurait été plus juste.
 
-**Conséquence, à écrire dans les limites.**  repose sur une matrice
+**Conséquence, à écrire dans les limites.** `S_education` repose sur une matrice
 rédigée par l'étudiante seule, sans relecture par un tiers. Elle pèse 0,10 du score
 final, donc l'effet reste borné, mais la limite doit être déclarée plutôt que
 passée sous silence.
