@@ -117,8 +117,8 @@ def test_les_bornes_communes_sont_acceptees():
 
 
 def test_les_bornes_separees_sont_acceptees_et_l_emportent():
-    """Section 9.5, forme non encore tranchée : le module lit les deux sans
-    décider laquelle le projet retiendra."""
+    """Section 9.5, tranchée par D-019 : les bornes séparées l'emportent.
+    La forme commune reste tolérée pendant le réglage (voir le test du gel)."""
     doc = _doc_valide()
     doc["matching"]["calibration"] = {
         "a": 0.10, "b": 0.60,
@@ -208,3 +208,34 @@ def test_l_empreinte_est_lue_en_binaire(tmp_path: Path):
     a.write_bytes(b"cle: valeur\n")
     b.write_bytes(b"cle: valeur\r\n")
     assert config.empreinte(a) != config.empreinte(b)
+
+
+def test_une_configuration_gelee_sans_bornes_separees_est_refusee():
+    """D-019 est appliquée là où elle compte : au gel. Une configuration gelée
+    qui ne porterait que `a` et `b` produirait des résultats rapportés
+    contraires à la décision sans qu'aucun contrôle ne le signale."""
+    doc = _doc_valide()
+    doc["matching"]["calibration"] = {"a": 0.10, "b": 0.60}
+    cfg = config._construire(doc, "frozen-v1", gelee=True)
+    with pytest.raises(config.ConfigurationGelee, match="D-019"):
+        config.verifier_bornes_separees(cfg)
+
+
+def test_les_quatre_bornes_separees_passent_le_gel():
+    doc = _doc_valide()
+    doc["matching"]["calibration"] = {
+        "a_global": 0.10, "b_global": 0.60, "a_proj": 0.20, "b_proj": 0.75
+    }
+    cfg = config._construire(doc, "frozen-v1", gelee=True)
+    config.verifier_bornes_separees(cfg)  # ne doit rien lever
+    assert cfg.bornes("global") == (0.10, 0.60)
+    assert cfg.bornes("proj") == (0.20, 0.75)
+
+
+def test_les_bornes_du_reglage_valent_none_et_c_est_normal():
+    """Avant l'étape 1 de la section 11, les quatre bornes sont null dans
+    config/matching.yaml : le moteur doit le dire, pas inventer un défaut."""
+    cfg = config.charger(gelee=False)
+    assert set(config.CLES_BORNES) <= set(cfg.calibration)
+    assert cfg.bornes("global") is None
+    assert cfg.bornes("proj") is None

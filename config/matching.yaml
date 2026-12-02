@@ -9,9 +9,15 @@ matching:
     threshold: 0.70
     candidates: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
 
+  # Bornes séparées — décision D-019 du 2026-12-02 (section 9.5).
+  # Centiles 5 et 95 des similarités mesurées sur le DÉVELOPPEMENT uniquement.
+  # null tant que l'étape 1 de la section 11 n'a pas été exécutée : le moteur
+  # doit dire qu'elles manquent, jamais inventer une valeur par défaut.
   calibration:
-    a: null
-    b: null
+    a_global: null    # CV entier  x  offre entière
+    b_global: null
+    a_proj: null      # projet     x  offre entière
+    b_proj: null
 
   projects:
     top_k: 2

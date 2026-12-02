@@ -12,6 +12,92 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-02
 
+### D-019 — Bornes de calibration séparées pour le global et les projets
+
+**Décision.** La section 9.5 est tranchée dans le sens des **bornes séparées** :
+`(a_global, b_global)` pour les similarités CV × offre, `(a_proj, b_proj)` pour les
+similarités projet × offre. Les quatre valeurs sont les centiles 5 et 95 calculés sur
+le **développement uniquement**, et figées dans `config/frozen.yaml`.
+
+**Raison.** Les deux distributions ne sont pas comparables. Un embedding de CV entier
+face à un embedding d'offre entière met en regard deux textes longs et hétérogènes ;
+un embedding de projet face à une offre met en regard un texte court et ciblé. Des
+bornes communes écraseraient l'une des deux échelles : si les similarités projet sont
+en moyenne plus basses, `cal` les ramènerait toutes près de 0 et `S_projects` perdrait
+tout pouvoir de discrimination — ce qui ferait échouer l'ablation `- S_projects` de la
+section 23 pour une raison technique et non pour une raison de fond.
+
+**Coût accepté.** Deux paires de bornes au lieu d'une, donc deux fois plus de
+paramètres calibrés sur 10 CV de développement. C'est une limite à écrire au rapport :
+les bornes sont estimées sur un échantillon petit, et un échantillon petit rend des
+centiles instables. Elles ne sont jamais recalculées sur le test.
+
+**Portée.** `matching_engine/config.py` lisait déjà les deux formes sans trancher
+(commit `fd05b56`). Aucun code n'est à défaire ; c'est le remplissage de
+`config/frozen.yaml` qui applique la décision.
+
+### D-018 — Une compétence à la fois requise et souhaitée est comptée comme requise
+
+**Décision.** Quand une même compétence apparaît à la fois sous un marqueur `required`
+et sous un marqueur `preferred` dans la même offre, elle reçoit le poids **required**
+(wᵢ = 2). Pas de règle du marqueur le plus proche, pas de poids intermédiaire.
+
+**Raison.** Trois raisons convergentes.
+1. La section 7.6 fixe déjà `required` comme valeur **par défaut** ; prendre le poids
+   le plus fort en cas de conflit prolonge cette règle au lieu d'en ajouter une autre.
+2. La proposition concurrente — « le marqueur le plus proche de l'occurrence
+   l'emporte » — demandait de mesurer une distance dans le texte. Cette distance
+   dépend de la mise en page, donc du hasard de la rédaction de l'offre : deux
+   formulations équivalentes donneraient deux poids différents, ce qui contredit le
+   déterminisme annoncé en section 7.
+3. Le cas est **rare et peu influent**. Il n'est documenté que sur `JOB-21` (LLM et
+   RAG). Et sur 27 offres du corpus, seules 6 portent un marqueur `preferred` : le
+   paramètre `skill_weights {required: 2, preferred: 1}` est presque inerte sur ce
+   corpus. Une règle sophistiquée pour un paramètre inerte serait du travail perdu.
+
+**Limite à écrire au rapport.** La quasi-absence de marqueurs `preferred` dans le
+corpus réel signifie que la distinction required / preferred n'est pas réellement
+éprouvée par l'évaluation. Ce n'est pas un défaut du moteur, c'est une propriété des
+offres collectées.
+
+### D-017 — Compétences alternatives « X ou Y » : formule inchangée, limite documentée
+
+**Décision.** L'option (b) de la section 9.1 est retenue. Les compétences listées au
+choix dans une offre ne sont **pas** regroupées : chacune compte comme une compétence
+distincte dans `S_skills`, avec son propre poids. Aucune détection de groupe
+« l'un ou l'autre » n'est implémentée.
+
+**Raison.** Le regroupement demandait de détecter des séparateurs qui, dans les quatre
+cas réels du corpus, ne se ressemblent pas :
+
+| Offre | Écriture | Séparateur |
+|---|---|---|
+| `JOB-24` | « Flutter **ou** React Native » | le mot « ou », explicite |
+| `JOB-05` / `JOB-06` | « Spring Boot - Angular » | tiret |
+| `JOB-07` | « GitLab CI / GitHub Actions » | barre oblique |
+| `JOB-08` | « Odoo / ERPNext » | barre oblique |
+
+Or le tiret et la barre oblique servent aussi, et plus souvent, à énumérer des
+compétences **toutes** requises (« Java - Spring - PostgreSQL »). Une règle fondée sur
+ces séparateurs produirait des regroupements faux sur des offres où les compétences ne
+sont pas alternatives, et un faux regroupement est plus grave qu'une absence de
+regroupement : il accorderait le crédit d'une compétence absente à un candidat qui ne
+la possède pas, ce qui contredit la section 19.2 (« proche n'est pas présent »).
+Un seul cas sur quatre portait le mot « ou » : la règle n'aurait couvert qu'un quart
+du problème au prix d'un risque de faux positifs sur l'ensemble du corpus.
+
+**Conséquence assumée, à écrire au rapport.** La formule pénalise un candidat qui
+maîtrise une seule des alternatives proposées. Sur `JOB-24`, un candidat qui connaît
+Flutter mais pas React Native voit son `S_skills` baisser alors que l'offre se
+satisferait de Flutter. Le biais va dans le sens de la **sous-estimation**, jamais de
+la surestimation : le moteur n'accorde donc jamais un score immérité, il peut
+seulement manquer un bon candidat. C'est l'erreur préférable pour un outil d'aide au
+candidat, qui n'écarte personne (section 14).
+
+**Perspective hors M1.** Détecter les alternatives demanderait une analyse syntaxique
+de la phrase de l'offre, ou une annotation manuelle des groupes dans les 30 offres.
+Les deux sont hors du périmètre de 12 semaines.
+
 ### D-016 — Aucune validation par l'encadrant : ce qui est figé l'est sans relecture
 
 **Décision.** L'encadrant ne relira pas les documents avant la version finale.

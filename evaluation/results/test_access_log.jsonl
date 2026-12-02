@@ -18,3 +18,41 @@
 {"horodatage": "2026-12-02T20:50:05+00:00", "evenement": "ouverture", "commit": "a91c1cb", "pid": 6840, "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-02T20:50:05+00:00", "evenement": "lecture", "commit": "a91c1cb", "pid": 6840, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-02T20:50:05+00:00", "evenement": "fermeture", "commit": "a91c1cb", "pid": 6840, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:41+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 31496, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T20:53:41+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 31496, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "lecture", "commit": "e2d3b05", "pid": 2648, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "lecture", "commit": "e2d3b05", "pid": 2648, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:53:55+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 2648, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:13+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T20:57:13+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T20:57:14+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:14+00:00", "evenement": "lecture", "commit": "e2d3b05", "pid": 25388, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:14+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:14+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:14+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:15+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:15+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:15+00:00", "evenement": "ouverture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:15+00:00", "evenement": "lecture", "commit": "e2d3b05", "pid": 25388, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T20:57:15+00:00", "evenement": "fermeture", "commit": "e2d3b05", "pid": 25388, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:04:59+00:00", "evenement": "ouverture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T21:04:59+00:00", "evenement": "fermeture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-02T21:05:00+00:00", "evenement": "ouverture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "lecture", "commit": "fd05b56", "pid": 20460, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "fermeture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "ouverture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "fermeture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "ouverture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "fermeture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "ouverture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "lecture", "commit": "fd05b56", "pid": 20460, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-02T21:05:01+00:00", "evenement": "fermeture", "commit": "fd05b56", "pid": 20460, "raison": "test automatisé du garde-fou"}

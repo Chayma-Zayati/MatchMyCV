@@ -26,12 +26,17 @@ ni ailleurs dans le moteur. `config/matching.yaml` est la seule source pendant
 le réglage, `config/frozen.yaml` la seule après le gel. Un défaut écrit en dur
 réapparaîtrait silencieusement si une clé disparaissait du YAML.
 
-DÉCISIONS ENCORE OUVERTES (section 36)
-======================================
-Les bornes de calibration peuvent être communes (`a`, `b`) ou séparées
-(`a_global`/`b_global` et `a_proj`/`b_proj`) — section 9.5. Ce module ACCEPTE
-les deux formes et ne tranche pas : trancher ici reviendrait à décider à la
-place de l'étudiante. `bornes()` dit laquelle est en vigueur.
+BORNES DE CALIBRATION — DÉCISION D-019 DU 2026-12-02
+====================================================
+La section 9.5 est tranchée : les bornes sont SÉPARÉES, `(a_global, b_global)`
+pour CV × offre et `(a_proj, b_proj)` pour projet × offre.
+
+`bornes()` accepte encore la forme commune `(a, b)` par commodité pendant le
+développement, mais `charger(gelee=True)` l'EXIGE séparée : une configuration
+gelée qui ne porterait que `a` et `b` serait refusée. C'est là que la décision
+doit être appliquée, parce que c'est `frozen.yaml` qui produit les résultats
+rapportés. Une tolérance pendant le réglage ne coûte rien ; une tolérance au gel
+laisserait passer un résultat qui contredit D-019 sans que rien ne le signale.
 """
 
 from __future__ import annotations
@@ -218,7 +223,30 @@ def charger(gelee: bool | None = None) -> Config:
         doc = yaml.safe_load(f)
     cfg = _construire(doc, version=doc.get("config_version", "frozen"), gelee=True)
     verifier_empreintes(cfg)
+    verifier_bornes_separees(cfg)
     return cfg
+
+
+#: Clés que la décision D-019 impose dans une configuration gelée.
+CLES_BORNES = ("a_global", "b_global", "a_proj", "b_proj")
+
+
+def verifier_bornes_separees(cfg: Config) -> None:
+    """Exige les quatre bornes séparées dans une configuration gelée (D-019).
+
+    Pourquoi seulement au gel : pendant le réglage, les bornes sont `null` et
+    `bornes()` rend None, ce qui est le comportement voulu. Mais une
+    configuration gelée qui ne porterait que `a` et `b` produirait des
+    résultats rapportés contraires à D-019, sans qu'aucun contrôle ne le dise.
+    """
+    manquantes = [k for k in CLES_BORNES if cfg.calibration.get(k) is None]
+    if manquantes:
+        raise ConfigurationGelee(
+            "La configuration gelée doit porter les quatre bornes séparées "
+            f"{list(CLES_BORNES)} (décision D-019 du 2026-12-02, section 9.5). "
+            f"Manquantes ou nulles : {manquantes}. Les bornes communes `a`/`b` "
+            "ne sont tolérées que pendant le réglage."
+        )
 
 
 def verifier_empreintes(cfg: Config) -> None:
