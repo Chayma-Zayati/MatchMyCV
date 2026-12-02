@@ -51,9 +51,19 @@ et sous un marqueur `preferred` dans la même offre, elle reçoit le poids **req
    formulations équivalentes donneraient deux poids différents, ce qui contredit le
    déterminisme annoncé en section 7.
 3. Le cas est **rare et peu influent**. Il n'est documenté que sur `JOB-21` (LLM et
-   RAG). Et sur 27 offres du corpus, seules 6 portent un marqueur `preferred` : le
-   paramètre `skill_weights {required: 2, preferred: 1}` est presque inerte sur ce
-   corpus. Une règle sophistiquée pour un paramètre inerte serait du travail perdu.
+   RAG). Et sur les **30 offres du corpus, 8 seulement** portent un marqueur
+   `preferred` dans leur description — `JOB-01`, `JOB-02`, `JOB-04`, `JOB-21`,
+   `JOB-22`, `JOB-26`, `JOB-27`, `JOB-29` (comptage du 2026-12-02 sur les marqueurs
+   de la section 7.6 : « souhaité », « un plus », « atout », « nice to have »,
+   « preferred », « apprécié »). Le paramètre `skill_weights {required: 2,
+   preferred: 1}` est donc presque inerte sur ce corpus, et une règle sophistiquée
+   pour un paramètre inerte serait du travail perdu.
+
+> **Correction du 2026-12-02.** Ce paragraphe annonçait d'abord « 6 offres sur 27 ».
+> Les deux nombres étaient faux : « 27 » était un dénominateur périmé, resté d'un
+> moment de la collecte où le corpus n'était pas complet, et « 6 » n'avait jamais été
+> recompté. Le comptage a été refait sur les 30 offres. **Aucune offre n'est écartée
+> du corpus : les 30 comptent**, et aucune décision de retrait n'existe.
 
 **Limite à écrire au rapport.** La quasi-absence de marqueurs `preferred` dans le
 corpus réel signifie que la distinction required / preferred n'est pas réellement
@@ -89,10 +99,19 @@ du problème au prix d'un risque de faux positifs sur l'ensemble du corpus.
 **Conséquence assumée, à écrire au rapport.** La formule pénalise un candidat qui
 maîtrise une seule des alternatives proposées. Sur `JOB-24`, un candidat qui connaît
 Flutter mais pas React Native voit son `S_skills` baisser alors que l'offre se
-satisferait de Flutter. Le biais va dans le sens de la **sous-estimation**, jamais de
-la surestimation : le moteur n'accorde donc jamais un score immérité, il peut
-seulement manquer un bon candidat. C'est l'erreur préférable pour un outil d'aide au
-candidat, qui n'écarte personne (section 14).
+satisferait de Flutter.
+
+La portée exacte de l'argument : **sur les offres à alternatives**, le biais de D-017
+va toujours vers la sous-estimation ; l'hybride n'y est jamais avantagé, il peut
+seulement être pénalisé. L'argument s'arrête là.
+
+> **Ce qu'il ne faut PAS en dire.** « Le moteur n'accorde jamais un score immérité »
+> serait faux, et faux de façon repérable à la soutenance : la branche `SEMANTIC`
+> (section 8) peut rapprocher à tort deux compétences éloignées et gonfler un score,
+> indépendamment de toute alternative. C'est précisément ce que l'étape 3 de la
+> section 11 cherche à repérer — la vérification à la main d'une vingtaine de paires
+> étiquetées `SEMANTIC`. Ne jamais généraliser D-017 au-delà des offres à
+> alternatives.
 
 **Perspective hors M1.** Détecter les alternatives demanderait une analyse syntaxique
 de la phrase de l'offre, ou une annotation manuelle des groupes dans les 30 offres.
@@ -344,9 +363,11 @@ pas reconnu**. Neuf entrées et dix-huit alias longs étaient touchés (`go`/« 
 `rag`/« Retrieval-Augmented Generation », `oracle-db`/« Oracle Database »,
 `vision-transformer`/« Vision Transformer », `c`, `r-lang`, `express`, `tableau`).
 
-**Impact mesuré.** Une seule occurrence perdue sur les 27 offres du corpus
-(`Express.js` dans JOB-01), parce que les offres écrivent surtout des noms propres
-déjà capitalisés. Le risque réel portait sur les **CV**, où les sections compétences
+**Impact mesuré.** Une seule occurrence perdue sur le corpus (`Express.js` dans
+JOB-01), parce que les offres écrivent surtout des noms propres déjà capitalisés.
+Mesure refaite le 2026-12-02 sur les **30** offres, inchangée : le chiffre annoncé
+d'abord « sur les 27 offres » datait du 2026-11-29, quand la collecte n'était pas
+terminée. Le risque réel portait sur les **CV**, où les sections compétences
 capitalisent couramment « Machine Learning » ou « Apprentissage Automatique » :
 autant de faux négatifs directs sur le F1 de QR3, non rattrapables après le gel.
 
