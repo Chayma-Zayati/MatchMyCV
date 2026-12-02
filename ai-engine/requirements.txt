@@ -1,0 +1,38 @@
+# Dépendances du moteur MatchMyCV — versions ÉPINGLÉES (section 25).
+#
+# Pourquoi épingler : la section 25 exige qu'un clone propre reproduise les
+# métriques. Une version flottante (`pdfplumber>=0.11`) suffirait à changer un
+# texte extrait, donc une compétence trouvée, donc un NDCG. Les écarts en
+# virgule flottante restent possibles d'une machine à l'autre : signalés au
+# README.
+#
+# Python 3.14.0 sur la machine de développement.
+# Toute montée de version se fait avant le gel de frozen.yaml, jamais après.
+
+# --- extraction du texte des CV (section 7.1) ---
+pdfplumber==0.11.11
+
+# --- dictionnaire de compétences, configuration ---
+PyYAML==6.0.3
+
+# --- embeddings (section 12) ---
+# Modèle : paraphrase-multilingual-MiniLM-L12-v2, 384 dimensions.
+# Nom ET révision figés dans config/matching.yaml, modèle téléchargé au build
+# de l'image Docker pour qu'aucune exécution ne dépende du réseau.
+sentence-transformers==6.3.0
+torch==2.11.0
+
+# --- métriques d'évaluation (sections 19.3 et 21) ---
+# scikit-learn fournit cohen_kappa_score et ndcg_score, nos références.
+scikit-learn==1.8.0
+numpy==2.4.4
+
+# --- API sans état (section 15) ---
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+python-multipart==0.0.34
+
+# --- tests (section 26, objectif >= 80 % sur matching_engine) ---
+pytest==9.2.0
+pytest-cov==7.1.0

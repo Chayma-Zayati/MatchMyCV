@@ -1,0 +1,192 @@
+"""Vérifie l'extraction et la normalisation du texte (section 7.1).
+
+Chaque test correspond à un cas RÉELLEMENT rencontré dans le corpus ou dans les
+CV synthétiques, pas à un cas imaginé : le commentaire dit lequel.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from matching_engine import split, text  # noqa: E402
+
+
+# --- NFKC : le cas qui a motivé la règle ------------------------------------
+
+
+def test_le_gras_unicode_redevient_du_latin():
+    """Cas réel du corpus : « 𝗡𝗼𝘂𝘀 recherchons un développeur 𝗝𝗮𝘃𝗮 ».
+
+    Sans NFKC, « Java » est introuvable et l'offre perd sa compétence principale.
+    """
+    # On construit le gras Unicode par décalage de bloc plutôt qu'en recopiant
+    # des codepoints à la main : c'est vérifiable, et une faute de frappe dans
+    # un codepoint testerait autre chose que ce qu'annonce le nom du test.
+    def en_gras(s: str) -> str:
+        MAJ, MIN = 0x1D5D4, 0x1D5EE  # SANS-SERIF BOLD CAPITAL A / SMALL A
+        sortie = []
+        for c in s:
+            if "A" <= c <= "Z":
+                sortie.append(chr(MAJ + ord(c) - ord("A")))
+            elif "a" <= c <= "z":
+                sortie.append(chr(MIN + ord(c) - ord("a")))
+            else:
+                sortie.append(c)
+        return "".join(sortie)
+
+    brut = en_gras("Nous") + " recherchons un " + en_gras("Java")
+    assert "Java" not in brut  # le piège : la chaîne brute ne contient PAS « Java »
+    assert "Nous" not in brut
+    assert text.normaliser(brut) == "Nous recherchons un Java"
+
+
+def test_les_ligatures_sont_decomposees():
+    """« identiﬁcation » avec la ligature fi (U+FB01), fréquent en PDF composé."""
+    assert text.normaliser("identiﬁcation") == "identification"
+
+
+def test_les_pleines_largeurs_sont_ramenees():
+    assert text.normaliser("Ｊａｖａ") == "Java"
+
+
+# --- ce que la normalisation doit PRÉSERVER ---------------------------------
+
+
+def test_la_casse_est_preservee():
+    """`aliases_cs` distingue « ML » de « ml » : mettre en minuscules ici
+    détruirait cette distinction pour tout le moteur (section 26)."""
+    assert text.normaliser("ML et Machine Learning") == "ML et Machine Learning"
+
+
+def test_les_signes_des_langages_sont_preserves():
+    """C++, C# et .NET ne survivent pas à un nettoyage de ponctuation."""
+    sortie = text.normaliser("C, C++, C#, .NET, Node.js")
+    for attendu in ("C++", "C#", ".NET", "Node.js"):
+        assert attendu in sortie
+
+
+def test_les_accents_sont_preserves():
+    assert "génie logiciel" in text.normaliser("génie logiciel")
+
+
+# --- espaces et signes typographiques ---------------------------------------
+
+
+def test_l_espace_insecable_devient_un_espace_simple():
+    """Word justifie « Spring Boot » ; sans cette règle, la frontière de mot
+    de skills.py échoue et la compétence est perdue."""
+    assert text.normaliser("Spring Boot") == "Spring Boot"
+
+
+def test_l_espace_nulle_est_neutralisee():
+    """U+200B (césure invisible) coupe un mot sans rien afficher."""
+    assert text.normaliser("Postgre​SQL") == "Postgre SQL"
+
+
+def test_les_apostrophes_et_tirets_courbes_deviennent_ascii():
+    assert text.normaliser("l’API — REST") == "l'API - REST"
+
+
+def test_les_espaces_multiples_sont_compactes():
+    assert text.normaliser("Java     Spring") == "Java Spring"
+
+
+def test_les_sauts_de_ligne_sont_conserves():
+    """sections.py repère les titres ligne par ligne : les perdre casserait
+    toute la segmentation."""
+    assert text.normaliser("Compétences\nJava\nPython") == "Compétences\nJava\nPython"
+
+
+def test_au_plus_une_ligne_vide():
+    assert text.normaliser("Projets\n\n\n\nJava") == "Projets\n\nJava"
+
+
+# --- puces ------------------------------------------------------------------
+
+
+def test_les_puces_de_liste_sont_retirees():
+    assert text.normaliser("• Java\n- Python\n* SQL") == "Java\nPython\nSQL"
+
+
+def test_un_tiret_interne_n_est_pas_retire():
+    """« e-commerce » et « back-end » doivent survivre."""
+    assert text.normaliser("Projet e-commerce back-end") == "Projet e-commerce back-end"
+
+
+def test_un_tiret_non_suivi_d_espace_n_est_pas_une_puce():
+    assert text.normaliser("-- Compétences --") == "-- Compétences --"
+
+
+# --- le garde-fou des PDF scannés (section 6.1) -----------------------------
+
+
+def test_un_pdf_sans_texte_est_refuse(tmp_path: Path):
+    """Un PDF scanné ne doit pas produire un CV vide traité silencieusement :
+    un CV vide obtiendrait un score de 0 partout, ce qui ressemble à un
+    résultat alors que c'est une panne (section 6.1, risque R4).
+
+    On fabrique le cas avec une page vierge, qui est exactement ce que rend un
+    scan : une image, aucune couche de texte.
+    """
+    from pypdf import PdfWriter
+
+    chemin = tmp_path / "scan.pdf"
+    w = PdfWriter()
+    w.add_blank_page(width=595, height=842)  # A4
+    with chemin.open("wb") as f:
+        w.write(f)
+
+    with pytest.raises(text.PdfInexploitable) as err:
+        text.depuis_pdf(chemin)
+    # Le message doit dire quoi faire, pas seulement que ça a raté (section 17.3).
+    assert "scanné" in str(err.value)
+    assert "PDF" in str(err.value)
+
+
+def test_le_seuil_ne_refuse_aucun_cv_valide():
+    """MIN_CARACTERES doit laisser passer tout CV réellement textuel.
+
+    Mesure du 2026-12-02 sur les 10 CV de développement : de 492 (SYN-10) à
+    999 caractères (SYN-01). La marge au seuil est donc d'un facteur 2,5 sur le
+    pire cas, et non de l'ordre de 10 comme le laisserait croire un « vrai » CV
+    d'une page. Ces CV sont synthétiques, donc volontairement compacts : c'est
+    une limite connue (section 31). Le seuil reste à 200 parce qu'un PDF scanné
+    rend typiquement moins de 50 caractères, très loin en dessous.
+    """
+    longueurs = {cv: len(text.depuis_pdf(split.cv_path(cv))) for cv in split.cv_ids("dev")}
+    plus_court = min(longueurs, key=longueurs.get)
+    assert longueurs[plus_court] > text.MIN_CARACTERES * 2, (
+        f"{plus_court} ne rend que {longueurs[plus_court]} caractères : la marge "
+        "au seuil devient trop faible, revoir MIN_CARACTERES ou le CV."
+    )
+
+
+# --- sur les vrais CV de développement --------------------------------------
+
+
+@pytest.mark.parametrize("cv_id", split.cv_ids("dev"))
+def test_chaque_cv_de_developpement_est_extractible(cv_id: str):
+    """Les 10 CV SYN-*, y compris SYN-07 et SYN-09 sur deux colonnes (piège
+    volontaire de la section 5.4, risque R4)."""
+    contenu = text.depuis_pdf(split.cv_path(cv_id))
+    assert len(contenu) >= text.MIN_CARACTERES
+    assert " " not in contenu
+    assert "  " not in contenu  # aucun double espace résiduel
+
+
+def test_l_extraction_est_deterministe():
+    """Section 7 : même entrée, même sortie. Sans cela, aucune métrique n'est
+    reproductible et la section 25 est inapplicable."""
+    chemin = split.cv_path("SYN-01")
+    assert text.depuis_pdf(chemin) == text.depuis_pdf(chemin)
+
+
+def test_aucun_cv_de_test_n_est_lu_ici():
+    """Garde-fou croisé : lire un CVT depuis ce module doit rester refusé."""
+    with pytest.raises(split.TestDataLocked):
+        text.depuis_pdf(split.cv_path("CVT-01"))
