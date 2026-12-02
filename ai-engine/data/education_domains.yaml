@@ -12,7 +12,14 @@
 # il relève des conditions d'éligibilité (07_conditions.yaml), affichées
 # à part, sans effet sur le score.
 #
-# À valider avec l'encadrant puis FIGER avant la semaine 6.
+# FIGÉ EN L'ÉTAT, SANS RELECTURE — décision D-016 du 2026-12-02.
+# Aucune validation par l'encadrant n'aura lieu. Ne jamais écrire le
+# contraire. Deux faiblesses connues et déclarées en section 31 :
+#   - la colonne « autre » vaut 0.0 partout, donc toute offre classée
+#     `autre` donnerait S_education = 0 pour tous les candidats ;
+#   - le modèle « un seul domaine par offre » ne peut pas exprimer
+#     les offres à cheval sur deux domaines.
+# Le sous-score pèse 0,10 dans S_match, donc l'effet reste borné.
 # Ne jamais modifier ce tableau après avoir regardé les résultats du test.
 # Si un CV cumule deux formations, on retient la valeur la plus haute.
 # =====================================================================
