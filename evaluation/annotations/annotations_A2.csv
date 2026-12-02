@@ -1,101 +1,101 @@
 pair_id,cv,job,split,annotator,score,comment
-SYN-04__JOB-11,SYN-04,JOB-11,dev,A2,,
-CVT-02__JOB-16,CVT-02,JOB-16,test,A2,,
-CVT-05__JOB-03,CVT-05,JOB-03,test,A2,,
-CVT-05__JOB-26,CVT-05,JOB-26,test,A2,,
-SYN-02__JOB-18,SYN-02,JOB-18,dev,A2,,
-CVT-09__JOB-05,CVT-09,JOB-05,test,A2,,
-CVT-11__JOB-18,CVT-11,JOB-18,test,A2,,
-CVT-02__JOB-05,CVT-02,JOB-05,test,A2,,
-CVT-10__JOB-09,CVT-10,JOB-09,test,A2,,
-CVT-12__JOB-17,CVT-12,JOB-17,test,A2,,
-CVT-01__JOB-02,CVT-01,JOB-02,test,A2,,
-SYN-01__JOB-01,SYN-01,JOB-01,dev,A2,,
-CVT-01__JOB-09,CVT-01,JOB-09,test,A2,,
-SYN-04__JOB-06,SYN-04,JOB-06,dev,A2,,
-CVT-05__JOB-29,CVT-05,JOB-29,test,A2,,
-SYN-03__JOB-12,SYN-03,JOB-12,dev,A2,,
-CVT-01__JOB-01,CVT-01,JOB-01,test,A2,,
-SYN-09__JOB-16,SYN-09,JOB-16,dev,A2,,
-CVT-06__JOB-29,CVT-06,JOB-29,test,A2,,
-CVT-03__JOB-28,CVT-03,JOB-28,test,A2,,
-CVT-11__JOB-23,CVT-11,JOB-23,test,A2,,
-CVT-04__JOB-17,CVT-04,JOB-17,test,A2,,
-SYN-04__JOB-08,SYN-04,JOB-08,dev,A2,,
-CVT-08__JOB-18,CVT-08,JOB-18,test,A2,,
-SYN-01__JOB-14,SYN-01,JOB-14,dev,A2,,
-CVT-09__JOB-27,CVT-09,JOB-27,test,A2,,
-CVT-03__JOB-20,CVT-03,JOB-20,test,A2,,
-SYN-04__JOB-29,SYN-04,JOB-29,dev,A2,,
-CVT-10__JOB-02,CVT-10,JOB-02,test,A2,,
-CVT-08__JOB-19,CVT-08,JOB-19,test,A2,,
-CVT-06__JOB-28,CVT-06,JOB-28,test,A2,,
-CVT-03__JOB-21,CVT-03,JOB-21,test,A2,,
-SYN-03__JOB-04,SYN-03,JOB-04,dev,A2,,
-SYN-03__JOB-15,SYN-03,JOB-15,dev,A2,,
-CVT-03__JOB-06,CVT-03,JOB-06,test,A2,,
-CVT-06__JOB-05,CVT-06,JOB-05,test,A2,,
-CVT-11__JOB-25,CVT-11,JOB-25,test,A2,,
-CVT-06__JOB-08,CVT-06,JOB-08,test,A2,,
-SYN-07__JOB-26,SYN-07,JOB-26,dev,A2,,
-CVT-11__JOB-27,CVT-11,JOB-27,test,A2,,
-CVT-06__JOB-10,CVT-06,JOB-10,test,A2,,
-CVT-02__JOB-27,CVT-02,JOB-27,test,A2,,
-SYN-03__JOB-29,SYN-03,JOB-29,dev,A2,,
-CVT-12__JOB-24,CVT-12,JOB-24,test,A2,,
-CVT-10__JOB-13,CVT-10,JOB-13,test,A2,,
-CVT-04__JOB-08,CVT-04,JOB-08,test,A2,,
-CVT-01__JOB-26,CVT-01,JOB-26,test,A2,,
-CVT-12__JOB-04,CVT-12,JOB-04,test,A2,,
-SYN-07__JOB-10,SYN-07,JOB-10,dev,A2,,
-CVT-06__JOB-22,CVT-06,JOB-22,test,A2,,
-CVT-11__JOB-21,CVT-11,JOB-21,test,A2,,
-CVT-07__JOB-07,CVT-07,JOB-07,test,A2,,
-CVT-08__JOB-16,CVT-08,JOB-16,test,A2,,
-CVT-07__JOB-25,CVT-07,JOB-25,test,A2,,
-CVT-08__JOB-03,CVT-08,JOB-03,test,A2,,
-CVT-12__JOB-19,CVT-12,JOB-19,test,A2,,
-SYN-03__JOB-23,SYN-03,JOB-23,dev,A2,,
-CVT-09__JOB-23,CVT-09,JOB-23,test,A2,,
-CVT-09__JOB-25,CVT-09,JOB-25,test,A2,,
-SYN-02__JOB-26,SYN-02,JOB-26,dev,A2,,
-CVT-11__JOB-09,CVT-11,JOB-09,test,A2,,
-CVT-06__JOB-30,CVT-06,JOB-30,test,A2,,
-SYN-01__JOB-16,SYN-01,JOB-16,dev,A2,,
-CVT-12__JOB-06,CVT-12,JOB-06,test,A2,,
-CVT-10__JOB-22,CVT-10,JOB-22,test,A2,,
-CVT-11__JOB-24,CVT-11,JOB-24,test,A2,,
-SYN-02__JOB-27,SYN-02,JOB-27,dev,A2,,
-CVT-03__JOB-25,CVT-03,JOB-25,test,A2,,
-CVT-04__JOB-22,CVT-04,JOB-22,test,A2,,
-CVT-08__JOB-01,CVT-08,JOB-01,test,A2,,
-CVT-07__JOB-18,CVT-07,JOB-18,test,A2,,
-CVT-01__JOB-10,CVT-01,JOB-10,test,A2,,
-CVT-02__JOB-25,CVT-02,JOB-25,test,A2,,
-CVT-10__JOB-16,CVT-10,JOB-16,test,A2,,
-SYN-09__JOB-11,SYN-09,JOB-11,dev,A2,,
-CVT-03__JOB-17,CVT-03,JOB-17,test,A2,,
-SYN-07__JOB-05,SYN-07,JOB-05,dev,A2,,
-CVT-07__JOB-10,CVT-07,JOB-10,test,A2,,
-CVT-09__JOB-08,CVT-09,JOB-08,test,A2,,
-CVT-02__JOB-23,CVT-02,JOB-23,test,A2,,
-CVT-09__JOB-19,CVT-09,JOB-19,test,A2,,
-CVT-05__JOB-18,CVT-05,JOB-18,test,A2,,
-SYN-04__JOB-09,SYN-04,JOB-09,dev,A2,,
-SYN-09__JOB-10,SYN-09,JOB-10,dev,A2,,
-CVT-02__JOB-13,CVT-02,JOB-13,test,A2,,
-SYN-08__JOB-06,SYN-08,JOB-06,dev,A2,,
-CVT-03__JOB-19,CVT-03,JOB-19,test,A2,,
-CVT-11__JOB-05,CVT-11,JOB-05,test,A2,,
-SYN-02__JOB-14,SYN-02,JOB-14,dev,A2,,
-SYN-08__JOB-09,SYN-08,JOB-09,dev,A2,,
-CVT-04__JOB-19,CVT-04,JOB-19,test,A2,,
-CVT-04__JOB-21,CVT-04,JOB-21,test,A2,,
-CVT-09__JOB-12,CVT-09,JOB-12,test,A2,,
-CVT-11__JOB-22,CVT-11,JOB-22,test,A2,,
-CVT-11__JOB-12,CVT-11,JOB-12,test,A2,,
-SYN-02__JOB-24,SYN-02,JOB-24,dev,A2,,
-CVT-10__JOB-12,CVT-10,JOB-12,test,A2,,
-SYN-08__JOB-29,SYN-08,JOB-29,dev,A2,,
-SYN-03__JOB-22,SYN-03,JOB-22,dev,A2,,
-CVT-01__JOB-05,CVT-01,JOB-05,test,A2,,
+SYN-04__JOB-11,SYN-04,JOB-11,dev,A2,1,"Python, SQL et analyse de données présents, mais ERP industriel et intégration Odoo absents."
+CVT-02__JOB-16,CVT-02,JOB-16,test,A2,0,"Aucune compétence en C++, systèmes embarqués, Linux ou Android Automotive."
+CVT-05__JOB-03,CVT-05,JOB-03,test,A2,3,"Python et projets pratiques de traitement de données présents, mais Django, Flask, FastAPI et développement d'API REST absents."
+CVT-05__JOB-26,CVT-05,JOB-26,test,A2,0,"Aucune compétence en Azure, Microsoft Sentinel, Defender XDR ou KQL."
+SYN-02__JOB-18,SYN-02,JOB-18,dev,A2,1,"HTML, CSS et JavaScript présents, mais PHP, Laravel et bases de données relationnelles absents."
+CVT-09__JOB-05,CVT-09,JOB-05,test,A2,0,"Aucune compétence en Spring Boot, Angular, React, Node.js ou Flutter."
+CVT-11__JOB-18,CVT-11,JOB-18,test,A2,0,"Aucune compétence en PHP, Laravel ou développement web."
+CVT-02__JOB-05,CVT-02,JOB-05,test,A2,1,"HTML, CSS et JavaScript présents, mais Spring Boot, Angular, React, Node.js et Flutter absents."
+CVT-10__JOB-09,CVT-10,JOB-09,test,A2,0,"Aucune compétence en Unity, C#, XR ou OpenXR."
+CVT-12__JOB-17,CVT-12,JOB-17,test,A2,1,"Bases en programmation et en systèmes, mais absence de ROS2, IDS/IPS et des outils de cybersécurité requis."
+CVT-01__JOB-02,CVT-01,JOB-02,test,A2,2,"Expérience avec React, HTML, CSS et JavaScript, mais Angular et TypeScript ne sont pas mentionnés."
+SYN-01__JOB-01,SYN-01,JOB-01,dev,A2,2,"Expérience en API REST, développement web, SQL et Docker, mais absence de Node.js, Express, JavaScript, React et MongoDB."
+CVT-01__JOB-09,CVT-01,JOB-09,test,A2,0,"Aucune compétence en Unity, C#, XR ou développement d'applications de réalité virtuelle."
+SYN-04__JOB-06,SYN-04,JOB-06,dev,A2,0,"Aucune compétence en Spring Boot, Angular, React, Node.js ou Flutter."
+CVT-05__JOB-29,CVT-05,JOB-29,test,A2,1,"Python, SQL et Git présents, mais Java, Spring Boot et développement backend absents."
+SYN-03__JOB-12,SYN-03,JOB-12,dev,A2,0,"Aucune compétence en OPC UA, .NET/C#, cybersécurité industrielle ou systèmes IIoT."
+CVT-01__JOB-01,CVT-01,JOB-01,test,A2,2,"Expérience en développement web, API REST, React et bases de données, mais Node.js, Express, MongoDB, Socket.IO et Docker ne sont pas mentionnés."
+SYN-09__JOB-16,SYN-09,JOB-16,dev,A2,2,"C/C++, Raspberry Pi et systèmes embarqués présents, mais absence d'Android Automotive, Embedded Linux, Rust et des technologies automobiles demandées."
+CVT-06__JOB-29,CVT-06,JOB-29,test,A2,1,"Bases en systèmes, réseaux et programmation shell, mais absence de Java, Spring Boot, API REST et développement backend."
+CVT-03__JOB-28,CVT-03,JOB-28,test,A2,0,"Profil orienté développement web, sans compétences en IoT, télécommunications, réseaux ou systèmes embarqués."
+CVT-11__JOB-23,CVT-11,JOB-23,test,A2,0,"Aucune compétence en Java, Spring Boot, Angular ou Hibernate."
+CVT-04__JOB-17,CVT-04,JOB-17,test,A2,1,"Python et notions de programmation, mais absence de ROS2, Linux orienté cybersécurité, MQTT, TLS/SSL et IDS/IPS."
+SYN-04__JOB-08,SYN-04,JOB-08,dev,A2,1,"SQL et analyse de données présents, mais Odoo, ERP et développement d'applications web absents."
+CVT-08__JOB-18,CVT-08,JOB-18,test,A2,1,"Connaissances en HTML, CSS et JavaScript, mais absence de PHP, Laravel et bases de données MySQL/PostgreSQL."
+SYN-01__JOB-14,SYN-01,JOB-14,dev,A2,1,"Python de base et expérience backend, mais absence des technologies de vision par ordinateur, biométrie et cryptographie demandées."
+CVT-09__JOB-27,CVT-09,JOB-27,test,A2,1,"Python et notions de scripting présents, mais SQL, Oracle, Power BI et analyse de données absents."
+CVT-03__JOB-20,CVT-03,JOB-20,test,A2,2,"Expérience en développement web et API REST avec JavaScript et Node.js, mais absence de .NET/C# et des frameworks de test demandés."
+SYN-04__JOB-29,SYN-04,JOB-29,dev,A2,1,"Python et SQL présents, mais Java, Spring Boot et développement backend absents."
+CVT-10__JOB-02,CVT-10,JOB-02,test,A2,2,"HTML, CSS et JavaScript présents, mais Angular et TypeScript absents."
+CVT-08__JOB-19,CVT-08,JOB-19,test,A2,1,"Bases en programmation et SQL, mais absence de C#/.NET, SQL Server et des compétences de déploiement et CI/CD."
+CVT-06__JOB-28,CVT-06,JOB-28,test,A2,3,"Formation en télécommunications et réseaux, avec connaissances en TCP/IP, DHCP, DNS, VLAN et configuration réseau ; compétences IoT et systèmes embarqués non démontrées."
+CVT-03__JOB-21,CVT-03,JOB-21,test,A2,2,"Expérience en Python non mentionnée, mais compétences en API REST, JavaScript et bases de données ; absence de LLM, RAG et NLP."
+SYN-03__JOB-04,SYN-03,JOB-04,dev,A2,1,"Expérience en création de sites web, mais aucune compétence mentionnée en WordPress ou Elementor."
+SYN-03__JOB-15,SYN-03,JOB-15,dev,A2,2,"Expérience en React, TypeScript, Node.js, MongoDB et API REST, mais React Native Expo et Firebase Cloud Messaging ne sont pas mentionnés."
+CVT-03__JOB-06,CVT-03,JOB-06,test,A2,3,"Expérience full-stack avec React, Node.js, Express, API REST et authentification JWT, pertinente pour une plateforme sociale, mais absence des autres technologies demandées."
+CVT-06__JOB-05,CVT-06,JOB-05,test,A2,0,"Aucune compétence en Java, Spring Boot, Angular, React, Node.js ou Flutter."
+CVT-11__JOB-25,CVT-11,JOB-25,test,A2,1,"Git et notions de RTOS présents, mais Docker, Kubernetes, CI/CD et MLflow absents."
+CVT-06__JOB-08,CVT-06,JOB-08,test,A2,0,"Aucune compétence en Odoo, ERP, bases de données relationnelles ou intégration comptable."
+SYN-07__JOB-26,SYN-07,JOB-26,dev,A2,1,"Expérience en cloud AWS, Linux et supervision, mais absence de Microsoft Sentinel, Defender XDR, Azure et KQL."
+CVT-11__JOB-27,CVT-11,JOB-27,test,A2,1,"Acquisition de données et programmation présentes, mais Python, SQL et Power BI absents."
+CVT-06__JOB-10,CVT-06,JOB-10,test,A2,1,"Connaissances en réseaux et télécommunications transférables, mais absence de YOLOv8, optimisation de tournées et développement mobile."
+CVT-02__JOB-27,CVT-02,JOB-27,test,A2,1,"MySQL et SQL présents, mais Python, analyse de données et outils de visualisation absents."
+SYN-03__JOB-29,SYN-03,JOB-29,dev,A2,2,"Expérience backend avec Node.js, Express et API REST, mais Java, Spring Boot et JUnit sont absents."
+CVT-12__JOB-24,CVT-12,JOB-24,test,A2,0,"Profil orienté mathématiques et analyse de données, sans compétences en développement mobile, Flutter ou React Native."
+CVT-10__JOB-13,CVT-10,JOB-13,test,A2,1,"JavaScript, Python et notions d'API présents, mais OWASP API Security, pentest et sécurisation des API absents."
+CVT-04__JOB-08,CVT-04,JOB-08,test,A2,1,"Expérience avec SQL et gestion de données, mais absence d'Odoo, ERP, intégration comptable et génération de PDF calibrés."
+CVT-01__JOB-26,CVT-01,JOB-26,test,A2,0,"Aucune compétence en cybersécurité cloud, Azure, Microsoft Sentinel ou Defender XDR."
+CVT-12__JOB-04,CVT-12,JOB-04,test,A2,0,"Aucune compétence en WordPress, Elementor ou création de sites web avec ces outils."
+SYN-07__JOB-10,SYN-07,JOB-10,dev,A2,1,"Compétences en cloud, Docker et déploiement, mais absence de YOLOv8, optimisation de tournées et développement mobile."
+CVT-06__JOB-22,CVT-06,JOB-22,test,A2,1,"Notions de scripts shell et compétences systèmes, mais absence d'AUTOSAR, ARXML, Vector et CI/CD."
+CVT-11__JOB-21,CVT-11,JOB-21,test,A2,1,"Programmation et acquisition de données présentes, mais Python, LLM, RAG et NLP absents."
+CVT-07__JOB-07,CVT-07,JOB-07,test,A2,1,"Git, scripts Python et pratiques de test présents, mais absence de Docker, GitLab CI/GitHub Actions et frameworks de tests automatisés."
+CVT-08__JOB-16,CVT-08,JOB-16,test,A2,2,"Connaissances en C et Java, avec une expérience Android/Kotlin et mobile, mais absence d'Embedded Linux, C++, Rust et technologies automobiles."
+CVT-07__JOB-25,CVT-07,JOB-25,test,A2,1,"Linux, Python et Git présents, mais absence de Docker, Kubernetes, CI/CD, MLflow et outils de monitoring."
+CVT-08__JOB-03,CVT-08,JOB-03,test,A2,2,"Python et notions d'API REST présents, mais absence de frameworks backend Python comme Django, Flask ou FastAPI et d'expérience en développement d'API."
+CVT-12__JOB-19,CVT-12,JOB-19,test,A2,1,"Bases en programmation et en algorithmique, mais absence de C#/.NET, SQL Server et des compétences de déploiement requises."
+SYN-03__JOB-23,SYN-03,JOB-23,dev,A2,2,"Expérience full-stack avec React, TypeScript, Node.js et MongoDB, mais absence de Java, Spring Boot, Angular et Hibernate."
+CVT-09__JOB-23,CVT-09,JOB-23,test,A2,1,"Git et notions de développement présentes, mais Java, Spring Boot, Angular et Hibernate absents."
+CVT-09__JOB-25,CVT-09,JOB-25,test,A2,3,"Docker, Linux, CI/CD, cloud et virtualisation directement pertinents ; Kubernetes, MLflow et monitoring non démontrés."
+SYN-02__JOB-26,SYN-02,JOB-26,dev,A2,0,"Aucune compétence en Azure, Microsoft Sentinel, Defender XDR ou KQL."
+CVT-11__JOB-09,CVT-11,JOB-09,test,A2,2,"C, C++ et systèmes embarqués pertinents, mais Unity, C#, XR et OpenXR absents."
+CVT-06__JOB-30,CVT-06,JOB-30,test,A2,0,"Aucune compétence en Python, statistiques appliquées, machine learning ou bibliothèques de data science."
+SYN-01__JOB-16,SYN-01,JOB-16,dev,A2,1,"Connaissances en programmation Java et Python de base, mais absence de C++, Rust, Linux embarqué et Android Automotive."
+CVT-12__JOB-06,CVT-12,JOB-06,test,A2,0,"Profil mathématiques et analyse de données, sans compétences en développement d'applications sociales ni dans les technologies demandées."
+CVT-10__JOB-22,CVT-10,JOB-22,test,A2,1,"Python et Git présents, mais AUTOSAR, ARXML et outils Vector absents."
+CVT-11__JOB-24,CVT-11,JOB-24,test,A2,0,"Aucune compétence en Flutter, React Native, Laravel ou WebRTC."
+SYN-02__JOB-27,SYN-02,JOB-27,dev,A2,0,"Aucune compétence en SQL, Python ou analyse de données."
+CVT-03__JOB-25,CVT-03,JOB-25,test,A2,1,"Connaissances en Git et développement web, mais absence de Docker, Kubernetes, CI/CD, MLflow et cloud."
+CVT-04__JOB-22,CVT-04,JOB-22,test,A2,1,"Python est maîtrisé, mais aucune compétence en AUTOSAR, ARXML, Vector ou intégration CI/CD associée."
+CVT-08__JOB-01,CVT-08,JOB-01,test,A2,2,"Compétences en JavaScript, HTML/CSS, bases en API REST et expérience en développement mobile avec Flutter, mais absence de Node.js/Express, React, MongoDB et Socket.IO."
+CVT-07__JOB-18,CVT-07,JOB-18,test,A2,1,"Connaissances en sécurité web et scripting, mais absence de PHP, Laravel et bases de données MySQL/PostgreSQL."
+CVT-01__JOB-10,CVT-01,JOB-10,test,A2,0,"Aucune expérience en IA appliquée aux déchets, YOLOv8, optimisation de tournées ou développement mobile."
+CVT-02__JOB-25,CVT-02,JOB-25,test,A2,0,"Aucune compétence en Docker, Kubernetes, CI/CD ou MLOps."
+CVT-10__JOB-16,CVT-10,JOB-16,test,A2,1,"C, bases des réseaux et systèmes présents, mais Linux embarqué, Android Automotive et développement bas niveau non démontrés."
+SYN-09__JOB-11,SYN-09,JOB-11,dev,A2,2,"Expérience en systèmes connectés, MQTT, acquisition de données et affichage web, mais absence d'Odoo/ERP et d'intégration de données industrielles."
+CVT-03__JOB-17,CVT-03,JOB-17,test,A2,0,"Aucune compétence en ROS2, cybersécurité, Linux, MQTT, TLS/SSL ou IDS/IPS."
+SYN-07__JOB-05,SYN-07,JOB-05,dev,A2,1,"Expérience de déploiement d'applications Java, mais absence de Spring Boot, Angular, React, Node.js et Flutter."
+CVT-07__JOB-10,CVT-07,JOB-10,test,A2,1,"Python et connaissances en sécurité informatique présents, mais absence de YOLOv8, optimisation de tournées et développement mobile."
+CVT-09__JOB-08,CVT-09,JOB-08,test,A2,1,"Administration systèmes, Docker et bases de données en environnement conteneurisé, mais Odoo et comptabilité absents."
+CVT-02__JOB-23,CVT-02,JOB-23,test,A2,1,"SQL, HTML et JavaScript présents, mais Java, Spring Boot, Angular et Hibernate absents."
+CVT-09__JOB-19,CVT-09,JOB-19,test,A2,2,"Docker, Git, YAML, Python et notions de CI/CD présents, mais C#/.NET et SQL Server absents."
+CVT-05__JOB-18,CVT-05,JOB-18,test,A2,1,"Python et notions de développement web issues du parcours, mais PHP, Laravel et MySQL/PostgreSQL non démontrés."
+SYN-04__JOB-09,SYN-04,JOB-09,dev,A2,0,"Aucune compétence en Unity, C#, XR ou OpenXR."
+SYN-09__JOB-10,SYN-09,JOB-10,dev,A2,2,"Compétences en systèmes embarqués, Arduino, Raspberry Pi et MQTT, mais absence de YOLOv8, optimisation de tournées et développement mobile."
+CVT-02__JOB-13,CVT-02,JOB-13,test,A2,0,"Aucune compétence en Python, sécurité API, OWASP ou pentest."
+SYN-08__JOB-06,SYN-08,JOB-06,dev,A2,0,"Profil orienté statistiques et analyse de données, sans compétences en développement d'applications sociales ni technologies demandées."
+CVT-03__JOB-19,CVT-03,JOB-19,test,A2,1,"Expérience en développement web, API et JavaScript, mais absence de C#/.NET, SQL Server et des compétences de déploiement et CI/CD."
+CVT-11__JOB-05,CVT-11,JOB-05,test,A2,1,"C et C++ présents, mais Spring Boot, Angular, React, Node.js et Flutter absents."
+SYN-02__JOB-14,SYN-02,JOB-14,dev,A2,1,"JavaScript et développement frontend présents, mais Python, PyTorch, OpenCV et technologies de vision par ordinateur absents."
+SYN-08__JOB-09,SYN-08,JOB-09,dev,A2,0,"Aucune compétence en Unity, C#, XR, OpenXR ou développement de réalité virtuelle."
+CVT-04__JOB-19,CVT-04,JOB-19,test,A2,2,"Expérience en Python, SQL, analyse de données et notions de développement web, mais absence de C#/.NET, SQL Server et déploiement."
+CVT-04__JOB-21,CVT-04,JOB-21,test,A2,2,"Python, SQL et traitement de données présents, mais absence de LLM, RAG, NLP et intégration des API GLPI/SharePoint."
+CVT-09__JOB-12,CVT-09,JOB-12,test,A2,1,"Linux, réseaux et SSH présents, mais OPC UA, .NET/C# et cybersécurité IIoT absents."
+CVT-11__JOB-22,CVT-11,JOB-22,test,A2,1,"C et C++ présents, mais AUTOSAR, ARXML, Python et outils Vector absents."
+CVT-11__JOB-12,CVT-11,JOB-12,test,A2,2,"C, C++, UART, I2C et SPI pertinents pour les systèmes industriels connectés, mais OPC UA et .NET absents."
+SYN-02__JOB-24,SYN-02,JOB-24,dev,A2,1,"React et consommation d'API présents, mais React Native, Flutter, PHP/Laravel et WebRTC absents."
+CVT-10__JOB-12,CVT-10,JOB-12,test,A2,1,"Bases des réseaux et programmation présentes, mais OPC UA, .NET/C# et systèmes industriels connectés absents."
+SYN-08__JOB-29,SYN-08,JOB-29,dev,A2,1,"Python et SQL de base sont présents, mais absence de Java, Spring Boot, API REST et développement backend."
+SYN-03__JOB-22,SYN-03,JOB-22,dev,A2,1,"Python non mentionné et absence de connaissances AUTOSAR, ARXML, Vector ou des outils associés."
+CVT-01__JOB-05,CVT-01,JOB-05,test,A2,3,"Expérience directe en Java, Spring Boot, React et API web, mais Angular, Node.js et Flutter ne sont pas mentionnés."

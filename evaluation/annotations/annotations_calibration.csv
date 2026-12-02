@@ -1,21 +1,21 @@
 pair_id,cv,job,split,annotator,score,comment
-SYN-09__JOB-30,SYN-09,JOB-30,dev,A1+A2,,
-SYN-08__JOB-11,SYN-08,JOB-11,dev,A1+A2,,
-SYN-04__JOB-28,SYN-04,JOB-28,dev,A1+A2,,
-SYN-01__JOB-04,SYN-01,JOB-04,dev,A1+A2,,
-SYN-02__JOB-17,SYN-02,JOB-17,dev,A1+A2,,
-SYN-01__JOB-09,SYN-01,JOB-09,dev,A1+A2,,
-SYN-08__JOB-16,SYN-08,JOB-16,dev,A1+A2,,
-SYN-09__JOB-23,SYN-09,JOB-23,dev,A1+A2,,
-SYN-08__JOB-20,SYN-08,JOB-20,dev,A1+A2,,
-SYN-09__JOB-26,SYN-09,JOB-26,dev,A1+A2,,
-SYN-01__JOB-29,SYN-01,JOB-29,dev,A1+A2,,
-SYN-01__JOB-19,SYN-01,JOB-19,dev,A1+A2,,
-SYN-01__JOB-12,SYN-01,JOB-12,dev,A1+A2,,
-SYN-04__JOB-22,SYN-04,JOB-22,dev,A1+A2,,
-SYN-09__JOB-19,SYN-09,JOB-19,dev,A1+A2,,
-SYN-09__JOB-24,SYN-09,JOB-24,dev,A1+A2,,
-SYN-01__JOB-28,SYN-01,JOB-28,dev,A1+A2,,
-SYN-04__JOB-13,SYN-04,JOB-13,dev,A1+A2,,
-SYN-01__JOB-23,SYN-01,JOB-23,dev,A1+A2,,
-SYN-01__JOB-21,SYN-01,JOB-21,dev,A1+A2,,
+SYN-09__JOB-30,SYN-09,JOB-30,dev,A1+A2,1,"MATLAB et traitement du signal présents, mais Python, Pandas et machine learning absents."
+SYN-08__JOB-11,SYN-08,JOB-11,dev,A1+A2,1,"Python, SQL et analyse statistique présents, mais ERP industriel, Odoo et données industrielles absents."
+SYN-04__JOB-28,SYN-04,JOB-28,dev,A1+A2,0,"Aucune compétence en IoT, télécommunications ou systèmes embarqués."
+SYN-01__JOB-04,SYN-01,JOB-04,dev,A1+A2,0,"Aucune compétence en WordPress ou Elementor."
+SYN-02__JOB-17,SYN-02,JOB-17,dev,A1+A2,0,"Aucune compétence en ROS2, Python, Linux ou cybersécurité des systèmes robotiques."
+SYN-01__JOB-09,SYN-01,JOB-09,dev,A1+A2,0,"Aucune compétence en Unity, C# ou développement XR."
+SYN-08__JOB-16,SYN-08,JOB-16,dev,A1+A2,0,"Aucune compétence en systèmes embarqués, C++, Linux embarqué ou Android Automotive."
+SYN-09__JOB-23,SYN-09,JOB-23,dev,A1+A2,0,"Aucune compétence en Java, Spring Boot, Angular ou développement de plateforme."
+SYN-08__JOB-20,SYN-08,JOB-20,dev,A1+A2,0,"Aucune compétence en .NET, C# ou développement d'API REST."
+SYN-09__JOB-26,SYN-09,JOB-26,dev,A1+A2,1,"MQTT et notions de télécommunications présents, mais Azure, Sentinel, Defender XDR et KQL absents."
+SYN-01__JOB-29,SYN-01,JOB-29,dev,A1+A2,4,"Java, Spring Boot, REST, SQL, Git et JUnit directement démontrés par les projets et le stage backend."
+SYN-01__JOB-19,SYN-01,JOB-19,dev,A1+A2,2,"Java, SQL, Git et Docker présents, mais C#/.NET, SQL Server et automatisation du déploiement absents."
+SYN-01__JOB-12,SYN-01,JOB-12,dev,A1+A2,0,"Aucune compétence en OPC UA, .NET ou systèmes industriels connectés."
+SYN-04__JOB-22,SYN-04,JOB-22,dev,A1+A2,1,"Python et Git présents, mais AUTOSAR, ARXML et outils Vector absents."
+SYN-09__JOB-19,SYN-09,JOB-19,dev,A1+A2,1,"C/C++ et programmation présents, mais C#/.NET, SQL Server et déploiement logiciel absents."
+SYN-09__JOB-24,SYN-09,JOB-24,dev,A1+A2,1,"Page web simple et communication MQTT présentes, mais Flutter, React Native, Laravel et WebRTC absents."
+SYN-01__JOB-28,SYN-01,JOB-28,dev,A1+A2,0,"Aucune compétence en IoT, télécommunications ou systèmes embarqués."
+SYN-04__JOB-13,SYN-04,JOB-13,dev,A1+A2,2,"Python et compétences en traitement de données présents, mais OWASP API Security, pentest et sécurisation des API non démontrés."
+SYN-01__JOB-23,SYN-01,JOB-23,dev,A1+A2,3,"Java, Spring Boot, Hibernate, MySQL, REST et Git présents, mais Angular et Spring Security non démontrés."
+SYN-01__JOB-21,SYN-01,JOB-21,dev,A1+A2,2,"Python, API REST et SQL présents, mais LLM, RAG, NLP, GLPI et bases vectorielles absents."

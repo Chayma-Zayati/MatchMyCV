@@ -1,0 +1,14 @@
+{
+  "note": "Accord de Cohen entre les deux annotatrices sur les paires doublement annotées, calibration exclue (section 19.3). Calculé par evaluation/scripts/resolve_annotations.py.",
+  "paires": 100,
+  "kappa": {
+    "quadratique": 0.8613,
+    "lineaire": 0.78,
+    "non_pondere": 0.707
+  },
+  "seuil_alerte": 0.6,
+  "ecarts": {
+    "0": 81,
+    "1": 19
+  }
+}
