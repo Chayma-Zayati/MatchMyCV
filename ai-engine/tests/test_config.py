@@ -20,7 +20,25 @@ def test_la_configuration_de_reglage_se_lit():
     cfg = config.charger(gelee=False)
     assert cfg.version == "reglage"
     assert cfg.gelee is False
-    assert cfg.weights == {"skills": 0.60, "projects": 0.20, "education": 0.10, "global": 0.10}
+    # Les poids ne sont pas figés en dur, pour la même raison que τ : le réglage
+    # les change (jeu A au départ, jeu B après D-032). Ce qui doit rester vrai,
+    # c'est que ce sont bien les quatre composants de la section 9.6, qu'ils
+    # somment à 1, et qu'ils correspondent à l'un des trois jeux que la section
+    # 11 autorise — un quatrième jeu signifierait qu'on a réglé hors procédure.
+    assert set(cfg.weights) == {"skills", "projects", "education", "global"}
+    assert sum(cfg.weights.values()) == pytest.approx(1.0, abs=1e-9)
+    jeux_autorises = (
+        {"skills": 0.60, "projects": 0.20, "education": 0.10, "global": 0.10},  # A
+        {"skills": 0.70, "projects": 0.15, "education": 0.05, "global": 0.10},  # B
+        {"skills": 0.50, "projects": 0.25, "education": 0.10, "global": 0.15},  # C
+    )
+    assert any(
+        all(abs(cfg.weights[k] - v) < 1e-9 for k, v in jeu.items())
+        for jeu in jeux_autorises
+    ), (
+        f"les poids {cfg.weights} ne sont aucun des trois jeux A, B ou C de la "
+        "section 11 : un réglage hors procédure a eu lieu."
+    )
     assert cfg.skill_weights == {"required": 2, "preferred": 1}
     # τ n'est PAS figé en dur ici. Il a valu 0,70 avant le réglage, puis 0,85
     # après l'étape 3 (D-031), et il pourrait encore bouger si un verdict de la

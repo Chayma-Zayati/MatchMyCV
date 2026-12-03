@@ -12,6 +12,55 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-03
 
+### D-033 — Analyse de sensibilité aux poids, préenregistrée avant le test
+
+**Le problème que cette décision règle.** D-032 retient le jeu **B** parce que la règle de
+la section 11 le désigne, tout en montrant que son avantage sur A (+0,0051 de NDCG@5
+moyen) vient **entièrement de `SYN-09`** et disparaît sans lui. Le choix des poids est donc
+défendable sur la procédure, mais faible sur la preuve. Présenter les résultats du test
+avec le seul jeu B laisserait une objection sans réponse : « votre conclusion tient-elle
+si vous aviez gardé A ? »
+
+**Décision, prise le 2026-12-03, avant toute exécution sur le test.**
+
+1. La **configuration gelée reste B** (70/15/5/10). C'est elle, et elle seule, qui produit
+   les **résultats principaux** : l'hybride face à B1 et B2, les hypothèses H1 et H2,
+   l'ablation.
+2. Lors de l'exécution unique sur le test, on calcule **aussi** les mêmes métriques avec
+   les jeux **A** (60/20/10/10) et **C** (50/25/10/15), τ et les quatre bornes restant
+   ceux de `frozen.yaml`.
+3. Ces deux jeux supplémentaires sont une **analyse de sensibilité**, et rien d'autre.
+   **Ils ne peuvent en aucun cas servir à choisir** : ni à choisir les poids, ni à choisir
+   quel résultat rapporter, ni à départager une hypothèse. Le jeu gelé est B, décidé le
+   2026-12-03, et il ne change plus.
+
+**Pourquoi c'est légitime et non du choix a posteriori.** La décision est écrite **avant**
+d'avoir vu le moindre chiffre du test, et elle fixe à l'avance ce qu'on en fera :
+constater si la conclusion change ou non. Ce qui serait interdit, et ne sera pas fait,
+c'est de regarder les trois colonnes puis de rapporter la plus flatteuse — ou d'écrire
+après coup que « les poids retenus sont ceux qui marchent le mieux sur le test ».
+
+**Ce que chaque issue autorise à écrire.**
+
+- Si l'hybride dépasse B1 et B2 **avec les trois jeux**, alors la conclusion de QR1 est
+  **robuste au choix des poids**, et c'est un argument bien plus fort que l'écart de 0,005
+  mesuré au développement. C'est l'apport principal de cette décision.
+- Si la conclusion **change** d'un jeu à l'autre, il faut l'écrire tel quel : la
+  comparaison aux baselines dépend alors d'un hyperparamètre réglé sur 7 CV, et la réponse
+  à QR1 doit être formulée avec cette réserve. Ce serait un résultat défavorable, et la
+  section 21 impose de le rapporter et de l'analyser.
+
+**Ce que cela ne fait pas.** Ce n'est pas une ablation : les quatre sous-scores restent
+présents dans les trois jeux, seule leur pondération change. L'ablation de la section 23
+reste distincte, et elle part de la **configuration gelée B**, le poids retiré étant
+redistribué proportionnellement.
+
+**Conséquence sur le gel.** Le code gelé doit déjà contenir le calcul des trois jeux :
+ajouter l'analyse de sensibilité après avoir vu le test serait modifier le code après le
+gel, ce que la section 24 interdit. Elle est donc écrite maintenant, avant le tag.
+
+---
+
 ### D-032 — Étape 4 : la règle désigne le jeu B, porté par un seul CV
 
 **Mesure**, à τ = 0,85 et aux quatre bornes gelées, sur les 7 CV de D-029 :

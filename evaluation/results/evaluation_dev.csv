@@ -1,0 +1,71 @@
+﻿famille,methode,cv,ndcg5,p5,r5,plafond_r5
+principal,hybride,SYN-01,0.9546365263982388,0.4,1.0,1.0
+principal,hybride,SYN-02,0.9121128878367302,,,
+principal,hybride,SYN-03,0.8258822924723781,0.2,1.0,1.0
+principal,hybride,SYN-04,0.9201819077022249,0.4,1.0,1.0
+principal,hybride,SYN-07,0.9348030743012911,0.4,1.0,1.0
+principal,hybride,SYN-08,0.9433077516090613,0.2,1.0,1.0
+principal,hybride,SYN-09,0.7032771413032037,0.2,1.0,1.0
+principal,B1,SYN-01,0.8608559143006743,0.4,1.0,1.0
+principal,B1,SYN-02,0.8435263143693075,,,
+principal,B1,SYN-03,1.0,0.2,1.0,1.0
+principal,B1,SYN-04,0.8681844513605925,0.4,1.0,1.0
+principal,B1,SYN-07,0.7138494505122522,0.4,1.0,1.0
+principal,B1,SYN-08,0.81772846611145,0.2,1.0,1.0
+principal,B1,SYN-09,0.8506053876696884,0.2,1.0,1.0
+principal,B2,SYN-01,0.582355793012994,0.2,0.5,1.0
+principal,B2,SYN-02,0.9121128878367302,,,
+principal,B2,SYN-03,0.843212192961937,0.2,1.0,1.0
+principal,B2,SYN-04,0.6969448179549338,0.2,0.5,1.0
+principal,B2,SYN-07,0.7656950754349308,0.4,1.0,1.0
+principal,B2,SYN-08,0.5958673869488906,0.0,0.0,1.0
+principal,B2,SYN-09,0.5309629049735077,0.2,1.0,1.0
+ablation,complet,SYN-01,0.9546365263982388,0.4,1.0,1.0
+ablation,complet,SYN-02,0.9121128878367302,,,
+ablation,complet,SYN-03,0.8258822924723781,0.2,1.0,1.0
+ablation,complet,SYN-04,0.9201819077022249,0.4,1.0,1.0
+ablation,complet,SYN-07,0.9348030743012911,0.4,1.0,1.0
+ablation,complet,SYN-08,0.9433077516090613,0.2,1.0,1.0
+ablation,complet,SYN-09,0.7032771413032037,0.2,1.0,1.0
+ablation,- normalization,SYN-01,0.9546365263982388,0.4,1.0,1.0
+ablation,- normalization,SYN-02,0.8766996654761581,,,
+ablation,- normalization,SYN-03,0.975506090123561,0.2,1.0,1.0
+ablation,- normalization,SYN-04,0.8960050873167353,0.4,1.0,1.0
+ablation,- normalization,SYN-07,0.8884247877871347,0.4,1.0,1.0
+ablation,- normalization,SYN-08,0.9433077516090613,0.2,1.0,1.0
+ablation,- normalization,SYN-09,0.7032771413032037,0.2,1.0,1.0
+ablation,- S_global,SYN-01,0.9546365263982388,0.4,1.0,1.0
+ablation,- S_global,SYN-02,0.9055664275618951,,,
+ablation,- S_global,SYN-03,0.975506090123561,0.2,1.0,1.0
+ablation,- S_global,SYN-04,0.9201819077022249,0.4,1.0,1.0
+ablation,- S_global,SYN-07,0.9453107942119132,0.4,1.0,1.0
+ablation,- S_global,SYN-08,1.0,0.2,1.0,1.0
+ablation,- S_global,SYN-09,0.7581909511521565,0.2,1.0,1.0
+ablation,- S_projects,SYN-01,0.9846468002590376,0.4,1.0,1.0
+ablation,- S_projects,SYN-02,0.9121128878367302,,,
+ablation,- S_projects,SYN-03,0.9683420807366808,0.2,1.0,1.0
+ablation,- S_projects,SYN-04,0.9022910072460436,0.4,1.0,1.0
+ablation,- S_projects,SYN-07,0.9348030743012911,0.4,1.0,1.0
+ablation,- S_projects,SYN-08,0.9433077516090613,0.2,1.0,1.0
+ablation,- S_projects,SYN-09,0.7210199576541867,0.2,1.0,1.0
+sensibilite,poids B (config),SYN-01,0.9546365263982388,0.4,1.0,1.0
+sensibilite,poids B (config),SYN-02,0.9121128878367302,,,
+sensibilite,poids B (config),SYN-03,0.8258822924723781,0.2,1.0,1.0
+sensibilite,poids B (config),SYN-04,0.9201819077022249,0.4,1.0,1.0
+sensibilite,poids B (config),SYN-07,0.9348030743012911,0.4,1.0,1.0
+sensibilite,poids B (config),SYN-08,0.9433077516090613,0.2,1.0,1.0
+sensibilite,poids B (config),SYN-09,0.7032771413032037,0.2,1.0,1.0
+sensibilite,poids A,SYN-01,0.9494976272429765,0.4,1.0,1.0
+sensibilite,poids A,SYN-02,0.9121128878367302,,,
+sensibilite,poids A,SYN-03,0.8274968267957696,0.2,1.0,1.0
+sensibilite,poids A,SYN-04,0.925320806857487,0.4,1.0,1.0
+sensibilite,poids A,SYN-07,0.9348030743012911,0.4,1.0,1.0
+sensibilite,poids A,SYN-08,0.9433077516090613,0.2,1.0,1.0
+sensibilite,poids A,SYN-09,0.666106147805234,0.2,1.0,1.0
+sensibilite,poids C,SYN-01,0.9041341536412153,0.4,1.0,1.0
+sensibilite,poids C,SYN-02,0.9121128878367302,,,
+sensibilite,poids C,SYN-03,0.8274968267957696,0.2,1.0,1.0
+sensibilite,poids C,SYN-04,0.9476544808478048,0.4,1.0,1.0
+sensibilite,poids C,SYN-07,0.9348030743012911,0.4,1.0,1.0
+sensibilite,poids C,SYN-08,0.9164641651235972,0.2,1.0,1.0
+sensibilite,poids C,SYN-09,0.666106147805234,0.2,1.0,1.0

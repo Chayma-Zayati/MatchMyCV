@@ -1,5 +1,11 @@
 matching:
-  weights: {skills: 0.60, projects: 0.20, education: 0.10, global: 0.10}
+  # Jeu B, retenu le 2026-12-03 par l'étape 4 de la section 11 (D-032). Il
+  # dépasse le jeu A initial (60/20/10/10) de 0,0051 de NDCG@5 moyen sur les
+  # 7 CV de développement. Cet écart vient ENTIÈREMENT de SYN-09, et sans lui
+  # B perd : la règle « meilleur NDCG@5 moyen » était écrite avant la mesure,
+  # donc elle s'applique, mais la fragilité est documentée en section 31 et
+  # D-033 prévoit une analyse de sensibilité avec A et C lors du test.
+  weights: {skills: 0.70, projects: 0.15, education: 0.05, global: 0.10}
 
   skill_weights:
     required: 2

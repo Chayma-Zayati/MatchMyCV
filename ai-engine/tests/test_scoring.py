@@ -308,12 +308,31 @@ def test_le_score_final_suit_la_ponderation(moteur):
       S_skills = 0,79  S_projects = 0,66  S_education = 1,00  S_global = 0,58
       0,60·0,79 + 0,20·0,66 + 0,10·1,00 + 0,10·0,58
         = 0,474 + 0,132 + 0,100 + 0,058 = 0,764  ->  76 %
+
+    L'exemple de la section 9.6 est écrit avec le jeu de poids **A**, qui était
+    le jeu initial. Le réglage a retenu le jeu **B** (D-032), donc ce test
+    n'utilise PAS `moteur.cfg.weights` : il vérifie la formule sur l'exemple
+    documenté, avec les poids de cet exemple. Lire les poids de la configuration
+    ferait échouer ce test à chaque réglage, et surtout il ne vérifierait plus
+    l'exemple que le rapport cite.
     """
-    w = moteur.cfg.weights
+    poids_de_l_exemple = {"skills": 0.60, "projects": 0.20, "education": 0.10, "global": 0.10}
     sous = {"skills": 0.79, "projects": 0.66, "education": 1.00, "global": 0.58}
-    score = sum(w[k] * v for k, v in sous.items())
+    score = sum(poids_de_l_exemple[k] * v for k, v in sous.items())
     assert score == pytest.approx(0.764, abs=1e-9)
     assert scoring.Resultat(score, sous, (), "essai").pourcentage == 76
+
+
+def test_le_score_final_reste_borne_avec_les_poids_configures(moteur):
+    """Et avec les poids réellement chargés, quels qu'ils soient : la formule
+    doit rendre un score dans [0,1] pour tout jeu valide (section 9.6)."""
+    w = moteur.cfg.weights
+    assert sum(w.values()) == pytest.approx(1.0, abs=1e-9)
+    for valeur in (0.0, 0.5, 1.0):
+        sous = dict.fromkeys(w, valeur)
+        score = sum(w[k] * v for k, v in sous.items())
+        assert 0.0 <= score <= 1.0
+        assert score == pytest.approx(valeur)
 
 
 def test_un_score_hors_bornes_est_refuse():
