@@ -12,6 +12,196 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-03
 
+### D-032 — Étape 4 : la règle désigne le jeu B, porté par un seul CV
+
+**Mesure**, à τ = 0,85 et aux quatre bornes gelées, sur les 7 CV de D-029 :
+
+| CV | A (60/20/10/10) | B (70/15/5/10) | C (50/25/10/15) |
+|---|---|---|---|
+| `SYN-01` | 0,9495 | 0,9546 | 0,9041 |
+| `SYN-02` | 0,9121 | 0,9121 | 0,9121 |
+| `SYN-03` | 0,8275 | 0,8259 | 0,8275 |
+| `SYN-04` | 0,9253 | 0,9202 | 0,9477 |
+| `SYN-07` | 0,9348 | 0,9348 | 0,9348 |
+| `SYN-08` | 0,9433 | 0,9433 | 0,9165 |
+| `SYN-09` | 0,6661 | **0,7033** | 0,6661 |
+| **moyenne** | 0,8798 | **0,8849** | 0,8727 |
+| médiane | 0,9253 | 0,9202 | 0,9121 |
+
+**La règle de la section 11 — « retenir le meilleur NDCG@5 moyen » — désigne B**, qui
+dépasse A de **+0,0051**.
+
+**D'où vient ce gain, exactement.** Il vient d'**un seul CV**. Décomposition de l'écart
+moyen de +0,0051 :
+
+| CV | écart B − A | part du gain moyen |
+|---|---|---|
+| `SYN-09` | **+0,0372** | **+0,0053** |
+| `SYN-01` | +0,0051 | +0,0007 |
+| `SYN-02`, `SYN-07`, `SYN-08` | 0,0000 | 0,0000 |
+| `SYN-03` | −0,0016 | −0,0002 |
+| `SYN-04` | −0,0051 | −0,0007 |
+
+Trois CV sur sept ne bougent pas, deux reculent. En retirant un CV à la fois, B l'emporte
+dans six cas sur sept — mais **sans `SYN-09`, B perd** (−0,0003).
+
+**Le mécanisme, et pourquoi il doit être écrit.** B passe le poids de `S_education` de 0,10
+à 0,05. `SYN-09` est le profil **électronique et télécommunications** : son domaine de
+formation ne correspond à presque aucune offre du corpus, qui est informatique. Diviser par
+deux le poids de `S_education` allège donc précisément le sous-score qui pénalise — à bon
+droit — un profil hors domaine. Le gain mesuré n'est pas une meilleure correspondance,
+c'est un **affaiblissement du signal de domaine** qui profite au CV le plus éloigné.
+
+**Décision : suivre la règle, et déclarer la fragilité.** On retient **B**, parce que la
+règle était écrite avant la mesure. Écarter B après avoir vu qu'il gagne « pour une raison
+qui ne nous plaît pas » serait précisément le choix a posteriori que D-023 et D-026
+interdisent : la règle ne vaut que si elle s'applique aussi quand son résultat déplaît.
+
+Le seuil `GAIN_MINIMAL = 0,005` de `tune_weights.py` — en dessous duquel A aurait été
+conservé — a été fixé avant la mesure ; B le franchit de 0,0001. Ce seuil est une addition
+du script, pas une règle de la section 11, qui dit simplement « le meilleur NDCG@5
+moyen » ; il ne change donc rien ici, puisque les deux concordent.
+
+**À écrire dans les limites et dans la discussion de QR2.** Le choix des poids repose sur
+un écart de 0,005 de NDCG@5 moyen, dont la totalité vient d'un CV sur sept, et par un
+mécanisme qui affaiblit le sous-score de domaine au bénéfice du profil le plus éloigné du
+corpus. La réponse à QR2 doit donc dire que **la contribution des poids n'est pas
+mesurable de façon fiable sur cet échantillon** : ce n'est pas que A, B et C se valent,
+c'est que 7 CV ne permettent pas de les séparer. C'est un résultat sur la méthode, pas sur
+le moteur.
+
+**Non rouvert.** τ reste à 0,85 : régler τ et les poids ensemble aurait fait 24
+combinaisons sur 7 CV, bien au-delà de ce que cet échantillon supporte.
+
+Journal : `evaluation/results/weights_sweep.json`.
+
+---
+
+### D-030 — S_education était inerte ; mots-clés ajoutés, et un retrait tracé
+
+**La panne.** La section 9.3 définit S_education comme le croisement « domaine de
+formation du candidat × domaine de l'offre », et `scoring.Moteur.apparier` reçoit bien un
+argument `domaines_cv`. Mais **rien ne le remplissait** : aucun composant ne rattachait
+« Master 1 Statistique et analyse de données » à un domaine de formation.
+`education_domains.yaml` portait la matrice de croisement, pas le moyen d'en choisir la
+ligne. Conséquence : `domaines_cv` restait vide, S_education valait 0 pour tous les
+candidats et toutes les offres, et **un dixième de S_match était inerte** — sans qu'aucun
+test ne le signale, puisque la formule, elle, était juste.
+
+Constaté le 2026-12-03 en préparant le balayage de τ. Régler τ sur un moteur dont un
+sous-score est mort aurait réglé un autre moteur que celui qui sera évalué, et l'ablation
+n'aurait eu aucun sous-score `education` à retirer.
+
+**Correctif.** Un bloc `formation_keywords` dans `education_domains.yaml` — la section 9.3
+en fait la **source unique**, donc les mots n'existent nulle part ailleurs, et
+`test_education.py` vérifie qu'aucun n'est recopié dans le code. Nouveau module
+`matching_engine/education.py` : comparaison en minuscules sans accents, sur chaque ligne
+de la section Formation.
+
+**Provenance des mots-clés, et le point à tracer.** Les mots viennent des **descriptions
+des domaines déjà écrites** dans `formation_domains`, plus leurs équivalents anglais
+(section 6.1 : CV en français ou en anglais). Ils n'ont pas été relevés dans les CV.
+
+Mais une première rédaction contenait huit mots que ces descriptions ne portent pas :
+« analyse de données », « data mining », « machine learning », « développement logiciel »,
+« électrotechnique », « mécatronique », « comptabilité », « business administration ».
+Ils ont été **retirés**, et ce retrait a été décidé **en regardant un CV de
+développement** : « analyse de données » rattachait `SYN-08` à `informatique-data`, alors
+que la section 5.4 en fait délibérément un **profil voisin** (statistique). Le classer
+comme spécialiste data lui donnait 0,5 sur les offres backend au lieu de 0,0, et affaiblis-
+sait précisément le CV qui sert à vérifier que le moteur distingue un profil voisin d'un
+profil du domaine.
+
+C'est **permis** — `SYN-08` est un CV de développement, et les sections 5.3 et 24
+n'interdisent que l'usage des CV de test — mais c'est un ajustement sur l'ensemble de
+réglage, donc il doit être tracé plutôt que passé sous silence. Après retrait, les dix
+rattachements sont : `informatique` pour `SYN-01`, `02`, `03`, `06`, `07` ;
+`informatique-securite` pour `SYN-05` ; `mathematiques` pour `SYN-08` ;
+`electronique-telecoms` pour `SYN-09` ; `gestion` pour `SYN-10` ; et
+`gestion` + `informatique` + `informatique-data` pour `SYN-04`, qui cumule un master data
+et une licence d'informatique de gestion.
+
+**Règle de précédence, et pourquoi elle est nécessaire.** Au sein d'**une même ligne** de
+diplôme, une spécialité (`informatique-data`, `informatique-securite`) écarte
+`informatique` générique. Sans cela, « Master Sécurité des systèmes informatiques »
+serait rattaché aux deux, et comme la section 9.3 retient la **valeur la plus haute**, une
+offre backend passerait de 0,5 à 1,0 : les lignes spécialisées de la matrice perdraient
+tout effet. Entre lignes différentes, en revanche, tous les domaines sont conservés — un
+CV qui cumule deux formations de natures différentes doit garder les deux.
+
+**Ce qu'un échec de rattachement coûte, exactement.** Un diplôme non reconnu donne
+`autre`, dont la ligne vaut 0.0 partout (piège de D-016). La perte est réelle mais
+**neutre pour le classement** du CV concerné : S_education prend alors la même valeur pour
+ses 30 offres, donc leur ordre ne change pas. Elle retire 0,10 à son score absolu sans
+déplacer une seule offre. Un rattachement **faux**, lui, déplace des offres — d'où la
+règle de précédence, qui préfère la spécialité à l'accumulation. Aucun CV de
+développement ne tombe dans `autre`, et un test le vérifie.
+
+**Limite à écrire au rapport.** Un diplôme formulé autrement que dans les descriptions
+n'est pas rattaché. Les CV de test, écrits par un autre générateur, peuvent employer
+d'autres formulations : le taux de rattachement y sera peut-être plus bas, et il faudra le
+rapporter tel quel sans retoucher les mots-clés après le gel.
+
+---
+
+### D-031 — τ fixé à 0,85 par la règle de D-026, et ce que cela révèle
+
+**Étape 2 (section 11).** Le balayage des huit valeurs de la grille sur les 7 CV de
+développement retenus par D-029 donne :
+
+| τ | 0,50 | 0,55 | 0,60 | 0,65 | 0,70 | 0,75 | 0,80 | 0,85 |
+|---|---|---|---|---|---|---|---|---|
+| NDCG@5 moyen | 0,9189 | **0,9316** | 0,8984 | 0,9010 | 0,8892 | 0,8785 | 0,8791 | 0,8798 |
+| minimum | 0,8808 | 0,8520 | 0,7033 | 0,7033 | 0,6661 | 0,6661 | 0,6661 | 0,6661 |
+
+Maximum à **τ = 0,55**, retenu provisoirement.
+
+**Étape 3.** À τ = 0,55, la branche SEMANTIC produit **101 rapprochements distincts**, dont
+beaucoup sans aucun lien de sens : `soar` ← `junit` (0,7302), `aws` ← `uml` (0,7293),
+`llm` ← `uml` (0,7144), `owasp` ← `aws` (0,7120), `mlops` ← `r-lang` (0,7054),
+`gdpr` ← `r-lang` (0,6948). La règle de D-026, fixée avant toute mesure, impose alors le
+**plus petit τ de la grille qui les élimine tous**.
+
+- À partir de **0,85** : 5 rapprochements, tous légitimes — `gitlab-ci` ← `gitlab`,
+  `github` ← `gitlab`, `git` ← `gitlab-ci`, `gitlab-ci` ← `git`, `sql-server` ← `sql`.
+- À **0,80** : les mêmes plus `pytest` ← `pytorch` (0,8283). Deux bibliothèques Python sans
+  rapport de fonction, dont la similarité ne vient que du préfixe « py » : un faux
+  rapprochement au sens de D-026.
+
+**Le verdict appartient à l'étudiante**, comme toute décision d'annotation (section 0.2).
+Il s'écrit à la main dans la colonne `verdict` de
+`evaluation/results/semantic_tau_0.55.csv`. Tant qu'il n'y est pas, cette décision est
+**en attente de trace** : si le verdict écrit était `ok`, la règle de D-026 donnerait
+τ = 0,80 et il faudrait corriger la présente décision ainsi que `config/matching.yaml`.
+L'écart mesuré entre les deux est de 0,0007 de NDCG@5 moyen (0,8791 contre 0,8798), donc
+le verdict ne change rien de mesurable — mais il change la traçabilité, et c'est pour cela
+qu'il doit être écrit.
+
+**Décision : τ = 0,85.** Coût accepté d'avance : le NDCG@5 moyen passe de 0,9316 à 0,8798,
+soit **−0,052** sur le développement. On renonce au seuil qui maximisait le score pour
+éviter d'accorder du crédit à des compétences absentes.
+
+**LE RÉSULTAT À ÉCRIRE FRANCHEMENT, et ce n'est pas un échec.** À τ = 0,85, la branche
+SEMANTIC ne s'active presque plus : cinq rapprochements, tous entre outils de la famille
+Git ou SQL. **La similarité sémantique au niveau des compétences est donc pratiquement
+désactivée dans le moteur gelé** ; la part sémantique de l'hybride passe désormais par
+`S_global` et `S_projects`, qui comparent des textes entiers, et non par des libellés
+courts.
+
+- **Le constat.** Un libellé de compétence très court, encodé seul, ne porte pas assez de
+  contexte pour le modèle : « R », « C », « AWS », « UML », « SOAR », « LLM » se
+  rapprochent de n'importe quoi. Les faux rapprochements de la liste viennent presque tous
+  de là.
+- **La mesure.** Le prix de la prudence est connu et chiffré : −0,052 de NDCG@5.
+- **Ce que cela motive.** L'encodage contextuel (« AWS (cloud) ») devient la perspective
+  principale, et elle est maintenant justifiée par une mesure et non par une intuition.
+
+Ce n'est **pas** corrigé maintenant, à deux jours du gel : ce serait un nouveau choix de
+conception réglé sur 7 CV, donc exactement ce que D-021 et D-026 ont refusé. Le constat va
+dans les limites et dans la discussion de QR1.
+
+---
+
 ### D-029 — Le réglage porte sur 7 CV de développement, selon la règle de D-022
 
 **L'incohérence évitée.** Le réglage de τ allait porter sur les **6** CV de développement

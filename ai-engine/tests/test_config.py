@@ -22,7 +22,17 @@ def test_la_configuration_de_reglage_se_lit():
     assert cfg.gelee is False
     assert cfg.weights == {"skills": 0.60, "projects": 0.20, "education": 0.10, "global": 0.10}
     assert cfg.skill_weights == {"required": 2, "preferred": 1}
-    assert cfg.seuil_semantique == 0.70
+    # τ n'est PAS figé en dur ici. Il a valu 0,70 avant le réglage, puis 0,85
+    # après l'étape 3 (D-031), et il pourrait encore bouger si un verdict de la
+    # feuille `semantic_tau_*.csv` changeait. Un test qui recopierait la valeur
+    # du moment échouerait à chaque réglage, et surtout il validerait une valeur
+    # périmée s'il n'était pas mis à jour. Ce qui doit rester vrai, c'est que τ
+    # appartient à la grille figée par D-026 : choisir un τ hors grille
+    # reviendrait à étendre la grille après avoir vu les résultats.
+    assert cfg.seuil_semantique in cfg.seuils_candidats, (
+        f"τ = {cfg.seuil_semantique} n'est pas dans la grille "
+        f"{cfg.seuils_candidats} figée par D-026."
+    )
     assert cfg.top_k_projets == 2
     # Le nom porte desormais le depot complet, et la revision est figee (D-021).
     assert cfg.modele_embeddings == (

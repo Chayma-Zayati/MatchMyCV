@@ -6,7 +6,13 @@ matching:
     preferred: 1
 
   semantic:
-    threshold: 0.70
+    # Retenu le 2026-12-03 par D-031. L'étape 2 de la section 11 donnait 0,55
+    # (NDCG@5 moyen 0,9316), mais l'étape 3 y a trouvé des rapprochements sans
+    # lien de sens (soar <- junit, aws <- uml, llm <- uml, mlops <- r-lang), et
+    # la règle de D-026 — écrite AVANT toute mesure — impose le plus petit seuil
+    # de la grille qui les élimine tous. Coût accepté : -0,052 de NDCG@5.
+    # Journal des rapprochements : evaluation/results/semantic_tau_0.55.csv
+    threshold: 0.85
     # Grille etendue a 0.85 par la decision D-026 du 2026-12-02, AVANT toute
     # mesure : sur le developpement, des sigles courts atteignent 0.73 de
     # similarite sans aucun lien de sens (aws vs UML). Une grille s'arretant
