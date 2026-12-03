@@ -12,6 +12,58 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-03
 
+### D-029 — Le réglage porte sur 7 CV de développement, selon la règle de D-022
+
+**L'incohérence évitée.** Le réglage de τ allait porter sur les **6** CV de développement
+ayant au moins une offre pertinente (note ≥ 3), alors que l'évaluation rapporte un
+NDCG@5 calculé, par D-022, sur **tous** les CV dont les notes ne sont pas toutes nulles
+— `CVT-02` et `CVT-08` compris, qui n'ont aucune offre notée ≥ 3. Deux règles
+différentes pour la même métrique : τ aurait été optimisé pour une mesure que le rapport
+ne publie pas.
+
+**Décision : une seule règle, celle de D-022.** Un CV entre dans la moyenne de NDCG@5
+dès que son NDCG@5 est défini, c'est-à-dire dès que la somme de ses notes est positive.
+Le seuil « au moins une offre notée ≥ 3 » ne s'applique qu'à P@5 et R@5 (section 21), et
+ni l'un ni l'autre ne sert à choisir τ : c'est le NDCG@5 moyen qui décide (section 11,
+étape 2).
+
+**Vérification des notes de `SYN-02`**, le cas qui tranche :
+
+| CV | paires | répartition des notes | somme | NDCG@5 défini | offres pertinentes (≥ 3) |
+|---|---|---|---|---|---|
+| `SYN-01` | 30 | 0:5 1:13 1,5:1 2:9 3:1 4:1 | 39,5 | oui | 2 |
+| `SYN-02` | 30 | **0:12 1:14 1,5:1 2:3** | **21,5** | **oui** | **0** |
+| `SYN-03` | 30 | 0:3 0,5:2 1:9 1,5:1 2:14 4:1 | 43,5 | oui | 1 |
+| `SYN-04` | 30 | 0:8 1:15 1,5:1 2:4 3:1 4:1 | 31,5 | oui | 2 |
+| `SYN-07` | 30 | 0:16 0,5:1 1:10 2:1 4:2 | 20,5 | oui | 2 |
+| `SYN-08` | 30 | 0:15 1:11 2:3 3:1 | 20 | oui | 1 |
+| `SYN-09` | 30 | 0:15 1:11 1,5:2 2:1 4:1 | 20 | oui | 1 |
+
+`SYN-02` porte 14 notes à 1, une à 1,5 et trois à 2 : son IDCG@5 est strictement positif,
+son NDCG@5 est bien défini. Les **sept** CV annotés remplissent la condition, donc le
+réglage porte sur **7 CV et non 6**. `SYN-05`, `SYN-06` et `SYN-10` restent hors
+annotation (D-014).
+
+**Pourquoi garder `SYN-02` compte doublement.** C'est le seul profil faible du
+développement — aucune offre du corpus ne lui convient vraiment. L'écarter réglerait τ
+sur de bons profils uniquement, alors que le test contient deux CV du même genre
+(`CVT-02`, `CVT-08`). Un τ choisi sans aucun profil faible se comporterait de façon
+inconnue sur un cinquième de l'ensemble de test.
+
+**Conséquence sur les décisions antérieures.** D-020, D-021 et D-026 parlent de « 6 CV de
+développement ». Leur **raisonnement est inchangé** — plusieurs familles
+d'hyperparamètres réglées sur un très petit échantillon, donc risque de surapprentissage
+— mais le compte juste est **7**. Les textes datés ne sont pas réécrits ; la section 31
+du `CLAUDE.md` porte la valeur corrigée, avec la nuance qui compte : 6 des 7 seulement
+ont une offre pertinente, donc le signal qui guide le réglage reste mince.
+
+**Note sur les notes fractionnaires.** La résolution produit des notes à 0,5 (écart de 1
+entre annotatrices → moyenne, section 19.3). Les gains du NDCG les acceptent
+directement, mais le seuil de pertinence de P@5 et R@5 reste **≥ 3** : une note de 2,5
+n'est pas pertinente.
+
+---
+
 ### D-028 — D-027 validée par des fixtures de mise en page, et trois défauts corrigés
 
 **Le problème que cette décision règle.** D-027 n'a pu être développée que sur `SYN-07`

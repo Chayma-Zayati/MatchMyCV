@@ -50,3 +50,71 @@ matrix:
     {backend: 0.0, frontend: 0.0, fullstack: 0.0, mobile: 0.0, devops: 0.0, genie-logiciel: 0.0, data: 0.0, ia: 0.0, cybersecurite: 0.0, reseaux: 0.0, embarque: 0.0, autre: 0.0}
   autre:
     {backend: 0.0, frontend: 0.0, fullstack: 0.0, mobile: 0.0, devops: 0.0, genie-logiciel: 0.0, data: 0.0, ia: 0.0, cybersecurite: 0.0, reseaux: 0.0, embarque: 0.0, autre: 0.0}
+# =====================================================================
+# MOTS-CLÉS DE RATTACHEMENT DU DOMAINE DE FORMATION — ajouté 2026-12-03
+# ---------------------------------------------------------------------
+# La section 9.3 fait de ce fichier la SOURCE UNIQUE de S_education. Il
+# lui manquait de quoi répondre à la première question : à quel domaine
+# de formation appartient le diplôme écrit dans le CV ? Sans cela,
+# S_education valait 0 pour tout le monde et le sous-score était inerte.
+#
+# PROVENANCE DES MOTS : les descriptions de `formation_domains`
+# ci-dessus, complétées par leurs équivalents anglais, puisque la
+# section 6.1 prévoit des CV en français ET en anglais. Ils ne sont PAS
+# relevés dans les CV de développement : les choisir en lisant les CV
+# aurait ajusté ce composant à l'ensemble de réglage.
+#
+# LECTURE : comparaison en minuscules, accents retirés, sur chaque
+# ligne de la section Formation. Une spécialité (data, sécurité) l'em-
+# porte sur « informatique » générique AU SEIN D'UNE MÊME LIGNE ; sinon
+# tous les domaines reconnus sont retenus, et la section 9.3 garde la
+# valeur la plus haute. Aucun mot reconnu -> `autre`, donc 0.0 partout.
+#
+# LIMITE : un diplôme formulé autrement n'est pas rattaché. L'erreur est
+# alors NEUTRE POUR LE CLASSEMENT d'un CV donné, puisque S_education
+# prend la même valeur pour ses 30 offres ; elle ne déplace rien dans
+# son classement, elle retire seulement 0,10 de son score absolu.
+# =====================================================================
+formation_keywords:
+  informatique-data:
+    - data science
+    - datascience
+    - science des donnees
+    - big data
+    - intelligence artificielle
+    - artificial intelligence
+  informatique-securite:
+    - securite
+    - security
+    - cybersecurite
+    - cybersecurity
+    - reseaux
+    - networks
+    - networking
+  informatique:
+    - informatique
+    - genie logiciel
+    - software engineering
+    - computer science
+    - computing
+    - sciences de l'informatique
+  mathematiques:
+    - mathematiques
+    - mathematics
+    - mathematiques appliquees
+    - applied mathematics
+    - statistique
+    - statistics
+  electronique-telecoms:
+    - electronique
+    - electronics
+    - telecommunications
+    - telecoms
+    - systemes embarques
+    - embedded systems
+    - automatique
+  gestion:
+    - gestion
+    - management
+    - marketing
+    - finance

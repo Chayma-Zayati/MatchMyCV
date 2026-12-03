@@ -53,6 +53,8 @@ postgres-data/
 
 # Coverage
 coverage/
+.coverage
+.coverage.*
 htmlcov/
 
 # Temporary files
