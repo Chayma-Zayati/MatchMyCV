@@ -72,6 +72,9 @@ OFFRES = sorted((RACINE / "dataset" / "jobs").glob("JOB-*.json"))
 ANNOTATIONS = RACINE / "evaluation" / "annotations" / "relevance.csv"
 RESULTATS = RACINE / "evaluation" / "results"
 
+#: En dessous de cet écart, deux NDCG@5 sont déclarés égaux (voir `comparer`).
+TOLERANCE_EGALITE = 1e-6
+
 #: Les trois jeux de la section 11. La sensibilité (D-033) exécute les DEUX qui
 #: ne sont pas en configuration — lequel l'est est déduit de `cfg.weights`, et
 #: non écrit en dur : une étiquette « poids B (gelé) » apposée sur une
@@ -267,12 +270,17 @@ def comparer(hybride: dict[str, dict], baseline: dict[str, dict]) -> dict:
     for cv_id, valeurs in hybride.items():
         ecart = valeurs["ndcg5"] - baseline[cv_id]["ndcg5"]
         ecarts.append(ecart)
-        # 1e-9 : deux méthodes peuvent produire le MÊME classement, donc des
-        # NDCG égaux au bit près. Un seuil évite de compter du bruit flottant
-        # comme une victoire.
-        if ecart > 1e-9:
+        # Seuil relevé de 1e-9 à 1e-6 le 2026-12-03, après une mesure. Deux
+        # méthodes peuvent produire le MÊME classement, donc des NDCG égaux au
+        # bit près — mais pas toujours : l'encodeur met ses vecteurs en cache
+        # par texte, et le contenu des lots passés à `encode` diffère d'une
+        # méthode à l'autre, ce qui déplace les scores de 2 à 5·10⁻⁹. Un seuil
+        # à 1e-9 comptait ce bruit comme une victoire. Toute différence de
+        # NDCG@5 réelle vient d'une permutation de rangs et vaut au moins 1e-3,
+        # donc 1e-6 sépare sans risque le signal du bruit.
+        if ecart > TOLERANCE_EGALITE:
             bilan["gagnes"] += 1
-        elif ecart < -1e-9:
+        elif ecart < -TOLERANCE_EGALITE:
             bilan["perdus"] += 1
         else:
             bilan["egalite"] += 1

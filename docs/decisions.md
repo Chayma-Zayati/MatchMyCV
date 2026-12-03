@@ -10,6 +10,100 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-03 (suite — vérification d'avant-gel)
+
+### D-034 — L'ablation `- normalization` est vérifiée : effet réel, mais porté par un seul CV
+
+**Pourquoi cette vérification.** La répétition sur le développement donnait à
+`- normalization` un NDCG@5 moyen **supérieur** au moteur complet (0,8911 contre 0,8849),
+alors que la variante perd **43 correspondances `ALIAS`**, qui deviennent `MISSING`. Un
+résultat qui s'améliore en perdant de l'information doit être prouvé, surtout sur une
+ablation qui avait déjà eu **deux bugs** le même jour (crédit sémantique indû, puis
+sous-chaîne sans frontière de mot). Vérification demandée avant le gel, sur un CV, offre
+par offre.
+
+**Ce que la mesure montre, sur `SYN-03`** (le seul vrai gain : 0,8259 → 0,9755).
+
+Dix offres baissent, aucune ne monte, et chaque baisse vaut exactement les `ALIAS` perdus :
+
+| offre | note | complet | sans | écart | alias perdus |
+|---|---|---|---|---|---|
+| JOB-02 | 2 | 0,5876 | 0,5001 | −0,0875 | `rest-api` |
+| JOB-03 | 2 | 0,3999 | 0,3124 | −0,0875 | `rest-api` |
+| JOB-13 | 2 | 0,3319 | 0,1569 | −0,1750 | `authentication`, `rest-api` |
+| JOB-17 | 1 | 0,1183 | 0,0794 | −0,0389 | `authentication` |
+| JOB-18 | 1 | 0,3916 | 0,3449 | −0,0467 | `authentication` |
+| JOB-20 | 2 | 0,1970 | 0,0970 | −0,1000 | `rest-api` |
+| JOB-21 | 2 | 0,3787 | 0,3087 | −0,0700 | `rest-api` |
+| JOB-23 | 2 | 0,3898 | 0,3548 | −0,0350 | `rest-api` |
+| JOB-24 | 2 | 0,1625 | 0,0925 | −0,0700 | `authentication`, `rest-api` |
+| JOB-29 | 1,5 | 0,4182 | 0,3573 | −0,0609 | `rest-api` |
+
+**Le mécanisme, et il est entier.** Deux compétences seulement expliquent tout :
+`rest-api` figure dans **8 des 30 offres**, `authentication` dans **4**. Dans le CV elles
+sont écrites « REST » et « authentication », donc elles ne sont reconnues **que par la
+normalisation** — l'offre, elle, écrit « API REST », « API RESTful », « authentification ».
+Or **`JOB-01`, la seule offre notée 4, ne change pas d'un millième** : ses neuf
+correspondances sont toutes `EXACT` (`docker`, `express`, `git`, `github`, `javascript`,
+`mongodb`, `nodejs`, `react`, `typescript`), elle n'a aucun `ALIAS` pour ce CV. Retirer la
+normalisation dégonfle donc dix concurrents notés 1 et 2 **sans toucher la meilleure
+offre**, qui passe du rang 2 au rang 1. Le NDCG@5 monte pour cette seule raison.
+
+**Ce n'est donc pas un bug : c'est un artefact, et il faut l'écrire comme tel.** Les 43
+`ALIAS` sont des correspondances **justes** (« REST » est bien `rest-api`). Elles sont
+simplement réparties sur beaucoup d'offres moyennement pertinentes, où elles resserrent
+les scores au lieu de les départager. L'amélioration ne dit rien en faveur du texte brut :
+elle dit que, sur ce CV, l'information correcte apportée par la normalisation profitait
+surtout aux concurrents de la bonne réponse.
+
+**Et la moyenne ne tient qu'à ce CV.** Écarts par CV de `- normalization` face au complet :
+
+| CV | complet | sans | écart |
+|---|---|---|---|
+| SYN-01 | 0,9546 | 0,9546 | 0,0000 |
+| SYN-02 | 0,9121 | 0,8767 | −0,0354 |
+| SYN-03 | 0,8259 | 0,9755 | **+0,1496** |
+| SYN-04 | 0,9202 | 0,8960 | −0,0242 |
+| SYN-07 | 0,9348 | 0,8884 | −0,0464 |
+| SYN-08 | 0,9433 | 0,9433 | 0,0000 |
+| SYN-09 | 0,7033 | 0,7033 | 0,0000 |
+
+Trois CV baissent, trois ne bougent pas, **un seul monte** — et il porte à lui seul
++0,1496, d'où la moyenne de +0,0062. **Sans `SYN-03`, la normalisation gagne** (écart moyen
+−0,0177 sur les six autres). C'est la même fragilité que celle de `SYN-09` pour les poids
+(D-032), sur un autre CV.
+
+**Conséquence pour le rapport.** Si le test reproduit ce profil, on n'écrira pas que « la
+normalisation dégrade le classement », mais que **H3 n'est pas vérifiée sur cet échantillon
+et que l'écart n'est pas séparable du bruit d'un CV**. La réfutation de H3 resterait un
+résultat valide (section 4), mais un résultat porté par un CV sur sept n'en est pas une.
+Il faut aussi rappeler que l'ablation ne mesure que le **classement** : la normalisation
+reste indispensable au F1 d'extraction (section 22) et aux **preuves** affichées (section
+13), que cette ablation ne mesure pas.
+
+**Rien n'est changé au moteur** (demande explicite de l'étudiante) : ni τ, ni les poids, ni
+la cascade. Modifier la conception parce qu'une variante gagne sur 7 CV serait un réglage
+a posteriori.
+
+### D-035 — Tolérance d'égalité du décompte gagnés / perdus portée à 1e-6
+
+**Bug trouvé par la vérification de D-034.** Le diagnostic signalait, sur `SYN-01`, trois
+offres dont le score **montait** sans normalisation — impossible par construction. Mesure :
+les écarts valaient **2 à 5·10⁻⁹**. Cause réelle : l'encodeur met ses vecteurs en cache par
+texte, et le contenu des **lots** passés à `encode` diffère d'une méthode à l'autre, ce qui
+déplace les flottants au dernier bit. Le moteur reste déterministe à entrée et
+configuration identiques (section 7) — c'est la comparaison **entre deux méthodes** qui
+porte ce bruit.
+
+`comparer`, dans `evaluation/run.py`, comptait un CV « gagné » dès 1e-9 d'écart de NDCG@5 :
+il aurait donc pu compter du bruit flottant comme une victoire. Seuil porté à **1e-6**.
+Toute différence réelle de NDCG@5 vient d'une permutation de rangs et vaut au moins 1e-3,
+donc 1e-6 sépare sans risque. **Décomptes du développement inchangés** après correction
+(5/0/2 face à B1, 5/1/1 face à B2) : le bug n'avait pas encore faussé de chiffre, il le
+pouvait. Correction d'un défaut avant le gel, permise ; aucun paramètre du moteur touché.
+
+---
+
 ## 2026-12-03
 
 ### D-033 — Analyse de sensibilité aux poids, préenregistrée avant le test

@@ -291,3 +291,39 @@ def test_sans_normalisation_les_autres_sous_scores_sont_inchanges():
     )
     for nom in ("projects", "education", "global"):
         assert a.subscores[nom] == pytest.approx(b.subscores[nom]), nom
+
+
+# =============================================================================
+# Décompte gagnés / égalité / perdus (D-035)
+# =============================================================================
+
+
+def test_le_bruit_flottant_entre_methodes_est_compte_comme_une_egalite():
+    """D-035 : un écart de l'ordre de 1e-9 n'est pas une victoire.
+
+    L'encodeur met ses vecteurs en cache par texte, et la composition des lots
+    passés à `encode` diffère d'une méthode à l'autre : mesuré le 2026-12-03,
+    cela déplace les scores de 2 à 5·10⁻⁹. Compter cela comme un CV gagné
+    gonflerait le décompte de la section 21 avec du bruit.
+    """
+    from evaluation import run
+
+    hybride = {"CV-A": {"ndcg5": 0.9}, "CV-B": {"ndcg5": 0.9 + 5e-9}}
+    baseline = {"CV-A": {"ndcg5": 0.9}, "CV-B": {"ndcg5": 0.9}}
+    bilan = run.comparer(hybride, baseline)
+    assert (bilan["gagnes"], bilan["egalite"], bilan["perdus"]) == (0, 2, 0)
+
+
+def test_une_vraie_permutation_de_rangs_reste_comptee():
+    """Le seuil ne doit pas masquer une différence réelle.
+
+    Une permutation de rangs change le NDCG@5 d'au moins 1e-3 ; la tolérance
+    vaut 1e-6, donc trois ordres de grandeur en dessous.
+    """
+    from evaluation import run
+
+    assert run.TOLERANCE_EGALITE <= 1e-6
+    hybride = {"CV-A": {"ndcg5": 0.9010}, "CV-B": {"ndcg5": 0.8000}}
+    baseline = {"CV-A": {"ndcg5": 0.9000}, "CV-B": {"ndcg5": 0.9000}}
+    bilan = run.comparer(hybride, baseline)
+    assert (bilan["gagnes"], bilan["egalite"], bilan["perdus"]) == (1, 0, 1)
