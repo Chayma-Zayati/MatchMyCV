@@ -10,6 +10,91 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-03
+
+### D-028 — D-027 validée par des fixtures de mise en page, et trois défauts corrigés
+
+**Le problème que cette décision règle.** D-027 n'a pu être développée que sur `SYN-07`
+et `SYN-09`, les deux seuls CV de développement à deux colonnes, alors qu'elle comptera
+sur **8 CV de test sur 12**. Et la section 24 interdit de modifier le moteur après le
+gel : un défaut découvert au test ne serait plus corrigeable, seulement rapportable.
+Deux CV ne suffisent pas à couvrir une fonctionnalité dont dépendent `S_projects` et
+l'attribution des sections.
+
+**Décision : un contrôle « même contenu, autre mise en page ».** Six CV de
+développement **à une colonne**, dont le découpage est déjà correct, sont rendus à
+nouveau en PDF dans d'autres mises en page : cinq sur deux colonnes, avec une
+répartition des sections différente à chaque fois (`projets` tantôt à gauche, tantôt à
+droite), et un en **mise en page mixte** — un bloc à deux colonnes entre deux blocs
+pleine largeur, le cas de `CVT-01` que rien ne couvrait. L'extraction doit en retrouver
+les mêmes sections, les mêmes projets et les mêmes compétences.
+
+- Générateur : `ai-engine/tests/fixtures/layouts/generate_layouts.py` ; tests :
+  `ai-engine/tests/test_layouts.py` (32 tests).
+- Les PDF sont **commités**, donc `reportlab` n'est une dépendance **que** pour les
+  régénérer, pas pour exécuter les tests ni le moteur.
+- Ces fixtures ne sont **ni annotées, ni utilisées pour un réglage, ni comptées dans
+  aucune métrique**. Elles ne vont pas dans `dataset/` : ce sont des entrées de test,
+  pas des données du projet. Aucun CV de test n'a été lu.
+
+**Trois défauts réels trouvés, tous invisibles sur `SYN-07` et `SYN-09`, tous corrigés.**
+
+1. **Le texte de droite fuyait dans la colonne de gauche.** `BLANC_SEPARATEUR` exigeait
+   un blanc de 8 % de la largeur de page (47,6 pt sur A4). Dans un CV dont la colonne
+   de gauche est presque pleine, le blanc entre colonnes ne fait que 20 pt : la ligne
+   « Outils : Git, Maven, IntelliJ, Postman » absorbait « PostgreSQL », mot de la
+   colonne de droite. Le seuil est désormais calibré sur l'**espacement médian entre
+   mots de la page** (`BLANC_SEPARATEUR = 4.0`, plancher `BLANC_MINIMAL = 6.0` pt), donc
+   il s'adapte au corps de la police au lieu de supposer une géométrie.
+
+2. **La détection échouait quand les colonnes sont alignées ligne à ligne.** La première
+   méthode regroupait les **débuts de ligne** ; elle ne marchait que parce que les
+   colonnes de `SYN-07` et `SYN-09` sont décalées verticalement. Dès que les deux
+   colonnes se font face, chaque ligne visuelle commence à gauche, **aucune** ne commence
+   à droite, et la détection rendait `None` — le correctif D-027 devenait entièrement
+   inerte. C'est la disposition la plus courante, donc probablement celle de plusieurs
+   CV de test : c'est le défaut le plus grave des trois. `_gouttiere` cherche maintenant
+   l'abscisse où la colonne de droite **commence**, attestée par les débuts de ligne
+   **et** par les mots qui suivent un blanc franc au sein d'une ligne.
+
+3. **Les retours à la ligne créaient de faux titres de projet.** En colonne étroite une
+   description revient à la ligne, et la suite est mise en retrait. Cette suite
+   apparaissait comme une ligne nue, donc comme un nouveau projet : `SYN-01` passait de
+   2 à 3 projets (« PostgreSQL »), `SYN-03` de 2 à 4 (« Express back end »,
+   « TypeScript »). `S_projects` retenant les deux meilleurs projets (section 9.2), une
+   liste polluée change le sous-score. Les continuations **en retrait** sont maintenant
+   recollées à la ligne précédente (`_recoller_les_retours`).
+
+**Garde-fous tenus.** Le texte des huit CV de développement à une colonne reste
+identique **au caractère près** (garde-fou 2 de D-027), vérifié CV par CV ; la détection
+ne se déclenche sur aucun d'eux ; les 540 paires projet × offre et les quatre bornes de
+calibration sont **inchangées** (`a_global` 0,2868 ; `b_global` 0,5596 ; `a_proj`
+0,1093 ; `b_proj` 0,4207), donc aucun recalcul n'était nécessaire. 366 tests passent.
+
+**Ce que ce contrôle ne prouve pas, à écrire au rapport.**
+
+- Il est **relatif** : il compare la mise en page B à la mise en page A. Si le découpage
+  à une colonne était déjà faux, il passerait quand même. Il mesure la robustesse à la
+  mise en page — le décalage dev / test visé par D-027 — pas la justesse du découpage.
+- Le recollage des retours à la ligne **repose sur le retrait**. Un CV qui ramènerait ses
+  continuations à la marge de la colonne n'est pas rattrapé : rien ne distingue alors une
+  continuation d'un titre.
+- Restent non couverts : trois colonnes, un CV sur deux pages dont la mise en page change
+  d'une page à l'autre, une gouttière non rectiligne.
+
+**Correction d'un comptage faux.** Le rapport du 2026-12-02 annonçait « exactement
+2 projets par CV » **et** 540 paires projet × offre, ce qui est contradictoire
+(10 × 2 × 30 = 600). Le chiffre juste : **9 CV ont 2 projets, `SYN-10` n'en a aucun**,
+soit 18 projets et 540 paires. `SYN-10` est le CV hors domaine (gestion) et n'a pas de
+section Projets du tout : `S_projects = 0` est le comportement prévu par la section 9.2,
+pas une panne d'extraction. Les bornes étaient donc justes ; la phrase ne l'était pas.
+
+**Faille de reproductibilité corrigée au passage.** `pypdf`, importé par
+`test_text.py`, était installé mais absent de `requirements.txt` (section 25). Épinglé à
+7.2.0.
+
+---
+
 ## 2026-12-02
 
 ### D-027 — Extraction sensible aux colonnes, développée sur SYN-07 et SYN-09 seulement

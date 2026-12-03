@@ -176,9 +176,26 @@ ECART_MIN_COLONNES = 0.08
 #: colonne changerait sans raison (garde-fou 2 de D-027).
 PART_MIN_PAR_COLONNE = 0.20
 
-#: Écart horizontal, en fraction de la largeur, à partir duquel un blanc entre
-#: deux mots d'une même ligne visuelle sépare deux colonnes et non deux mots.
-BLANC_SEPARATEUR = 0.08
+#: Un blanc entre deux mots sépare deux colonnes s'il vaut au moins ce
+#: multiple de l'espacement NORMAL entre mots de la page.
+#:
+#: La première version exprimait ce seuil en fraction de la largeur de page
+#: (8 %, soit 47,6 pt sur A4). C'était une erreur, trouvée par les fixtures de
+#: mise en page : dans un CV dont la colonne de gauche est presque pleine, le
+#: blanc entre les colonnes ne fait que 20 pt, et le texte de droite FUYAIT
+#: dans la colonne de gauche (« Outils : Git, Maven, IntelliJ, Postman
+#: PostgreSQL »). Un seuil relatif à l'espacement entre mots s'adapte au corps
+#: de la police au lieu de supposer une géométrie.
+BLANC_SEPARATEUR = 4.0
+
+#: Plancher absolu du seuil ci-dessus, en points. Protège le cas d'une page dont
+#: l'espacement médian serait très petit.
+BLANC_MINIMAL = 6.0
+
+#: Tolérance horizontale, en points, pour reconnaître qu'un mot commence « à
+#: l'abscisse de la colonne de droite ». Un retrait de continuation (alinéa
+#: négatif d'un traitement de texte) décale la ligne de quelques points.
+TOLERANCE_COLONNE = 3.0
 
 #: Tolérance verticale pour regrouper des mots sur une même ligne, en points.
 TOLERANCE_LIGNE = 3.0
@@ -211,79 +228,177 @@ def _lignes_de_mots(page) -> list[dict]:
     return lignes
 
 
+def _seuil_de_blanc(lignes: list[dict]) -> float:
+    """Le blanc, en points, à partir duquel deux mots ne sont plus voisins.
+
+    On le calibre sur la page elle-même : la médiane des écarts entre mots
+    consécutifs est l'espacement normal, et un blanc de colonne en est un
+    multiple franc. Un seuil fixe en fraction de page se trompe dès que le
+    corps de la police ou la largeur des colonnes change — ce qui est
+    exactement la variabilité que les CV de test apportent.
+    """
+    ecarts = [
+        suivant["x0"] - precedent["x1"]
+        for ligne in lignes
+        for precedent, suivant in zip(ligne["mots"], ligne["mots"][1:])
+        if suivant["x0"] - precedent["x1"] > 0
+    ]
+    if not ecarts:
+        return BLANC_MINIMAL
+    ecarts.sort()
+    median = ecarts[len(ecarts) // 2]
+    return max(BLANC_MINIMAL, BLANC_SEPARATEUR * median)
+
+
 def _gouttiere(lignes: list[dict], largeur: float) -> float | None:
-    """L'abscisse qui sépare deux colonnes, ou None s'il n'y en a qu'une.
+    """L'abscisse où COMMENCE la colonne de droite, ou None s'il n'y en a qu'une.
 
-    MÉTHODE, ET POURQUOI CELLE-LÀ
-    -----------------------------
-    Une première version cherchait une bande verticale que ne traverse aucune
-    ligne. Elle échouait sur SYN-07 et SYN-09 : dans ces PDF, les lignes longues
-    de la colonne de gauche DÉBORDENT par-dessus la zone de droite, si bien
-    qu'aucune bande n'est vide.
+    MÉTHODE, ET LES DEUX VERSIONS QU'ELLE REMPLACE
+    ----------------------------------------------
+    1. Chercher une bande verticale que ne traverse aucune ligne. ÉCHEC sur
+       SYN-07 et SYN-09 : les lignes longues de la colonne de gauche DÉBORDENT
+       par-dessus la zone de droite, aucune bande n'est vide.
 
-        x0= 45.4 x1=103.3  « • Docker, k8s »                      (gauche)
-        x0=219.8 x1=347.0  « Chaîne d'intégration continue »      (droite)
-        x0= 45.4 x1=534.3  « • Jenkins, GitLab CI - Pipeline ... » (gauche, déborde)
+           x0= 45.4 x1=103.3  « • Docker, k8s »                       (gauche)
+           x0=219.8 x1=347.0  « Chaîne d'intégration continue »       (droite)
+           x0= 45.4 x1=534.3  « • Jenkins, GitLab CI - Pipeline ... » (gauche, déborde)
 
-    On regarde donc les DÉBUTS de ligne, qui restent nets : ici deux groupes,
-    autour de 45 et de 220. La gouttière est au milieu du plus grand écart entre
-    deux débuts consécutifs.
+    2. Regrouper les DÉBUTS de ligne. Marchait sur SYN-07 et SYN-09, où les deux
+       colonnes sont décalées verticalement, mais ÉCHOUE dès que les colonnes
+       sont alignées ligne à ligne : alors chaque ligne visuelle commence dans la
+       colonne de gauche, aucune ne commence à droite, et le signal s'effondre.
+       Trouvé par la fixture SYN-08-2col, et c'est la disposition la plus
+       courante — donc probablement celle de plusieurs CV de test.
+
+    3. Celle-ci. On cherche l'abscisse où la colonne de droite COMMENCE, et on
+       la cherche dans les deux endroits où elle se manifeste : les lignes qui
+       commencent à droite (cas 2) ET les mots qui, au sein d'une ligne,
+       suivent un blanc franc (cas aligné). Une même abscisse revenant sur au
+       moins `PART_MIN_PAR_COLONNE` des lignes est une colonne ; sinon, c'est une
+       indentation, une date alignée à droite, ou rien.
+
+    Le garde-fou 2 de D-027 (texte des CV à une colonne inchangé au caractère
+    près) repose entièrement sur cette fonction : elle doit rendre None pour
+    eux, et `test_text.py` le vérifie CV par CV.
     """
     if len(lignes) < 6:
         return None
 
-    debuts = sorted({round(l["x0"], 1) for l in lignes})
-    borne_min, borne_max = ZONE_GOUTTIERE[0] * largeur, ZONE_GOUTTIERE[1] * largeur
+    seuil = _seuil_de_blanc(lignes)
+    marge_gauche = min(l["x0"] for l in lignes)
+    ecart_min = ECART_MIN_COLONNES * largeur
 
-    meilleur_ecart, centre = 0.0, None
-    for gauche, droite in zip(debuts, debuts[1:]):
-        milieu = (gauche + droite) / 2
-        if not (borne_min <= milieu <= borne_max):
-            continue
-        if (droite - gauche) > meilleur_ecart:
-            meilleur_ecart, centre = droite - gauche, milieu
+    # Combien de lignes témoignent d'une colonne commençant à chaque abscisse.
+    temoins: dict[float, int] = {}
 
-    if centre is None or meilleur_ecart < ECART_MIN_COLONNES * largeur:
+    def noter(x: float) -> None:
+        if x - marge_gauche >= ecart_min:
+            cle = round(x)
+            temoins[cle] = temoins.get(cle, 0) + 1
+
+    for ligne in lignes:
+        noter(ligne["x0"])
+        for precedent, suivant in zip(ligne["mots"], ligne["mots"][1:]):
+            if suivant["x0"] - precedent["x1"] >= seuil:
+                noter(suivant["x0"])
+
+    if not temoins:
         return None
 
-    a_gauche = sum(1 for l in lignes if l["x0"] < centre)
-    a_droite = len(lignes) - a_gauche
-    if min(a_gauche, a_droite) < PART_MIN_PAR_COLONNE * len(lignes):
+    # En cas d'égalité, l'abscisse la plus à gauche : une colonne porte plus de
+    # texte que les dates alignées à droite qu'elle pourrait contenir.
+    x_droite = min(temoins, key=lambda x: (-temoins[x], x))
+    if temoins[x_droite] < PART_MIN_PAR_COLONNE * len(lignes):
         return None
-    return centre
+    if not (ZONE_GOUTTIERE[0] * largeur <= x_droite <= ZONE_GOUTTIERE[1] * largeur):
+        return None
+
+    # La colonne de gauche doit elle aussi porter sa part : sans ce contrôle, un
+    # CV à une colonne dont les dates sont alignées à droite passerait pour un
+    # CV à deux colonnes et son texte serait réordonné sans raison.
+    a_gauche = sum(1 for l in lignes if l["x0"] < x_droite - TOLERANCE_COLONNE)
+    if a_gauche < PART_MIN_PAR_COLONNE * len(lignes):
+        return None
+    return float(x_droite)
 
 
-def _scinder_ligne(ligne: dict, centre: float, largeur: float) -> tuple[str, str]:
+def _scinder_ligne(
+    ligne: dict, x_droite: float, seuil: float
+) -> tuple[tuple[str, float] | None, tuple[str, float] | None]:
     """Scinde une ligne visuelle en (partie gauche, partie droite).
 
-    La scission n'a lieu que s'il existe un BLANC franc entre deux mots
-    consécutifs, de part et d'autre de la gouttière. C'est ce qui distingue les
-    deux cas observés :
+    Chaque partie est rendue avec son abscisse de départ, dont
+    `_recoller_les_retours` a besoin pour reconnaître un retrait.
 
-      « Outils            Projets »   -> deux titres de colonnes, un blanc de
-                                         135 points : on scinde ;
-      « • Jenkins, GitLab CI - Pipeline de build, tests et ... »
-                                      -> texte continu qui déborde : on ne
-                                         scinde pas, tout reste à gauche.
+    On coupe au premier mot qui commence à l'abscisse de la colonne de droite
+    ET qui suit un blanc franc. Les deux conditions sont nécessaires :
+
+      « Outils            Projets »
+          -> deux titres de colonnes : « Projets » commence à x_droite après un
+             blanc de 135 pt, on scinde ;
+
+      « • Jenkins, GitLab CI - Pipeline de build, tests et déploiement ... »
+          -> texte continu de la colonne de gauche qui déborde par-dessus la
+             zone de droite : aucun de ses mots ne commence à x_droite, on ne
+             scinde pas et tout reste à gauche ;
+
+      « • Arduino, Raspberry Pi - Capteurs reliés à un Arduino, envoi ... »
+          -> cas réel de SYN-09 : la partie gauche dépasse la gouttière, mais le
+             mot « - » de la colonne de droite commence bien à x_droite, donc la
+             coupe tombe au bon endroit. Se fier à x_droite plutôt qu'à la
+             seule taille du blanc évite de couper sur un blanc interne large.
     """
     mots = ligne["mots"]
-    for precedent, suivant in zip(mots, mots[1:]):
-        blanc = suivant["x0"] - precedent["x1"]
-        # Le blanc doit être franc, et le mot de droite doit commencer dans la
-        # zone de droite. On n'exige PAS que le blanc encadre la gouttière : une
-        # entrée longue de la colonne de gauche peut dépasser la gouttière avant
-        # le blanc. Cas réel, SYN-09 : « Arduino, Raspberry Pi » s'étend jusqu'à
-        # 180 points, au-delà de la gouttière à 135,6, et le blanc de 12,6 % qui
-        # le sépare de la colonne de droite commence donc après elle.
-        if blanc >= BLANC_SEPARATEUR * largeur and suivant["x0"] >= centre:
-            coupe = mots.index(suivant)
+    for i, (precedent, suivant) in enumerate(zip(mots, mots[1:]), start=1):
+        if (
+            suivant["x0"] >= x_droite - TOLERANCE_COLONNE
+            and suivant["x0"] - precedent["x1"] >= seuil
+        ):
             return (
-                " ".join(m["text"] for m in mots[:coupe]),
-                " ".join(m["text"] for m in mots[coupe:]),
+                (" ".join(m["text"] for m in mots[:i]), mots[0]["x0"]),
+                (" ".join(m["text"] for m in mots[i:]), suivant["x0"]),
             )
-    if ligne["x0"] < centre:
-        return ligne["texte"], ""
-    return "", ligne["texte"]
+    if ligne["x0"] < x_droite - TOLERANCE_COLONNE:
+        return (ligne["texte"], ligne["x0"]), None
+    return None, (ligne["texte"], ligne["x0"])
+
+
+def _recoller_les_retours(parties: list[tuple[str, float]]) -> list[str]:
+    """Recolle les lignes qui ne sont qu'un retour à la ligne de la précédente.
+
+    LE DÉFAUT CORRIGÉ
+    -----------------
+    Dans une colonne étroite, une description de projet revient à la ligne, et
+    un traitement de texte met la suite en RETRAIT (alinéa négatif) :
+
+        x0=320.0  « - Application web Java EE avec JSP et MySQL, »
+        x0=328.6  « modélisation UML »
+
+    Sans ce recollage, « modélisation UML » est une ligne nue, et
+    `sections.projets` y voit un nouveau titre de projet. Mesuré sur les
+    fixtures de mise en page : SYN-01 passait de 2 à 3 projets (« PostgreSQL »)
+    et SYN-03 de 2 à 4 (« Express back end », « TypeScript »). Or `S_projects`
+    retient les deux meilleurs de la liste (section 9.2) : une liste polluée
+    change le score.
+
+    CE QUE CE RECOLLAGE NE CORRIGE PAS
+    ----------------------------------
+    Il repose sur le retrait. Un CV qui ramènerait ses continuations à la marge
+    de la colonne, sans retrait, n'est pas rattrapé : rien ne distingue alors
+    une continuation d'un titre. Et il ne s'applique qu'au chemin à deux
+    colonnes, le chemin à une colonne restant intact (garde-fou 2 de D-027).
+    Limite à déclarer dans le rapport.
+    """
+    if not parties:
+        return []
+    base = min(x for _, x in parties)
+    lignes: list[str] = []
+    for texte, x in parties:
+        if lignes and x > base + TOLERANCE_COLONNE:
+            lignes[-1] = f"{lignes[-1]} {texte}"
+        else:
+            lignes.append(texte)
+    return lignes
 
 
 def _texte_en_colonnes(page) -> str | None:
@@ -300,20 +415,20 @@ def _texte_en_colonnes(page) -> str | None:
     lignes = _lignes_de_mots(page)
     if not lignes:
         return None
-    largeur = float(page.width)
-    centre = _gouttiere(lignes, largeur)
-    if centre is None:
+    x_droite = _gouttiere(lignes, float(page.width))
+    if x_droite is None:
         return None
+    seuil = _seuil_de_blanc(lignes)
 
-    gauche: list[str] = []
-    droite: list[str] = []
+    gauche: list[tuple[str, float]] = []
+    droite: list[tuple[str, float]] = []
     for ligne in lignes:
-        g, d = _scinder_ligne(ligne, centre, largeur)
-        if g:
+        g, d = _scinder_ligne(ligne, x_droite, seuil)
+        if g and g[0]:
             gauche.append(g)
-        if d:
+        if d and d[0]:
             droite.append(d)
-    return "\n".join(gauche + droite)
+    return "\n".join(_recoller_les_retours(gauche) + _recoller_les_retours(droite))
 
 
 def depuis_pdf(chemin: str | Path) -> str:

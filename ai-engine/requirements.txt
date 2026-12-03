@@ -46,3 +46,14 @@ python-multipart==0.0.34
 # --- tests (section 26, objectif >= 80 % sur matching_engine) ---
 pytest==9.2.0
 pytest-cov==7.1.0
+# pypdf fabrique le PDF d'une page vierge qui teste le refus des documents
+# scannes (section 6.1). Il etait installe mais non epingle : une faille de
+# reproductibilite reperee le 2026-12-03.
+pypdf==7.2.0
+
+# --- fixtures de test seulement (D-028) ---
+# reportlab ne sert qu'à régénérer les PDF de
+# `ai-engine/tests/fixtures/layouts/`, qui sont COMMITÉS : les tests tournent
+# sans lui sur un clone propre. Il n'est pas importé par le moteur ni par
+# l'API. Installer uniquement pour modifier ces fixtures.
+#   py -m pip install reportlab==5.1.3
