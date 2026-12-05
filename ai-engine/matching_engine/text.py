@@ -75,6 +75,18 @@ _TRADUCTION_SIGNES = {ord(k): v for k, v in _SIGNES.items()}
 #: ne porte aucune information et gêne le repérage des sections.
 _PUCES = "•‣▪●◦⁃⁌⁍∙"
 
+#: Puce NON DÉCODABLE, en début de ligne seulement (bug corrigé par D-038).
+#: pdfplumber rend « (cid:N) » quand un glyphe n'a pas de table ToUnicode : le
+#: caractère n'existe pas dans le texte extrait, donc NFKC n'y peut rien. En
+#: tête de ligne, dans un CV, c'est une puce — et l'étape 4 ci-dessous doit la
+#: traiter comme telle, sinon la description devient un faux titre de projet et
+#: `S_projects` change (section 9.2). Le numéro n'est pas figé : il dépend de la
+#: police du PDF, pas de la nature du caractère.
+#: AILLEURS qu'en début de ligne, un (cid:N) est laissé intact : il n'y porte
+#: aucune information de structure, et le retirer modifierait le texte soumis à
+#: l'extraction des compétences. C'est la limite voulue de ce correctif.
+_CID_DE_TETE = re.compile(r"^\(cid:\d+\)")
+
 #: Forme canonique d'une puce de liste conservee en debut de ligne. Voir
 #: l'etape 4 de `normaliser` : cette marque porte l'information « ceci est une
 #: description, pas un titre », dont `sections.projets` a besoin.
@@ -139,11 +151,18 @@ def normaliser(texte: str) -> str:
     for ligne in texte.split("\n"):
         ligne = ligne.lstrip()
         a_une_puce = False
-        while ligne[:1] in tuple(_PUCES) or (
-            ligne[:1] in ("-", "*") and ligne[1:2] in (" ", "\t")
-        ):
-            a_une_puce = True
-            ligne = ligne[1:].lstrip()
+        while True:
+            if _CID_DE_TETE.match(ligne):  # puce non décodable, D-038
+                a_une_puce = True
+                ligne = _CID_DE_TETE.sub("", ligne, count=1).lstrip()
+                continue
+            if ligne[:1] in tuple(_PUCES) or (
+                ligne[:1] in ("-", "*") and ligne[1:2] in (" ", "\t")
+            ):
+                a_une_puce = True
+                ligne = ligne[1:].lstrip()
+                continue
+            break
         for p in _PUCES:
             ligne = ligne.replace(p, " ")
         ligne = ligne.rstrip()

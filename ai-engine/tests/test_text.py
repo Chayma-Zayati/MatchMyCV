@@ -278,3 +278,77 @@ def test_une_entree_longue_qui_deborde_reste_dans_sa_colonne():
     i_outils, i_projets = lignes.index("Outils"), lignes.index("Projets")
     gauche = lignes[i_outils:i_projets]
     assert any("Jenkins" in l for l in gauche), "l'entrée longue a basculé à droite"
+
+
+# =============================================================================
+# Puces non décodables : (cid:N) — bug D-038
+# =============================================================================
+#
+# pdfplumber rend « (cid:N) » quand un glyphe n'a pas de table ToUnicode. C'est
+# le cas de la puce « • » dans des PDF produits par certains générateurs : 10
+# des 12 CV de test en portent, aucun CV de développement. La ligne n'était donc
+# pas reconnue comme une puce, et l'étape 4 de `normaliser` (section 7.2)
+# n'était pas appliquée à ce cas — d'où de faux titres de projet.
+#
+# Les fixtures ci-dessous sont INVENTÉES : aucun texte n'est recopié d'un CV de
+# test. La règle de D-036 l'exige — un test écrit depuis un CVT serait un test
+# ajusté aux données de test.
+
+
+def test_une_puce_non_decodable_en_debut_de_ligne_est_une_puce():
+    """(cid:N) en début de ligne vaut « • » : section 7.2, étape 4."""
+    texte = text.normaliser(
+        "Portail de covoiturage\n"
+        "(cid:127) Conception du moteur de recherche en Python.\n"
+        "(cid:127) Tests avec pytest.\n"
+    )
+    lignes = texte.split("\n")
+    assert lignes[0] == "Portail de covoiturage", "un titre ne reçoit pas de puce"
+    assert lignes[1] == f"{text.MARQUEUR_PUCE} Conception du moteur de recherche en Python."
+    assert lignes[2] == f"{text.MARQUEUR_PUCE} Tests avec pytest."
+
+
+def test_le_numero_du_cid_n_importe_pas():
+    """Le correctif est générique : tout (cid:N) de tête est une puce.
+
+    Le numéro dépend de la police du PDF, pas de la nature du caractère : le
+    figer à 127 ferait repasser le bug au premier générateur qui en choisit un
+    autre.
+    """
+    for numero in (3, 127, 160, 8226):
+        ligne = text.normaliser(f"(cid:{numero}) Déploiement avec Docker.")
+        assert ligne == f"{text.MARQUEUR_PUCE} Déploiement avec Docker.", numero
+
+
+def test_un_cid_ailleurs_qu_en_debut_de_ligne_n_est_pas_une_puce():
+    """Le correctif est MINIMAL : il ne touche que le début de ligne.
+
+    Au milieu d'une ligne, un (cid:N) n'est pas un marqueur de structure, et le
+    supprimer changerait le texte soumis à l'extraction des compétences.
+    """
+    texte = text.normaliser("Java (cid:127) Python (cid:127) SQL")
+    assert texte.count(text.MARQUEUR_PUCE + " ") == 0
+    assert "Java" in texte and "Python" in texte and "SQL" in texte
+
+
+def test_une_puce_non_decodable_restitue_le_decoupage_en_projets():
+    """L'effet que le bug détruisait : deux projets, pas quatre.
+
+    Même fixture inventée, vue par `sections.projets` : le titre est la ligne
+    SANS puce, les descriptions sont les lignes à puce (section 9.2).
+    """
+    from matching_engine import sections
+
+    texte = text.normaliser(
+        "PROJETS\n"
+        "Portail de covoiturage\n"
+        "(cid:127) Conception du moteur de recherche en Python.\n"
+        "(cid:127) Tests avec pytest.\n"
+        "Suivi de consommation électrique\n"
+        "(cid:127) Relevés horaires stockés en base.\n"
+        "(cid:127) Graphiques mensuels.\n"
+    )
+    projets = list(sections.projets(sections.decouper(texte)))
+    assert len(projets) == 2, projets
+    assert projets[0].startswith("Portail de covoiturage")
+    assert projets[1].startswith("Suivi de consommation électrique")

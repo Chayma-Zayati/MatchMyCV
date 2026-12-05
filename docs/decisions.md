@@ -10,6 +10,76 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-05 — après le test, premier et seul recours à D-036
+
+### D-038 — Les puces non décodables `(cid:N)` sont un bug avéré, corrigé selon D-036
+
+**Le défaut.** `pdfplumber` rend `(cid:N)` lorsqu'un glyphe du PDF n'a pas de table
+`ToUnicode`. C'est le cas de la puce `•` dans les PDF produits par certains générateurs :
+**10 des 12 CV de test en portent, aucun CV de développement**. L'étape 4 de `normaliser`
+(section 7.2) ne reconnaissait pas ces lignes comme des lignes à puce. Or la puce est le
+seul signal qui distingue une **description** de projet d'un **titre** de projet — aucune
+longueur de ligne ne les sépare, c'est écrit dans le commentaire de `text.normaliser`
+depuis le début. Conséquence : des descriptions devenaient de faux titres, le découpage de
+`sections.projets` se trompait, et `S_projects` (section 9.2) changeait.
+
+**Pourquoi c'est un bug avéré et non un résultat décevant.** Le critère de D-036, écrit
+**avant** l'exécution sur le test : *un défaut est un bug si l'on peut écrire un test qui
+échoue en citant une phrase de la spécification, sans invoquer aucun résultat du test.*
+Ici la section 7.2 décrit le traitement des puces, le code ne le fait pas pour ce cas, et
+le test le démontre sur une **fixture inventée**. Aucun chiffre du test n'intervient dans
+la démonstration. La décision de corriger a été prise par l'étudiante.
+
+**Le correctif, délibérément minimal.** Une seule règle : `(cid:N)` **en début de ligne**
+vaut une puce. Rien d'autre n'est touché — ni la segmentation, ni la détection des titres
+détachés, ni aucun seuil, ni aucun paramètre.
+
+- Le **numéro n'est pas figé** : il dépend de la police du PDF, pas de la nature du
+  caractère. Le figer à 127 ferait repasser le bug au premier générateur qui en choisit un
+  autre.
+- **Ailleurs qu'en début de ligne, `(cid:N)` est laissé intact** : il n'y porte aucune
+  information de structure, et le retirer modifierait le texte soumis à l'extraction des
+  compétences. Un test verrouille cette limite.
+
+**Les deux autres constats de l'analyse d'erreurs NE sont PAS retenus comme bugs.**
+
+- **Projets sur-découpés par des titres détachés** : limite **déjà déclarée** par D-028
+  (« une continuation de ligne sans retrait » reste non couverte) et par la section 31. Le
+  code fait ce que la spécification décrit, avec une réserve écrite d'avance. Perspective.
+- **Troncature de `S_global` à 128 tokens** : le code applique exactement la section 9.4,
+  qui ne spécifie aucune longueur, et la section 12 fige le modèle. **C'est la
+  spécification qui était naïve**, pas le code. Ajouté à la section 31 comme limite non
+  déclarée, découverte par l'analyse d'erreurs, et comme perspective.
+
+**Contrôles exigés avant la relance, tous passés.**
+
+1. **Test unitaire sur fixture inventée** : trois tests échouent avant le correctif, passent
+   après ; un quatrième, qui vérifie qu'un `(cid:N)` au milieu d'une ligne **n'est pas** une
+   puce, passait déjà et continue de passer — c'est le garde-fou du caractère minimal.
+2. **Le développement est identique octet pour octet**, `evaluation_dev.csv` et
+   `evaluation_dev.json` comparés avant et après. Le développement ne contient aucun
+   `(cid:` : si un score y avait bougé, le correctif aurait fait plus que prévu et on se
+   serait arrêté.
+3. **Empreintes de `frozen.yaml` inchangées** : le correctif touche le code, pas les
+   fichiers de données, donc `charger(gelee=True)` continue de vérifier les mêmes SHA-256.
+   τ, les poids et les quatre bornes ne sont pas touchés.
+4. 450 tests.
+
+**CE QUI EST RAPPORTÉ, et c'est le point le plus important.** Conformément à D-036 :
+
+- **`eval-test-v1` reste en place et reste le RÉSULTAT PRINCIPAL du rapport.** Le chiffre
+  mis en avant est celui qui a été préenregistré, quel que soit l'effet du correctif.
+- **`eval-test-v2` est rapporté à côté**, étiqueté « après correction d'un bug de décodage
+  des puces », avec le commit du correctif cité.
+- Les deux tableaux figurent côte à côte. C'est la position défendable : on ne choisit pas
+  après coup celui qui arrange.
+
+Il est possible que v2 change peu, les titres détachés restant non couverts. **Ce serait un
+résultat tout aussi valable** : il dirait que le décodage des puces n'était pas le facteur
+dominant, et l'écrire ainsi n'a aucun coût.
+
+---
+
 ## 2026-12-05 — le gel
 
 ### D-036 — Ce qu'on fait d'un bug découvert APRÈS l'exécution sur le test
