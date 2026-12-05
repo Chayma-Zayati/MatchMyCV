@@ -1,0 +1,127 @@
+ÉVALUATION — découpe « test »
+========================================================================
+  configuration : frozen-v1 (gelée : True)
+  τ             : 0.85
+  poids         : {'skills': 0.7, 'projects': 0.15, 'education': 0.05, 'global': 0.1}
+  bornes        : {'a_global': 0.2868, 'b_global': 0.5596, 'a_proj': 0.1093, 'b_proj': 0.4207}
+  modèle        : paraphrase-multilingual-MiniLM-L12-v2 @ e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+
+  offres        : 30 (origin CORPUS)
+  CV retenus (12) : CVT-01, CVT-02, CVT-03, CVT-04, CVT-05, CVT-06, CVT-07, CVT-08, CVT-09, CVT-10, CVT-11, CVT-12
+
+RÉSULTATS PRINCIPAUX — hybride face aux baselines (§20, §21)
+========================================================================
+  NDCG@5
+  CV                hybride              B1              B2
+  ---------------------------------------------------------
+  CVT-01             0.7991          0.8318          0.7796
+  CVT-02             1.0000          0.4120          0.6153
+  CVT-03             0.7881          0.7457          0.8319
+  CVT-04             0.8763          0.9414          0.5144
+  CVT-05             0.8620          0.4073          0.7388
+  CVT-06             0.9070          0.8474          0.6481
+  CVT-07             0.8705          0.9089          0.7816
+  CVT-08             0.5742          0.7961          0.6918
+  CVT-09             0.9428          0.7527          0.1178
+  CVT-10             0.8672          0.7683          0.5443
+  CVT-11             0.7668          0.6597          0.6989
+  CVT-12             0.8464          0.9094          0.3752
+  ---------------------------------------------------------
+  moyenne            0.8417          0.7484          0.6115
+  médiane            0.8646          0.7822          0.6700
+
+  P@5 et R@5 (effectif propre, D-022)
+    hybride        P@5 0.4 (n=10)    R@5 0.7333 (n=10)
+    B1             P@5 0.38 (n=10)    R@5 0.7 (n=10)
+    B2             P@5 0.28 (n=10)    R@5 0.475 (n=10)
+
+  COMPARAISONS
+    hybride - B1 : écart moyen NDCG@5 +0.0933  gagnés 7 / égalité 0 / perdus 5
+      Wilcoxon p = 0.2661 — INDICATIF SEULEMENT — ne prouve pas une supériorité générale
+    hybride - B2 : écart moyen NDCG@5 +0.2302  gagnés 10 / égalité 0 / perdus 2
+      Wilcoxon p = 0.0093 — INDICATIF SEULEMENT — ne prouve pas une supériorité générale
+
+ABLATION (§23) — à partir de la configuration gelée
+========================================================================
+  NDCG@5
+  CV                 complet  - normalization       - S_global     - S_projects
+  -----------------------------------------------------------------------------
+  CVT-01              0.7991           0.7201           0.7917           0.7991
+  CVT-02              1.0000           1.0000           1.0000           1.0000
+  CVT-03              0.7881           0.8699           0.8912           0.7881
+  CVT-04              0.8763           0.8763           0.8840           0.8840
+  CVT-05              0.8620           0.8464           0.8551           0.8551
+  CVT-06              0.9070           0.8856           0.9070           0.9012
+  CVT-07              0.8705           0.8669           0.8680           0.8705
+  CVT-08              0.5742           0.5742           0.5705           0.5742
+  CVT-09              0.9428           0.9428           0.9486           0.9428
+  CVT-10              0.8672           0.8672           0.8672           0.8672
+  CVT-11              0.7668           0.7668           0.7813           0.8097
+  CVT-12              0.8464           0.8464           0.8400           0.7972
+  -----------------------------------------------------------------------------
+  moyenne             0.8417           0.8385           0.8504           0.8408
+  médiane             0.8646           0.8670           0.8676           0.8611
+
+  P@5 et R@5 (effectif propre, D-022)
+    complet        P@5 0.4 (n=10)    R@5 0.7333 (n=10)
+    - normalization P@5 0.4 (n=10)    R@5 0.7333 (n=10)
+    - S_global     P@5 0.44 (n=10)    R@5 0.8 (n=10)
+    - S_projects   P@5 0.4 (n=10)    R@5 0.7333 (n=10)
+
+SENSIBILITÉ AUX POIDS (D-033) — NE SERT JAMAIS À CHOISIR
+========================================================================
+  NDCG@5
+  CV         poids B (config)           poids A           poids C
+  ---------------------------------------------------------------
+  CVT-01               0.7991            0.7991            0.8866
+  CVT-02               1.0000            1.0000            1.0000
+  CVT-03               0.7881            0.8699            0.8270
+  CVT-04               0.8763            0.8763            0.8990
+  CVT-05               0.8620            0.8620            0.8965
+  CVT-06               0.9070            0.9070            0.9336
+  CVT-07               0.8705            0.8705            0.8908
+  CVT-08               0.5742            0.5705            0.5483
+  CVT-09               0.9428            0.9336            0.9336
+  CVT-10               0.8672            0.8672            0.8590
+  CVT-11               0.7668            0.7813            0.7813
+  CVT-12               0.8464            0.9398            0.8464
+  ---------------------------------------------------------------
+  moyenne              0.8417            0.8564            0.8585
+  médiane              0.8646            0.8702            0.8887
+
+  P@5 et R@5 (effectif propre, D-022)
+    poids B (config) P@5 0.4 (n=10)    R@5 0.7333 (n=10)
+    poids A        P@5 0.42 (n=10)    R@5 0.7667 (n=10)
+    poids C        P@5 0.4 (n=10)    R@5 0.7333 (n=10)
+
+  Question fixée avant de voir ces chiffres : la conclusion face à B1
+  et B2 change-t-elle selon le jeu de poids ? Rien d'autre ne doit
+  être tiré de ce tableau.
+    poids B (config)         dépasse B1 (+0.0933, 7/0/5)
+    poids B (config)         dépasse B2 (+0.2302, 10/0/2)
+    poids A                  dépasse B1 (+0.1080, 8/0/4)
+    poids A                  dépasse B2 (+0.2450, 11/0/1)
+    poids C                  dépasse B1 (+0.1101, 8/0/4)
+    poids C                  dépasse B2 (+0.2470, 10/0/2)
+
+EXTRACTION DES COMPÉTENCES (§22) — QR3 et H4
+========================================================================
+
+  OFFRES DU CORPUS — 30 documents
+    lecture                          P       R      F1   TP/FP/FN
+    extraction (skills)         0.9220  0.9855  0.9527   272/23/4
+    bout en bout                0.9220  0.9855  0.9527   272/23/4
+    H4 (F1 d'extraction >= 0,80) : ATTEINT (0.9527)
+    Rappel de §31 : le dictionnaire a été enrichi depuis ce corpus,
+    donc ce F1 décrit un extracteur ajusté à ces offres.
+
+  CV — 12 documents
+    lecture                          P       R      F1   TP/FP/FN
+    extraction (skills)         0.8803  1.0000  0.9363   125/17/0
+    bout en bout                0.8803  0.6158  0.7246   125/17/78
+    H4 (F1 d'extraction >= 0,80) : ATTEINT (0.9363)
+    Écart extraction / bout en bout : +0.2117 — c'est la part
+    des lacunes du DICTIONNAIRE, distinguée de celles de l'extracteur.
+  écrit : evaluation\results\evaluation_test.csv
+
+  écrit : evaluation\results\evaluation_test.json
