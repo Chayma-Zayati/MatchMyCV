@@ -1,0 +1,47 @@
+# =============================================================================
+# Ce qui n'entre PAS dans le contexte de construction Docker
+# =============================================================================
+# Sans ce fichier, `docker build` envoie au démon la totalité du dossier, `.git`
+# compris, ce qui rend chaque construction lente et met dans l'image des choses
+# qui n'ont rien à y faire.
+#
+# RÈGLE DE SÉCURITÉ, et pas seulement de performance : les deux premières lignes
+# sont là pour que ni un secret ni un vrai CV ne puisse se retrouver dans une
+# image (section 27 : « jamais dans Git » — et jamais dans une image non plus,
+# puisqu'une image se partage encore plus facilement qu'un dépôt).
+.env
+.env.*
+!.env.example
+dataset/cvs/raw/
+dataset/cvs/anonymized/
+
+# --- historique et outillage local ------------------------------------------
+.git/
+.gitattributes
+.claude/
+*.bak
+
+# --- artefacts d'exécution ---------------------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# --- dépendances d'autres services ------------------------------------------
+# Elles sont installées dans LEUR image, pas copiées depuis la machine : un
+# node_modules construit sous Windows ne fonctionnerait pas sous Linux.
+frontend/node_modules/
+backend/target/
+
+# --- ce dont aucune étape n'a besoin -----------------------------------------
+# L'étape `runtime` ne copie de toute façon que ce qu'elle nomme ; cette ligne
+# évite surtout de transférer des mégaoctets inutiles au démon Docker.
+docs/cahier-des-charges/
+
+# NE PAS exclure `evaluation/results/` : `matching_engine/split.py` y écrit son
+# journal d'accès aux données de test (`test_access_log.jsonl`), et les tests du
+# garde-fou l'alimentent. L'exclure ferait échouer la suite dans le conteneur
+# pour une raison qui n'aurait rien à voir avec le code. 414 Ko, de toute façon.

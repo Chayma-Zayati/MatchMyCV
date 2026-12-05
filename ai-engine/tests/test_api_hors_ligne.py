@@ -120,11 +120,40 @@ def test_aucune_variable_ne_permet_de_desactiver_le_gel(compose):
     d'environnement serait un trou : la démonstration doit tourner sur le moteur
     évalué, et cette obligation ne doit pas dépendre d'un fichier `.env`.
     """
-    environnement = compose["services"]["ai"].get("environment", {})
-    for cle in environnement:
-        assert "GEL" not in cle.upper(), cle
+    for nom, service in compose["services"].items():
+        for cle in service.get("environment", {}):
+            assert "GEL" not in cle.upper(), f"{nom}.{cle}"
     source = (RACINE / "ai-engine" / "app" / "moteur.py").read_text(encoding="utf-8")
     assert "config.charger(gelee=True)" in source
+
+
+def test_l_image_de_demonstration_ne_contient_ni_le_corpus_ni_les_tests(compose):
+    """`up` construit l'étape `runtime`, pas l'étape `tests`.
+
+    L'étape `tests` embarque `dataset/` et `evaluation/` pour pouvoir exécuter
+    les 300 paires dans l'image. Ce contenu n'a rien à faire dans l'image qu'on
+    montre : le corpus porte les `gold_skills`, que §6.3 interdit de transmettre
+    au moteur, et une image se partage encore plus facilement qu'un dépôt.
+    """
+    assert compose["services"]["ai"]["build"]["target"] == "runtime"
+    dockerfile = DOCKERFILE.read_text(encoding="utf-8")
+    runtime = dockerfile[
+        dockerfile.index("FROM base AS runtime") : dockerfile.index("FROM runtime AS tests")
+    ]
+    for interdit in ("COPY dataset/", "COPY evaluation/", "COPY ai-engine/tests/"):
+        assert interdit not in runtime, interdit
+
+
+def test_le_service_de_tests_ne_demarre_jamais_tout_seul(compose):
+    """`docker compose up` ne doit pas lancer une suite de tests.
+
+    Le service `ai-tests` est derrière un profil : il n'existe que si on le
+    demande. Sans ce garde-fou, `up` construirait une seconde image lourde et la
+    démonstration démarrerait en exécutant des tests.
+    """
+    assert compose["services"]["ai-tests"]["profiles"] == ["tests"]
+    assert compose["services"]["ai-tests"]["build"]["target"] == "tests"
+    assert "ports" not in compose["services"]["ai-tests"]
 
 
 # =============================================================================

@@ -51,6 +51,7 @@ services:
     build:
       context: .
       dockerfile: ai-engine/Dockerfile
+      target: runtime
     environment:
       # LE POINT LE PLUS IMPORTANT DE CE FICHIER.
       # Sans HF_HUB_OFFLINE=1, sentence-transformers peut résoudre le modèle en
@@ -74,6 +75,34 @@ services:
       timeout: 10s
       retries: 5
       start_period: 120s
+
+  # ---------------------------------------------------------------------------
+  # Les tests, DANS l'image (profil `tests`, jamais démarré par `up`)
+  # ---------------------------------------------------------------------------
+  # `torch` vient de l'index CPU : la version est celle du gel, la variante non
+  # (D-041). Tant que le test d'égalité ne tourne que sur la machine de
+  # développement, cette variante-là n'est jamais vérifiée. Ce service exécute
+  # les 300 paires à l'intérieur de l'image, ce qui change une réserve en mesure.
+  #
+  #   docker compose --profile tests run --rm ai-tests
+  #
+  # Et pour le seul test d'égalité, plus court :
+  #
+  #   docker compose --profile tests run --rm ai-tests \
+  #     python -m pytest ai-engine/tests/test_api.py -q -k test_le_score \
+  #     -p no:cacheprovider
+  ai-tests:
+    profiles: ["tests"]
+    build:
+      context: .
+      dockerfile: ai-engine/Dockerfile
+      target: tests
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HOME: /opt/hf
+    networks:
+      - interne
 
 networks:
   interne:
