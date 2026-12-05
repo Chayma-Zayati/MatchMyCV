@@ -313,3 +313,32 @@ tableaux**, `eval-test-v1` restant en place.
   sur la mise en page, parce que le générateur était distinct — c'est exactement la parade
   de R13 qui a fonctionné.
 - Aucun chiffre n'a été recalculé avec une configuration modifiée.
+
+
+---
+
+## 7. Suite donnée — `eval-test-v2`, le 2026-12-05
+
+L'étudiante a retenu **un seul** des trois candidats comme bug avéré : les puces
+`(cid:N)` (D-038). Les deux autres sont restés des limites, ajoutées à §31.
+
+**Le correctif n'a changé aucune métrique.** Les douze NDCG@5 de l'hybride, de B1 et de B2,
+les quatre ablations, les trois jeux de sensibilité, P@5, R@5 et les deux F1 d'extraction
+sont identiques entre `eval-test-v1` et `eval-test-v2`.
+
+Il agit pourtant : les `(cid:N)` de début de ligne disparaissent dans six CV (`CVT-01`
+12 → 0, `CVT-06` 5 → 0, `CVT-08` 4 → 0, `CVT-09` 4 → 0, `CVT-10` 4 → 0, `CVT-11` 5 → 0).
+Seul effet observable : les cosinus TF-IDF de **B1** montent d'environ 0,002 sur ces six CV,
+le texte portant moins de jetons parasites — **sans aucune permutation de rangs**.
+
+**Les nombres de projets détectés sont inchangés** (4 CV à 0, un à 19). Les deux causes
+dominantes sont donc ailleurs, et toutes deux hors du périmètre volontairement minimal du
+correctif : les **titres détachés** par la mise en page (§2, limite D-028) et les puces
+`(cid:N)` **en milieu de ligne** (`CVT-02`, `CVT-03`), conséquence du recollage des lignes
+en colonnes.
+
+**Ce que cela apprend.** Le §2 de cette analyse imputait la dégradation de `S_projects` à
+deux causes sans pouvoir les départager. v2 les sépare : le décodage des puces, à lui seul,
+**n'explique rien** des résultats. La mise en page sur deux colonnes porte l'essentiel du
+problème — ce qui était déjà la réserve de D-028, désormais chiffrée par l'absence d'effet
+de l'autre correctif.

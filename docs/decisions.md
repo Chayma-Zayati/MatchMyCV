@@ -74,9 +74,32 @@ détachés, ni aucun seuil, ni aucun paramètre.
 - Les deux tableaux figurent côte à côte. C'est la position défendable : on ne choisit pas
   après coup celui qui arrange.
 
-Il est possible que v2 change peu, les titres détachés restant non couverts. **Ce serait un
-résultat tout aussi valable** : il dirait que le décodage des puces n'était pas le facteur
-dominant, et l'écrire ainsi n'a aucun coût.
+**CE QUE v2 A DONNÉ, mesuré le 2026-12-05 (tag `eval-test-v2`) : aucune métrique ne
+change.** Les douze NDCG@5 de l'hybride, de B1 et de B2, les quatre variantes d'ablation,
+les trois jeux de la sensibilité, les P@5, les R@5 et les deux F1 d'extraction sont
+**identiques à v1**.
+
+Le correctif agit pourtant, et on peut le mesurer : il consomme les `(cid:N)` de début de
+ligne dans **six CV** — `CVT-01` 12 → 0, `CVT-06` 5 → 0, `CVT-08` 4 → 0, `CVT-09` 4 → 0,
+`CVT-10` 4 → 0, `CVT-11` 5 → 0. Le seul effet observable est un déplacement des cosinus
+TF-IDF de **B1** sur ces six CV (+0,002 environ, le texte portant moins de jetons
+parasites), **sans aucune permutation de rangs**.
+
+**Pourquoi rien ne bouge, et c'est le résultat à rapporter.** Le décodage des puces n'était
+pas le facteur dominant. Les nombres de projets détectés sont inchangés (4 CV à 0, un à 19).
+Deux causes subsistent, toutes deux **hors du périmètre volontairement minimal** du
+correctif :
+
+1. les **titres détachés** par la mise en page sur deux colonnes — limite déjà déclarée par
+   D-028 et la section 31, et explicitement non retenue comme bug ci-dessus ;
+2. les puces `(cid:N)` situées **en milieu de ligne** (`CVT-02`, `CVT-03`), conséquence du
+   recollage des lignes en colonnes. Le correctif ne les touche pas, par construction, et ce
+   choix était écrit avant de connaître son effet.
+
+**Conséquence heureuse pour le rapport** : v1 et v2 coïncident, donc la question du choix
+entre les deux est sans objet. Le bug était réel, il est corrigé, et il ne portait aucun
+des résultats. C'est exactement l'issue qu'il fallait pouvoir écrire sans rougir, et la
+règle préenregistrée de D-036 est ce qui rend cette phrase crédible.
 
 ---
 
