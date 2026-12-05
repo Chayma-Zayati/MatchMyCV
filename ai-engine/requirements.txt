@@ -50,6 +50,10 @@ pytest-cov==7.1.0
 # scannes (section 6.1). Il etait installe mais non epingle : une faille de
 # reproductibilite reperee le 2026-12-03.
 pypdf==7.2.0
+# httpx fournit `fastapi.testclient.TestClient` : les tests de l'API appellent
+# les endpoints en memoire, sans lancer uvicorn ni ouvrir de port. Epingle des
+# le premier jour, la lecon de pypdf ayant deja servi.
+httpx==0.28.1
 
 # --- fixtures de test seulement (D-028) ---
 # reportlab ne sert qu'à régénérer les PDF de

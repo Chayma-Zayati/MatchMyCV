@@ -1,0 +1,86 @@
+# =============================================================================
+# MatchMyCV — orchestration locale (section 15)
+# =============================================================================
+# Règle de la section 15 : « FastAPI et PostgreSQL restent sur le réseau
+# interne ; seuls React et Spring Boot exposent un port. » Les deux services
+# décrits ici n'ont donc AUCUNE section `ports`. Ce n'est pas un oubli : exposer
+# FastAPI permettrait de contourner Spring Boot, qui est le seul propriétaire
+# des données, et exposer PostgreSQL ouvrirait la base sans authentification
+# (le MVP est local et n'en a pas, section 27).
+#
+# Les services `backend` (Spring Boot) et `frontend` (React) sont ajoutés les
+# 7 et 8 décembre. Ce fichier est écrit pour qu'ils n'aient qu'à se brancher.
+#
+# Démarrage :  docker compose up --build
+# Jour 1 :     docker compose up --build ai
+# =============================================================================
+
+name: matchmycv
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16 + pgvector (section 16)
+  # ---------------------------------------------------------------------------
+  # pgvector est PRÉVU MAIS PAS UTILISÉ dans le MVP : les colonnes vector(384)
+  # existent et l'index HNSW est créé, mais le classement est exhaustif sur
+  # 7 offres (section 16, et plan du backend §6). L'image porte l'extension
+  # pour que l'ajout de la recherche vectorielle soit une requête, pas une
+  # migration d'infrastructure.
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-matchmycv}
+      POSTGRES_USER: ${POSTGRES_USER:-matchmycv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant - voir .env.example}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - interne
+    healthcheck:
+      # Spring Boot lance Flyway au démarrage : sans cette attente, les
+      # migrations du 7 décembre échoueraient une fois sur deux.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-matchmycv} -d ${POSTGRES_DB:-matchmycv}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # ---------------------------------------------------------------------------
+  # FastAPI — l'enveloppe du moteur gelé (section 15, D-039)
+  # ---------------------------------------------------------------------------
+  ai:
+    build:
+      context: .
+      dockerfile: ai-engine/Dockerfile
+    environment:
+      # LE POINT LE PLUS IMPORTANT DE CE FICHIER.
+      # Sans HF_HUB_OFFLINE=1, sentence-transformers peut résoudre le modèle en
+      # ligne. Une résolution réussie rapporterait peut-être une révision
+      # DIFFÉRENTE de celle évaluée, sans qu'aucun message ne le signale : le
+      # gel du moteur (D-039) serait contourné par le réseau. Avec cette
+      # variable, toute tentative d'accès échoue au DÉMARRAGE, ce qui est
+      # bruyant et donc sûr. La démonstration ne dépend pas non plus d'internet
+      # le jour de la soutenance.
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HOME: /opt/hf
+    networks:
+      - interne
+    # Le modèle est chargé une seule fois au démarrage (quelques secondes) :
+    # `start_period` évite que Docker ne déclare le service malade pendant ce
+    # chargement.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=5).status == 200 else 1)"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+networks:
+  interne:
+    driver: bridge
+
+volumes:
+  pgdata:
+  # Les PDF téléversés vont dans un volume, JAMAIS dans le dépôt (section 27 :
+  # « jamais dans Git »). Utilisé par Spring Boot à partir du 7 décembre.
+  cvfiles:

@@ -8,6 +8,37 @@
 > `ai-engine/tests/test_gel_moteur.py` échoue si l'un change. Tout le travail décrit ici se
 > fait dans `ai-engine/app/`, `backend/`, `frontend/`, `database/` et `docs/`.
 
+## État d'avancement
+
+**Jour 1 (FastAPI) : fait le 2026-12-05**, soit un jour avant la date prévue, à la demande
+de l'étudiante pour prendre de l'avance sur l'échéance du 20 décembre. Le reste du plan
+garde ses dates : PostgreSQL et Spring Boot le 7, matching et cohérence le 8.
+
+Livré et **vérifié par 26 tests** (`ai-engine/tests/test_api.py`,
+`ai-engine/tests/test_api_hors_ligne.py`) :
+
+- les trois endpoints `/ai/extract-cv`, `/ai/extract-job`, `/ai/match`, plus `/health` ;
+- les schémas Pydantic, écrits avant les handlers ;
+- **le test central** : le score rendu par `/ai/match` est **égal** à celui que le trajet
+  d'`evaluation/run.py` obtient pour la même paire (`SYN-01` × `JOB-01`), sous-scores et
+  étiquettes compris — écart mesuré **exactement nul** ;
+- le service démarre sur `frozen-v1` et **refuse de démarrer** sans la configuration gelée ;
+- hors ligne et sans cache, le chargement du modèle **échoue** : il n'ira jamais le
+  chercher, donc le gel ne peut pas être contourné par le réseau.
+
+Écrit mais **NON VÉRIFIÉ** : `docker-compose.yml` et `ai-engine/Dockerfile`. **Docker
+n'est pas installé sur la machine de développement** — comme `make`, constaté le
+2026-12-03. Les deux fichiers sont relus par des tests (mode hors ligne posé, aucun port
+exposé sur `ai` et `db`, modèle téléchargé à la construction, aucune révision écrite en
+dur), mais **personne n'a encore construit l'image ni lancé la pile**. Or la section 25 et
+le critère d'acceptation de la section 29 exigent « clone propre + `docker compose up`
+fonctionnel ». **C'est le premier risque du projet à ce jour** : il doit être levé avant le
+8 décembre, parce que le travail du 7 (Flyway sur pgvector) suppose une base qui tourne.
+Deux issues : installer Docker Desktop, ou replier la démonstration sur une exécution
+locale sans conteneur — ce second cas étant un écart à écrire au rapport, pas un détail.
+
+---
+
 ## 0. Ce que le périmètre réel impose
 
 Le plan suit **D-014**, pas la version intégrale des sections 17 et 18 :

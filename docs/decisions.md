@@ -10,6 +10,64 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-05 — l'enveloppe FastAPI (jour 1 du plan, avancé d'un jour)
+
+### D-041 — Quatre choix de l'enveloppe FastAPI, dont trois écarts avec le plan
+
+Le plan du backend a été écrit le 5 décembre, avant d'avoir lu le code du moteur gelé.
+Son exécution a fait apparaître quatre points qu'il fixait mal ou pas du tout. Aucun ne
+touche le moteur (D-039) : ce sont des choix d'**enveloppe**, et c'est précisément la
+règle que le plan posait — « si un comportement du moteur gêne l'intégration, on adapte
+l'enveloppe ».
+
+**1. Les preuves sont transportées STRUCTURÉES, pas mises en forme.** Le plan donnait pour
+`/ai/extract-cv` un champ `evidence` fait de chaînes déjà rédigées (« Projet : Gestion de
+stock »). C'est insuffisant : `/ai/match` doit reconstruire les objets du moteur à partir
+de ce JSON, et une preuve déjà mise en forme ne peut plus l'être correctement une seconde
+fois — le préfixe de section apparaîtrait deux fois, et surtout la réserve « section
+incertaine » serait perdue, donc une section incertaine serait affichée comme certaine, ce
+que la section 13 interdit. Le contrat porte donc les six champs de `skills.Preuve`, ce qui
+rend le trajet extraction → base → matching **sans perte** et s'enregistre tel quel dans la
+colonne JSONB que la section 16 prévoit. À noter honnêtement : les preuves ne changent
+**aucun score**. Elles décident de l'étiquette `EXACT` contre `ALIAS`, qui valent toutes
+deux mᵢ = 1 (section 8). Le transport fidèle protège l'explication, pas le chiffre.
+
+**2. L'image Docker utilise Python 3.14, là où la section 15 annonce Python 3.11.** C'est
+la version qui a produit les résultats du rapport (`environment.python: 3.14.0` dans
+`config/frozen.yaml`) et pour laquelle `requirements.txt` est épinglé. Faire tourner la
+démonstration sur un autre interpréteur que celui de l'évaluation ajouterait une source
+d'écart sans aucun bénéfice, alors que la reproductibilité est exactement ce que le gel
+protège. Écart à signaler au rapport.
+
+**3. `torch` est installé depuis l'index CPU de PyTorch.** La **version** reste 2.11.0,
+celle du gel ; seule la variante du paquet change (pas de CUDA, aucun GPU n'intervient dans
+ce projet, et l'image passe de plusieurs gigaoctets à une taille tenable). Conséquence
+énoncée sans la minimiser : la bibliothèque numérique sous-jacente n'est pas forcément
+identique à celle de la machine d'évaluation, donc des écarts en virgule flottante de
+l'ordre de 10⁻⁹ restent possibles. C'est la réserve que la section 25 impose déjà de
+signaler, et la mesure du 2026-12-05 la borne : l'écart le plus serré entre deux scores
+consécutifs vaut 1,38·10⁻⁵, soit 2 766 fois ce bruit, donc aucun classement ne peut
+basculer.
+
+**4. L'API rend les scores arrondis à 4 décimales, comme `Resultat.explication()`.** Ce
+n'est pas une mise en forme ajoutée : c'est la sortie de la section 13, déjà écrite et
+testée dans le moteur gelé, et en produire une seconde version dans l'enveloppe serait
+exactement le « deux implémentations, deux scores » que la section 15 interdit.
+**Conséquence à écrire en limite** : deux offres dont les scores diffèrent de moins de
+5·10⁻⁵ s'affichent avec le même nombre. Le **classement** reste juste — le tri est fait par
+le moteur sur les valeurs non arrondies, et départagé par l'identifiant d'offre — mais
+l'interface pourra montrer deux offres « à 37 % » l'une au-dessus de l'autre sans que rien
+n'explique l'ordre. Mesuré le 2026-12-05 : l'écart consécutif le plus serré du test vaut
+1,38·10⁻⁵, donc le cas est réel et non théorique.
+
+**Ce que le gel impose en plus, et qui n'était pas dans le plan.** `app/moteur.py` écrit
+`config.charger(gelee=True)` **en dur**, sans variable d'environnement. Un interrupteur
+serait un trou : l'application n'a aucun usage légitime de la configuration de réglage, et
+l'obligation de montrer le moteur évalué ne doit pas dépendre d'un fichier `.env`. Un test
+vérifie qu'aucune variable de `docker-compose.yml` ne permet de désactiver le gel.
+
+---
+
 ## 2026-12-05 — clôture
 
 ### D-040 — Le critère d'acceptation « 30 offres classées » est reformulé
