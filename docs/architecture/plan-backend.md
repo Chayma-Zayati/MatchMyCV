@@ -43,6 +43,97 @@ locale sans conteneur — ce second cas étant un écart à écrire au rapport, 
 
 ---
 
+## Mise en route de Docker — marche à suivre
+
+Quatre étapes, dans cet ordre. Chacune se vérifie avant de passer à la suivante : si la
+troisième échoue, on sait que les deux premières étaient bonnes.
+
+### 1. Installer Docker Desktop, avec WSL 2
+
+La **virtualisation doit être activée dans le BIOS/UEFI**. Si l'installateur s'en plaint,
+c'est là qu'il faut regarder — pas dans Windows. Après l'installation, un redémarrage est
+en général nécessaire, et Docker Desktop doit être **lancé** (l'icône présente dans la zone
+de notification) avant que la moindre commande `docker` ne réponde.
+
+Vérification :
+
+```bash
+docker --version
+docker compose version
+```
+
+### 2. Créer le `.env`
+
+`docker-compose.yml` utilise `${POSTGRES_PASSWORD:?...}` : la pile **refuse de démarrer**
+si la variable est absente, au lieu de se rabattre sur un mot de passe par défaut qui
+finirait par être le mot de passe réel.
+
+```bash
+cp .env.example .env
+# puis remplir POSTGRES_PASSWORD dans .env (il est ignoré par Git)
+```
+
+Et une relecture du fichier sans rien construire, qui attrape une faute de frappe en une
+seconde :
+
+```bash
+docker compose config
+```
+
+### 3. La base seule, et pgvector
+
+C'est l'étape qui débloque le travail du 7 décembre.
+
+```bash
+docker compose up db
+```
+
+Dans un autre terminal, la vérification qui compte :
+
+```bash
+docker compose exec db psql -U matchmycv -d matchmycv   -c "CREATE EXTENSION IF NOT EXISTS vector;"   -c "SELECT extversion FROM pg_extension WHERE extname = 'vector';"
+```
+
+Une version affichée (par exemple `0.8.1`) signifie que pgvector est disponible. Le
+7 décembre, cette création d'extension deviendra la **première migration Flyway** : on ne
+la laisse pas à une commande tapée à la main.
+
+Rappel à écrire au rapport : **pgvector est prévu mais pas utilisé** dans le MVP. Les
+colonnes `vector(384)` et l'index HNSW existent, mais le classement est exhaustif sur
+7 offres. Le jury ne doit pas croire que l'application fait de la recherche vectorielle.
+
+### 4. L'image `ai`, puis les 300 paires dans le conteneur
+
+La première construction est **longue** — plus d'un gigaoctet entre `torch` et le modèle
+d'embeddings — et c'est normal. Le modèle est téléchargé **pendant** la construction, à la
+révision figée : cette étape-là a donc besoin du réseau. Le conteneur, lui, démarre hors
+ligne.
+
+```bash
+docker compose build ai
+docker compose up ai        # doit afficher « moteur chargé : configuration frozen-v1 »
+```
+
+Puis la mesure qui lève la réserve de D-041 sur la variante CPU de `torch` :
+
+```bash
+docker compose --profile tests run --rm ai-tests   python -m pytest ai-engine/tests/test_api.py -q -k test_le_score -p no:cacheprovider
+```
+
+Les 10 CV doivent passer. S'il subsiste un écart, il sera en virgule flottante et borné :
+la mesure du 2026-12-05 donne 1,38·10⁻⁵ comme écart le plus serré entre deux scores
+consécutifs, soit 2 766 fois le bruit attendu, donc **aucun classement ne peut basculer**.
+Un échec sur l'**ordre** du classement, en revanche, voudrait dire autre chose qu'un
+arrondi, et devrait être rapporté tel quel.
+
+### Si Docker ne peut pas s'installer
+
+Ne pas choisir un repli seul : en parler à l'encadrement d'abord. Les options
+intermédiaires existent, mais chacune est un écart à écrire dans le rapport, et le critère
+d'acceptation « clone propre + `docker compose up` fonctionnel » (§29) tomberait.
+
+---
+
 ## 0. Ce que le périmètre réel impose
 
 Le plan suit **D-014**, pas la version intégrale des sections 17 et 18 :
