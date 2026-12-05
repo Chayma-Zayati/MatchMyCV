@@ -30,16 +30,31 @@ Livré et **vérifié par 26 tests** (`ai-engine/tests/test_api.py`,
 - hors ligne et sans cache, le chargement du modèle **échoue** : il n'ira jamais le
   chercher, donc le gel ne peut pas être contourné par le réseau.
 
-Écrit mais **NON VÉRIFIÉ** : `docker-compose.yml` et `ai-engine/Dockerfile`. **Docker
-n'est pas installé sur la machine de développement** — comme `make`, constaté le
-2026-12-03. Les deux fichiers sont relus par des tests (mode hors ligne posé, aucun port
-exposé sur `ai` et `db`, modèle téléchargé à la construction, aucune révision écrite en
-dur), mais **personne n'a encore construit l'image ni lancé la pile**. Or la section 25 et
-le critère d'acceptation de la section 29 exigent « clone propre + `docker compose up`
-fonctionnel ». **C'est le premier risque du projet à ce jour** : il doit être levé avant le
-8 décembre, parce que le travail du 7 (Flyway sur pgvector) suppose une base qui tourne.
-Deux issues : installer Docker Desktop, ou replier la démonstration sur une exécution
-locale sans conteneur — ce second cas étant un écart à écrire au rapport, pas un détail.
+**Docker installé le 2026-12-05 au soir, et la base vérifiée.** Docker Desktop 4.101.0,
+Docker 29.10.1, Compose v5.8.1. Installation **par utilisateur** : le binaire est sous
+`%LOCALAPPDATA%/Programs/DockerDesktop/resources/bin`, donc Docker Desktop n'apparaît pas
+dans le registre machine, et un shell déjà ouvert avant l'installation ne le trouve pas —
+il faut en ouvrir un nouveau. Le risque que signalait la version précédente de ce
+paragraphe **est levé pour la partie base de données**, et le repli sans conteneur n'a pas
+lieu d'être.
+
+Mesuré, non supposé :
+
+- `docker compose config` valide le fichier ; seuls `ai` et `db` sont listés, `ai-tests`
+  restant masqué derrière son profil ;
+- `docker compose up -d db` démarre `pgvector/pgvector:pg16`, qui passe `healthy` ;
+- la base annonce **PostgreSQL 16.16**, conforme à la section 16 — et non le PostgreSQL
+  **18 sans pgvector** installé nativement sur la machine, qui aurait imposé deux écarts ;
+- **pgvector 0.8.7** est disponible et `CREATE EXTENSION vector` réussit ;
+- le contrôle qui débloque réellement le 7 décembre : une colonne **`vector(384)`** et un
+  **index HNSW** (`vector_cosine_ops`) se créent, et la colonne **accepte NULL** — c'est
+  exactement le cas du MVP, où les vecteurs ne sont pas calculés. Table d'essai supprimée,
+  schéma `public` vérifié vide ;
+- `HostConfig.PortBindings` est **vide** : la base n'est joignable que depuis le réseau
+  interne, comme la section 15 l'exige.
+
+Reste à vérifier : la construction de l'image `ai` puis l'exécution des 300 paires **dans
+le conteneur**, qui est la condition posée sur la variante CPU de `torch` (D-041).
 
 ---
 
