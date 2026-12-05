@@ -12,6 +12,46 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-05 — clôture
 
+### D-040 — Le critère d'acceptation « 30 offres classées » est reformulé
+
+**La contradiction.** La section 29 exigeait « **30 offres classées pour un CV** ». Or le
+catalogue de démonstration compte **7 offres** (`JOB-101` à `JOB-107`) et les 30 offres du
+corpus ne doivent **jamais** entrer dans l'application : elles portent `origin: CORPUS` et
+les `gold_skills`, que la section 6.3 interdit de transmettre au moteur, et les afficher
+dans une démonstration inviterait à comparer le score du moteur à la note humaine sur une
+paire isolée — ce qui ne prouve rien.
+
+Le critère avait été écrit **avant** la séparation corpus / catalogue, laquelle figure
+encore dans les « modifications en attente du cahier des charges » de la section 36. Les
+deux textes n'ont jamais été remis en accord. Signalé le 2026-12-05 au titre de la
+section 37, et tranché le même jour par l'étudiante.
+
+**Décision : reformulation (option a).** Le critère devient :
+
+> **le catalogue entier est classé pour un CV, quel que soit son effectif**
+
+**Pourquoi c'est la bonne formulation et non un assouplissement de confort.** Ce qui doit
+être vérifié, c'est que le classement est **exhaustif** — aucune offre du catalogue n'est
+omise, aucune n'est écartée par un filtre implicite — et non qu'un nombre particulier soit
+atteint. Le « 30 » décrivait l'effectif du corpus à un moment donné ; il ne décrivait
+aucune propriété du produit. La nouvelle rédaction est **vérifiable par un test** (le
+nombre de résultats rendus égale le nombre d'offres en base), ce que l'ancienne n'était
+plus.
+
+**Les deux autres issues sont écartées, et pour des raisons différentes.**
+
+- **Étoffer le catalogue jusqu'à 30 offres réelles publiées** : du travail de collecte, sans
+  aucun apport scientifique. Le catalogue est un décor de démonstration, pas une donnée
+  d'évaluation.
+- **Garder « 30 » et charger le corpus** : **exclu**. Ce serait contourner R12 en changeant
+  la règle plutôt qu'en la respectant.
+
+**Conséquence** : la section 29 est modifiée dans `CLAUDE.md`, et la reformulation s'ajoute
+à la liste des mises à jour du cahier des charges Word, prévues pour la semaine du rapport
+(14 au 20 décembre). Le cloisonnement reste vérifié par `ai-engine/tests/test_catalogue.py`.
+
+---
+
 ### D-039 — L'évaluation est close ; le moteur est figé à `eval-test-v2`
 
 **Décision.** L'évaluation expérimentale est **terminée**. Il n'y aura pas de
