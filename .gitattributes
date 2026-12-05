@@ -27,7 +27,12 @@ Dockerfile text eol=lf
 
 # Scripts Windows : CRLF, sinon cmd.exe ne les lit pas.
 *.bat  text eol=crlf
+*.cmd  text eol=crlf
 *.ps1  text eol=crlf
+
+# L'enveloppe Maven : le script sh doit rester en LF meme sur Windows,
+# puisque Git Bash et les images Linux l'executent.
+mvnw   text eol=lf
 
 # Binaires : jamais touchés. Un PDF converti est un PDF corrompu, et les PDF des
 # CV de test sont versionnés (§5.2).

@@ -1,0 +1,57 @@
+# Configuration de l'API. Aucun secret ici : §27 impose le .env, non versionne.
+spring:
+  application:
+    name: matchmycv
+
+  datasource:
+    url: ${MATCHMYCV_DB_URL:jdbc:postgresql://localhost:5432/matchmycv}
+    username: ${POSTGRES_USER:matchmycv}
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway est seul maitre du schema (§16). Hibernate ne cree, ne modifie
+      # et ne supprime rien : "validate" verifie seulement que les entites
+      # correspondent aux tables creees par les migrations.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    # Les migrations sont dans database/migrations/ a la racine du depot (§16),
+    # et non dans le classpath par defaut : un seul jeu de migrations sert a la
+    # fois a l'application et aux controles manuels sur une base jetable.
+    locations: filesystem:${MATCHMYCV_MIGRATIONS:../database/migrations}
+    baseline-on-migrate: false
+
+  servlet:
+    multipart:
+      # §27 : 5 Mo maximum pour un CV. La limite est aussi verifiee dans le code,
+      # parce qu'un refus de Tomcat ne produit pas un message lisible.
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+# §15 : FastAPI reste sur le reseau interne, jamais expose. L'URL par defaut est
+# celle du service Docker Compose.
+matchmycv:
+  ai:
+    base-url: ${MATCHMYCV_AI_URL:http://ai:8000}
+    timeout-seconds: 60
+  cv-storage: ${MATCHMYCV_CV_STORAGE:/var/lib/matchmycv/cvs}
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
