@@ -38,8 +38,9 @@ d'`evaluation/`, qui appellent les prédicats définis ici.
 
 from __future__ import annotations
 
+import dataclasses
 import math
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 
 #: Note à partir de laquelle une offre est « pertinente » (section 21). Ne
 #: concerne que P@5 et R@5 : le NDCG utilise les notes elles-mêmes comme gains.
@@ -174,3 +175,55 @@ def a_une_offre_pertinente(notes: Sequence[float]) -> bool:
     D-029 corrige.
     """
     return any(note >= SEUIL_PERTINENCE for note in notes)
+
+
+# =============================================================================
+# Évaluation de l'extraction (section 22)
+# =============================================================================
+
+
+@dataclasses.dataclass(frozen=True)
+class ScoreExtraction:
+    """Précision, rappel et F1 micro d'une campagne d'extraction (section 22)."""
+
+    tp: int
+    fp: int
+    fn: int
+
+    @property
+    def precision(self) -> float:
+        return self.tp / (self.tp + self.fp) if self.tp + self.fp else 0.0
+
+    @property
+    def rappel(self) -> float:
+        return self.tp / (self.tp + self.fn) if self.tp + self.fn else 0.0
+
+    @property
+    def f1(self) -> float:
+        p, r = self.precision, self.rappel
+        return 2 * p * r / (p + r) if p + r else 0.0
+
+    @property
+    def atteint_h4(self) -> bool:
+        """F1 ≥ 0,80, le seuil opérationnel fixé d'avance par H4 (section 4)."""
+        return self.f1 >= 0.80
+
+
+def micro_prf(paires: Iterable[tuple[set[str], set[str]]]) -> ScoreExtraction:
+    """P, R, F1 en moyenne **micro** sur un ensemble de documents (section 22).
+
+    Chaque paire est (identifiants extraits, identifiants attendus). Micro et
+    non macro : la section 22 l'impose, et c'est le bon choix ici parce que les
+    documents ont des tailles très différentes — un CV à 19 compétences
+    attendues et un CV à 4 ne doivent pas peser pareil dans une mesure
+    d'extraction, contrairement au classement où l'unité est le CV (section 5.2).
+
+    Les ensembles sont comparés sur les **identifiants canoniques**, jamais sur
+    les termes écrits : « Postgres » et « PostgreSQL » sont la même réponse.
+    """
+    tp = fp = fn = 0
+    for predits, attendus in paires:
+        tp += len(predits & attendus)
+        fp += len(predits - attendus)
+        fn += len(attendus - predits)
+    return ScoreExtraction(tp=tp, fp=fp, fn=fn)

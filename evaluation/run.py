@@ -65,7 +65,7 @@ from matching_engine import (  # noqa: E402
     text,
 )
 
-from evaluation import ablation  # noqa: E402
+from evaluation import ablation, extraction  # noqa: E402
 from evaluation.baselines import B1Lexicale, B2Semantique  # noqa: E402
 
 OFFRES = sorted((RACINE / "dataset" / "jobs").glob("JOB-*.json"))
@@ -500,6 +500,28 @@ def main() -> int:
                     f"{c['gagnes']}/{c['egalite']}/{c['perdus']})"
                 )
 
+    # --- extraction : P, R, F1 (section 22, QR3, H4) -------------------------
+    # Mesurée dans la MÊME exécution que le classement, et non par un script
+    # séparé : section 24 n'autorise qu'un seul accès aux CV de test, donc tout
+    # ce qui les lit doit tenir dans ce passage unique.
+    print()
+    print("EXTRACTION DES COMPÉTENCES (§22) — QR3 et H4")
+    print("=" * 72)
+    extraction_offres = extraction.evaluer_offres(dico)
+    extraction.afficher("OFFRES DU CORPUS", extraction_offres)
+    print("    Rappel de §31 : le dictionnaire a été enrichi depuis ce corpus,")
+    print("    donc ce F1 décrit un extracteur ajusté à ces offres.")
+    extraction_cvs = extraction.evaluer_cvs(dico, [c.cv_id for c in candidats])
+    if extraction_cvs.details:
+        extraction.afficher("CV", extraction_cvs)
+        ecart = extraction_cvs.extraction.f1 - extraction_cvs.bout_en_bout.f1
+        print(f"    Écart extraction / bout en bout : {ecart:+.4f} — c'est la part")
+        print("    des lacunes du DICTIONNAIRE, distinguée de celles de l'extracteur.")
+    else:
+        print()
+        print("  CV : aucune vérité terrain d'extraction pour cette découpe.")
+        print("  `cv_skills_gold.json` ne couvre que les CV de test (§22).")
+
     # --- écriture -----------------------------------------------------------
     RESULTATS.mkdir(parents=True, exist_ok=True)
     sortie = RESULTATS / f"evaluation_{args.split}.json"
@@ -525,6 +547,10 @@ def main() -> int:
                 "principaux": principaux,
                 "comparaisons": comparaisons,
                 "ablation": variantes,
+                "extraction": {
+                    "offres": extraction_offres.en_dict(),
+                    "cv": extraction_cvs.en_dict() if extraction_cvs.details else None,
+                },
                 "sensibilite": sensibilite,
                 "avertissement_sensibilite": (
                     "D-033 : les jeux A et C ne servent jamais à choisir — ni les "

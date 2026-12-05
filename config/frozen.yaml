@@ -1,0 +1,131 @@
+# =============================================================================
+# CONFIGURATION GELÉE — MatchMyCV
+# Étape 5 de la section 11. Figée le 2026-12-05, avant toute lecture des CV de
+# test. NE PLUS MODIFIER : c'est ce fichier qui produit les résultats rapportés.
+# =============================================================================
+#
+# CE QUE CE FICHIER GARANTIT
+# --------------------------
+# La section 24 impose l'ordre DONNÉES → ANNOTATION → DÉVELOPPEMENT → RÉGLAGE →
+# frozen.yaml → GEL DU CODE → TEST (une seule fois). Ce fichier est la frontière :
+# tout ce qu'il contient a été décidé sur le DÉVELOPPEMENT seul, et le prouve en
+# citant la décision correspondante. `charger(gelee=True)` refuse de s'exécuter
+# si l'un des fichiers de données a changé depuis (bloc `data_fingerprints`).
+#
+# CE QU'IL NE GARANTIT PAS, et qui est écrit au rapport (section 31)
+# ------------------------------------------------------------------
+# τ, les quatre bornes et les poids sont tous réglés sur les MÊMES 7 CV de
+# développement (D-020, D-029). Le risque de surapprentissage est réel ; c'est
+# précisément pourquoi le test reste intouché jusqu'ici.
+#
+# APRÈS LE TEST : voir D-036. Un bug avéré peut être corrigé, les deux résultats
+# étant alors rapportés ; rien d'autre ne peut l'être.
+
+config_version: frozen-v1
+frozen_at: 2026-12-05
+frozen_from: config/matching.yaml
+
+matching:
+  # --- poids : jeu B, étape 4 de la section 11 (D-032) ---------------------
+  # B (70/15/5/10) dépasse A de 0,0051 de NDCG@5 moyen sur le développement.
+  # MAIS la totalité de cet écart vient de SYN-09 (+0,0372) et sans lui B perd :
+  # 7 CV ne permettent pas de séparer A, B et C. B est retenu parce que la règle
+  # « meilleur NDCG@5 moyen » était écrite AVANT la mesure. L'exécution sur le
+  # test calcule aussi A et C en analyse de sensibilité préenregistrée (D-033),
+  # qui ne sert JAMAIS à choisir.
+  weights:
+    skills: 0.70
+    projects: 0.15
+    education: 0.05
+    global: 0.10
+
+  # --- poids des compétences (section 9.1) ---------------------------------
+  # Presque inerte sur ce corpus : 8 offres sur 30 seulement portent un
+  # marqueur `preferred` (D-018). À signaler dans les limites.
+  skill_weights:
+    required: 2
+    preferred: 1
+
+  semantic:
+    # --- τ : étapes 2 et 3 de la section 11 (D-031) ------------------------
+    # L'étape 2 désignait 0,55 (NDCG@5 moyen 0,9316). L'étape 3 y a trouvé des
+    # rapprochements sans lien de sens, et la règle fixée d'avance par D-026
+    # impose le plus petit τ de la grille qui les élimine TOUS.
+    # Les 101 verdicts écrits à la main par l'étudiante le 2026-12-05 (36 ok,
+    # 65 faux) confirment 0,85 : c'est le seul τ de la grille qui n'en laisse
+    # subsister aucun (1 à 0,80, 12 à 0,70).
+    # Coût accepté d'avance : −0,052 de NDCG@5 sur le développement.
+    # Conséquence à écrire au rapport : à 0,85 la branche SEMANTIC ne laisse
+    # passer que 5 rapprochements, tous des familles Git ou SQL, donc la
+    # similarité sémantique au niveau des COMPÉTENCES est pratiquement
+    # désactivée ; la part sémantique passe par S_global et S_projects.
+    threshold: 0.85
+    # Grille conservée pour mémoire : c'est celle de D-026, étendue AVANT toute
+    # mesure. Elle n'est plus balayée après le gel.
+    candidates: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85]
+
+  # --- calibration : étape 1 de la section 11, bornes séparées (D-019) -----
+  # Centiles 5 et 95 des similarités cosinus mesurées sur les 10 CV de
+  # développement × 30 offres : 300 paires CV × offre, 540 paires projet × offre
+  # (9 CV à 2 projets, SYN-10 n'en a aucun). Aucun CV de test n'a été lu.
+  # Détail : evaluation/results/calibration.json.
+  # Limite assumée : quatre paramètres estimés sur 10 CV, donc des centiles
+  # instables (section 31).
+  calibration:
+    a_global: 0.2868
+    b_global: 0.5596
+    a_proj: 0.1093
+    b_proj: 0.4207
+
+  # --- projets (section 9.2) ------------------------------------------------
+  # k = 2 fixé A PRIORI, jamais réglé. Évalué indirectement par l'ablation.
+  projects:
+    top_k: 2
+
+  # --- formation (section 9.3) ---------------------------------------------
+  # Source unique, jamais recopiée ici. Brouillon v0.1 figé sans relecture
+  # (D-016) ; mots-clés de rattachement ajoutés par D-030.
+  education:
+    rules_file: ai-engine/data/education_domains.yaml
+
+  # --- embeddings (section 12) ---------------------------------------------
+  # Nom ET révision figés. Aucune comparaison de modèle n'a eu lieu (D-021) :
+  # on ne sait donc pas quelle part des performances revient au modèle.
+  # La révision est vérifiée au chargement.
+  embedding_model:
+    name: paraphrase-multilingual-MiniLM-L12-v2
+    revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+
+# =============================================================================
+# EMPREINTES DES FICHIERS DE DONNÉES
+# =============================================================================
+# Figer les poids ne suffit pas : ajouter un alias à skills.yaml après avoir vu
+# une offre du test changerait les scores sans toucher à ce fichier. SHA-256
+# relevées au gel ; `charger(gelee=True)` refuse de s'exécuter si l'une diffère.
+# skills.yaml est ainsi figé AVEC frozen.yaml, comme l'exige la section 24.
+data_fingerprints:
+  ai-engine/data/skills.yaml: 2fe97efae9041aa3c7a3380c220056da3e3b24071eb820b8411c7793002942bd
+  ai-engine/data/education_domains.yaml: 37bd3cb0de0a9733bfdd9ef28e2de7a31c964bb6d306d0f2c2ce265c196816d0
+
+# =============================================================================
+# ENVIRONNEMENT DU GEL
+# =============================================================================
+# Indicatif, non vérifié à l'exécution : des écarts en virgule flottante de
+# l'ordre de 10⁻⁹ sont attendus d'une machine à l'autre (backend BLAS). Mesuré
+# le 2026-12-05 : l'écart le plus serré entre deux scores consécutifs vaut
+# 1,38·10⁻⁵, soit 2 766 fois ce bruit, donc aucun classement ne peut basculer
+# (D-035). Deux exécutions sur la même machine sont identiques octet pour octet,
+# y compris sous deux PYTHONHASHSEED différents.
+environment:
+  systeme: Windows 11
+  machine: AMD64
+  python: 3.14.0
+  empreinte: b85e6c3133c4
+  paquets:
+    torch: 2.11.0
+    sentence-transformers: 5.1.2
+    transformers: 4.57.6
+    tokenizers: 0.22.2
+    numpy: 2.4.4
+    scipy: 1.17.1
+    scikit-learn: 1.8.0

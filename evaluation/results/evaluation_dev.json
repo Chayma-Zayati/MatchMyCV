@@ -1970,6 +1970,313 @@
       }
     }
   },
+  "extraction": {
+    "offres": {
+      "extraction": {
+        "precision": 0.922,
+        "rappel": 0.9855,
+        "f1": 0.9527,
+        "tp": 272,
+        "fp": 23,
+        "fn": 4
+      },
+      "bout_en_bout": {
+        "precision": 0.922,
+        "rappel": 0.9855,
+        "f1": 0.9527,
+        "tp": 272,
+        "fp": 23,
+        "fn": 4
+      },
+      "documents": [
+        {
+          "id": "JOB-01",
+          "extraits": 17,
+          "attendus": 17,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-02",
+          "extraits": 8,
+          "attendus": 8,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-03",
+          "extraits": 8,
+          "attendus": 8,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-04",
+          "extraits": 2,
+          "attendus": 2,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-05",
+          "extraits": 6,
+          "attendus": 5,
+          "manques": [],
+          "superflus": [
+            "qr-code"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-06",
+          "extraits": 5,
+          "attendus": 5,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-07",
+          "extraits": 8,
+          "attendus": 8,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-08",
+          "extraits": 3,
+          "attendus": 3,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-09",
+          "extraits": 6,
+          "attendus": 6,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-10",
+          "extraits": 9,
+          "attendus": 6,
+          "manques": [],
+          "superflus": [
+            "data-visualization",
+            "geolocation",
+            "mobile-network"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-11",
+          "extraits": 4,
+          "attendus": 4,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-12",
+          "extraits": 5,
+          "attendus": 5,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-13",
+          "extraits": 8,
+          "attendus": 9,
+          "manques": [
+            "networking"
+          ],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-14",
+          "extraits": 12,
+          "attendus": 11,
+          "manques": [],
+          "superflus": [
+            "cybersecurity"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-15",
+          "extraits": 10,
+          "attendus": 8,
+          "manques": [],
+          "superflus": [
+            "android",
+            "ios"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-16",
+          "extraits": 9,
+          "attendus": 10,
+          "manques": [
+            "networking"
+          ],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-17",
+          "extraits": 18,
+          "attendus": 18,
+          "manques": [
+            "networking"
+          ],
+          "superflus": [
+            "iot"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-18",
+          "extraits": 15,
+          "attendus": 15,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-19",
+          "extraits": 7,
+          "attendus": 7,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-20",
+          "extraits": 7,
+          "attendus": 7,
+          "manques": [
+            "unit-testing"
+          ],
+          "superflus": [
+            "html"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-21",
+          "extraits": 10,
+          "attendus": 10,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-22",
+          "extraits": 8,
+          "attendus": 7,
+          "manques": [],
+          "superflus": [
+            "matlab"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-23",
+          "extraits": 20,
+          "attendus": 18,
+          "manques": [],
+          "superflus": [
+            "data-visualization",
+            "relational-database"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-24",
+          "extraits": 20,
+          "attendus": 15,
+          "manques": [],
+          "superflus": [
+            "access-control",
+            "android",
+            "authentication",
+            "ios",
+            "mobile-network"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-25",
+          "extraits": 9,
+          "attendus": 7,
+          "manques": [],
+          "superflus": [
+            "cybersecurity",
+            "data-visualization"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-26",
+          "extraits": 17,
+          "attendus": 15,
+          "manques": [],
+          "superflus": [
+            "cybersecurity",
+            "data-visualization"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-27",
+          "extraits": 7,
+          "attendus": 6,
+          "manques": [],
+          "superflus": [
+            "data-science"
+          ],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-28",
+          "extraits": 8,
+          "attendus": 8,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-29",
+          "extraits": 13,
+          "attendus": 13,
+          "manques": [],
+          "superflus": [],
+          "non_reconnus": []
+        },
+        {
+          "id": "JOB-30",
+          "extraits": 16,
+          "attendus": 15,
+          "manques": [],
+          "superflus": [
+            "data-science"
+          ],
+          "non_reconnus": []
+        }
+      ]
+    },
+    "cv": null
+  },
   "sensibilite": {
     "poids B (config)": {
       "nom": "hybride (gelé)",

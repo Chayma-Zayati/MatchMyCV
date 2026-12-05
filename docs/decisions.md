@@ -10,6 +10,79 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-05 — le gel
+
+### D-036 — Ce qu'on fait d'un bug découvert APRÈS l'exécution sur le test
+
+**Pourquoi la règle s'écrit maintenant.** Après le tag `eval-test-v1`, toute modification du
+code devient suspecte : rien ne distingue de l'extérieur une correction honnête d'un
+ajustement destiné à améliorer un chiffre décevant. La seule façon de garder la
+distinction crédible est de l'écrire **avant** de voir le moindre résultat du test.
+
+**Règle, en deux cas et deux seulement.**
+
+1. **Un bug avéré** — le code ne fait pas ce que la spécification décrit — **peut** être
+   corrigé, et l'évaluation relancée. Alors :
+   - **les deux résultats sont rapportés**, avant et après correction, côte à côte ;
+   - le **commit du correctif** est cité dans le rapport, et le tag `eval-test-v1` reste en
+     place sur les résultats d'origine ; les nouveaux sont tagués `eval-test-v2` ;
+   - la nature du bug est décrite : quelle ligne de la spécification était violée.
+   L'exigence de rapporter les deux est ce qui rend la correction vérifiable. Un résultat
+   qui s'améliore après un correctif dont on montre le code et l'avant/après est un
+   résultat ; le même correctif sans l'avant/après est une retouche.
+2. **Tout le reste est interdit** et devient une perspective (section 32) : un résultat
+   décevant, une idée d'amélioration, un τ ou un poids qui « semblerait meilleur », un
+   alias manquant repéré dans un CV de test, une compétence que le dictionnaire ignore.
+   Aucun de ces cas n'est un bug : le code y fait exactement ce que la spécification
+   décrit. Les corriger après avoir vu le test reviendrait à régler le moteur sur le test,
+   ce qu'interdit la section 24.
+
+**Le départage, pour éviter de l'interpréter sur le moment.** Un défaut est un bug si l'on
+peut écrire un test qui échoue **en citant une phrase de la spécification**, sans invoquer
+aucun résultat du test. Si la seule raison de changer est « le chiffre serait meilleur »,
+ce n'est pas un bug. Cas réels déjà rencontrés qui **auraient** été des bugs : les deux
+défauts d'ablation du 2026-12-03 (crédit sémantique indû, sous-chaîne sans frontière de
+mot), le décompte à 10⁻⁹ (D-035), les trois défauts de mise en page (D-028). Cas qui
+**n'en seraient pas** : τ = 0,85 désactive presque la branche sémantique (D-031, c'est un
+résultat), `S_education` repose sur une matrice non relue (D-016, c'est une limite), les
+alternatives « X ou Y » sous-estiment un candidat (D-017, biais assumé).
+
+### D-037 — Le F1 d'extraction est publié en deux lectures, fixées avant l'exécution
+
+**Le problème.** `cv_skills_gold.json` distingue `skills` (compétences attendues, en
+identifiants canoniques) de `unresolved_terms` (termes lus dans le CV qu'aucun alias du
+dictionnaire ne reconnaît — « subnetting », « VLAN », « Cisco Packet Tracer »). Le gold les
+déclare « faux négatifs attendus, à ne PAS corriger en enrichissant skills.yaml », ce qui
+serait régler le dictionnaire sur le test. Mais les compter ou non change le F1, et
+**choisir après avoir vu les deux chiffres serait du choix a posteriori**.
+
+**Décision, prise avant toute exécution sur le test : on publie les deux, toujours.**
+
+1. **F1 d'extraction** (`skills` seul) : ce que l'extracteur trouve de ce que le
+   dictionnaire sait exprimer. **C'est la mesure de H4** (seuil F1 ≥ 0,80 fixé d'avance),
+   parce que H4 porte sur l'extraction, pas sur la couverture du vocabulaire.
+2. **F1 de bout en bout** (`skills` + `unresolved_terms` comptés en faux négatifs) : ce que
+   la chaîne complète trouve de ce qu'une lectrice humaine a relevé. Nécessairement plus
+   bas.
+
+**L'écart entre les deux est la réponse à QR3** : il chiffre la part des erreurs qui vient
+des **lacunes du dictionnaire** plutôt que de l'extracteur. C'est la question posée, et
+aucune des deux lectures seule n'y répond.
+
+`non_skills` (« Diagnostic réseau », intitulés qui ressemblent à des compétences sans en
+être) ne portent aucun identifiant et ne sont donc pas comptés ; si l'extracteur en tirait
+une compétence, elle apparaîtrait comme un faux positif ordinaire, ce qui est le
+comportement voulu.
+
+**Côté offres**, `required` et `preferred` sont réunis : la section 22 mesure quelles
+compétences sont trouvées, pas comment elles sont pondérées. Mesurer ici le classement
+required / preferred mélangerait deux erreurs de nature différente. Mesure déjà obtenue sur
+le corpus, qui n'est pas du test : **F1 = 0,9527** (P 0,9220, R 0,9855, 272 TP / 23 FP /
+4 FN). À lire avec la limite de la section 31 : le dictionnaire a été enrichi depuis ce
+corpus, donc ce chiffre décrit un extracteur ajusté à ces offres.
+
+---
+
 ## 2026-12-03 (suite — vérification d'avant-gel)
 
 ### D-034 — L'ablation `- normalization` est vérifiée : effet réel, mais porté par un seul CV

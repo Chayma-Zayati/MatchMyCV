@@ -327,3 +327,81 @@ def test_une_vraie_permutation_de_rangs_reste_comptee():
     baseline = {"CV-A": {"ndcg5": 0.9000}, "CV-B": {"ndcg5": 0.9000}}
     bilan = run.comparer(hybride, baseline)
     assert (bilan["gagnes"], bilan["egalite"], bilan["perdus"]) == (1, 0, 1)
+
+
+# =============================================================================
+# Extraction : P, R, F1 micro (section 22)
+# =============================================================================
+
+
+def test_micro_prf_est_conforme_a_scikit_learn():
+    """Référence de la section 26 : scikit-learn sur un exemple jouet."""
+    import numpy as np
+    from sklearn.metrics import precision_recall_fscore_support
+
+    from matching_engine.metrics import micro_prf
+
+    libelles = ["java", "docker", "kafka", "sql", "git"]
+    attendus = [{"java", "kafka"}, {"sql", "git"}]
+    predits = [{"java", "docker"}, {"sql"}]
+    obtenu = micro_prf(zip(predits, attendus))
+
+    vrai = np.array([[int(l in a) for l in libelles] for a in attendus])
+    prevu = np.array([[int(l in p) for l in libelles] for p in predits])
+    p, r, f1, _ = precision_recall_fscore_support(
+        vrai, prevu, average="micro", zero_division=0
+    )
+    assert obtenu.precision == pytest.approx(p)
+    assert obtenu.rappel == pytest.approx(r)
+    assert obtenu.f1 == pytest.approx(f1)
+
+
+def test_micro_prf_sur_un_cas_calcule_a_la_main():
+    """Section 26 : chaque formule vérifiée sur un cas calculé à la main."""
+    from matching_engine.metrics import micro_prf
+
+    # un document : 3 bons, 1 de trop, 2 oubliés
+    s = micro_prf([({"a", "b", "c", "x"}, {"a", "b", "c", "d", "e"})])
+    assert (s.tp, s.fp, s.fn) == (3, 1, 2)
+    assert s.precision == pytest.approx(3 / 4)
+    assert s.rappel == pytest.approx(3 / 5)
+    assert s.f1 == pytest.approx(2 * 0.75 * 0.6 / (0.75 + 0.6))
+    assert not s.atteint_h4  # 0,6667 < 0,80
+
+
+def test_le_seuil_h4_est_bien_celui_de_la_section_4():
+    from matching_engine.metrics import ScoreExtraction
+
+    assert ScoreExtraction(tp=80, fp=10, fn=10).atteint_h4  # F1 = 0,8889
+    assert not ScoreExtraction(tp=60, fp=20, fn=20).atteint_h4  # F1 = 0,75
+    # Exactement 0,80 compte comme atteint : H4 écrit « F1 >= 0,80 ».
+    assert ScoreExtraction(tp=80, fp=20, fn=20).atteint_h4
+
+
+def test_l_evaluation_des_offres_n_utilise_que_le_corpus():
+    """Les `gold_skills` ne viennent jamais du catalogue de démonstration (§6.2)."""
+    from evaluation import extraction
+
+    from matching_engine import skills as mod_skills
+
+    resultat = extraction.evaluer_offres(mod_skills.Dictionnaire.charger())
+    ids = {d.doc_id for d in resultat.details}
+    assert ids, "aucune offre évaluée : les gold_skills sont-ils remplis ?"
+    assert all(i.startswith("JOB-") for i in ids)
+    # Le catalogue commence à JOB-101 (§5.1) : aucun identifiant à trois chiffres.
+    assert not [i for i in ids if len(i.split("-")[1]) > 2]
+
+
+def test_le_moteur_d_extraction_ne_recoit_jamais_les_gold_skills():
+    """Section 6.3, vérifiée sur la signature réelle de l'extracteur.
+
+    La garantie est structurelle : `extraire_offre` ne prend que le titre, la
+    description et le dictionnaire. Aucun argument ne peut porter un `gold_*`.
+    """
+    import inspect
+
+    from matching_engine import skills as mod_skills
+
+    for fonction in (mod_skills.extraire_offre, mod_skills.extraire_cv):
+        parametres = set(inspect.signature(fonction).parameters)
+        assert not [p for p in parametres if "gold" in p.lower()], fonction.__name__
