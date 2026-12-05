@@ -102,6 +102,29 @@ donc 1e-6 sépare sans risque. **Décomptes du développement inchangés** aprè
 (5/0/2 face à B1, 5/1/1 face à B2) : le bug n'avait pas encore faussé de chiffre, il le
 pouvait. Correction d'un défaut avant le gel, permise ; aucun paramètre du moteur touché.
 
+**Contrôle de reproductibilité ajouté le 2026-12-05, avant le tag.** Puisque les vecteurs
+bougent au dernier bit selon la composition des lots, il fallait prouver que deux
+exécutions donnent le **même** fichier de résultats — sinon un tiers qui relance
+`python -m evaluation.run` pourrait lire un décompte différent sur une égalité limite.
+Trois mesures :
+
+1. **Deux exécutions consécutives** sur le développement : `evaluation_dev.csv`,
+   `evaluation_dev.json` et la sortie console sont **identiques octet pour octet**.
+2. **Deux graines de hachage différentes** (`PYTHONHASHSEED=1` et `=4242`) : résultats
+   identiques entre elles et à l'exécution par défaut. Le contrôle était nécessaire —
+   la randomisation du hachage change l'ordre d'itération de certaines structures, donc
+   la composition des lots, donc les derniers bits. Il ne la change pas ici.
+3. **Marge des classements**, le risque réel : si deux offres voisines étaient séparées
+   par moins que le bruit, leur ordre dépendrait du hasard des lots. Mesuré sur les
+   7 CV de développement, l'écart le plus serré entre deux scores consécutifs vaut
+   **1,38·10⁻⁵**, soit **2 766 fois** le bruit de 5·10⁻⁹ ; sur les rangs 1 à 6, ceux qui
+   décident du NDCG@5, le plus serré vaut 7,65·10⁻⁴. Aucun classement n'est fragile.
+
+**Rien n'est donc modifié** : ni l'ordre, ni la taille des lots, ni l'encodage texte par
+texte. Le correctif envisagé n'est pas nécessaire, et la mesure dit pourquoi — ce qui vaut
+mieux qu'un changement de code appliqué par précaution deux jours avant le gel. La réserve
+reste valable **entre machines** (backend BLAS différent), et le README la porte.
+
 ---
 
 ## 2026-12-03
@@ -312,13 +335,40 @@ beaucoup sans aucun lien de sens : `soar` ← `junit` (0,7302), `aws` ← `uml` 
   rapprochement au sens de D-026.
 
 **Le verdict appartient à l'étudiante**, comme toute décision d'annotation (section 0.2).
-Il s'écrit à la main dans la colonne `verdict` de
-`evaluation/results/semantic_tau_0.55.csv`. Tant qu'il n'y est pas, cette décision est
-**en attente de trace** : si le verdict écrit était `ok`, la règle de D-026 donnerait
-τ = 0,80 et il faudrait corriger la présente décision ainsi que `config/matching.yaml`.
-L'écart mesuré entre les deux est de 0,0007 de NDCG@5 moyen (0,8791 contre 0,8798), donc
-le verdict ne change rien de mesurable — mais il change la traçabilité, et c'est pour cela
-qu'il doit être écrit.
+
+**VERDICTS ÉCRITS LE 2026-12-05 — τ = 0,85 CONFIRMÉ.** L'étudiante a jugé non pas les
+vingt paires que demande l'étape 3, mais **les 101 rapprochements** de la feuille :
+**36 `ok` et 65 `faux`**. `pytest` ← `pytorch` est jugé **`faux`**, donc τ reste à 0,85 et
+ni la présente décision ni `config/matching.yaml` ne changent. La règle de D-026 appliquée
+à l'ensemble des 101 verdicts donne la même réponse, et par une marge nette :
+
+| τ | faux subsistants | ok conservés |
+|---|---|---|
+| 0,70 | 12 | 14 |
+| 0,75 | 1 | 12 |
+| 0,80 | **1** (`pytest` ← `pytorch`) | 7 |
+| **0,85** | **0** | **5** |
+
+Le plus petit τ de la grille qui élimine tous les `faux` est donc **0,85**, calculé sur
+l'ensemble jugé et non sur un échantillon. Deux conséquences dépassent le choix de τ :
+
+- **65 faux sur 101**, soit presque deux tiers. L'ampleur n'était pas connue avant cette
+  saisie : elle mesure, et ne suppose plus, le fait que des libellés de compétences courts
+  encodés seuls se rapprochent de n'importe quoi. C'est l'argument quantitatif de la limite
+  écrite en section 31 et de la perspective de l'encodage contextuel.
+- **Les 36 `ok` ne sont pas répartis au hasard** : ils forment des familles — Git
+  (`github` ← `gitlab`, `gitlab-ci` ← `gitlab`, `github-actions` ← `github`), SQL
+  (`sql-server`, `oracle-db`, `postgresql`, `mysql` ← `sql`), et quelques voisinages de
+  sens (`machine-learning` ← `deep-learning`, `integration-testing` ← `unit-testing`,
+  `spring-security` ← `spring-framework`). À τ = 0,85, cinq seulement survivent, tous des
+  deux premières familles.
+
+**Défaut corrigé au passage.** Les verdicts avaient été saisis dans
+`semantic_tau_0.55.json`, que `inspect_semantic.py` **réécrivait sans sommation** : une
+relance du script aurait effacé 101 jugements humains, le seul contenu de
+`evaluation/results/` qu'une exécution ne sait pas reproduire. Les verdicts sont reportés
+dans le CSV, la feuille officielle, et le script **relit désormais les verdicts existants
+dans les deux fichiers et les conserve**. Vérifié par une relance.
 
 **Décision : τ = 0,85.** Coût accepté d'avance : le NDCG@5 moyen passe de 0,9316 à 0,8798,
 soit **−0,052** sur le développement. On renonce au seuil qui maximisait le score pour

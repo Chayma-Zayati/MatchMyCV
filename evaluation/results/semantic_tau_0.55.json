@@ -16,707 +16,909 @@
       "cv_skill": "docker",
       "similarite": 0.6472,
       "occurrences": 16,
-      "exemple": "SYN-01 x JOB-05"
+      "exemple": "SYN-01 x JOB-05",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "git",
       "cv_skill": "gitlab-ci",
       "similarite": 0.8593,
       "occurrences": 10,
-      "exemple": "SYN-07 x JOB-01"
+      "exemple": "SYN-07 x JOB-01",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "git",
       "cv_skill": "r-lang",
       "similarite": 0.5707,
       "occurrences": 10,
-      "exemple": "SYN-08 x JOB-01"
+      "exemple": "SYN-08 x JOB-01",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "react-native",
       "cv_skill": "react",
       "similarite": 0.7178,
       "occurrences": 8,
-      "exemple": "SYN-02 x JOB-10"
+      "exemple": "SYN-02 x JOB-10",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "mysql",
       "cv_skill": "sql",
       "similarite": 0.7525,
       "occurrences": 6,
-      "exemple": "SYN-03 x JOB-18"
+      "exemple": "SYN-03 x JOB-18",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "html",
       "cv_skill": "javascript",
       "similarite": 0.586,
       "occurrences": 5,
-      "exemple": "SYN-03 x JOB-01"
+      "exemple": "SYN-03 x JOB-01",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "sql-server",
       "cv_skill": "sql",
       "similarite": 0.8541,
       "occurrences": 4,
-      "exemple": "SYN-01 x JOB-19"
+      "exemple": "SYN-01 x JOB-19",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "nosql",
       "cv_skill": "sql",
       "similarite": 0.7245,
       "occurrences": 4,
-      "exemple": "SYN-01 x JOB-03"
+      "exemple": "SYN-01 x JOB-03",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "oracle-db",
       "cv_skill": "sql",
       "similarite": 0.7101,
       "occurrences": 4,
-      "exemple": "SYN-01 x JOB-27"
+      "exemple": "SYN-01 x JOB-27",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "react-native",
       "cv_skill": "nlp",
       "similarite": 0.5553,
       "occurrences": 4,
-      "exemple": "SYN-04 x JOB-10"
+      "exemple": "SYN-04 x JOB-10",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "csharp",
       "cv_skill": "cpp",
       "similarite": 0.5549,
       "occurrences": 4,
-      "exemple": "SYN-09 x JOB-09"
+      "exemple": "SYN-09 x JOB-09",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "aws",
       "cv_skill": "uml",
       "similarite": 0.7293,
       "occurrences": 3,
-      "exemple": "SYN-01 x JOB-01"
+      "exemple": "SYN-01 x JOB-01",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "java",
       "cv_skill": "jwt",
       "similarite": 0.6785,
       "occurrences": 3,
-      "exemple": "SYN-03 x JOB-22"
+      "exemple": "SYN-03 x JOB-22",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "postgresql",
       "cv_skill": "sql",
       "similarite": 0.6342,
       "occurrences": 3,
-      "exemple": "SYN-03 x JOB-18"
+      "exemple": "SYN-03 x JOB-18",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "data-science",
       "cv_skill": "statistics",
       "similarite": 0.6075,
       "occurrences": 3,
-      "exemple": "SYN-08 x JOB-11"
+      "exemple": "SYN-08 x JOB-11",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "aws",
       "cv_skill": "r-lang",
       "similarite": 0.5796,
       "occurrences": 3,
-      "exemple": "SYN-08 x JOB-01"
+      "exemple": "SYN-08 x JOB-01",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "unit-testing",
       "cv_skill": "statistics",
       "similarite": 0.5742,
       "occurrences": 3,
-      "exemple": "SYN-08 x JOB-18"
+      "exemple": "SYN-08 x JOB-18",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "dotnet",
       "cv_skill": "nodejs",
       "similarite": 0.5731,
       "occurrences": 3,
-      "exemple": "SYN-03 x JOB-12"
+      "exemple": "SYN-03 x JOB-12",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "jupyter",
       "cv_skill": "docker",
       "similarite": 0.5623,
       "occurrences": 3,
-      "exemple": "SYN-01 x JOB-30"
+      "exemple": "SYN-01 x JOB-30",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "github",
       "cv_skill": "gitlab",
       "similarite": 0.8748,
       "occurrences": 2,
-      "exemple": "SYN-01 x JOB-01"
+      "exemple": "SYN-01 x JOB-01",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "gitlab-ci",
       "cv_skill": "git",
       "similarite": 0.8593,
       "occurrences": 2,
-      "exemple": "SYN-03 x JOB-07"
+      "exemple": "SYN-03 x JOB-07",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "github",
       "cv_skill": "git",
       "similarite": 0.8127,
       "occurrences": 2,
-      "exemple": "SYN-04 x JOB-01"
+      "exemple": "SYN-04 x JOB-01",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "github",
       "cv_skill": "gitlab-ci",
       "similarite": 0.7766,
       "occurrences": 2,
-      "exemple": "SYN-07 x JOB-01"
+      "exemple": "SYN-07 x JOB-01",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "relational-database",
       "cv_skill": "data-science",
       "similarite": 0.7401,
       "occurrences": 2,
-      "exemple": "SYN-04 x JOB-08"
+      "exemple": "SYN-04 x JOB-08",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "pentest",
       "cv_skill": "unit-testing",
       "similarite": 0.7316,
       "occurrences": 2,
-      "exemple": "SYN-01 x JOB-13"
+      "exemple": "SYN-01 x JOB-13",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "llm",
       "cv_skill": "uml",
       "similarite": 0.7144,
       "occurrences": 2,
-      "exemple": "SYN-01 x JOB-19"
+      "exemple": "SYN-01 x JOB-19",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "jwt",
       "cv_skill": "java",
       "similarite": 0.6785,
       "occurrences": 2,
-      "exemple": "SYN-01 x JOB-23"
+      "exemple": "SYN-01 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "junit",
       "cv_skill": "kubernetes",
       "similarite": 0.6358,
       "occurrences": 2,
-      "exemple": "SYN-07 x JOB-23"
+      "exemple": "SYN-07 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "llm",
       "cv_skill": "r-lang",
       "similarite": 0.6354,
       "occurrences": 2,
-      "exemple": "SYN-08 x JOB-19"
+      "exemple": "SYN-08 x JOB-19",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "llm",
       "cv_skill": "jwt",
       "similarite": 0.6251,
       "occurrences": 2,
-      "exemple": "SYN-03 x JOB-19"
+      "exemple": "SYN-03 x JOB-19",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "llm",
       "cv_skill": "aws",
       "similarite": 0.6082,
       "occurrences": 2,
-      "exemple": "SYN-07 x JOB-19"
+      "exemple": "SYN-07 x JOB-19",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "mlops",
       "cv_skill": "docker",
       "similarite": 0.5982,
       "occurrences": 2,
-      "exemple": "SYN-03 x JOB-25"
+      "exemple": "SYN-03 x JOB-25",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "glpi",
       "cv_skill": "git",
       "similarite": 0.5959,
       "occurrences": 2,
-      "exemple": "SYN-03 x JOB-21"
+      "exemple": "SYN-03 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "rag",
       "cv_skill": "docker",
       "similarite": 0.589,
       "occurrences": 2,
-      "exemple": "SYN-03 x JOB-21"
+      "exemple": "SYN-03 x JOB-21",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "llm",
       "cv_skill": "mqtt",
       "similarite": 0.5873,
       "occurrences": 2,
-      "exemple": "SYN-09 x JOB-19"
+      "exemple": "SYN-09 x JOB-19",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "soar",
       "cv_skill": "git",
       "similarite": 0.5713,
       "occurrences": 2,
-      "exemple": "SYN-03 x JOB-26"
+      "exemple": "SYN-03 x JOB-26",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "jpa",
       "cv_skill": "java",
       "similarite": 0.57,
       "occurrences": 2,
-      "exemple": "SYN-01 x JOB-23"
+      "exemple": "SYN-01 x JOB-23",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "php",
       "cv_skill": "html",
       "similarite": 0.5532,
       "occurrences": 2,
-      "exemple": "SYN-02 x JOB-18"
+      "exemple": "SYN-02 x JOB-18",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "junit",
       "cv_skill": "c",
       "similarite": 0.5518,
       "occurrences": 2,
-      "exemple": "SYN-09 x JOB-23"
+      "exemple": "SYN-09 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "gitlab-ci",
       "cv_skill": "gitlab",
       "similarite": 0.9195,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-07"
+      "exemple": "SYN-01 x JOB-07",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "pytest",
       "cv_skill": "pytorch",
       "similarite": 0.8283,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-07"
+      "exemple": "SYN-04 x JOB-07",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "github-actions",
       "cv_skill": "github",
       "similarite": 0.8269,
       "occurrences": 1,
-      "exemple": "SYN-03 x JOB-07"
+      "exemple": "SYN-03 x JOB-07",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "networking",
       "cv_skill": "kubernetes",
       "similarite": 0.7866,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-28"
+      "exemple": "SYN-07 x JOB-28",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "grafana",
       "cv_skill": "kubernetes",
       "similarite": 0.7508,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-17"
+      "exemple": "SYN-07 x JOB-17",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "github-actions",
       "cv_skill": "gitlab",
       "similarite": 0.7502,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-07"
+      "exemple": "SYN-01 x JOB-07",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "pycryptodome",
       "cv_skill": "pytorch",
       "similarite": 0.7353,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-14"
+      "exemple": "SYN-04 x JOB-14",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "soar",
       "cv_skill": "junit",
       "similarite": 0.7302,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-26"
+      "exemple": "SYN-01 x JOB-26",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "uml",
       "cv_skill": "aws",
       "similarite": 0.7293,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-23"
+      "exemple": "SYN-07 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "soar",
       "cv_skill": "r-lang",
       "similarite": 0.7222,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-26"
+      "exemple": "SYN-08 x JOB-26",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "owasp",
       "cv_skill": "aws",
       "similarite": 0.712,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-13"
+      "exemple": "SYN-07 x JOB-13",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "mlops",
       "cv_skill": "r-lang",
       "similarite": 0.7054,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-25"
+      "exemple": "SYN-08 x JOB-25",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "spring-security",
       "cv_skill": "spring-framework",
       "similarite": 0.6954,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-23"
+      "exemple": "SYN-01 x JOB-23",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "gdpr",
       "cv_skill": "r-lang",
       "similarite": 0.6948,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-24"
+      "exemple": "SYN-08 x JOB-24",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "mlops",
       "cv_skill": "aws",
       "similarite": 0.692,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-25"
+      "exemple": "SYN-07 x JOB-25",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "integration-testing",
       "cv_skill": "unit-testing",
       "similarite": 0.6899,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-20"
+      "exemple": "SYN-01 x JOB-20",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "soar",
       "cv_skill": "kubernetes",
       "similarite": 0.683,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-26"
+      "exemple": "SYN-07 x JOB-26",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "jpa",
       "cv_skill": "jwt",
       "similarite": 0.6828,
       "occurrences": 1,
-      "exemple": "SYN-03 x JOB-23"
+      "exemple": "SYN-03 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "owasp",
       "cv_skill": "uml",
       "similarite": 0.6819,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-13"
+      "exemple": "SYN-01 x JOB-13",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "networking",
       "cv_skill": "r-lang",
       "similarite": 0.6813,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-28"
+      "exemple": "SYN-08 x JOB-28",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "machine-learning",
       "cv_skill": "deep-learning",
       "similarite": 0.6802,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-30"
+      "exemple": "SYN-04 x JOB-30",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "github-actions",
       "cv_skill": "gitlab-ci",
       "similarite": 0.6756,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-07"
+      "exemple": "SYN-07 x JOB-07",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "github-actions",
       "cv_skill": "git",
       "similarite": 0.6731,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-07"
+      "exemple": "SYN-04 x JOB-07",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "soar",
       "cv_skill": "c",
       "similarite": 0.672,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-26"
+      "exemple": "SYN-09 x JOB-26",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "glpi",
       "cv_skill": "r-lang",
       "similarite": 0.6594,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-21"
+      "exemple": "SYN-08 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "mlops",
       "cv_skill": "c",
       "similarite": 0.6557,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-25"
+      "exemple": "SYN-09 x JOB-25",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "vector-database",
       "cv_skill": "data-science",
       "similarite": 0.655,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-21"
+      "exemple": "SYN-04 x JOB-21",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "networking",
       "cv_skill": "junit",
       "similarite": 0.6539,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-28"
+      "exemple": "SYN-01 x JOB-28",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "networking",
       "cv_skill": "c",
       "similarite": 0.6511,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-28"
+      "exemple": "SYN-09 x JOB-28",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "rag",
       "cv_skill": "r-lang",
       "similarite": 0.6456,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-21"
+      "exemple": "SYN-08 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "rag",
       "cv_skill": "aws",
       "similarite": 0.641,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-21"
+      "exemple": "SYN-07 x JOB-21",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "glpi",
       "cv_skill": "gitlab-ci",
       "similarite": 0.6406,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-21"
+      "exemple": "SYN-07 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "kubernetes",
       "cv_skill": "junit",
       "similarite": 0.6358,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-25"
+      "exemple": "SYN-01 x JOB-25",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "mlops",
       "cv_skill": "uml",
       "similarite": 0.6349,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-25"
+      "exemple": "SYN-01 x JOB-25",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "lorawan",
       "cv_skill": "maven",
       "similarite": 0.6318,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-28"
+      "exemple": "SYN-01 x JOB-28",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "grafana",
       "cv_skill": "junit",
       "similarite": 0.6272,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-17"
+      "exemple": "SYN-01 x JOB-17",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "airflow",
       "cv_skill": "spark",
       "similarite": 0.6242,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-27"
+      "exemple": "SYN-04 x JOB-27",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "matlab",
       "cv_skill": "matplotlib",
       "similarite": 0.6199,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-22"
+      "exemple": "SYN-04 x JOB-22",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "matplotlib",
       "cv_skill": "matlab",
       "similarite": 0.6199,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-30"
+      "exemple": "SYN-09 x JOB-30",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "suricata",
       "cv_skill": "kubernetes",
       "similarite": 0.617,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-17"
+      "exemple": "SYN-07 x JOB-17",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "computer-vision",
       "cv_skill": "data-visualization",
       "similarite": 0.6147,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-10"
+      "exemple": "SYN-04 x JOB-10",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "statistics",
       "cv_skill": "data-science",
       "similarite": 0.6075,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-30"
+      "exemple": "SYN-04 x JOB-30",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "glpi",
       "cv_skill": "gitlab",
       "similarite": 0.5996,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-21"
+      "exemple": "SYN-01 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "jwt",
       "cv_skill": "javascript",
       "similarite": 0.5977,
       "occurrences": 1,
-      "exemple": "SYN-02 x JOB-23"
+      "exemple": "SYN-02 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "jpa",
       "cv_skill": "r-lang",
       "similarite": 0.5968,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-23"
+      "exemple": "SYN-08 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "rag",
       "cv_skill": "junit",
       "similarite": 0.5958,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-21"
+      "exemple": "SYN-01 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "kubernetes",
       "cv_skill": "c",
       "similarite": 0.5919,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-25"
+      "exemple": "SYN-09 x JOB-25",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "yolo",
       "cv_skill": "aws",
       "similarite": 0.5913,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-10"
+      "exemple": "SYN-07 x JOB-10",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "mlops",
       "cv_skill": "react",
       "similarite": 0.5872,
       "occurrences": 1,
-      "exemple": "SYN-02 x JOB-25"
+      "exemple": "SYN-02 x JOB-25",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "yolo",
       "cv_skill": "maven",
       "similarite": 0.5868,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-10"
+      "exemple": "SYN-01 x JOB-10",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "glpi",
       "cv_skill": "c",
       "similarite": 0.5839,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-21"
+      "exemple": "SYN-09 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "wordpress",
       "cv_skill": "html",
       "similarite": 0.5827,
       "occurrences": 1,
-      "exemple": "SYN-02 x JOB-04"
+      "exemple": "SYN-02 x JOB-04",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "lorawan",
       "cv_skill": "kubernetes",
       "similarite": 0.5771,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-28"
+      "exemple": "SYN-07 x JOB-28",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "statistics",
       "cv_skill": "unit-testing",
       "similarite": 0.5742,
       "occurrences": 1,
-      "exemple": "SYN-01 x JOB-30"
+      "exemple": "SYN-01 x JOB-30",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "webrtc",
       "cv_skill": "html",
       "similarite": 0.572,
       "occurrences": 1,
-      "exemple": "SYN-02 x JOB-24"
+      "exemple": "SYN-02 x JOB-24",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "uml",
       "cv_skill": "r-lang",
       "similarite": 0.5678,
       "occurrences": 1,
-      "exemple": "SYN-08 x JOB-23"
+      "exemple": "SYN-08 x JOB-23",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "flask",
       "cv_skill": "kubernetes",
       "similarite": 0.5674,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-03"
+      "exemple": "SYN-07 x JOB-03",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "lorawan",
       "cv_skill": "arduino",
       "similarite": 0.5641,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-28"
+      "exemple": "SYN-09 x JOB-28",
+      "verdict": "ok",
+      "commentaire": ""
     },
     {
       "job_skill": "rag",
       "cv_skill": "c",
       "similarite": 0.5604,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-21"
+      "exemple": "SYN-09 x JOB-21",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "kubernetes",
       "cv_skill": "jupyter",
       "similarite": 0.5582,
       "occurrences": 1,
-      "exemple": "SYN-04 x JOB-25"
+      "exemple": "SYN-04 x JOB-25",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "snarkjs",
       "cv_skill": "mqtt",
       "similarite": 0.5581,
       "occurrences": 1,
-      "exemple": "SYN-09 x JOB-14"
+      "exemple": "SYN-09 x JOB-14",
+      "verdict": "faux",
+      "commentaire": ""
     },
     {
       "job_skill": "snarkjs",
       "cv_skill": "aws",
       "similarite": 0.5529,
       "occurrences": 1,
-      "exemple": "SYN-07 x JOB-14"
+      "exemple": "SYN-07 x JOB-14",
+      "verdict": "faux",
+      "commentaire": ""
     }
   ]
 }

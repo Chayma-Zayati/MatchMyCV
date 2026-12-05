@@ -49,6 +49,35 @@ from tune_threshold import charger_notes, charger_offres, preparer_candidats  # 
 RESULTATS = RACINE / "evaluation" / "results"
 
 
+def _verdicts_existants(feuille: Path, journal: Path) -> dict[tuple[str, str], tuple[str, str]]:
+    """Relit les verdicts déjà saisis, dans le CSV comme dans le JSON.
+
+    Les deux fichiers sont lus parce que les verdicts ont été saisis une fois
+    dans le JSON (2026-12-05) : perdre un jugement humain parce qu'il a été
+    écrit dans le mauvais des deux fichiers serait absurde. Le CSV est la
+    feuille officielle, donc il gagne en cas de désaccord.
+    """
+    trouves: dict[tuple[str, str], tuple[str, str]] = {}
+    if journal.exists():
+        try:
+            contenu = json.loads(journal.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            contenu = {}
+        for x in contenu.get("rapprochements", []):
+            if x.get("verdict"):
+                trouves[(x["job_skill"], x["cv_skill"])] = (
+                    x["verdict"], x.get("commentaire", "") or ""
+                )
+    if feuille.exists():
+        with feuille.open(encoding="utf-8-sig", newline="") as f:
+            for l in csv.DictReader(f):
+                if l.get("verdict"):
+                    trouves[(l["job_skill"], l["cv_skill"])] = (
+                        l["verdict"], l.get("commentaire", "") or ""
+                    )
+    return trouves
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parseur = argparse.ArgumentParser()
@@ -142,8 +171,21 @@ def main() -> int:
         )
 
     # --- feuille à remplir à la main ----------------------------------------
+    # Les verdicts DÉJÀ ÉCRITS sont relus et reportés : ce sont des jugements
+    # humains, le seul contenu de ce dossier qu'une exécution ne peut pas
+    # reproduire. Le 2026-12-05, les 101 verdicts avaient été saisis dans le
+    # `.json` — que ce script réécrit sans sommation — et une relance les aurait
+    # perdus. Ils sont désormais préservés dans les deux fichiers.
     RESULTATS.mkdir(parents=True, exist_ok=True)
     feuille = RESULTATS / f"semantic_tau_{args.tau}.csv"
+    deja = _verdicts_existants(feuille, RESULTATS / f"semantic_tau_{args.tau}.json")
+    if deja:
+        print()
+        print(f"  {len(deja)} verdicts déjà saisis : relus et conservés.")
+    for ligne in lignes:
+        verdict, commentaire = deja.get((ligne["job_skill"], ligne["cv_skill"]), ("", ""))
+        ligne["verdict"], ligne["commentaire"] = verdict, commentaire
+
     with feuille.open("w", encoding="utf-8-sig", newline="") as f:
         ecrivain = csv.writer(f)
         ecrivain.writerow(
@@ -153,7 +195,8 @@ def main() -> int:
             ecrivain.writerow(
                 [
                     ligne["job_skill"], ligne["cv_skill"], ligne["similarite"],
-                    ligne["occurrences"], ligne["exemple"], "", "",
+                    ligne["occurrences"], ligne["exemple"],
+                    ligne["verdict"], ligne["commentaire"],
                 ]
             )
 
