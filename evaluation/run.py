@@ -500,27 +500,30 @@ def main() -> int:
                     f"{c['gagnes']}/{c['egalite']}/{c['perdus']})"
                 )
 
-    # --- extraction : P, R, F1 (section 22, QR3, H4) -------------------------
-    # Mesurée dans la MÊME exécution que le classement, et non par un script
-    # séparé : section 24 n'autorise qu'un seul accès aux CV de test, donc tout
-    # ce qui les lit doit tenir dans ce passage unique.
-    print()
-    print("EXTRACTION DES COMPÉTENCES (§22) — QR3 et H4")
-    print("=" * 72)
-    extraction_offres = extraction.evaluer_offres(dico)
-    extraction.afficher("OFFRES DU CORPUS", extraction_offres)
-    print("    Rappel de §31 : le dictionnaire a été enrichi depuis ce corpus,")
-    print("    donc ce F1 décrit un extracteur ajusté à ces offres.")
-    extraction_cvs = extraction.evaluer_cvs(dico, [c.cv_id for c in candidats])
-    if extraction_cvs.details:
-        extraction.afficher("CV", extraction_cvs)
-        ecart = extraction_cvs.extraction.f1 - extraction_cvs.bout_en_bout.f1
-        print(f"    Écart extraction / bout en bout : {ecart:+.4f} — c'est la part")
-        print("    des lacunes du DICTIONNAIRE, distinguée de celles de l'extracteur.")
-    else:
+        # --- extraction : P, R, F1 (section 22, QR3, H4) -------------------------
+        # Mesurée dans la MÊME exécution que le classement, et DANS le bloc
+        # `unlock_test` : section 24 n'autorise qu'un seul accès aux CV de test,
+        # donc tout ce qui les lit doit tenir dans ce passage unique. Placer ce
+        # bloc APRÈS le `with` l'a fait échouer sur TestDataLocked au premier
+        # essai, le 2026-12-05 : le verrou a fonctionné, c'est le code appelant
+        # qui était fautif.
         print()
-        print("  CV : aucune vérité terrain d'extraction pour cette découpe.")
-        print("  `cv_skills_gold.json` ne couvre que les CV de test (§22).")
+        print("EXTRACTION DES COMPÉTENCES (§22) — QR3 et H4")
+        print("=" * 72)
+        extraction_offres = extraction.evaluer_offres(dico)
+        extraction.afficher("OFFRES DU CORPUS", extraction_offres)
+        print("    Rappel de §31 : le dictionnaire a été enrichi depuis ce corpus,")
+        print("    donc ce F1 décrit un extracteur ajusté à ces offres.")
+        extraction_cvs = extraction.evaluer_cvs(dico, [c.cv_id for c in candidats])
+        if extraction_cvs.details:
+            extraction.afficher("CV", extraction_cvs)
+            ecart = extraction_cvs.extraction.f1 - extraction_cvs.bout_en_bout.f1
+            print(f"    Écart extraction / bout en bout : {ecart:+.4f} — c'est la part")
+            print("    des lacunes du DICTIONNAIRE, distinguée de celles de l'extracteur.")
+        else:
+            print()
+            print("  CV : aucune vérité terrain d'extraction pour cette découpe.")
+            print("  `cv_skills_gold.json` ne couvre que les CV de test (§22).")
 
     # --- écriture -----------------------------------------------------------
     RESULTATS.mkdir(parents=True, exist_ok=True)

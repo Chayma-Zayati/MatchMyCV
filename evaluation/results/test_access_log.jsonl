@@ -386,3 +386,41 @@
 {"horodatage": "2026-12-05T14:38:26+00:00", "evenement": "ouverture", "commit": "5e44f9e", "pid": 26096, "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-05T14:38:26+00:00", "evenement": "lecture", "commit": "5e44f9e", "pid": 26096, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-05T14:38:26+00:00", "evenement": "fermeture", "commit": "5e44f9e", "pid": 26096, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:39:24+00:00", "evenement": "ouverture", "commit": "98b40da", "pid": 29420, "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:24+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-01", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:24+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-01", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-02", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-02", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-03", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-03", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-04", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-04", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-05", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:25+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-05", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-06", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-06", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-07", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-07", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-08", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-08", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-09", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:26+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-09", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:27+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-10", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:27+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-10", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:27+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-11", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:27+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-11", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:27+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-12", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:27+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 29420, "cv": "CVT-12", "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:39:37+00:00", "evenement": "fermeture", "commit": "98b40da", "pid": 29420, "raison": "evaluation unique apres gel de frozen.yaml, tag frozen-v1 (section 24)"}
+{"horodatage": "2026-12-05T14:40:19+00:00", "evenement": "ouverture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-05T14:40:19+00:00", "evenement": "fermeture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-05T14:40:41+00:00", "evenement": "ouverture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:41+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 24280, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:41+00:00", "evenement": "fermeture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:41+00:00", "evenement": "ouverture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:41+00:00", "evenement": "fermeture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:41+00:00", "evenement": "ouverture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:41+00:00", "evenement": "fermeture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:42+00:00", "evenement": "ouverture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:42+00:00", "evenement": "lecture", "commit": "98b40da", "pid": 24280, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:40:42+00:00", "evenement": "fermeture", "commit": "98b40da", "pid": 24280, "raison": "test automatisé du garde-fou"}
