@@ -1,0 +1,28 @@
+{
+  "note": "Empreintes du MOTEUR ÉVALUÉ, relevées sur le tag eval-test-v2. Décision D-039 : l'évaluation est close et ces fichiers ne changent plus. La démonstration montrée au jury doit tourner sur exactement ce code, sinon l'application ne correspondrait plus aux chiffres du rapport. Contrôlé par ai-engine/tests/test_gel_moteur.py, qui échoue si un fichier est modifié, ajouté ou supprimé. Ce fichier est VOLONTAIREMENT hors des trois dossiers qu'il surveille : l'y placer modifierait ce qu'il mesure.",
+  "empreinte": "SHA-256 des octets APRÈS normalisation des fins de ligne (CRLF -> LF). Pourquoi : le dépôt est cloné avec conversion automatique, donc le même fichier a 18 555 octets sous Windows et 18 105 sous Linux. Une empreinte sur les octets bruts échouerait sur toute machine autre que celle du gel, et le test ne vérifierait plus rien d'utile. `test_l_arbre_est_identique_au_tag` fait le contrôle strict, par git.",
+  "tag": "eval-test-v2",
+  "dossiers_surveilles": [
+    "ai-engine/matching_engine",
+    "config",
+    "ai-engine/data"
+  ],
+  "empreintes": {
+    "ai-engine/data/conditions.yaml": "e0642c0c4ef3ce26b4789256ababefb87d690d5228fee56e827d70682f2e18af",
+    "ai-engine/data/education_domains.yaml": "487f818054578a44812a2a759d3c174ee6ba4ff9e62e504a65d3f3f56440783a",
+    "ai-engine/data/skills.yaml": "e094d43cee529d0c2a34a11b8648016cccd929ee29f6c45c420c93fcc2572710",
+    "ai-engine/matching_engine/__init__.py": "b8a831af7b7e40ec382587b3f202811df9db96e0a40bdee60d178d0a2d3896c9",
+    "ai-engine/matching_engine/config.py": "8783a739963bd44a627de25851907a9e58fc4aa24888079706040aedfa84bf03",
+    "ai-engine/matching_engine/education.py": "bdca0b989574a3f31ea1be5c82815811a8d505364b3ec4dc0f5fa9a0f28d7c49",
+    "ai-engine/matching_engine/embeddings.py": "ad01c1aafa3738eb74600ef6eff6784e67709abd2a942d0f9646e49777eec686",
+    "ai-engine/matching_engine/environnement.py": "4c28ad12b85c92ac813a031f415a920b3451330c07aa263a4cb3c0a905f4a520",
+    "ai-engine/matching_engine/metrics.py": "6252cd947b7fc0511541582f85273c162f69eeeeceb04ae4f51af7590d69dcd9",
+    "ai-engine/matching_engine/scoring.py": "ef33fff35f094e869d5d26d9978f3061bfb44341d7991f768aa616489b60fad0",
+    "ai-engine/matching_engine/sections.py": "c542e4e6aa2afb1ddfdfcb7d33b73622c3a58e9698d9dd9a36fed73aade463d2",
+    "ai-engine/matching_engine/skills.py": "b064c213caa150c46672ed3b59c0b59d6fb1272e3d1912155e0cba3b20b741fc",
+    "ai-engine/matching_engine/split.py": "e632b8fd802d7de947481320d7714744f768f00749ff57133883077c939ce67b",
+    "ai-engine/matching_engine/text.py": "6576889fb48965e96f781f2bbc7f9a0edc1dd02efad089bde7f1c31d684ba505",
+    "config/frozen.yaml": "6a179335f06b8a4c9ad3ff4d94bc81ea2206270136b3d077fd4eb821532a3215",
+    "config/matching.yaml": "61939f154a035886921cc7b98427022c86becc82576d4a10ce9350a0e71e0c68"
+  }
+}

@@ -10,6 +10,62 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-05 — clôture
+
+### D-039 — L'évaluation est close ; le moteur est figé à `eval-test-v2`
+
+**Décision.** L'évaluation expérimentale est **terminée**. Il n'y aura pas de
+`eval-test-v3`. Tout défaut découvert à partir de maintenant — pendant le développement du
+backend, du front, ou en préparant la démonstration — va dans les **perspectives** (§32) et
+les **limites** (§31), jamais dans une nouvelle exécution.
+
+**Pourquoi maintenant, et pas plus tard.** D-036 autorisait la correction d'un bug avéré
+après le test ; elle a servi **une fois** (D-038, et sans aucun effet sur les métriques). La
+règle est utile mais elle n'a pas de fin naturelle : un projet logiciel produit des bugs
+indéfiniment, donc « on corrige et on relance » signifie « on ne conclut jamais ». Le coût
+d'une relance supplémentaire n'est pas le temps de calcul, c'est la crédibilité : plus il y
+a d'exécutions, moins on peut affirmer que le résultat rapporté n'a pas été choisi.
+
+**Second motif, aussi important : la démonstration doit être le moteur évalué.** L'application
+montrée au jury doit tourner sur **exactement** le code de `eval-test-v2`, avec
+`charger(gelee=True)`. Ajouter un alias à `skills.yaml` pour qu'une offre du catalogue
+s'affiche mieux, ou retoucher un seuil pour une démonstration plus flatteuse, rendrait les
+chiffres du rapport invérifiables — l'objet montré ne serait plus l'objet mesuré.
+
+**Périmètre gelé** : `ai-engine/matching_engine/`, `config/`, `ai-engine/data/` — 16 fichiers.
+**Périmètre libre**, où se fait tout le travail du 6 au 20 décembre : `ai-engine/app/`
+(FastAPI), `backend/`, `frontend/`, `database/`, `ai-engine/tests/`, `evaluation/`, `docs/`.
+
+**Contrôle automatique** : `ai-engine/tests/test_gel_moteur.py`, cinq tests, et le manifeste
+`docs/moteur_fige.json`. Le manifeste est **volontairement hors des trois dossiers qu'il
+surveille** : l'y placer modifierait ce qu'il mesure. Quatre verrous indépendants :
+
+1. **empreintes par fichier** — SHA-256 des octets, fins de ligne normalisées, pour que le
+   test dise « le moteur a changé » et non « vous n'êtes pas sur Windows » ;
+2. **aucun fichier ajouté** — un `skills_extra.yaml` passerait sinon inaperçu, toutes les
+   empreintes connues étant justes ;
+3. **contrôle strict par git** — `git diff eval-test-v2` sur les trois dossiers, ignoré si le
+   dépôt ou le tag manquent ;
+4. **valeurs rapportées** — τ = 0,85, les poids B, les quatre bornes et la révision du modèle
+   relus par `charger(gelee=True)`. Si le manifeste était régénéré par inadvertance, ce
+   quatrième verrou continuerait d'échouer.
+
+Vérifié en provoquant les trois atteintes : modification d'un module (verrous 1 et 3),
+ajout d'un fichier de données (verrou 2), retouche de `threshold` dans `frozen.yaml`
+(verrous 1, 3 et 4).
+
+**Si ce test échoue un jour, ce n'est pas à lui de céder.** Soit la modification est
+annulée, soit elle est assumée par une décision écrite, et le rapport doit alors dire que
+l'application montrée n'est pas le moteur évalué. Régénérer le manifeste pour faire passer
+le test serait précisément la fraude que cette décision empêche.
+
+**Ce qui reste à faire ne touche pas au moteur** : FastAPI enveloppe le moteur gelé sans le
+modifier, Spring Boot et PostgreSQL stockent ses sorties, le front les affiche. Le cahier
+des charges Word reste à mettre à jour avec D-014 à D-039, prévu pour la semaine du rapport
+(14 au 20 décembre).
+
+---
+
 ## 2026-12-05 — après le test, premier et seul recours à D-036
 
 ### D-038 — Les puces non décodables `(cid:N)` sont un bug avéré, corrigé selon D-036

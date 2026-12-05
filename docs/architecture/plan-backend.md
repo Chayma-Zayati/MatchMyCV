@@ -1,0 +1,275 @@
+# Plan du backend — 6 au 8 décembre 2026
+
+> **Plan, pas du code.** Rien n'est encore implémenté. À valider avant d'écrire la première
+> ligne.
+>
+> **Contrainte qui domine tout le reste (D-039)** : `ai-engine/matching_engine/`, `config/`
+> et `ai-engine/data/` sont **figés au tag `eval-test-v2`** et ne sont plus modifiés.
+> `ai-engine/tests/test_gel_moteur.py` échoue si l'un change. Tout le travail décrit ici se
+> fait dans `ai-engine/app/`, `backend/`, `frontend/`, `database/` et `docs/`.
+
+## 0. Ce que le périmètre réel impose
+
+Le plan suit **D-014**, pas la version intégrale des sections 17 et 18 :
+
+| Prévu au cahier des charges | Retenu après D-014 |
+|---|---|
+| 4 pages d'interface | **1 seule page** |
+| Publication d'offres par formulaire (`POST /api/jobs`) | **script de chargement uniquement** |
+| Module de conditions à vérifier (P1) | **abandonné** |
+| LLM local (P1) | **abandonné** |
+
+Donc : **pas de formulaire de publication, pas de page « Publier »**, et l'application
+n'affiche **aucune condition à vérifier**. Les trois parcours qui restent sont ceux qui
+portent le cœur scientifique : analyser un CV, classer le catalogue, analyser un texte
+d'offre collé.
+
+Cinq règles non négociables, reprises de `CLAUDE.md` :
+
+1. **Aucune requête sortante, aucune URL, aucun scraping.** Aucun champ URL dans aucun
+   formulaire, aucun DTO, aucune table. `source_url` existe dans le corpus pour la
+   traçabilité : il n'est **pas** chargé par l'application.
+2. **Les `gold_skills` et `gold_conditions` ne sont jamais chargés.** L'application lit
+   `database/seeds/jobs/` (`JOB-101+`, `origin: PUBLISHED`), **jamais** `dataset/jobs/`
+   (`JOB-01` à `JOB-30`, `origin: CORPUS`). Un test le vérifie — c'est la parade de R12.
+3. **Aucun vrai CV dans Git.** `dataset/cvs/raw/` et `anonymized/` restent ignorés ; les
+   PDF téléversés par l'application vont dans un volume Docker, pas dans le dépôt.
+4. **FastAPI est sans état** : aucune connexion à PostgreSQL, aucune écriture, aucun cache
+   entre deux requêtes.
+5. **Spring Boot est le seul propriétaire des données.**
+
+## 1. FastAPI — `ai-engine/app/`
+
+Rôle : **envelopper le moteur gelé**, sans rien calculer de plus. Charge
+`config.charger(gelee=True)` **une fois** au démarrage, et le modèle d'embeddings avec.
+Si `frozen.yaml` ou une empreinte de données ne correspond pas, le service **refuse de
+démarrer** — c'est déjà le comportement de `charger(gelee=True)`, et c'est ce qui garantit
+que la démonstration montre le moteur évalué.
+
+### Trois endpoints
+
+`POST /ai/extract-cv` — multipart, un PDF.
+
+- Appelle `text.depuis_pdf` → `text.normaliser` → `sections.decouper` →
+  `skills.extraire_cv` → `sections.projets` → `education.domaines_de_formation`.
+- Rend le texte brut, les compétences avec leurs preuves, les projets, les domaines de
+  formation, et **les avertissements de segmentation**.
+- PDF inexploitable (moins de 200 caractères, §6.1) → **422** avec le message lisible de
+  `PdfInexploitable`.
+
+`POST /ai/extract-job` — un texte (titre + description).
+
+- `skills.extraire_offre`, avec `exiger_minimum=True` : moins de 3 compétences → **422**
+  expliquant pourquoi (§7.6). C'est le cas réel « chef de projet senior ».
+
+`POST /ai/match` — un CV déjà extrait + une liste d'offres déjà extraites.
+
+- Appelle `scoring.Moteur.classer` et rend, par offre : le score, les **4 sous-scores**, et
+  la liste des compétences avec `EXACT` / `ALIAS` / `SEMANTIC` / `MISSING`, leurs poids,
+  leurs preuves et la similarité quand elle existe. C'est `Resultat.explication()`, déjà
+  écrit.
+
+**Pas de `/ai/embed`** : §17.3 le classe en P1 et rien n'en a besoin dans ce périmètre.
+
+### Deux choix à valider
+
+- **Le classement se fait en un seul appel.** Spring envoie le CV extrait **et les 37
+  offres extraites** dans une requête, FastAPI rend le classement complet. Avec ~37 offres
+  c'est un payload de quelques centaines de kilo-octets et un seul chargement de modèle.
+  L'alternative — un appel par offre — multiplierait par 37 le surcoût réseau pour un gain
+  nul. **Conséquence assumée** : Spring n'a besoin d'**aucun** embedding pour le MVP, donc
+  les colonnes `vector(384)` existent (§16) mais restent **NULL**. La recherche vectorielle
+  est P1, la section 16 le dit déjà : « avec ~30 offres le MVP classe exhaustivement ».
+- **L'extraction est séparée du matching.** Trois endroits doivent produire le même score
+  pour le même texte (catalogue, vérification d'une offre, texte collé) ; les séparer rend
+  la **règle d'identité de §17.1** facile à tester, et c'est le test de cohérence déjà prévu
+  par §26.
+
+## 2. Contrats JSON
+
+Un seul vocabulaire des deux côtés, pour que les DTO Spring et les schémas Pydantic se
+correspondent littéralement (R9).
+
+`POST /ai/extract-cv` → réponse :
+
+```json
+{
+  "raw_text": "…",
+  "skills": [
+    {"skill_id": "spring-boot", "terms": ["Spring Boot"],
+     "evidence": ["Compétences", "Projet : Gestion de stock"]}
+  ],
+  "projects": ["Gestion de stock — API REST avec Spring Boot…"],
+  "education_domains": ["informatique"],
+  "warnings": ["« Certifications » était collé à la fin de …"]
+}
+```
+
+`POST /ai/extract-job` → requête `{"title": "…", "description": "…"}`, réponse :
+
+```json
+{
+  "skills": [{"skill_id": "postgresql", "term": "Postgres", "requirement": "REQUIRED"}],
+  "warnings": []
+}
+```
+
+`POST /ai/match` → requête :
+
+```json
+{
+  "cv": {"raw_text": "…", "skills": [...], "projects": [...], "education_domains": [...]},
+  "jobs": [{"id": "JOB-101", "title": "…", "description": "…", "domain": "backend",
+            "skills": [...]}]
+}
+```
+
+réponse : une liste triée, chaque élément étant exactement la structure de §13 —
+`score`, `subscores`, `skills[]` avec `label`, `weight`, `evidence`, `cv_term`,
+`similarity`, plus `config_version`. **`conditions` reste présent et toujours vide** : le
+module est abandonné (D-014) mais la place est réservée, et §14 exige que les conditions ne
+modifient jamais le score — un tableau vide le rend structurel.
+
+**Un point de vigilance** : `requirement` vaut `REQUIRED` ou `PREFERRED` ; le poids (2 ou 1)
+est appliqué **par le moteur**, pas par Spring. Spring ne recalcule jamais un score.
+
+## 3. Spring Boot — `backend/`
+
+Java 21, Spring Boot 3, Spring Data JPA, Flyway, springdoc-openapi.
+
+### Six endpoints (sept moins la publication, D-014)
+
+| Endpoint | Rôle |
+|---|---|
+| `POST /api/cvs` | upload multipart → `/ai/extract-cv` → enregistre CV, compétences, preuves, projets, formation |
+| `GET /api/cvs/{id}` | le CV et ce qui en a été extrait |
+| `GET /api/jobs` | le catalogue, filtrable par type et domaine |
+| `POST /api/matches` | `{cvId, jobId?}` — sans `jobId` : classe tout le catalogue ; avec : une seule offre |
+| `GET /api/matches/{id}` | un résultat et son explication |
+| `POST /api/analyses` | `{cvId, jobText}` — texte limité à 20 000 caractères, **rien n'est enregistré** |
+
+`POST /api/jobs` **n'existe pas** : le catalogue est chargé par un script (§3.2).
+
+### Chargement du catalogue
+
+Un `CommandLineRunner` activé par profil (`--spring.profiles.active=seed`), qui lit
+`database/seeds/jobs/JOB-1*.json`, appelle `/ai/extract-job`, et insère. **Idempotent** :
+rejoue sans dupliquer, par upsert sur l'identifiant d'offre. Il **refuse** tout fichier dont
+`origin` n'est pas `PUBLISHED` et **ignore** les champs `gold_*` et `source_url` — c'est la
+règle 2 du §0, et elle doit être un test, pas une intention.
+
+### Sécurité (§27)
+
+PDF uniquement, vérifié par **type MIME *et* signature `%PDF`** ; 5 Mo maximum ; fichier
+**renommé** par un identifiant opaque ; stocké **hors du dossier servi**, dans un volume
+Docker ; CORS limité à l'origine du front ; secrets dans `.env` non versionné, avec
+`.env.example` versionné. Pas d'authentification : le MVP est local, et §27 l'assume.
+
+## 4. Schéma de la base — `database/migrations/`
+
+§16 prévoit 9 tables, sans table `users`. Avec le module de conditions abandonné, **7
+suffisent** pour ce périmètre :
+
+| Table | Contenu | Vecteur |
+|---|---|---|
+| `cvs` | libellé anonyme, chemin du PDF, texte brut, indicateur synthétique, date | `vector(384)`, NULL en MVP |
+| `projects` | cv_id, titre, description | `vector(384)`, NULL en MVP |
+| `education` | cv_id, diplôme, **domaine de formation**, établissement, niveau | — |
+| `skills` | identifiant canonique **unique**, libellé, catégorie | `vector(384)`, NULL en MVP |
+| `cv_skills` | cv_id, skill_id, terme brut, preuves (JSONB) | — |
+| `jobs` | titre, entreprise, description, `offer_type`, `domain`, `location`, `origin`, date | `vector(384)`, NULL en MVP |
+| `job_skills` | job_id, skill_id, terme brut, `REQUIRED` / `PREFERRED` | — |
+| `match_results` | cv_id, job_id, score, **4 sous-scores**, version de configuration, date ; **unicité (cv, job, config)** | — |
+| `match_skill_results` | match_id, compétence de l'offre, poids, étiquette, compétence du CV, similarité, preuve | — |
+
+**À valider** : garder les 9 tables telles quelles — `match_results` et
+`match_skill_results` sont indispensables, donc le compte réel est **9 moins 0**. Aucune
+table n'est supprimée ; ce sont seulement les **colonnes de conditions** qui n'existent pas,
+et elles n'étaient dans aucune table. **Le schéma de §16 est donc appliqué tel quel.**
+
+Trois points de vigilance :
+
+- **`jobs.source_url` n'est pas créée.** Le champ existe dans le corpus pour la traçabilité
+  scientifique ; l'application n'en a aucun usage et sa seule présence inviterait à visiter
+  l'URL. C'est un **écart assumé avec le tableau de §16**, à signaler.
+- **`skills` est alimentée depuis le dictionnaire versionné**, par une migration Flyway
+  générée depuis `skills.yaml` **en lecture seule**. Spring **vérifie** qu'une compétence
+  renvoyée par FastAPI y figure avant de l'enregistrer (§15), et refuse sinon : c'est ce qui
+  empêche le service Python d'introduire silencieusement une compétence inconnue.
+- **Index HNSW créé dès le départ** (§16) même si les colonnes restent NULL : la migration
+  qui le crée est écrite maintenant, pas plus tard.
+
+## 5. Ordre de réalisation, jour par jour
+
+L'ordre suit une règle : **chaque jour se termine sur quelque chose qui tourne et qui est
+testé**. Aucun jour ne dépend d'un travail du lendemain.
+
+### Samedi 6 décembre — FastAPI, de bout en bout
+
+1. `docker-compose.yml` (encore **vide** aujourd'hui) : service `db` (pgvector), service
+   `ai`. Réseau interne ; **seuls** le front et Spring exposeront un port.
+2. Schémas Pydantic des trois endpoints, écrits **avant** les handlers : ce sont eux le
+   contrat.
+3. Les trois endpoints, chacun déléguant au moteur gelé sans un calcul de son cru.
+4. Tests : un PDF de développement passe de bout en bout ; un PDF vierge rend 422 ; une
+   offre à 2 compétences rend 422 ; **le score rendu par `/ai/match` est égal à celui que
+   `evaluation/run.py` obtient pour la même paire** — c'est le test qui prouve que l'API
+   expose bien le moteur évalué.
+5. Vérifier que le service **refuse de démarrer** si `frozen.yaml` est altéré.
+
+**Fin de journée** : `curl` donne un score explicable sur un vrai CV. Le reste n'est que
+persistance et affichage.
+
+### Dimanche 7 décembre — PostgreSQL et Spring Boot, écriture
+
+1. Migrations Flyway : les 9 tables, les contraintes d'unicité, l'index HNSW, et la table
+   `skills` alimentée depuis le dictionnaire.
+2. Entités JPA, dépôts, client HTTP vers FastAPI (`RestClient`, timeouts explicites).
+3. `POST /api/cvs` et `GET /api/cvs/{id}`, avec les contrôles de sécurité de §3.3.
+4. Script de chargement du catalogue, **idempotent**, et le test qui refuse une offre
+   `CORPUS`.
+5. Tests : JUnit 5 + Mockito avec FastAPI **simulé** pour la logique ; un test d'intégration
+   sur la base du Docker Compose pour le trajet upload → extraction → stockage.
+
+**Fin de journée** : un CV téléversé est en base avec ses compétences, ses preuves, ses
+projets et sa formation ; le catalogue est chargé.
+
+### Lundi 8 décembre — matching, lecture, cohérence
+
+1. `POST /api/matches` (avec et sans `jobId`) : lit le CV et le catalogue, appelle
+   `/ai/match`, **enregistre** dans `match_results` et `match_skill_results`.
+2. `GET /api/matches/{id}` et `GET /api/jobs` avec ses filtres.
+3. `POST /api/analyses` : texte collé, limite de 20 000 caractères, et **aucune écriture** —
+   à vérifier par un test qui compte les lignes avant et après.
+4. **Le test qui compte le plus** : la règle d'identité de §17.1. Même CV + même texte
+   d'offre + même configuration → **même score**, par les trois parcours. Le cas est déjà
+   choisi par §26 :
+   `ai-engine/tests/fixtures/pasted_offers/avidea_qa_automatisation.txt` ↔
+   `database/seeds/jobs/JOB-103.json`.
+5. OpenAPI via springdoc, et un test de contrat qui compare le JSON de FastAPI aux DTO.
+
+**Fin de journée** : **MVP P0 du backend terminé**, les 6 endpoints testés. Reste le front
+(1 page, D-014) et la démonstration.
+
+## 6. Ce que ce plan ne fait pas, et pourquoi
+
+- **Pas de recherche vectorielle** : P1, et avec 37 offres le classement exhaustif est
+  instantané. Les colonnes et l'index existent pour que l'ajout soit une requête, pas une
+  migration.
+- **Pas de conditions à vérifier, pas de LLM** : abandonnés par D-014. `conditions: []`
+  reste dans le JSON pour que §14 soit structurelle.
+- **Pas de formulaire de publication ni de page entreprise** : D-014.
+- **Pas d'authentification** : §27, MVP local.
+- **Aucune modification du moteur.** Si un comportement du moteur gêne l'intégration, la
+  réponse est d'adapter l'enveloppe, ou de l'écrire en limite — **pas** de toucher aux
+  trois dossiers gelés (D-039).
+
+## 7. Risques de ces trois jours
+
+| Risque | Parade |
+|---|---|
+| Premier contact avec pgvector et Flyway sous Docker | les migrations du dimanche sont écrites **avant** les entités ; en cas de blocage, le samedi a déjà livré un service utile |
+| Contrat Spring / FastAPI (R9) | schémas Pydantic écrits avant les handlers, test de contrat lundi, OpenAPI |
+| Démarrage lent de FastAPI (chargement du modèle) | chargé **une fois** au démarrage ; `GET /health` qui attend le modèle prêt |
+| Charge des cours | chaque journée est autonome ; si lundi déborde, `GET /api/jobs` passe en dernier (c'est la coupe que §33 prévoit déjà) |
+| Dérive du moteur pendant l'intégration | `test_gel_moteur.py` dans la suite, exécuté à chaque fois |
