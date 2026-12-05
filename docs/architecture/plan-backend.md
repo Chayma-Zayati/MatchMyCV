@@ -53,8 +53,27 @@ Mesuré, non supposé :
 - `HostConfig.PortBindings` est **vide** : la base n'est joignable que depuis le réseau
   interne, comme la section 15 l'exige.
 
-Reste à vérifier : la construction de l'image `ai` puis l'exécution des 300 paires **dans
-le conteneur**, qui est la condition posée sur la variante CPU de `torch` (D-041).
+**Image `ai` construite, et les 300 paires vérifiées dedans.** `torch` y est en
+`2.11.0+cpu` (`torch.version.cuda` vaut `None`) et les 10 CV passent à l'intérieur de
+l'image : la réserve de D-041 sur la variante CPU est **levée par une mesure**.
+
+Point ouvert, non bloquant : l'image pèse **8,35 Go**. `torch` n'y est que pour 752 Mo ; le
+cache du modèle occupe **4,1 Go** parce que `snapshot_download` récupère les 28 fichiers du
+dépôt, dont les variantes ONNX, OpenVINO, TensorFlow et Rust qu'on n'utilise pas. Un
+`ignore_patterns` ramènerait l'image vers 4 Go sans changer un score.
+
+### Jour 2 commencé le 2026-12-05 — les migrations
+
+Les quatre migrations de `database/migrations/` sont écrites **et appliquées pour de bon**
+sur `pgvector/pgvector:pg16`, dans une base jetable supprimée ensuite pour laisser
+`matchmycv` vierge pour Flyway. Résultat : 9 tables exactement, 4 colonnes `vector(384)`
+nullables, 3 index HNSW en `vector_cosine_ops`, 231 compétences, `jobs.source_url` absente.
+Les 10 contraintes ont été contrôlées en leur soumettant des données qu'elles doivent
+refuser. `ai-engine/tests/test_migrations.py` les verrouille sur leurs sources, sans exiger
+Docker, et trois mutations vérifient que ces tests peuvent échouer.
+
+Reste du jour 2 : les entités JPA, le client HTTP vers FastAPI, `POST /api/cvs`,
+`GET /api/cvs/{id}` et le chargeur idempotent du catalogue.
 
 ---
 

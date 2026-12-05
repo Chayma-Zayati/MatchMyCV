@@ -1,0 +1,29 @@
+-- =============================================================================
+-- V1 — l'extension pgvector
+-- =============================================================================
+-- Première migration, et seule de son espèce : elle ne crée aucune table, mais
+-- sans elle le type `vector(384)` de V2 n'existe pas.
+--
+-- POURQUOI UNE MIGRATION ET NON UNE COMMANDE TAPÉE À LA MAIN
+-- ---------------------------------------------------------
+-- La section 25 exige qu'un clone propre reproduise l'environnement avec
+-- `docker compose up`. Une extension créée à la main sur la machine de
+-- développement ne se retrouverait nulle part ailleurs, et la première
+-- exécution chez quelqu'un d'autre échouerait sur V2 avec un message obscur
+-- (« type "vector" does not exist ») au lieu d'un message sur l'extension.
+--
+-- CE QUE pgvector FAIT DANS CE PROJET, ET CE QU'IL NE FAIT PAS
+-- -----------------------------------------------------------
+-- La section 16 le dit déjà : « avec ~30 offres le MVP classe exhaustivement ;
+-- la recherche vectorielle est P1 ». pgvector est donc **prévu mais PAS
+-- utilisé** : les colonnes existent, l'index HNSW est créé (V3), et les
+-- vecteurs restent **NULL**. À écrire tel quel dans le rapport — le jury ne
+-- doit pas croire que l'application fait de la recherche vectorielle en base.
+-- Les colonnes et l'index existent pour que l'ajout soit une requête, pas une
+-- migration d'infrastructure.
+--
+-- Vérifié le 2026-12-05 sur l'image `pgvector/pgvector:pg16` : PostgreSQL
+-- 16.16, pgvector 0.8.7.
+-- =============================================================================
+
+CREATE EXTENSION IF NOT EXISTS vector;
