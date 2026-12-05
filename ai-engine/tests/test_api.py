@@ -26,6 +26,10 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# La RACINE du dépôt aussi : ce fichier importe `evaluation.run` pour y lire la
+# tolérance de D-035 au lieu de recopier le nombre. Un seuil recopié finit par
+# diverger de celui que l'évaluation applique réellement.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from matching_engine import (  # noqa: E402
     config,
@@ -286,94 +290,192 @@ def test_le_contrat_refuse_un_champ_inconnu(client):
 # =============================================================================
 
 
-def test_le_score_de_l_api_est_celui_de_l_evaluation(client, cv_extrait):
-    """Même paire, même configuration ⇒ **même score** qu'`evaluation/run.py`.
+#: Tolérance de D-035, importée et non recopiée : l'encodeur met ses vecteurs en
+#: cache par texte et la composition des lots passés à `encode` diffère d'une
+#: méthode à l'autre, ce qui déplace les scores de 2 à 5·10⁻⁹. Deux instances de
+#: `Moteur` — celle de l'API et celle construite ici — ont donc des caches
+#: différents, et c'est exactement ce phénomène-là.
+from evaluation.run import TOLERANCE_EGALITE  # noqa: E402
 
-    On refait ici, à la main, le trajet exact de `preparer_candidats` et de
-    `charger_offres` d'`evaluation/run.py`, puis on appelle `Moteur.apparier`
-    directement. L'API doit rendre le même nombre.
+#: L'API rend le JSON de la section 13, qui arrondit à 4 décimales. L'écart
+#: maximal dû à cet arrondi vaut donc une demi-unité du dernier chiffre.
+QUANTIFICATION_CONTRAT = 0.5e-4
 
-    C'est le test qui prouve que l'application expose le moteur ÉVALUÉ et non
-    une variante : il échouerait sur une normalisation oubliée, sur un texte
-    d'offre composé dans l'autre ordre, sur une configuration de réglage
-    chargée par accident, ou sur une preuve mal reconstruite qui changerait une
-    étiquette.
 
-    La paire est `SYN-01` × `JOB-01` : un CV de **développement** et une offre du
-    corpus. Aucun CV de test n'est lu.
-    """
+@pytest.fixture(scope="module")
+def moteur_direct():
+    """Le moteur gelé, instancié HORS de l'API, pour servir de référence."""
     cfg = config.charger(gelee=True)
     dico = skills.Dictionnaire.charger()
-    moteur_direct = scoring.Moteur(
+    return cfg, dico, scoring.Moteur(
         cfg=cfg, encodeur=embeddings.Encodeur.charger(cfg), dico=dico
     )
 
-    chemin = split.cv_path("SYN-01")
+
+@pytest.fixture(scope="module")
+def offres_du_corpus(moteur_direct):
+    """Les 30 offres du corpus, chargées comme `charger_offres` d'`evaluation/run.py`.
+
+    Même contrôle d'origine, même normalisation, même `exiger_minimum=False`
+    (D-024, cas `JOB-04`). Une divergence ici suffirait à faire diverger les
+    compétences extraites, donc le score, et le test ne comparerait plus rien.
+    """
+    _cfg, dico, _moteur = moteur_direct
+    offres = []
+    for chemin in sorted(CORPUS.glob("JOB-*.json")):
+        brut = json.loads(chemin.read_text(encoding="utf-8"))
+        assert brut["origin"] == "CORPUS", chemin.name
+        titre = text.normaliser(brut["title"])
+        description = text.normaliser(brut["description"])
+        offres.append(
+            {
+                "brut": brut,
+                "titre": titre,
+                "description": description,
+                "texte": f"{titre}\n{description}",
+                "extraction": skills.extraire_offre(
+                    titre, description, dico, exiger_minimum=False
+                ),
+            }
+        )
+    assert len(offres) == 30, len(offres)
+    return offres
+
+
+@pytest.mark.parametrize("cv_id", sorted(split.cv_ids("dev")))
+def test_le_score_de_l_api_est_celui_de_l_evaluation(
+    client, moteur_direct, offres_du_corpus, cv_id
+):
+    """Même paire, même configuration ⇒ **même score** qu'`evaluation/run.py`.
+
+    POURQUOI TOUTES LES PAIRES ET NON UNE SEULE
+    ===========================================
+    La première version de ce test portait sur la seule paire
+    `SYN-01` × `JOB-01`. Elle passait — et elle **n'aurait pas détecté** le
+    défaut qu'une relecture du code a trouvé le même jour : `/ai/match`
+    composait le texte de l'offre **sans** la normalisation NFKC. `JOB-01` n'est
+    pas écrite en gras Unicode, donc la paire témoin était insensible à
+    précisément le genre d'écart qu'on cherche. Un test qui ne peut pas échouer
+    sur le défaut qu'on vient de corriger ne protège de rien.
+
+    **Vérifié par mutation, et non supposé.** Le correctif NFKC a été retiré
+    temporairement de `app/moteur.py` : les **10 CV échouent**, et pas sur un
+    écart de score — sur l'**ordre du classement**. Le défaut était donc
+    consécutif, pas cosmétique : il permutait des rangs. Le correctif a ensuite
+    été remis et `git diff` vérifié vide. Mesure associée : la normalisation
+    change le texte de **29 offres sur 30**, et pour **26** d'entre elles le
+    changement touche les **128 premiers tokens**, c'est-à-dire la seule partie
+    que `S_global` encode (limite de §31) — d'où un effet mesurable au lieu d'un
+    effet masqué par la troncature.
+
+    Le test couvre donc **les 10 CV de développement × les 30 offres du corpus**,
+    soit **300 paires**. Au-delà des 210 demandées (les 7 CV annotés), parce que
+    l'annotation n'a aucun rôle ici — ce qui est comparé est un calcul, pas une
+    pertinence — et que les trois CV non annotés couvrent des chemins que les
+    sept autres ne couvrent pas : `SYN-10` n'a **aucun projet** (`S_projects` = 0,
+    section 9.2) et est hors domaine (`S_education` = 0), `SYN-07` et `SYN-09`
+    sont sur deux colonnes. Aucun CV de test n'est lu : l'évaluation est close
+    (D-039) et le verrou de `split` reste fermé.
+
+    CE QUI EST COMPARÉ, ET AVEC QUELLE PRÉCISION
+    ============================================
+    Trois choses, de la plus faible à la plus forte :
+
+    1. **Le score**, à la précision du contrat : l'arrondi à 4 décimales de la
+       section 13, plus la tolérance de D-035 pour le bruit flottant entre deux
+       instances de `Moteur` aux caches différents.
+    2. **Les quatre sous-scores**, à la même précision. Un score juste obtenu
+       avec des sous-scores compensés serait un faux positif.
+    3. **L'ordre du classement et les étiquettes, à l'identique.** C'est le
+       contrôle le plus fort et il n'est pas affecté par l'arrondi : le moteur
+       trie sur les valeurs non arrondies et départage les égalités par
+       identifiant d'offre.
+    """
+    cfg, dico, moteur_reference = moteur_direct
+
+    # --- la référence : le trajet exact de `preparer_candidats` -------------
+    chemin = split.cv_path(cv_id)
     texte_cv = text.depuis_pdf(chemin)
     segmentation = sections.decouper(texte_cv)
-    extraction_cv = skills.extraire_cv(texte_cv, dico)
-    projets = list(sections.projets(segmentation))
-    domaines = list(
-        education.domaines_de_formation(
-            segmentation.texte_de("formation"), cfg.fichier_education
-        )
-    )
-
-    offre = json.loads((CORPUS / "JOB-01.json").read_text(encoding="utf-8"))
-    titre = text.normaliser(offre["title"])
-    description = text.normaliser(offre["description"])
-    # `exiger_minimum=False` : le corpus se charge sans le seuil de la
-    # section 7.6 (D-024, cas JOB-04). C'est ce que fait `charger_offres`.
-    extraction_offre = skills.extraire_offre(
-        titre, description, dico, exiger_minimum=False
-    )
-    attendu = moteur_direct.apparier(
-        extraction_cv,
+    attendu = moteur_reference.classer(
+        skills.extraire_cv(texte_cv, dico),
         texte_cv,
-        extraction_offre,
-        f"{titre}\n{description}",
-        projets,
-        domaines,
-        offre["domain"],
+        [
+            (o["brut"]["id"], o["extraction"], o["texte"], o["brut"]["domain"])
+            for o in offres_du_corpus
+        ],
+        projets=list(sections.projets(segmentation)),
+        domaines_cv=list(
+            education.domaines_de_formation(
+                segmentation.texte_de("formation"), cfg.fichier_education
+            )
+        ),
     )
 
-    competences = client.post(
-        "/ai/extract-job",
-        json={
-            "title": offre["title"],
-            "description": offre["description"],
-            "require_minimum": False,
-        },
-    ).json()["skills"]
+    # --- le même calcul, par l'API, de bout en bout -------------------------
+    with chemin.open("rb") as f:
+        extrait = client.post(
+            "/ai/extract-cv", files={"file": (f"{cv_id}.pdf", f, "application/pdf")}
+        )
+    assert extrait.status_code == 200, extrait.text
+    extrait = extrait.json()
+
+    offres_json = []
+    for o in offres_du_corpus:
+        competences = client.post(
+            "/ai/extract-job",
+            json={
+                "title": o["brut"]["title"],
+                "description": o["brut"]["description"],
+                "require_minimum": False,
+            },
+        )
+        assert competences.status_code == 200, competences.text
+        offres_json.append(
+            {
+                "id": o["brut"]["id"],
+                # Le titre et la description sont envoyés BRUTS, non normalisés :
+                # c'est ce que fera Spring Boot, qui stocke le texte tel qu'il
+                # est arrivé. La normalisation est au moteur, pas à l'appelant.
+                "title": o["brut"]["title"],
+                "description": o["brut"]["description"],
+                "domain": o["brut"]["domain"],
+                "skills": competences.json()["skills"],
+            }
+        )
+
     reponse = client.post(
-        "/ai/match",
-        json={
-            "cv": _charge_cv(cv_extrait),
-            "jobs": [
-                {
-                    "id": offre["id"],
-                    "title": offre["title"],
-                    "description": offre["description"],
-                    "domain": offre["domain"],
-                    "skills": competences,
-                }
-            ],
-        },
+        "/ai/match", json={"cv": _charge_cv(extrait), "jobs": offres_json}
     )
     assert reponse.status_code == 200, reponse.text
-    obtenu = reponse.json()["results"][0]
+    obtenu = reponse.json()["results"]
 
-    # L'API rend le JSON de la section 13, qui arrondit à 4 décimales. On
-    # compare donc à la même précision que celle du contrat, et non à la
-    # précision interne du moteur.
-    assert obtenu["score"] == round(attendu.score, 4)
-    for nom, valeur in attendu.subscores.items():
-        assert obtenu["subscores"][nom] == round(valeur, 4), nom
-    assert [(c["job_skill"], c["label"]) for c in obtenu["skills"]] == [
-        (c.job_skill, c.label) for c in attendu.skills
-    ]
-    assert obtenu["config_version"] == "frozen-v1"
-    assert obtenu["percentage"] == attendu.pourcentage
+    # --- la comparaison ----------------------------------------------------
+    marge = QUANTIFICATION_CONTRAT + TOLERANCE_EGALITE
+    assert len(obtenu) == len(attendu) == 30
+
+    assert [r["job_id"] for r in obtenu] == [oid for oid, _ in attendu], (
+        f"{cv_id} : l'API ne classe pas les offres dans le même ordre que le "
+        "moteur. Le tri se fait sur les valeurs non arrondies et départage par "
+        "identifiant d'offre : un ordre différent signifie un score différent, "
+        "pas un arrondi."
+    )
+
+    for resultat_api, (oid, resultat_direct) in zip(obtenu, attendu, strict=True):
+        assert abs(resultat_api["score"] - resultat_direct.score) <= marge, (
+            f"{cv_id} × {oid} : API {resultat_api['score']} contre "
+            f"{resultat_direct.score} pour le moteur. L'application ne rend plus "
+            "le score du rapport."
+        )
+        for nom, valeur in resultat_direct.subscores.items():
+            assert abs(resultat_api["subscores"][nom] - valeur) <= marge, (
+                f"{cv_id} × {oid}, sous-score {nom} : "
+                f"{resultat_api['subscores'][nom]} contre {valeur}"
+            )
+        assert [(c["job_skill"], c["label"]) for c in resultat_api["skills"]] == [
+            (c.job_skill, c.label) for c in resultat_direct.skills
+        ], f"{cv_id} × {oid} : étiquettes différentes"
+        assert resultat_api["config_version"] == "frozen-v1"
 
 
 def test_les_conditions_sont_toujours_vides(client, cv_extrait):

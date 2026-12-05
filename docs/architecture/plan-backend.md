@@ -20,8 +20,12 @@ Livré et **vérifié par 26 tests** (`ai-engine/tests/test_api.py`,
 - les trois endpoints `/ai/extract-cv`, `/ai/extract-job`, `/ai/match`, plus `/health` ;
 - les schémas Pydantic, écrits avant les handlers ;
 - **le test central** : le score rendu par `/ai/match` est **égal** à celui que le trajet
-  d'`evaluation/run.py` obtient pour la même paire (`SYN-01` × `JOB-01`), sous-scores et
-  étiquettes compris — écart mesuré **exactement nul** ;
+  d'`evaluation/run.py` obtient, sur les **300 paires du développement** (10 CV × 30
+  offres) — score, quatre sous-scores, étiquettes **et ordre du classement**. Étendu à la
+  demande de l'étudiante, qui a relevé qu'une paire témoin n'aurait pas détecté le défaut
+  NFKC ; porté de 210 à 300 parce que l'annotation n'a aucun rôle dans une comparaison de
+  calcul et que `SYN-10`, `SYN-07` et `SYN-09` couvrent des chemins que les sept CV annotés
+  ne couvrent pas. **Contrôlé par mutation** : correctif retiré, les 10 CV échouent ;
 - le service démarre sur `frozen-v1` et **refuse de démarrer** sans la configuration gelée ;
 - hors ligne et sans cache, le chargement du modèle **échoue** : il n'ira jamais le
   chercher, donc le gel ne peut pas être contourné par le réseau.
