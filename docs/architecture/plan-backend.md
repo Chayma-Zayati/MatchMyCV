@@ -1,4 +1,4 @@
-# Plan du backend — 6 au 8 décembre 2026
+# Plan du backend — dimanche 6 au mardi 8 décembre 2026
 
 > **Plan, pas du code.** Rien n'est encore implémenté. À valider avant d'écrire la première
 > ligne.
@@ -29,14 +29,25 @@ Cinq règles non négociables, reprises de `CLAUDE.md` :
 1. **Aucune requête sortante, aucune URL, aucun scraping.** Aucun champ URL dans aucun
    formulaire, aucun DTO, aucune table. `source_url` existe dans le corpus pour la
    traçabilité : il n'est **pas** chargé par l'application.
-2. **Les `gold_skills` et `gold_conditions` ne sont jamais chargés.** L'application lit
-   `database/seeds/jobs/` (`JOB-101+`, `origin: PUBLISHED`), **jamais** `dataset/jobs/`
-   (`JOB-01` à `JOB-30`, `origin: CORPUS`). Un test le vérifie — c'est la parade de R12.
-3. **Aucun vrai CV dans Git.** `dataset/cvs/raw/` et `anonymized/` restent ignorés ; les
+2. **Le catalogue, c'est 7 offres : `JOB-101` à `JOB-107`, et elles seules.** L'application
+   lit `database/seeds/jobs/` (`origin: PUBLISHED`), **jamais** `dataset/jobs/` (`JOB-01` à
+   `JOB-30`, `origin: CORPUS`, annoté, porteur des `gold_skills`). Les deux ensembles sont
+   disjoints : 30 + 7 ne fait pas un catalogue de 37, il fait **7 offres dans l'application
+   et 30 réservées à l'évaluation**. Une version antérieure de ce plan écrivait « ~37
+   offres » — c'était une faute d'arithmétique, en contradiction avec cette règle même ; le
+   contrôle a montré qu'aucune offre du corpus n'avait été recopiée (intersection vide).
+   **Vérifié par `ai-engine/tests/test_catalogue.py`**, cinq tests, dont un qui compare les
+   **textes** et pas seulement les identifiants : recopier `JOB-07` en `JOB-108` avec
+   `origin: PUBLISHED` contournerait la règle au lieu de la respecter, et échoue. C'est la
+   parade de R12. Sept offres suffisent à une démonstration, et le cloisonnement reste net.
+3. **Les `gold_skills` et `gold_conditions` ne sont jamais chargés** (§6.3), ni
+   `source_url` : le chargeur les ignore, et un test vérifie qu'ils sont déjà absents du
+   catalogue — un champ ignoré finit toujours par être lu un jour par quelqu'un.
+4. **Aucun vrai CV dans Git.** `dataset/cvs/raw/` et `anonymized/` restent ignorés ; les
    PDF téléversés par l'application vont dans un volume Docker, pas dans le dépôt.
-4. **FastAPI est sans état** : aucune connexion à PostgreSQL, aucune écriture, aucun cache
+5. **FastAPI est sans état** : aucune connexion à PostgreSQL, aucune écriture, aucun cache
    entre deux requêtes.
-5. **Spring Boot est le seul propriétaire des données.**
+6. **Spring Boot est le seul propriétaire des données.**
 
 ## 1. FastAPI — `ai-engine/app/`
 
@@ -73,11 +84,11 @@ que la démonstration montre le moteur évalué.
 
 ### Deux choix à valider
 
-- **Le classement se fait en un seul appel.** Spring envoie le CV extrait **et les 37
-  offres extraites** dans une requête, FastAPI rend le classement complet. Avec ~37 offres
-  c'est un payload de quelques centaines de kilo-octets et un seul chargement de modèle.
-  L'alternative — un appel par offre — multiplierait par 37 le surcoût réseau pour un gain
-  nul. **Conséquence assumée** : Spring n'a besoin d'**aucun** embedding pour le MVP, donc
+- **Le classement se fait en un seul appel.** Spring envoie le CV extrait **et les 7
+  offres extraites du catalogue** dans une requête, FastAPI rend le classement complet. Avec **7
+  offres** c'est un payload de quelques dizaines de kilo-octets et un seul chargement de
+  modèle. L'alternative — un appel par offre — multiplierait par 7 le surcoût réseau pour
+  un gain nul. **Conséquence assumée** : Spring n'a besoin d'**aucun** embedding pour le MVP, donc
   les colonnes `vector(384)` existent (§16) mais restent **NULL**. La recherche vectorielle
   est P1, la section 16 le dit déjà : « avec ~30 offres le MVP classe exhaustivement ».
 - **L'extraction est séparée du matching.** Trois endroits doivent produire le même score
@@ -204,23 +215,35 @@ Trois points de vigilance :
 L'ordre suit une règle : **chaque jour se termine sur quelque chose qui tourne et qui est
 testé**. Aucun jour ne dépend d'un travail du lendemain.
 
-### Samedi 6 décembre — FastAPI, de bout en bout
+### Dimanche 6 décembre — FastAPI, de bout en bout
 
 1. `docker-compose.yml` (encore **vide** aujourd'hui) : service `db` (pgvector), service
    `ai`. Réseau interne ; **seuls** le front et Spring exposeront un port.
-2. Schémas Pydantic des trois endpoints, écrits **avant** les handlers : ce sont eux le
+2. **Le modèle d'embeddings est intégré à l'image, pas téléchargé à l'exécution.** Le
+   `Dockerfile` le récupère **à la révision figée**
+   `e8f8c211226b894fcb81acc59f3b34ba3efd5f42` pendant la construction (ou il est monté en
+   volume depuis un cache local), et le conteneur démarre avec **`HF_HUB_OFFLINE=1`**.
+   Deux raisons, et la seconde est la plus importante :
+   - la démonstration ne doit pas dépendre d'internet le jour de la soutenance ;
+   - **un téléchargement implicite contournerait le gel.** Sans `HF_HUB_OFFLINE=1`, une
+     résolution de `main` pourrait rapporter un modèle différent de celui évalué, sans que
+     rien ne le signale. Avec, toute tentative d'accès réseau **échoue au démarrage** au
+     lieu de réussir silencieusement.
+   Un test vérifie qu'au démarrage le service **refuse de partir** si le modèle n'est pas
+   déjà présent localement — c'est-à-dire qu'il n'ira jamais le chercher.
+3. Schémas Pydantic des trois endpoints, écrits **avant** les handlers : ce sont eux le
    contrat.
-3. Les trois endpoints, chacun déléguant au moteur gelé sans un calcul de son cru.
-4. Tests : un PDF de développement passe de bout en bout ; un PDF vierge rend 422 ; une
+4. Les trois endpoints, chacun déléguant au moteur gelé sans un calcul de son cru.
+5. Tests : un PDF de développement passe de bout en bout ; un PDF vierge rend 422 ; une
    offre à 2 compétences rend 422 ; **le score rendu par `/ai/match` est égal à celui que
    `evaluation/run.py` obtient pour la même paire** — c'est le test qui prouve que l'API
    expose bien le moteur évalué.
-5. Vérifier que le service **refuse de démarrer** si `frozen.yaml` est altéré.
+6. Vérifier que le service **refuse de démarrer** si `frozen.yaml` est altéré.
 
 **Fin de journée** : `curl` donne un score explicable sur un vrai CV. Le reste n'est que
 persistance et affichage.
 
-### Dimanche 7 décembre — PostgreSQL et Spring Boot, écriture
+### Lundi 7 décembre — PostgreSQL et Spring Boot, écriture
 
 1. Migrations Flyway : les 9 tables, les contraintes d'unicité, l'index HNSW, et la table
    `skills` alimentée depuis le dictionnaire.
@@ -234,7 +257,7 @@ persistance et affichage.
 **Fin de journée** : un CV téléversé est en base avec ses compétences, ses preuves, ses
 projets et sa formation ; le catalogue est chargé.
 
-### Lundi 8 décembre — matching, lecture, cohérence
+### Mardi 8 décembre — matching, lecture, cohérence
 
 1. `POST /api/matches` (avec et sans `jobId`) : lit le CV et le catalogue, appelle
    `/ai/match`, **enregistre** dans `match_results` et `match_skill_results`.
@@ -253,8 +276,10 @@ projets et sa formation ; le catalogue est chargé.
 
 ## 6. Ce que ce plan ne fait pas, et pourquoi
 
-- **Pas de recherche vectorielle** : P1, et avec 37 offres le classement exhaustif est
-  instantané. Les colonnes et l'index existent pour que l'ajout soit une requête, pas une
+- **Pas de recherche vectorielle** : P1, et avec 7 offres le classement exhaustif est
+  instantané. **pgvector est donc prévu mais PAS utilisé** dans le MVP — à écrire tel quel
+  dans le rapport : le jury ne doit pas croire que l'application fait de la recherche
+  vectorielle en base. Les colonnes et l'index existent pour que l'ajout soit une requête, pas une
   migration.
 - **Pas de conditions à vérifier, pas de LLM** : abandonnés par D-014. `conditions: []`
   reste dans le JSON pour que §14 soit structurelle.
@@ -268,8 +293,9 @@ projets et sa formation ; le catalogue est chargé.
 
 | Risque | Parade |
 |---|---|
-| Premier contact avec pgvector et Flyway sous Docker | les migrations du dimanche sont écrites **avant** les entités ; en cas de blocage, le samedi a déjà livré un service utile |
-| Contrat Spring / FastAPI (R9) | schémas Pydantic écrits avant les handlers, test de contrat lundi, OpenAPI |
+| Premier contact avec pgvector et Flyway sous Docker | les migrations du lundi sont écrites **avant** les entités ; en cas de blocage, le dimanche a déjà livré un service utile |
+| Contrat Spring / FastAPI (R9) | schémas Pydantic écrits avant les handlers, test de contrat mardi, OpenAPI |
 | Démarrage lent de FastAPI (chargement du modèle) | chargé **une fois** au démarrage ; `GET /health` qui attend le modèle prêt |
-| Charge des cours | chaque journée est autonome ; si lundi déborde, `GET /api/jobs` passe en dernier (c'est la coupe que §33 prévoit déjà) |
+| Le modèle téléchargé à l'exécution le jour de la soutenance, ou pire, dans une autre révision | intégré à l'image à la révision figée, `HF_HUB_OFFLINE=1`, démarrage refusé si absent |
+| Charge des cours | chaque journée est autonome ; si mardi déborde, `GET /api/jobs` passe en dernier (c'est la coupe que §33 prévoit déjà) |
 | Dérive du moteur pendant l'intégration | `test_gel_moteur.py` dans la suite, exécuté à chaque fois |

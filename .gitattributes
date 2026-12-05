@@ -1,0 +1,39 @@
+# Fins de ligne — fixées pour que le dépôt soit identique sur toutes les machines.
+#
+# Pourquoi ce fichier existe : le 2026-12-05, le manifeste du gel du moteur
+# (docs/moteur_fige.json, décision D-039) a d'abord échoué sur une machine
+# propre parce que le même fichier pesait 18 555 octets sous Windows et 18 105
+# dans le dépôt — conversion automatique CRLF/LF. Les empreintes normalisent
+# désormais les fins de ligne, mais mieux vaut que le problème ne se repose pas
+# ailleurs.
+
+# Par défaut : git décide, et stocke en LF.
+* text=auto eol=lf
+
+# Code et données : LF partout, y compris dans la copie de travail. Ce sont les
+# fichiers lus par le moteur, les tests et Docker.
+*.py   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.csv  text eol=lf
+*.java text eol=lf
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.sql  text eol=lf
+Makefile text eol=lf
+Dockerfile text eol=lf
+
+# Scripts Windows : CRLF, sinon cmd.exe ne les lit pas.
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binaires : jamais touchés. Un PDF converti est un PDF corrompu, et les PDF des
+# CV de test sont versionnés (§5.2).
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.ttf  binary
+*.docx binary
+*.xlsx binary
