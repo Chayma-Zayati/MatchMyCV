@@ -462,3 +462,54 @@
 {"horodatage": "2026-12-05T14:41:28+00:00", "evenement": "lecture", "commit": "12b93f8", "pid": 30204, "cv": "CVT-11", "raison": "evaluation unique apres gel (tag frozen-v1) ; relance apres correctif ff70820, premier essai interrompu par TestDataLocked sans ecriture de resultats"}
 {"horodatage": "2026-12-05T14:41:28+00:00", "evenement": "lecture", "commit": "12b93f8", "pid": 30204, "cv": "CVT-12", "raison": "evaluation unique apres gel (tag frozen-v1) ; relance apres correctif ff70820, premier essai interrompu par TestDataLocked sans ecriture de resultats"}
 {"horodatage": "2026-12-05T14:41:28+00:00", "evenement": "fermeture", "commit": "12b93f8", "pid": 30204, "raison": "evaluation unique apres gel (tag frozen-v1) ; relance apres correctif ff70820, premier essai interrompu par TestDataLocked sans ecriture de resultats"}
+{"horodatage": "2026-12-05T14:47:05+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 33820, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:05+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 33820, "cv": "CVT-08", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:05+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 33820, "cv": "CVT-11", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:05+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 33820, "cv": "CVT-03", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:05+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 33820, "cv": "CVT-08", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:08+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 33820, "cv": "CVT-11", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:09+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 33820, "cv": "CVT-03", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:09+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 33820, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE : aucun code ni configuration modifie"}
+{"horodatage": "2026-12-05T14:47:35+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 17888, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:35+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 17888, "cv": "CVT-01", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:35+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 17888, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:52+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 29384, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:52+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-01", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-02", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-03", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-04", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-05", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-06", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-07", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-08", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-09", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-10", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-11", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:53+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 29384, "cv": "CVT-12", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:47:54+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 29384, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:36+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 4084, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:36+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-01", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:42+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-02", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:42+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-03", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:42+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-04", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:43+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-05", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:43+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-06", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:44+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-07", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:44+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-08", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:45+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-09", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:45+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-10", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:46+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-11", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:46+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 4084, "cv": "CVT-12", "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:48:46+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 4084, "raison": "analyse d'erreurs apres eval-test-v1 (section 21), LECTURE SEULE"}
+{"horodatage": "2026-12-05T14:51:16+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-05T14:51:16+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 20324, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "ouverture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "lecture", "commit": "5ac1637", "pid": 20324, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-05T14:51:39+00:00", "evenement": "fermeture", "commit": "5ac1637", "pid": 20324, "raison": "test automatisé du garde-fou"}
