@@ -57,10 +57,25 @@ Mesuré, non supposé :
 `2.11.0+cpu` (`torch.version.cuda` vaut `None`) et les 10 CV passent à l'intérieur de
 l'image : la réserve de D-041 sur la variante CPU est **levée par une mesure**.
 
-Point ouvert, non bloquant : l'image pèse **8,35 Go**. `torch` n'y est que pour 752 Mo ; le
-cache du modèle occupe **4,1 Go** parce que `snapshot_download` récupère les 28 fichiers du
-dépôt, dont les variantes ONNX, OpenVINO, TensorFlow et Rust qu'on n'utilise pas. Un
-`ignore_patterns` ramènerait l'image vers 4 Go sans changer un score.
+**Image allégée le 2026-12-06 : 8,35 Go → 3,90 Go.** La cause du poids était mesurée —
+`snapshot_download` rapatriait les **28 fichiers** du dépôt de modèle, soit les poids
+`safetensors` que `sentence-transformers` charge *et* les mêmes poids convertis en ONNX,
+OpenVINO, TensorFlow et Rust. Le cache `/opt/hf` est passé de **4,1 Go à 458 Mo, 19
+fichiers** ; `torch` n'y était que pour 752 Mo et n'a pas bougé.
+
+Le filtre est une **liste blanche** de 9 fichiers (`allow_patterns`), et non une liste noire.
+La différence compte : une liste noire laisserait entrer en silence un format publié plus
+tard, alors qu'une liste blanche ne peut que **manquer** un fichier — et ce manque est
+bruyant, `sentence-transformers` refusant alors de charger le modèle. Aucun joker dans la
+liste, pour la même raison.
+
+Vérifié, et pas supposé : hors ligne et sans réseau (`--network none`, `HF_HUB_OFFLINE=1`),
+le modèle **se charge depuis l'image allégée** — `frozen-v1`, la bonne révision, un vecteur
+`(1, 384)` de norme 1,0 — puis **les 300 paires repassent dans le conteneur allégé**, 10 CV,
+scores, quatre sous-scores, étiquettes et ordre du classement identiques. Deux tests de
+`test_api_hors_ligne.py` verrouillent le filtre : qu'il soit bien une liste blanche sans
+joker, et qu'il **couvre tout ce que contient le cache local du moteur évalué** — contrôle
+fait contre ce cache, et non contre une liste recopiée.
 
 ### Jour 2 commencé le 2026-12-05 — les migrations
 
@@ -72,8 +87,48 @@ Les 10 contraintes ont été contrôlées en leur soumettant des données qu'ell
 refuser. `ai-engine/tests/test_migrations.py` les verrouille sur leurs sources, sans exiger
 Docker, et trois mutations vérifient que ces tests peuvent échouer.
 
-Reste du jour 2 : les entités JPA, le client HTTP vers FastAPI, `POST /api/cvs`,
-`GET /api/cvs/{id}` et le chargeur idempotent du catalogue.
+### Jour 2 terminé le 2026-12-06 — Spring Boot écrit et lit
+
+Les 9 entités JPA, leurs dépôts, le client HTTP vers FastAPI, `POST /api/cvs`,
+`GET /api/cvs/{id}` et le chargeur du catalogue sont écrits. **32 tests, 0 échec, 0 ignoré**,
+dont les 6 qui exigent PostgreSQL : Flyway applique les cinq migrations et Hibernate valide
+le schéma en `ddl-auto: validate`.
+
+Trois points à retenir.
+
+**La chaîne du dictionnaire est vérifiée de bout en bout**, comme demandé. `V4` n'est pas
+écrite à la main : `database/scripts/generer_migration_skills.py` la **génère** depuis
+`skills.yaml`. `DictionnaireEnBaseTest` ferme la boucle en trois temps — l'empreinte SHA-256
+de `skills.yaml` égale celle que `frozen.yaml` enregistre, la table `skills` égale le fichier
+**champ par champ**, et aucun alias n'est stocké en base. Contrôlé par mutation : `'Java'`
+changé en `'Java SE'` dans `V4` est détecté, en nommant `[libelle de java]` ; `V4` restaurée
+à l'octet. Il n'y a donc pas deux listes qui pourraient diverger.
+
+**`V5` ajoute `cvs.warnings`.** Écart assumé avec le tableau de §16, qui a été écrit avant
+qu'on sache que le moteur émet des avertissements de segmentation — et avant de mesurer que
+**6 CV de test sur 12** sont signalés non fiables. Sans la colonne, `POST /api/cvs` les
+rendrait une fois et `GET /api/cvs/{id}` ne les retrouverait jamais ; les recalculer en Java
+serait la seconde segmentation que §15 interdit.
+
+**`mvn test` est cassé sur cette machine, pas dans le code.** Le fichier de classe d'un seul
+test disparaît quelques secondes après que Maven l'a écrit, alors que le build annonce
+`BUILD SUCCESS` ; Surefire déclare alors `Unable to create test class`. La cause est hors de
+Maven — un processus de la machine supprime ce fichier — et renommer la classe n'y change
+rien. **Route de vérification retenue, à utiliser tant que la cause n'est pas identifiée** :
+copier les sources *dans* un conteneur Maven, et non les monter en bind (un bind mount
+expose le système de fichiers de l'hôte, donc le suppresseur s'applique encore et la panne se
+reproduit — ce qui m'a d'abord fait croire, à tort, que le code était en cause).
+
+```bash
+docker run --rm -v "C:/ISIMM/Master1/MatchMyCV:/depot:ro" -v "C:/Users/WSI/.m2:/root/.m2"   -e MATCHMYCV_DB_URL="jdbc:postgresql://host.docker.internal:55433/matchmycv"   -e POSTGRES_USER=matchmycv -e POSTGRES_PASSWORD=essai   --add-host=host.docker.internal:host-gateway   maven:3.9-eclipse-temurin-21 sh -c "mkdir -p /travail/backend /travail/ai-engine/data     /travail/config /travail/database   && cp -r /depot/backend/src /depot/backend/pom.xml /travail/backend/   && cp /depot/ai-engine/data/*.yaml /travail/ai-engine/data/   && cp /depot/config/*.yaml /travail/config/   && cp -r /depot/database/migrations /travail/database/   && cd /travail/backend && mvn -B -ntp test"
+```
+
+C'est ce détour qui a mis au jour le **seul vrai défaut** de la journée : une violation de
+contrainte sur un paramètre de requête remontait en **500**, donc le serveur annonçait une
+panne là où l'entrée était invalide. Corrigé par un gestionnaire dédié, qui rend 400.
+
+Reste le jour 3 : `POST /api/matches` (avec et sans `jobId`), `GET /api/matches/{id}`,
+`GET /api/jobs`, `POST /api/analyses` et le test d'identité de §17.1.
 
 ---
 

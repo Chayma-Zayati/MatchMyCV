@@ -93,19 +93,30 @@
             <!--
               Compilation NON incrémentale, volontairement.
 
-              Pourquoi : le 2026-12-06, la compilation incrémentale a cessé
-              d'émettre le fichier de classe d'un seul test (CvControllerTest)
-              tout en annonçant « BUILD SUCCESS » et « Compiling 5 source
-              files ». Surefire trouvait alors le test par son nom mais pas sa
-              classe, et déclarait « Unable to create test class » — un message
-              sans rapport avec le contenu du test. Le même javac, appelé à la
-              main sur les mêmes fichiers avec le même classpath, produisait
-              bien les six classes.
+              Ce réglage a d'abord été posé en croyant qu'il corrigeait la
+              panne décrite ci-dessous. C'ÉTAIT FAUX. La correction est écrite
+              ici plutôt qu'effacée, parce que la panne subsiste et que la
+              prochaine personne à la rencontrer doit savoir ce qui a déjà été
+              essayé en vain.
 
-              Le module compte quelques dizaines de fichiers : tout recompiler
-              coûte quelques secondes, et un build qui échoue sans raison
-              visible en coûterait beaucoup plus à la première personne qui
-              clone le dépôt.
+              La panne, observée le 2026-12-06 sur CETTE machine seulement :
+              Maven annonce « BUILD SUCCESS » et « Compiling 6 source files »,
+              mais le fichier de classe d'un seul test disparaît quelques
+              secondes après avoir été écrit. Surefire trouve alors le test par
+              son nom et pas sa classe, et déclare « Unable to create test
+              class » — un message sans rapport avec le contenu du test. La
+              cause est HORS de Maven : un processus de la machine supprime ce
+              fichier de classe. Renommer la classe n'y change rien, et la même
+              suite compile et passe entièrement quand les sources sont COPIÉES
+              dans un conteneur Maven — 32 tests, 0 échec. C'est donc la route
+              de vérification retenue, consignée dans
+              docs/architecture/plan-backend.md.
+
+              Le réglage est néanmoins conservé : le module compte quelques
+              dizaines de fichiers, tout recompiler coûte quelques secondes, et
+              un état incrémental périmé est une source classique de build
+              faussement vert — ce qu'on ne veut pas sur le dépôt que le jury
+              clonera.
             -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
