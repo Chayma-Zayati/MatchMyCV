@@ -143,46 +143,80 @@ class IdentiteParcoursTest {
     // =========================================================================
 
     /**
-     * Cas d'egalite EXACTE : une offre dont le domaine ne rapporte rien.
+     * L'IDENTITE EXACTE, AVEC LE DOMAINE FOURNI (D-043).
      *
-     * <p>{@code JOB-101} est classee {@code domain: autre}, dont la colonne vaut
-     * 0,0 pour les sept domaines de formation (D-042). {@code S_education} y vaut
-     * donc 0 des deux cotes, et le score complet doit coincider. C'est le seul cas
-     * ou la section 26 est litteralement verifiable, et il l'est.
+     * <p>C'est le controle que la section 26 demande, et il est desormais
+     * atteignable : le domaine est un champ facultatif de {@code /api/analyses},
+     * donc le texte colle peut porter la meme information que l'offre
+     * enregistree. Score, quatre sous-scores et etiquettes doivent coincider.
+     *
+     * <p>Le texte colle vient d'une FIXTURE, et non de la base : prendre le texte
+     * dans la base des deux cotes testerait surtout que la base rend deux fois la
+     * meme chaine. Le fichier est verifie par le test suivant.
      */
     @Test
-    void sur_une_offre_sans_apport_de_domaine_le_texte_colle_donne_le_meme_score() {
-        MatchDtos.MatchVue enregistree = parIdentifiant("JOB-101");
-        MatchDtos.MatchVue collee = analyses.analyser(cvId, texteDe("JOB-101"));
+    void avec_le_domaine_fourni_le_texte_colle_donne_exactement_le_meme_score()
+            throws Exception {
+        MatchDtos.MatchVue enregistree = parIdentifiant("JOB-103");
+        MatchDtos.MatchVue collee = analyses.analyser(
+                cvId, fixture("avidea_qa_automatisation.txt"), "genie-logiciel");
 
-        assertThat(enregistree.sousScores().education())
-                .as("D-042 : la colonne « autre » vaut 0,0 partout")
-                .isZero();
         assertThat(collee.score())
                 .isCloseTo(enregistree.score(), org.assertj.core.data.Offset.offset(TOLERANCE));
+        assertThat(collee.sousScores().skills())
+                .isCloseTo(enregistree.sousScores().skills(), org.assertj.core.data.Offset.offset(TOLERANCE));
+        assertThat(collee.sousScores().projects())
+                .isCloseTo(enregistree.sousScores().projects(), org.assertj.core.data.Offset.offset(TOLERANCE));
+        assertThat(collee.sousScores().education())
+                .isCloseTo(enregistree.sousScores().education(), org.assertj.core.data.Offset.offset(TOLERANCE));
+        assertThat(collee.sousScores().global())
+                .isCloseTo(enregistree.sousScores().global(), org.assertj.core.data.Offset.offset(TOLERANCE));
         assertThat(etiquettes(collee)).isEqualTo(etiquettes(enregistree));
+        assertThat(collee.educationEvaluable()).isTrue();
     }
 
     /**
-     * Cas general : trois sous-scores sur quatre coincident, le quatrieme ne PEUT
-     * pas.
+     * La fixture est le texte de {@code JOB-103}, au caractere pres.
      *
-     * <p>C'est un ECART DE SPECIFICATION, mesure ici plutot que tu. La section 26
-     * demande qu'« un texte colle et la meme offre enregistree donnent exactement
-     * le meme score ». Or la section 17.2 fixe le corps de {@code /api/analyses} a
-     * {@code {cvId, jobText}} : un texte colle ne porte aucun domaine, et la
-     * section 9.3 fait alors {@code S_education = 0}, ce qu'elle qualifie
-     * explicitement de comportement prevu. Les deux exigences sont donc
-     * incompatibles des que l'offre a un domaine et le CV une formation reconnue.
-     *
-     * <p>Ce que le test etablit : l'ecart vient UNIQUEMENT du terme de formation,
-     * au poids pres (0,05 dans le jeu gele B). Si un jour il venait d'ailleurs, ce
-     * test le dirait.
+     * <p>Sans ce controle, la fixture pourrait deriver et le test precedent
+     * comparerait a nouveau DEUX TEXTES DIFFERENTS sans le dire -- exactement le
+     * piege que la fixture du moteur tendait avec sa ligne de bandeau
+     * (« AVIDEA - Tunis, Tunisie »), que la section 6.2 fait retirer d'une
+     * description enregistree.
      */
     @Test
-    void sur_une_offre_a_domaine_seul_le_terme_de_formation_differe() {
+    void la_fixture_collee_est_bien_le_texte_de_l_offre_enregistree() throws Exception {
+        java.util.Map<String, Object> offre = jdbc.queryForMap(
+                "SELECT title, description FROM jobs WHERE external_id = 'JOB-103'");
+        assertThat(fixture("avidea_qa_automatisation.txt"))
+                .isEqualTo(offre.get("title") + "\n" + offre.get("description"));
+    }
+
+    /**
+     * Sans domaine : {@code S_education} vaut 0, et la reponse le DECLARE non
+     * evaluable.
+     *
+     * <p>La nuance est tout l'objet de D-043. Un vrai zero existe -- celui du
+     * domaine {@code autre}, dont la colonne vaut 0,0 pour les sept domaines de
+     * formation (D-042) -- et l'interface doit pouvoir les distinguer : une
+     * absence d'information n'est pas une mesure.
+     *
+     * <p>Les trois sous-scores qui ne dependent que du texte restent identiques,
+     * et l'ecart de score vient du SEUL terme de formation, au poids pres (0,05
+     * dans le jeu gele B). Si un jour il venait d'ailleurs, ce test le dirait.
+     */
+    @Test
+    void sans_domaine_le_sous_score_de_formation_est_declare_non_evaluable()
+            throws Exception {
         MatchDtos.MatchVue enregistree = parIdentifiant("JOB-103");
-        MatchDtos.MatchVue collee = analyses.analyser(cvId, texteDe("JOB-103"));
+        MatchDtos.MatchVue collee =
+                analyses.analyser(cvId, fixture("avidea_qa_automatisation.txt"), null);
+
+        assertThat(collee.educationEvaluable()).isFalse();
+        assertThat(collee.sousScores().education()).isZero();
+        assertThat(enregistree.educationEvaluable())
+                .as("une offre du catalogue porte toujours un domaine")
+                .isTrue();
 
         assertThat(collee.sousScores().skills())
                 .isCloseTo(enregistree.sousScores().skills(), org.assertj.core.data.Offset.offset(TOLERANCE));
@@ -190,19 +224,43 @@ class IdentiteParcoursTest {
                 .isCloseTo(enregistree.sousScores().projects(), org.assertj.core.data.Offset.offset(TOLERANCE));
         assertThat(collee.sousScores().global())
                 .isCloseTo(enregistree.sousScores().global(), org.assertj.core.data.Offset.offset(TOLERANCE));
-        assertThat(etiquettes(collee))
-                .as("les competences, elles, ne dependent que du texte")
-                .isEqualTo(etiquettes(enregistree));
-
-        assertThat(collee.sousScores().education())
-                .as("un texte colle ne porte pas de domaine (section 17.2)")
-                .isZero();
-
-        double poidsEducation = 0.05;
-        double ecartAttendu = poidsEducation * enregistree.sousScores().education();
         assertThat(enregistree.score() - collee.score())
                 .as("l'ecart vient du SEUL terme de formation")
-                .isCloseTo(ecartAttendu, org.assertj.core.data.Offset.offset(1e-3));
+                .isCloseTo(0.05 * enregistree.sousScores().education(),
+                        org.assertj.core.data.Offset.offset(1e-3));
+    }
+
+    /**
+     * Un zero du domaine {@code autre} reste un VRAI zero, et se declare evaluable.
+     *
+     * <p>{@code JOB-101} est classee {@code autre} (D-042), dont la colonne vaut
+     * 0,0 partout. Le sous-score est donc nul par mesure et non par absence
+     * d'information : c'est le cas que D-043 oblige a ne pas confondre avec le
+     * precedent. Et comme les deux cotes valent 0, l'identite y est exacte meme
+     * sans domaine fourni.
+     */
+    @Test
+    void sur_le_domaine_autre_le_zero_est_une_mesure_et_l_identite_tient() {
+        MatchDtos.MatchVue enregistree = parIdentifiant("JOB-101");
+        MatchDtos.MatchVue collee = analyses.analyser(cvId, texteDe("JOB-101"), "autre");
+
+        assertThat(enregistree.sousScores().education())
+                .as("D-042 : la colonne « autre » vaut 0,0 pour les sept domaines")
+                .isZero();
+        assertThat(enregistree.educationEvaluable()).isTrue();
+        assertThat(collee.educationEvaluable()).isTrue();
+        assertThat(collee.score())
+                .isCloseTo(enregistree.score(), org.assertj.core.data.Offset.offset(TOLERANCE));
+        assertThat(etiquettes(collee)).isEqualTo(etiquettes(enregistree));
+    }
+
+    /** Un domaine hors des douze valeurs est refuse, sans appeler le moteur. */
+    @Test
+    void un_domaine_inconnu_est_refuse() {
+        org.assertj.core.api.Assertions
+                .assertThatThrownBy(() -> analyses.analyser(cvId, "Titre\nCorps.", "fullstak"))
+                .isInstanceOf(AnalyseService.DomaineInconnu.class)
+                .hasMessageContaining("fullstack");
     }
 
     // =========================================================================
@@ -226,7 +284,7 @@ class IdentiteParcoursTest {
                 "match_skill_results");
         Map<String, Long> avant = compter(tables);
 
-        MatchDtos.MatchVue vue = analyses.analyser(cvId, texteDe("JOB-103"));
+        MatchDtos.MatchVue vue = analyses.analyser(cvId, texteDe("JOB-103"), null);
         assertThat(vue.score()).isBetween(0.0, 1.0);
         assertThat(vue.id()).as("aucune ligne, donc aucun identifiant").isNull();
 
@@ -265,17 +323,28 @@ class IdentiteParcoursTest {
      * Le texte d'une offre enregistree, tel qu'une candidate le collerait.
      *
      * <p>Intitule puis corps, c'est-a-dire exactement ce que
-     * {@code AnalyseService.decouper} reconstruira. Le fichier de fixture
-     * {@code avidea_qa_automatisation.txt} n'est PAS utilise ici, et c'est
-     * deliberé : il porte une ligne de bandeau (« AVIDEA - Tunis, Tunisie ») que
-     * la section 6.2 fait retirer d'une description enregistree. Comparer la
-     * fixture a {@code JOB-103} comparerait donc deux textes DIFFERENTS, et la
-     * section 17.1 ne promet l'identite que pour le MEME texte.
+     * {@code AnalyseService.decouper} reconstruira. Utilise pour les offres sans
+     * fixture dediee ; {@code JOB-103} en a une, dans
+     * {@code src/test/resources/offres-collees/}. La fixture du MOTEUR
+     * ({@code ai-engine/tests/fixtures/pasted_offers/}) ne convient pas a ce
+     * controle : elle porte une ligne de bandeau (« AVIDEA - Tunis, Tunisie ») que
+     * la section 6.2 fait retirer d'une description enregistree, donc la comparer
+     * a {@code JOB-103} comparerait deux textes DIFFERENTS.
      */
     private String texteDe(String identifiant) {
         Map<String, Object> offre = jdbc.queryForMap(
                 "SELECT title, description FROM jobs WHERE external_id = ?", identifiant);
         return offre.get("title") + "\n" + offre.get("description");
+    }
+
+    /** Le texte d'une offre collee, lu dans {@code src/test/resources}. */
+    private String fixture(String nom) throws Exception {
+        try (var flux = getClass().getResourceAsStream("/offres-collees/" + nom)) {
+            if (flux == null) {
+                throw new AssertionError("fixture absente : " + nom);
+            }
+            return new String(flux.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
     }
 
     private MatchDtos.MatchVue parIdentifiant(String identifiant) {

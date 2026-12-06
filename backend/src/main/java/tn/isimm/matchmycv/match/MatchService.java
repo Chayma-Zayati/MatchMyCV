@@ -91,7 +91,9 @@ public class MatchService {
                                 + resultat.jobId());
             }
             MatchResult ligne = enregistrer(cv, offre, resultat);
-            vues.add(vue(ligne.getId(), offre, resultat, ligne.getCreatedAt()));
+            // Une offre du catalogue porte toujours un domaine : la colonne est
+            // NOT NULL (section 16) et le schema la contraint aux douze valeurs.
+            vues.add(vue(ligne.getId(), offre, resultat, true, ligne.getCreatedAt()));
         }
         return new MatchDtos.ClassementVue(
                 cv.getId(), cv.getLabel(), reponse.configVersion(), vues);
@@ -128,6 +130,10 @@ public class MatchService {
                 competences,
                 List.of(),
                 ligne.getConfigVersion(),
+                // Relu depuis `match_results`, donc issu du catalogue : le
+                // domaine etait connu. Une analyse ponctuelle n'ecrit rien, il
+                // n'existe aucune ligne a relire pour elle.
+                true,
                 ligne.getCreatedAt());
     }
 
@@ -189,7 +195,12 @@ public class MatchService {
         return resultats.save(ligne);
     }
 
+    /**
+     * @param educationEvaluable vrai des que le domaine de l'offre etait connu du
+     *     moteur. Faux seulement pour une offre collee sans domaine (D-043).
+     */
     static MatchDtos.MatchVue vue(Long id, Job offre, AiContracts.MatchResult resultat,
+                                  boolean educationEvaluable,
                                   java.time.OffsetDateTime calculeLe) {
         return new MatchDtos.MatchVue(
                 id,
@@ -218,6 +229,7 @@ public class MatchService {
                         .toList(),
                 resultat.warnings() == null ? List.of() : resultat.warnings(),
                 resultat.configVersion(),
+                educationEvaluable,
                 calculeLe);
     }
 

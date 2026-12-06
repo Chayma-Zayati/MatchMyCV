@@ -66,7 +66,7 @@ class AnalyseServiceTest {
         when(ia.extraireOffre(anyString(), anyString())).thenReturn(uneExtraction());
         when(ia.apparier(any(), any())).thenReturn(uneReponse());
 
-        MatchDtos.MatchVue vue = service.analyser(1L, "Titre\n\nCorps de l'offre.");
+        MatchDtos.MatchVue vue = service.analyser(1L, "Titre\n\nCorps de l'offre.", null);
 
         assertThat(vue.id()).isNull();
         assertThat(vue.calculeLe()).isNull();
@@ -124,7 +124,7 @@ class AnalyseServiceTest {
         when(ia.extraireOffre(anyString(), anyString()))
                 .thenThrow(new AiRefus("offre trop pauvre : 1 competence extraite"));
 
-        assertThatThrownBy(() -> service.analyser(1L, "Chef de projet\nSenior."))
+        assertThatThrownBy(() -> service.analyser(1L, "Chef de projet\nSenior.", null))
                 .isInstanceOf(AiRefus.class)
                 .hasMessageContaining("trop pauvre");
     }
@@ -145,7 +145,7 @@ class AnalyseServiceTest {
         when(ia.extraireOffre(anyString(), anyString())).thenReturn(uneExtraction());
         when(ia.apparier(any(), any())).thenReturn(uneReponse());
 
-        service.analyser(1L, "Titre\nCorps.");
+        service.analyser(1L, "Titre\nCorps.", null);
 
         @SuppressWarnings("unchecked")
         org.mockito.ArgumentCaptor<List<AiContracts.JobPayload>> capture =
@@ -159,7 +159,7 @@ class AnalyseServiceTest {
     void un_cv_inconnu_est_refuse_avant_d_extraire_l_offre() {
         when(cvs.findById(9L)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.analyser(9L, "Titre\nCorps."))
+        assertThatThrownBy(() -> service.analyser(9L, "Titre\nCorps.", null))
                 .isInstanceOf(CvService.CvIntrouvable.class);
         verifyNoInteractions(ia);
     }
@@ -170,7 +170,7 @@ class AnalyseServiceTest {
         when(ia.extraireOffre(anyString(), anyString())).thenReturn(uneExtraction());
         when(ia.apparier(any(), any())).thenReturn(uneReponse());
 
-        service.analyser(1L, "Ingenieur QA\nCorps de l'offre.");
+        service.analyser(1L, "Ingenieur QA\nCorps de l'offre.", null);
 
         Mockito.verify(ia).extraireOffre(eq("Ingenieur QA"), eq("Corps de l'offre."));
     }

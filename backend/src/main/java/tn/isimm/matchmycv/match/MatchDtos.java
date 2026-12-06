@@ -68,6 +68,15 @@ public final class MatchDtos {
      * @param versionConfiguration {@code frozen-v1}. Un score sans l'identifiant
      *     de la configuration qui l'a produit n'est pas interpretable (section 13).
      */
+    /**
+     * @param educationEvaluable faux UNIQUEMENT pour une offre collee sans
+     *     domaine (D-043). {@code S_education} vaut alors 0 parce que la section
+     *     9.3 le prevoit ainsi en l'absence de domaine, mais ce 0 n'est PAS une
+     *     mesure : l'interface doit afficher « non evaluable : domaine non
+     *     precise » et non un vrai zero. A distinguer du cas {@code autre}, ou le
+     *     0 est une vraie mesure -- la colonne vaut 0,0 pour les sept domaines de
+     *     formation (D-042) -- et doit s'afficher comme telle.
+     */
     public record MatchVue(
             Long id,
             String offreId,
@@ -81,6 +90,7 @@ public final class MatchDtos {
             List<CompetenceResultatVue> competences,
             List<String> avertissements,
             String versionConfiguration,
+            boolean educationEvaluable,
             OffsetDateTime calculeLe) {
     }
 

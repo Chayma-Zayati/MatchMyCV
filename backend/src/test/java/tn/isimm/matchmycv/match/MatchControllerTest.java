@@ -144,7 +144,7 @@ class MatchControllerTest {
 
     @Test
     void un_texte_colle_est_analyse_et_ne_rend_aucun_identifiant() throws Exception {
-        when(analyses.analyser(anyLong(), anyString())).thenReturn(unResultat(0.4211));
+        when(analyses.analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any())).thenReturn(unResultat(0.4211));
 
         mvc.perform(post("/api/analyses")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -171,12 +171,12 @@ class MatchControllerTest {
                         .content("{\"cvId\":1,\"jobText\":\"" + trop + "\"}"))
                 .andExpect(status().isBadRequest());
 
-        verify(analyses, never()).analyser(anyLong(), anyString());
+        verify(analyses, never()).analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any());
     }
 
     @Test
     void exactement_20000_caracteres_passent() throws Exception {
-        when(analyses.analyser(anyLong(), anyString())).thenReturn(unResultat(0.1));
+        when(analyses.analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any())).thenReturn(unResultat(0.1));
         String limite = "a".repeat(AnalyseService.LONGUEUR_MAX);
 
         mvc.perform(post("/api/analyses")
@@ -192,14 +192,14 @@ class MatchControllerTest {
                         .content("{\"cvId\":1,\"jobText\":\"\"}"))
                 .andExpect(status().isBadRequest());
 
-        verify(analyses, never()).analyser(anyLong(), anyString());
+        verify(analyses, never()).analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any());
     }
 
     /** Une offre trop pauvre : 422 avec le message du moteur, tel quel. */
     @Test
     void une_offre_collee_trop_pauvre_rend_422_avec_le_message_du_moteur()
             throws Exception {
-        when(analyses.analyser(anyLong(), anyString()))
+        when(analyses.analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any()))
                 .thenThrow(new AiRefus("offre trop pauvre : 1 competence extraite"));
 
         mvc.perform(post("/api/analyses")
@@ -208,6 +208,57 @@ class MatchControllerTest {
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.message")
                         .value("offre trop pauvre : 1 competence extraite"));
+    }
+
+    /** Le domaine facultatif arrive au service tel quel (D-043). */
+    @Test
+    void le_domaine_facultatif_est_transmis_au_service() throws Exception {
+        when(analyses.analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(unResultat(0.5));
+
+        mvc.perform(post("/api/analyses")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cvId\":1,\"jobText\":\"T\\nC.\",\"domain\":\"genie-logiciel\"}"))
+                .andExpect(status().isOk());
+
+        verify(analyses).analyser(1L, "T\nC.", "genie-logiciel");
+    }
+
+    /**
+     * Omettre le domaine est permis, et la reponse le DECLARE non evaluable.
+     *
+     * <p>C'est l'objet de D-043 : l'interface doit afficher « non evaluable :
+     * domaine non precise » et non un zero, parce qu'un vrai zero existe par
+     * ailleurs -- celui du domaine {@code autre} (D-042).
+     */
+    @Test
+    void sans_domaine_la_reponse_marque_la_formation_non_evaluable() throws Exception {
+        when(analyses.analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.isNull()))
+                .thenReturn(new MatchDtos.MatchVue(
+                        null, "COLLEE", null, null, null, null, 0.4211, 42,
+                        new MatchDtos.SousScoresVue(0.4, 0.5, 0.0, 0.6),
+                        List.of(), List.of(), "frozen-v1", false, null));
+
+        mvc.perform(post("/api/analyses")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cvId\":1,\"jobText\":\"T\\nC.\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.educationEvaluable").value(false))
+                .andExpect(jsonPath("$.sousScores.education").value(0.0));
+    }
+
+    /** Un domaine hors des douze valeurs du schema : 400, et la liste est donnee. */
+    @Test
+    void un_domaine_inconnu_rend_400_et_enumere_les_valeurs_admises() throws Exception {
+        when(analyses.analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any()))
+                .thenThrow(new AnalyseService.DomaineInconnu("fullstak"));
+
+        mvc.perform(post("/api/analyses")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cvId\":1,\"jobText\":\"T\\nC.\",\"domain\":\"fullstak\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message")
+                        .value(org.hamcrest.Matchers.containsString("genie-logiciel")));
     }
 
     // =========================================================================
@@ -225,7 +276,7 @@ class MatchControllerTest {
     void aucun_message_d_erreur_n_emploie_le_vocabulaire_interdit() throws Exception {
         when(matchs.classer(eq(1L), isNull())).thenThrow(new MatchService.CatalogueVide());
         when(matchs.consulter(99L)).thenThrow(new MatchService.MatchIntrouvable(99L));
-        when(analyses.analyser(anyLong(), anyString()))
+        when(analyses.analyser(anyLong(), anyString(), org.mockito.ArgumentMatchers.any()))
                 .thenThrow(new AiRefus("document probablement scanne ou inexploitable"));
 
         List<String> corps = List.of(
@@ -258,7 +309,7 @@ class MatchControllerTest {
                 List.of(new MatchDtos.CompetenceResultatVue(
                         "selenium", 2, "EXACT", "selenium", "Selenium", null,
                         List.of("Competences"))),
-                List.of(), "frozen-v1", null);
+                List.of(), "frozen-v1", true, null);
     }
 
     private static MatchDtos.ClassementVue unClassement() {

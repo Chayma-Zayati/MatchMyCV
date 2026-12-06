@@ -119,6 +119,12 @@ public class GestionnaireErreurs {
         return reponse(HttpStatus.CONFLICT, erreur.getMessage());
     }
 
+    /** Domaine hors des douze valeurs du schema : 400, l'entree est fautive. */
+    @ExceptionHandler(AnalyseService.DomaineInconnu.class)
+    public ResponseEntity<Probleme> domaineInconnu(AnalyseService.DomaineInconnu erreur) {
+        return reponse(HttpStatus.BAD_REQUEST, erreur.getMessage());
+    }
+
     @ExceptionHandler(AnalyseService.TexteVide.class)
     public ResponseEntity<Probleme> texteVide(AnalyseService.TexteVide erreur) {
         return reponse(HttpStatus.BAD_REQUEST, erreur.getMessage());

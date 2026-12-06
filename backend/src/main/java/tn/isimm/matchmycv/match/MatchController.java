@@ -55,7 +55,7 @@ public class MatchController {
      */
     @PostMapping("/analyses")
     public MatchDtos.MatchVue analyser(@Valid @RequestBody DemandeAnalyse demande) {
-        return analyses.analyser(demande.cvId(), demande.jobText());
+        return analyses.analyser(demande.cvId(), demande.jobText(), demande.domain());
     }
 
     /** @param jobId optionnel : {@code null} signifie « tout le catalogue ». */
@@ -66,9 +66,15 @@ public class MatchController {
      * @param jobText le texte colle, limite a 20 000 caracteres par la section
      *     17.2. Le refus est une validation d'entree, pas une troncature
      *     silencieuse : tronquer changerait le score sans le dire.
+     * @param domain FACULTATIF, l'un des douze domaines du schema (D-043). Fourni,
+     *     la regle d'identite de la section 17.1 est exacte ; absent,
+     *     {@code S_education} vaut 0 et la reponse porte
+     *     {@code educationEvaluable = false}, a afficher « non evaluable : domaine
+     *     non precise » et non comme un zero.
      */
     public record DemandeAnalyse(
             @NotNull Long cvId,
-            @NotNull @Size(min = 1, max = AnalyseService.LONGUEUR_MAX) String jobText) {
+            @NotNull @Size(min = 1, max = AnalyseService.LONGUEUR_MAX) String jobText,
+            String domain) {
     }
 }

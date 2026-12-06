@@ -8,6 +8,7 @@ import tn.isimm.matchmycv.ai.AiClient;
 import tn.isimm.matchmycv.ai.AiContracts;
 import tn.isimm.matchmycv.cv.CvService;
 import tn.isimm.matchmycv.domain.Cv;
+import tn.isimm.matchmycv.job.DomainesOffre;
 import tn.isimm.matchmycv.repository.CvRepository;
 
 /**
@@ -24,14 +25,24 @@ import tn.isimm.matchmycv.repository.CvRepository;
  * perimetre : le texte est colle par la candidate, jamais recupere depuis une
  * adresse. Il n'existe aucun champ pour en recevoir une.
  *
- * <p>ECART DE SPECIFICATION A CONNAITRE, non resolu ici. La section 26 demande
- * qu'« un texte colle et la meme offre enregistree donnent exactement le meme
- * score ». Ce n'est pas atteignable pour une offre dont le DOMAINE compte : la
- * section 17.2 fixe le corps a {@code {cvId, jobText}}, un texte colle ne porte
- * donc pas de domaine, et la section 9.3 fait alors {@code S_education = 0} --
- * comportement prevu et non erreur. Les trois autres sous-scores, eux, ne
- * dependent que du texte et sont identiques. Les tests mesurent les deux cas
- * plutot que de choisir celui qui arrange.
+ * <p>LE DOMAINE EST FACULTATIF, ET C'EST LA REPONSE A UN ECART DE SPECIFICATION
+ * (D-043). La section 26 demandait qu'« un texte colle et la meme offre
+ * enregistree donnent exactement le meme score », ce qui etait inatteignable
+ * tant que le corps se limitait a {@code {cvId, jobText}} : un texte colle ne
+ * portait aucun domaine, et la section 9.3 fait alors {@code S_education = 0}.
+ * Trois sous-scores sur quatre coincidaient, le quatrieme ne POUVAIT pas.
+ *
+ * <p>Avec le domaine, l'identite est exacte. Sans lui, {@code S_education} vaut
+ * toujours 0 -- comportement prevu par la section 9.3 -- mais la reponse porte
+ * {@code educationEvaluable = false}, et l'interface doit afficher « non
+ * evaluable : domaine non precise » plutot qu'un zero. La nuance n'est pas
+ * cosmetique : un vrai zero existe, celui du domaine {@code autre}, dont la
+ * colonne vaut 0,0 pour les sept domaines de formation (D-042). Confondre les
+ * deux ferait passer une absence d'information pour une mesure.
+ *
+ * <p>Le domaine est VALIDE contre les douze valeurs du schema, et non accepte
+ * tel quel : le moteur rend 0 pour un domaine inconnu exactement comme pour un
+ * domaine absent, donc une faute de frappe passerait sinon pour une mesure.
  */
 @Service
 public class AnalyseService {
@@ -57,9 +68,18 @@ public class AnalyseService {
         this.cvs = cvs;
     }
 
+    /**
+     * @param domaine l'un des douze domaines du schema, ou {@code null}. Facultatif
+     *     parce que la candidate peut ne pas savoir le classer -- l'exiger la
+     *     forcerait a deviner, et une valeur devinee vaudrait moins qu'une absence
+     *     declaree.
+     */
     @Transactional(readOnly = true)
-    public MatchDtos.MatchVue analyser(Long cvId, String texteOffre) {
+    public MatchDtos.MatchVue analyser(Long cvId, String texteOffre, String domaine) {
         Cv cv = cvs.findById(cvId).orElseThrow(() -> new CvService.CvIntrouvable(cvId));
+        if (domaine != null && !DomainesOffre.connu(domaine)) {
+            throw new DomaineInconnu(domaine);
+        }
 
         Decoupe decoupe = decouper(texteOffre);
         AiContracts.ExtractJobResponse extrait =
@@ -69,13 +89,13 @@ public class AnalyseService {
                 ID_OFFRE_COLLEE,
                 decoupe.titre(),
                 decoupe.description(),
-                null,
+                domaine,
                 extrait.skills());
 
         AiContracts.MatchResponse reponse =
                 ia.apparier(Payloads.cv(cv, json), List.of(offre));
         AiContracts.MatchResult resultat = reponse.results().get(0);
-        return MatchService.vue(null, null, resultat, null);
+        return MatchService.vue(null, null, resultat, domaine != null, null);
     }
 
     /**
@@ -119,6 +139,22 @@ public class AnalyseService {
     public static class TexteVide extends RuntimeException {
         public TexteVide() {
             super("Le texte de l'offre est vide.");
+        }
+    }
+
+    /**
+     * Un domaine hors des douze valeurs du schema.
+     *
+     * <p>Le message les enumere : c'est une liste deroulante dans l'interface, donc
+     * une valeur inconnue signale soit un appel direct a l'API, soit une interface
+     * desynchronisee du schema. Les deux se diagnostiquent mieux avec la liste.
+     */
+    public static class DomaineInconnu extends RuntimeException {
+        public DomaineInconnu(String domaine) {
+            super("Domaine d'offre inconnu : " + domaine + ". Valeurs admises : "
+                    + String.join(", ", DomainesOffre.VALEURS)
+                    + ". Laisser le champ vide est permis : le sous-score de "
+                    + "formation est alors marque non evaluable.");
         }
     }
 }

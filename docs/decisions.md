@@ -10,6 +10,66 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-06 — l'enveloppe REST
+
+### D-043 — `/api/analyses` reçoit un domaine facultatif, et §26 est reformulée
+
+**Le problème, trouvé en écrivant le contrôle d'identité.** La §26 exigeait qu'« un texte
+collé et la même offre enregistrée donnent exactement le même score ». Cette égalité était
+**inatteignable**, et pas par maladresse d'implémentation : la §17.2 fixait le corps de
+`POST /api/analyses` à `{cvId, jobText}`, un texte collé ne portait donc **aucun domaine**, et
+la §9.3 fait alors `S_education = 0` — ce qu'elle qualifie elle-même de comportement prévu.
+Dès que l'offre a un domaine et le CV une formation reconnue, trois sous-scores sur quatre
+coïncidaient et le quatrième ne **pouvait** pas. Deux exigences du cahier des charges se
+contredisaient.
+
+**Décision.** `POST /api/analyses` accepte un champ `domain` **facultatif**, l'une des douze
+valeurs de `job.schema.json`. Et la §26 est reformulée : « même score **si le même domaine est
+fourni** ».
+
+- **Avec le domaine** : l'identité est **exacte**. Mesuré le 2026-12-06 sur `JOB-103` — score,
+  quatre sous-scores et étiquettes identiques à 10⁻⁶ près (tolérance D-035, les deux parcours
+  ne soumettant pas les mêmes lots d'encodage).
+- **Sans le domaine** : `S_education` vaut 0 comme avant, mais la réponse porte
+  `educationEvaluable = false`, et l'interface affiche « **non évaluable : domaine non
+  précisé** » au lieu d'un zéro.
+
+**Pourquoi cette distinction est le cœur de la décision, et pas un détail d'affichage.** Un
+**vrai** zéro de `S_education` existe : celui du domaine `autre`, dont la colonne vaut 0,0 pour
+les sept domaines de formation (D-042). Confondre les deux ferait passer une **absence
+d'information** pour une **mesure** — exactement le genre de confusion que l'explicabilité du
+projet est censée empêcher. Les deux cas sont donc distingués dans la réponse, et un test
+vérifie que `JOB-101` (domaine `autre`) se déclare bien `educationEvaluable = true` avec un
+sous-score nul.
+
+**Pourquoi facultatif et non obligatoire.** L'exiger forcerait la candidate à deviner le
+classement d'une offre qu'elle vient de trouver. Une valeur devinée vaut moins qu'une absence
+déclarée : la première se mélange aux mesures, la seconde s'annonce.
+
+**Pourquoi le domaine est validé et non accepté tel quel.** Le moteur rend `S_education = 0`
+pour un domaine **inconnu** exactement comme pour un domaine **absent**. Sans validation, une
+faute de frappe (« fullstak ») passerait donc pour une mesure, et c'est précisément la
+confusion qu'on vient d'écarter. Les douze valeurs sont recopiées dans
+`backend/.../job/DomainesOffre.java` et **comparées au schéma par un test** — même discipline
+que la table `skills` face à `skills.yaml`.
+
+**La fixture de §26 ne convenait pas, et c'est une seconde correction.** §26 désignait
+`ai-engine/tests/fixtures/pasted_offers/avidea_qa_automatisation.txt` ↔ `JOB-103.json`. Or
+cette fixture porte une ligne de bandeau — « AVIDEA - Tunis, Tunisie » — que la §6.2 fait
+retirer d'une description enregistrée. Comparer les deux comparerait donc **deux textes
+différents**, et §17.1 ne promet l'identité que pour le **même** texte ; un écart n'aurait rien
+prouvé d'autre que cette différence. Le contrôle utilise désormais
+`backend/src/test/resources/offres-collees/avidea_qa_automatisation.txt`, sans bandeau, et un
+test vérifie que ce fichier est **au caractère près** `title` + `description` de `JOB-103` —
+sinon la fixture pourrait dériver et retendre le même piège en silence.
+
+**Ce que cette décision ne change pas.** Ni le moteur, ni la configuration, ni
+`education_domains.yaml` — tous gelés (D-039). Le champ est transporté jusqu'à `JobPayload`,
+qui le portait **déjà** : `/ai/match` acceptait un domaine depuis le premier jour, c'est
+l'enveloppe REST qui n'avait pas de quoi le lui donner.
+
+---
+
 ## 2026-12-06 — le catalogue de démonstration
 
 ### D-042 — `JOB-101` garde `domain: autre`, et c'est la lecture honnête de son texte
