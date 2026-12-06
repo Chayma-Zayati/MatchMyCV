@@ -35,4 +35,26 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: false,
   },
+  /*
+   * Dépendances pré-déclarées pour l'optimiseur de Vite. Sans cette liste, le
+   * PREMIER `npm test` suivant l'ajout d'un fichier de test échouait parfois sur
+   * « Vitest failed to find the current suite » — message sans rapport avec le
+   * contenu du test : l'optimiseur découvrait ces paquets pendant la collecte et
+   * rechargeait le module en cours de route.
+   *
+   * Un test qui échoue « parfois » finit par ne plus être cru, même quand il a
+   * raison. Les nommer d'avance supprime la découverte, donc le rechargement.
+   */
+  optimizeDeps: {
+    include: [
+      'react',
+      'react/jsx-dev-runtime',
+      'react-dom',
+      'react-dom/client',
+      'react-router-dom',
+      '@testing-library/react',
+      '@testing-library/user-event',
+      '@testing-library/jest-dom',
+    ],
+  },
 })

@@ -1,0 +1,124 @@
+import { useEffect, useState } from 'react'
+import { Navigate } from 'react-router-dom'
+import { Skeleton } from '@/components/ui/skeleton'
+import { CarteOffre } from '@/composants/CarteOffre'
+import { CommentLeScoreEstCalcule } from '@/composants/CommentLeScoreEstCalcule'
+import { EtatErreur } from '@/composants/EtatErreur'
+import { classer } from '@/api/matchmycv'
+import type { Classement as ClassementVue, ConfigurationGelee, Cv } from '@/api/types'
+
+/**
+ * Écran 2 — le catalogue ENTIER classé pour un CV.
+ *
+ * Trois règles tenues ici, chacune écrite quelque part :
+ *
+ * 1. **Aucun filtre**, ni type ni domaine (D-044). Sur sept offres ils
+ *    n'apporteraient rien, et ils entrent en tension avec D-040, qui exige que
+ *    le catalogue entier soit classé, quel que soit son effectif.
+ * 2. **L'ordre n'est jamais retrié côté client** (§15). `resultats` arrive déjà
+ *    classé, égalités départagées par identifiant d'offre. Un `sort` ici serait
+ *    une seconde implémentation du classement, qui pourrait différer du moteur
+ *    évalué.
+ * 3. **Un seul appel** (D-044). La réponse porte déjà sous-scores, étiquettes et
+ *    preuves de chaque offre, donc le panneau de détail n'a rien à redemander.
+ *    Un second appel avec `jobId` rendrait des valeurs à 1e-6 près des
+ *    premières (D-035) : la carte et son panneau afficheraient deux nombres
+ *    différents pour la même offre.
+ */
+
+interface Proprietes {
+  cv: Cv | null
+  configuration: ConfigurationGelee | null
+  /** Le classement déjà obtenu, conservé par `App` entre deux visites. */
+  classement: ClassementVue | null
+  onClassement: (classement: ClassementVue) => void
+}
+
+export function Classement({ cv, configuration, classement, onClassement }: Proprietes) {
+  const [erreur, setErreur] = useState<unknown>(null)
+  const [essai, setEssai] = useState(0)
+
+  const cvId = cv?.id ?? null
+  const dejaCharge = classement !== null && classement.cvId === cvId
+
+  useEffect(() => {
+    if (cvId === null || dejaCharge) return
+    let annule = false
+    setErreur(null)
+    classer(cvId)
+      .then((obtenu) => {
+        if (!annule) onClassement(obtenu)
+      })
+      .catch((probleme) => {
+        if (!annule) setErreur(probleme)
+      })
+    return () => {
+      annule = true
+    }
+    // `onClassement` est volontairement hors des dependances : la recreer a
+    // chaque rendu de `App` relancerait l'appel en boucle.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cvId, dejaCharge, essai])
+
+  // Sans CV, il n'y a rien a classer. Retour au depot plutot qu'un ecran vide.
+  if (cv === null) return <Navigate to="/" replace />
+
+  return (
+    <section className="grid gap-8 lg:grid-cols-[1fr_18rem]">
+      <div className="min-w-0">
+        <h1 className="text-2xl font-semibold">Classement des opportunités</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {dejaCharge
+            ? `Les ${classement.resultats.length} offres du catalogue, classées pour ${classement.cvLibelle}.`
+            : `Calcul en cours pour ${cv.label}…`}
+        </p>
+
+        {erreur !== null && (
+          <div className="mt-6">
+            <EtatErreur erreur={erreur} onReessayer={() => setEssai((n) => n + 1)} />
+          </div>
+        )}
+
+        {erreur === null && !dejaCharge && (
+          <div className="mt-6 grid gap-3" aria-busy="true">
+            <p className="text-sm text-muted-foreground">
+              Encodage du CV et des offres, puis matching compétence par compétence.
+            </p>
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-40 w-full rounded-xl" />
+            ))}
+          </div>
+        )}
+
+        {dejaCharge && (
+          <>
+            <ol className="mt-6 grid gap-3">
+              {classement.resultats.map((resultat, index) => (
+                <li key={resultat.offreId ?? index}>
+                  <CarteOffre resultat={resultat} rang={index + 1} />
+                </li>
+              ))}
+            </ol>
+
+            {classement.resultats.length === 0 && (
+              <p className="mt-6 text-sm text-muted-foreground">
+                Le catalogue est vide. Il se charge par script (
+                <code>database/seeds/jobs/</code>), la publication d'offres étant hors
+                périmètre.
+              </p>
+            )}
+          </>
+        )}
+      </div>
+
+      <aside className="space-y-4">
+        <CommentLeScoreEstCalcule configuration={configuration} />
+        <p className="text-xs text-muted-foreground">
+          Le rang est affiché parce que deux offres peuvent porter le même pourcentage
+          à l'écran : les scores sont arrondis à quatre décimales, alors que l'ordre
+          est calculé sur les valeurs complètes.
+        </p>
+      </aside>
+    </section>
+  )
+}

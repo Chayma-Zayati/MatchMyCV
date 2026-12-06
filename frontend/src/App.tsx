@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { Disposition } from '@/composants/Disposition'
+import { Classement as EcranClassement } from '@/ecrans/Classement'
 import { DepotCv } from '@/ecrans/DepotCv'
 import { lireConfiguration } from '@/api/matchmycv'
 import type { Classement, ConfigurationGelee, Cv } from '@/api/types'
@@ -60,8 +61,32 @@ export default function App() {
           path="/"
           element={<DepotCv configuration={configuration} onDepose={surDepot} />}
         />
-        <Route path="/classement" element={<EnConstruction titre="Classement" />} />
-        <Route path="/classement/:offreId" element={<EnConstruction titre="Détail" />} />
+        {/* Les deux chemins rendent le MEME ecran : le detail est un panneau
+            lateral par-dessus le classement, pas une page separee. C'est ce qui
+            rend possible la regle « aucun second appel » (D-044) -- le panneau
+            lit les donnees deja chargees. */}
+        <Route
+          path="/classement"
+          element={
+            <EcranClassement
+              cv={cv}
+              configuration={configuration}
+              classement={classement}
+              onClassement={setClassement}
+            />
+          }
+        />
+        <Route
+          path="/classement/:offreId"
+          element={
+            <EcranClassement
+              cv={cv}
+              configuration={configuration}
+              classement={classement}
+              onClassement={setClassement}
+            />
+          }
+        />
         <Route path="/cv" element={<EnConstruction titre="Mon CV" />} />
         <Route path="/analyse" element={<EnConstruction titre="Analyser une offre" />} />
         <Route path="*" element={<Navigate to="/" replace />} />

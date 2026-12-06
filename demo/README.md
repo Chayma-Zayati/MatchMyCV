@@ -31,3 +31,20 @@ falsification de données (§5.2).
 
 Ce ne sont **pas** les CV de test. Ceux-là sont les `CVT-*`, utilisés une seule
 fois après le gel (§5.3), et ils ne servent pas à la démonstration.
+
+## Ces CV viennent du DÉVELOPPEMENT, pas du test
+
+Les trois sont des `SYN-*`, donc des CV sur lesquels τ, les quatre bornes de
+calibration et les poids ont été réglés (D-020, D-029). C'est le bon choix pour
+une démonstration — ils sont versionnés, sans donnée personnelle, et chacun
+illustre un cas précis — mais il a une conséquence qu'il faut dire :
+
+> **Les scores affichés pendant la démonstration ne sont pas des résultats
+> d'évaluation.** Ils décrivent le comportement du moteur sur des CV qui ont
+> servi à le régler.
+
+Les chiffres qui comptent sont ceux de l'exécution unique sur le test, tag
+`eval-test-v1` : **NDCG@5 moyen 0,8417 sur les 12 CV `CVT-*`**, contre 0,7484
+pour B1 et 0,6115 pour B2. C'est la réponse à donner si le jury demande « et
+sur un CV que le système n'a jamais vu ? » — pas ce qui s'affiche à l'écran ce
+jour-là.
