@@ -104,13 +104,16 @@
               mais le fichier de classe d'un seul test disparaît quelques
               secondes après avoir été écrit. Surefire trouve alors le test par
               son nom et pas sa classe, et déclare « Unable to create test
-              class » — un message sans rapport avec le contenu du test. La
-              cause est HORS de Maven : un processus de la machine supprime ce
-              fichier de classe. Renommer la classe n'y change rien, et la même
-              suite compile et passe entièrement quand les sources sont COPIÉES
-              dans un conteneur Maven — 32 tests, 0 échec. C'est donc la route
-              de vérification retenue, consignée dans
-              docs/architecture/plan-backend.md.
+              class » — un message sans rapport avec le contenu du test.
+
+              CAUSE IDENTIFIÉE le même jour : un faux positif de Kaspersky, qui
+              supprime cette classe compilée d'après son CONTENU, partout sur
+              le disque. Ni OneDrive ni Defender. Le correctif est une
+              exclusion de l'antivirus sur le dossier du projet, donc hors de
+              ce fichier ; en attendant, la suite compile et passe entièrement
+              quand les sources sont COPIÉES dans un conteneur Maven — 32
+              tests, 0 échec. Diagnostic complet dans CLAUDE.md §36, route de
+              vérification dans docs/architecture/plan-backend.md.
 
               Le réglage est néanmoins conservé : le module compte quelques
               dizaines de fichiers, tout recompiler coûte quelques secondes, et
