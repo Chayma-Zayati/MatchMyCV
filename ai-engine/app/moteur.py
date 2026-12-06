@@ -92,7 +92,11 @@ def _preuves_en_json(preuves: tuple[skills.Preuve, ...]) -> list[schemas.Evidenc
 
 
 def extraction_cv_en_json(
-    texte: str, extraction: skills.ExtractionCV, projets: list[str], domaines: list[str]
+    texte: str,
+    extraction: skills.ExtractionCV,
+    projets: list[str],
+    domaines: list[str],
+    texte_formation: str = "",
 ) -> schemas.ExtractCvResponse:
     return schemas.ExtractCvResponse(
         raw_text=texte,
@@ -106,6 +110,7 @@ def extraction_cv_en_json(
         ],
         projects=projets,
         education_domains=domaines,
+        education_text=texte_formation,
         warnings=list(extraction.avertissements),
     )
 
@@ -265,7 +270,9 @@ def extraire_pdf(contenu: bytes, nom: str = "cv.pdf") -> str:
             ) from erreur
 
 
-def projets_et_domaines(service_: Service, texte: str) -> tuple[list[str], list[str]]:
+def projets_et_domaines(
+    service_: Service, texte: str
+) -> tuple[list[str], list[str], str]:
     """Projets et domaines de formation, dans l'ordre exact d'`evaluation/run.py`.
 
     Même découpage, même source de mots-clés (`cfg.fichier_education`, jamais une
@@ -279,4 +286,4 @@ def projets_et_domaines(service_: Service, texte: str) -> tuple[list[str], list[
             segmentation.texte_de("formation"), service_.cfg.fichier_education
         )
     )
-    return projets, domaines
+    return projets, domaines, segmentation.texte_de("formation")

@@ -2,6 +2,7 @@ package tn.isimm.matchmycv;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 /**
  * Point d'entree de l'API REST.
@@ -12,6 +13,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * scores viennent du moteur gele, par HTTP.
  */
 @SpringBootApplication
+@ConfigurationPropertiesScan
 public class MatchMyCvApplication {
 
     public static void main(String[] args) {

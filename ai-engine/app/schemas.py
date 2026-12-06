@@ -126,6 +126,16 @@ class ExtractCvResponse(Base):
     skills: list[CvSkill]
     projects: list[str]
     education_domains: list[str]
+    education_text: str = Field(
+        default="",
+        description=(
+            "Le texte de la section Formation, tel que le moteur l'a découpé. "
+            "Transporté pour que Spring Boot puisse remplir `education.degree` "
+            "(section 16) SANS redécouper le CV de son côté : deux "
+            "segmentations donneraient deux réponses. Il n'entre dans aucun "
+            "calcul — `S_education` ne dépend que des domaines (section 9.3)."
+        ),
+    )
     warnings: list[str] = Field(
         default_factory=list,
         description=(

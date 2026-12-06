@@ -32,6 +32,15 @@
     <properties>
         <java.version>21</java.version>
         <springdoc.version>2.8.17</springdoc.version>
+        <!--
+          Encodage des SOURCES, et non seulement de la sortie : sans cette
+          ligne, Maven lit les .java dans l'encodage de la machine. Sous
+          Windows, les accents des messages d'erreur destinés au candidat
+          seraient alors écrits avec un autre encodage que celui du dépôt, et
+          ne s'afficheraient correctement que sur cette machine.
+        -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
 
     <dependencies>
@@ -81,6 +90,30 @@
 
     <build>
         <plugins>
+            <!--
+              Compilation NON incrémentale, volontairement.
+
+              Pourquoi : le 2026-12-06, la compilation incrémentale a cessé
+              d'émettre le fichier de classe d'un seul test (CvControllerTest)
+              tout en annonçant « BUILD SUCCESS » et « Compiling 5 source
+              files ». Surefire trouvait alors le test par son nom mais pas sa
+              classe, et déclarait « Unable to create test class » — un message
+              sans rapport avec le contenu du test. Le même javac, appelé à la
+              main sur les mêmes fichiers avec le même classpath, produisait
+              bien les six classes.
+
+              Le module compte quelques dizaines de fichiers : tout recompiler
+              coûte quelques secondes, et un build qui échoue sans raison
+              visible en coûterait beaucoup plus à la première personne qui
+              clone le dépôt.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <useIncrementalCompilation>false</useIncrementalCompilation>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

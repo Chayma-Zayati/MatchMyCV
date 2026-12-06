@@ -152,6 +152,36 @@ def test_un_cv_de_developpement_passe_de_bout_en_bout(cv_extrait):
     assert cv_extrait["education_domains"] == ["informatique"]
 
 
+def test_le_texte_de_formation_est_transporte_sans_etre_recoupe(cv_extrait):
+    """`education_text` permet de remplir `education.degree` (section 16).
+
+    Spring Boot ne redécoupe pas le CV : deux segmentations, l'une dans le
+    moteur et l'autre en Java, pourraient répondre différemment, et la section
+    15 interdit précisément cette seconde implémentation. Le texte voyage donc
+    déjà découpé.
+    """
+    formation = cv_extrait["education_text"]
+    assert formation.strip(), "la section Formation de SYN-01 est vide"
+    # C'est bien un EXTRAIT du CV, pas une reformulation : chaque ligne non
+    # vide doit se retrouver telle quelle dans le texte brut.
+    for ligne in formation.splitlines():
+        if ligne.strip():
+            assert ligne.strip() in cv_extrait["raw_text"]
+
+
+def test_le_texte_de_formation_n_entre_dans_aucun_calcul():
+    """`/ai/match` ne l'accepte même pas : S_education ne lit que les domaines.
+
+    Si le champ pouvait être envoyé au matching, quelqu'un finirait par croire
+    qu'il y participe. La section 9.3 est claire : S_education croise le
+    domaine de formation et celui de l'offre, rien d'autre.
+    """
+    from app import schemas
+
+    assert "education_text" not in schemas.CvPayload.model_fields
+    assert "education_text" in schemas.ExtractCvResponse.model_fields
+
+
 def test_les_preuves_sont_transportees_structurees(cv_extrait):
     """Le contrat porte les preuves champ pour champ, pas des phrases toutes faites.
 

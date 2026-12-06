@@ -138,8 +138,10 @@ async def extraire_cv(file: UploadFile = File(...)) -> schemas.ExtractCvResponse
         ) from erreur
 
     extraction = skills.extraire_cv(texte, service.dico)
-    projets, domaines = moteur.projets_et_domaines(service, texte)
-    return moteur.extraction_cv_en_json(texte, extraction, projets, domaines)
+    projets, domaines, formation = moteur.projets_et_domaines(service, texte)
+    return moteur.extraction_cv_en_json(
+        texte, extraction, projets, domaines, formation
+    )
 
 
 @app.post(

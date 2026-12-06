@@ -11,6 +11,8 @@ import jakarta.persistence.Table;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /**
  * Un CV analyse. Le libelle est anonyme (section 16) : jamais le nom du
@@ -46,6 +48,15 @@ public class Cv {
 
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
+
+    /**
+     * Les avertissements de segmentation du moteur, en JSON tel qu'il les a
+     * emis. Conserves parce qu'ils doivent remonter a l'interface a chaque
+     * consultation, et non seulement au televersement (voir V5).
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(nullable = false)
+    private String warnings = "[]";
 
     @OneToMany(mappedBy = "cv", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Project> projects = new ArrayList<>();
@@ -94,6 +105,14 @@ public class Cv {
 
     public OffsetDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public String getWarnings() {
+        return warnings;
+    }
+
+    public void setWarnings(String warnings) {
+        this.warnings = warnings;
     }
 
     public List<Project> getProjects() {

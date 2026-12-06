@@ -57,6 +57,13 @@ public final class AiContracts {
             List<String> projects,
             @JsonProperty("education_domains") List<String> educationDomains,
             /**
+             * Le texte de la section Formation, deja decoupe par le moteur.
+             * Spring Boot ne redecoupe pas le CV : deux segmentations
+             * pourraient repondre differemment, et la section 15 interdit
+             * cette seconde implementation. N'entre dans aucun calcul.
+             */
+            @JsonProperty("education_text") String educationText,
+            /**
              * A remonter jusqu'a l'interface : au test, 6 CV sur 12 sont
              * signales non fiables par le moteur. Les cacher donnerait une
              * fausse impression de surete.
