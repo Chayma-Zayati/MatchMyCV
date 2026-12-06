@@ -110,11 +110,15 @@ qu'on sache que le moteur émet des avertissements de segmentation — et avant 
 rendrait une fois et `GET /api/cvs/{id}` ne les retrouverait jamais ; les recalculer en Java
 serait la seconde segmentation que §15 interdit.
 
-**`mvn test` est cassé sur cette machine, pas dans le code.** Le fichier de classe d'un seul
-test disparaît quelques secondes après que Maven l'a écrit, alors que le build annonce
-`BUILD SUCCESS` ; Surefire déclare alors `Unable to create test class`. La cause est hors de
-Maven — un processus de la machine supprime ce fichier — et renommer la classe n'y change
-rien. **Route de vérification retenue, à utiliser tant que la cause n'est pas identifiée** :
+**`mvn test` est cassé sur cette machine, pas dans le code : c'est un faux positif de
+Kaspersky** (diagnostic du 2026-12-06, détail dans `CLAUDE.md` §36). Le fichier de classe d'un
+seul test est supprimé quelques secondes après que Maven l'a écrit, alors que le build annonce
+`BUILD SUCCESS` ; Surefire déclare alors `Unable to create test class`. Ni OneDrive — le dépôt
+est hors de tout dossier synchronisé — ni Defender, dont la protection en temps réel est
+désactivée. La suppression suit le **contenu** de la classe compilée, partout sur le disque,
+et la bisection montre qu'aucun test ne la déclenche seul : détection heuristique générique.
+Correctif propre : une **exclusion Kaspersky** sur le dossier du projet, à poser avant la
+soutenance. **Route de vérification retenue, à utiliser tant que la cause n'est pas identifiée** :
 copier les sources *dans* un conteneur Maven, et non les monter en bind (un bind mount
 expose le système de fichiers de l'hôte, donc le suppresseur s'applique encore et la panne se
 reproduit — ce qui m'a d'abord fait croire, à tort, que le code était en cause).

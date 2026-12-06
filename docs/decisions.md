@@ -10,6 +10,55 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-06 — le catalogue de démonstration
+
+### D-042 — `JOB-101` garde `domain: autre`, et c'est la lecture honnête de son texte
+
+**Décision.** L'offre `JOB-101` (Oxahost, « Agents de Support Technique (Niveau I) »)
+**reste classée `autre`**, bien que §36 signale cette valeur comme un piège : dans
+`education_domains.yaml`, la colonne `autre` vaut 0,0 pour les sept domaines de formation,
+donc **tout candidat obtiendra `S_education = 0` sur cette offre**, quel que soit son
+profil.
+
+**Raison, tirée du texte de l'offre et non de son effet sur le score.** Les douze valeurs de
+`domain` sont `backend`, `frontend`, `fullstack`, `data`, `ia`, `cybersecurite`, `mobile`,
+`devops`, `genie-logiciel`, `reseaux`, `embarque`, `autre`. Aucune ne décrit honnêtement ce
+poste :
+
+- Les trois domaines de développement web sont écartés parce que **le poste n'est pas un
+  poste de développement**. Les cinq missions énumérées sont du support : accompagner par
+  ticket, téléphone ou prise en main à distance, diagnostiquer des incidents, rédiger de la
+  documentation, conseiller les clients. HTML, PHP et MySQL y sont explicitement des
+  « notions de base », pas le travail.
+- `devops` est écarté parce que l'offre ne nomme ni intégration continue, ni conteneurs, ni
+  infrastructure as code — rien de ce qui fait ce domaine.
+- `reseaux` était le candidat le plus sérieux, et c'est celui que j'ai écarté le plus
+  délibérément : l'offre ne demande **aucune compétence réseau**. Ni TCP/IP, ni routage, ni
+  pare-feu, ni télécoms. Ce qu'elle nomme, ce sont trois systèmes d'exploitation et trois
+  CMS. Le mot « réseaux » n'apparaît que dans la ligne de formation admise (« diplôme en
+  informatique, réseaux, systèmes, développement web ou tout domaine équivalent »), c'est-à-dire
+  dans une liste d'équivalences **larges**, ce qui est l'inverse d'une spécialité exigée.
+  Classer l'offre `reseaux` affirmerait une spécialité que l'offre ne demande pas.
+
+`autre` n'est donc pas choisi **par commodité**, ce que §36 interdit : c'est la seule valeur
+exacte. L'offre est à cheval sur trois familles (web, systèmes, relation client) et sur
+aucune en particulier — exactement le cas que §31 déclare déjà comme une faiblesse du modèle
+« un domaine par offre », qui ne peut pas exprimer les cas à cheval.
+
+**Conséquence assumée, et retournée en argument de démonstration.** `S_education = 0` pour
+tous les candidats sur cette offre, avec son étiquette affichée. C'est un bon moment de
+démonstration plutôt qu'un défaut à cacher : le système dit honnêtement « domaine de l'offre
+non rattaché » au lieu d'inventer une correspondance, et l'effet reste borné — `S_education`
+pèse **0,05** dans le jeu de poids gelé B (D-032), pas 0,10. À dire au jury avec la limite
+de §31 sur la matrice non relue (D-016).
+
+**Ce que cette décision ne fait pas.** Elle ne touche ni le moteur, ni la configuration, ni
+`education_domains.yaml` — tous gelés (D-039). Le catalogue de démonstration n'est ni le
+moteur ni des données d'évaluation : il était donc modifiable, et c'est le contenu de
+l'offre qui a décidé qu'on ne le modifierait pas.
+
+---
+
 ## 2026-12-05 — l'enveloppe FastAPI (jour 1 du plan, avancé d'un jour)
 
 ### D-041 — Quatre choix de l'enveloppe FastAPI, dont trois écarts avec le plan
