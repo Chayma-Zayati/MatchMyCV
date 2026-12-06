@@ -10,6 +10,78 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-06 — le front end
+
+### D-044 — D-014 réduisait le périmètre, pas la surface : quatre écrans, tous côté candidate
+
+**Décision.** L'interface compte **quatre écrans** — dépôt du CV, classement, détail
+d'une offre en panneau latéral, analyse d'une offre collée — plus une vue « Mon CV ».
+**Tous relèvent du parcours candidate.** Restent hors périmètre, et ce sont des
+perspectives (§32) : l'authentification, les comptes, l'espace entreprise et la
+publication d'offres.
+
+**Raison.** Trois textes du dépôt ne disaient pas la même chose, et un lecteur du
+rapport qui les compare trouverait trois périmètres sans explication :
+
+| Source | Ce qu'elle dit |
+|---|---|
+| §18 du `CLAUDE.md` | **4 pages**, dont « Publier une opportunité » (formulaire entreprise) |
+| D-014 | réduction à **1 page**, publication par script, côté entreprise abandonné |
+| L'application | **4 écrans, tous côté candidate**, aucune publication |
+
+D-014 réduisait le **périmètre fonctionnel** — un seul type d'utilisateur — et non la
+**qualité** ni la surface : la contribution notée est le moteur et son évaluation, et
+trois jours de front ne suffisaient pas pour deux parcours complets. La contrainte qui
+imposait « une seule page » était le temps, et elle est levée : les jours 1, 2 et 3 du
+backend ont été faits les 5 et 6 décembre, soit près de deux jours d'avance sur
+l'échéance du 20.
+
+Ce que la décision ne change pas : **aucune fonction du côté entreprise ne revient**.
+`POST /api/jobs` existe dans le backend (§17.2) mais le front ne l'appelle pas, et le
+catalogue se charge par script. Ajouter des écrans au parcours candidate n'est pas
+rouvrir le périmètre de D-014, c'est en soigner la part retenue — et l'écran qui en
+profite le plus est celui du détail, qui montre les étiquettes et les preuves,
+c'est-à-dire le cœur scientifique du projet.
+
+**Trois choix techniques tranchés avec elle**, parce que §0.3 interdit d'ajouter une
+dépendance en silence :
+
+- **`react-router-dom` retenu** : les quatre écrans ont une URL, donc le bouton
+  « retour » du navigateur fonctionne et un lien direct vers une offre s'ouvre.
+- **`@tanstack/react-query` écarté** : pour sept appels, deux ou trois `hooks` écrits à
+  la main suffisent, et c'est une dépendance de moins à figer dans `package-lock.json`
+  (§25).
+- **Types TypeScript écrits à la main**, en miroir des DTO Java, plutôt que générés
+  depuis `springdoc-openapi` : même arbitrage que `AiContracts.java` face à
+  `schemas.py`, avec un test de contrat côté Java comme garde-fou (parade R9).
+
+**Deux choix d'interface qui engagent plus qu'ils n'en ont l'air :**
+
+1. **Les preuves sont écrites en clair sous chaque compétence**, pas dans un popover au
+   survol. Une preuve qu'il faut survoler est invisible à la projection et dans la
+   vidéo, or c'est la démonstration même de l'explicabilité ; et elle est accessible
+   par construction, sans dépendre d'un déclencheur au focus.
+2. **Le panneau de détail ne fait aucun second appel** : `POST /api/matches` rend déjà,
+   pour chaque offre, les sous-scores, les étiquettes et les preuves. Un second appel
+   avec `jobId` pourrait rendre des valeurs à 1e-6 près des premières (D-035,
+   composition des lots d'encodage), donc **la carte et son panneau afficheraient deux
+   nombres différents pour la même offre**. L'appel avec `jobId` sert uniquement au
+   lien direct ouvert sans passer par le classement.
+
+**Et une suppression** : pas de filtres type ni domaine sur le classement. Avec sept
+offres ils n'apportent rien, et ils entrent en tension avec D-040, qui exige que le
+catalogue **entier** soit classé. Perspective si le catalogue grandit.
+
+Plan complet : `docs/architecture/plan-frontend.md`.
+
+### À reporter dans le cahier des charges
+
+§18 « Interface (4 pages) » décrit encore la page « Publier une opportunité ». À
+reformuler en quatre écrans du parcours candidate, semaine du 14 au 20 décembre, avec
+les autres reports de D-014 à D-044.
+
+---
+
 ## 2026-12-06 — l'enveloppe REST
 
 ### D-043 — `/api/analyses` reçoit un domaine facultatif, et §26 est reformulée

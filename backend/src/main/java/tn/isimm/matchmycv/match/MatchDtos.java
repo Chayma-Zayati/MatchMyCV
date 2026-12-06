@@ -42,8 +42,16 @@ public final class MatchDtos {
      * @param poids 2 pour une competence requise, 1 pour une souhaitee. Affiche
      *     parce que la section 13 veut « requises avant souhaitees » ; calcule par
      *     le moteur, jamais ici.
-     * @param similarite renseignee pour {@code SEMANTIC} seulement, et jamais sous
-     *     tau -- la section 8 n'accorde aucun credit partiel en dessous du seuil
+     * @param similarite OBLIGATOIRE pour {@code SEMANTIC}, interdite pour
+     *     {@code EXACT} et {@code ALIAS} -- ou aucun cosinus n'est calcule --, et
+     *     FACULTATIVE pour {@code MISSING}. Cette derniere ligne corrige une
+     *     description qui disait « pour SEMANTIC seulement » : le moteur gele rend
+     *     bien la similarite mesuree sous tau (`ci-cd` a 0,2973), et la section 8
+     *     interdit le CREDIT partiel en dessous du seuil, pas la tracabilite de la
+     *     mesure. Meme correction que dans {@code schemas.py}, meme cause que la
+     *     contrainte relachee par {@code V6} : une regle ecrite d'apres une lecture
+     *     du texte, pas d'apres une execution. L'interface ne doit JAMAIS la
+     *     presenter comme un rapprochement : sous tau, il n'y a rien
      */
     public record CompetenceResultatVue(
             String competenceOffre,
