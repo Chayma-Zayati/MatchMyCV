@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import tn.isimm.matchmycv.domain.Job;
 import tn.isimm.matchmycv.repository.JobRepository;
 import tn.isimm.matchmycv.repository.SkillRepository;
@@ -32,6 +33,9 @@ import tn.isimm.matchmycv.repository.SkillRepository;
 class SchemaEtEntitesTest {
 
     @Autowired
+    private JdbcTemplate jdbc;
+
+    @Autowired
     private SkillRepository competences;
 
     @Autowired
@@ -55,14 +59,95 @@ class SchemaEtEntitesTest {
                 .isEqualTo("Contrôle d'accès");
     }
 
+    /**
+     * Ce que ce test affirme ne depend PAS de ce que les autres ont laisse.
+     *
+     * <p>Il affirmait d'abord que le catalogue est vide, sur une base vierge.
+     * C'etait un couplage a l'ordre des tests : des que le test d'identite charge
+     * les sept offres de demonstration dans la meme base, l'affirmation tombe --
+     * alors que rien n'est casse. Un test qui echoue parce qu'un autre a travaille
+     * ne dit rien sur le code.
+     *
+     * <p>Ce qui compte, et qui est vrai dans les deux cas : la lecture par origine
+     * ne rend QUE des offres publiees, et aucune offre du corpus n'existe en base
+     * (R12).
+     */
     @Test
     void le_catalogue_se_lit_par_origine_et_non_par_findAll() {
-        // Base vierge : le catalogue est vide, et surtout aucune offre du
-        // corpus ne peut s'y trouver (R12).
         List<Job> catalogue = offres.findByOriginOrderByExternalIdAsc("PUBLISHED");
-        assertThat(catalogue).isEmpty();
+        assertThat(catalogue).allSatisfy(offre ->
+                assertThat(offre.getOrigin()).isEqualTo("PUBLISHED"));
         assertThat(offres.countByOrigin("CORPUS"))
                 .as("aucune offre du corpus dans la base de l'application")
                 .isZero();
+        assertThat(offres.count())
+                .as("toute offre en base vient du catalogue de demonstration")
+                .isEqualTo(catalogue.size());
+    }
+
+    /**
+     * La contrainte de similarite est controlee en lui soumettant les trois cas.
+     *
+     * <p>Elle a ete RELACHEE par {@code V6} : une competence MISSING peut porter
+     * la similarite mesuree, parce que le moteur gele la rend quand elle est sous
+     * tau -- `ci-cd` a 0,2973, constate le 2026-12-06 en executant le moteur
+     * contre PostgreSQL pour la premiere fois. La section 8 interdit le CREDIT
+     * partiel sous le seuil, pas la tracabilite de la mesure.
+     *
+     * <p>Ce qui reste refuse est l'essentiel : une similarite sur EXACT ou ALIAS,
+     * ou il n'y a aucun cosinus a mesurer -- m vaut 1 par identite d'identifiant
+     * canonique, et un nombre y laisserait croire a une mesure de proximite.
+     */
+    @Test
+    void la_contrainte_de_similarite_accepte_MISSING_et_refuse_EXACT() {
+        Long cvId = jdbc.queryForObject(
+                "INSERT INTO cvs (label, pdf_path, raw_text) VALUES "
+                        + "('CV-CONTRAINTE', '/tmp/x.pdf', ?) RETURNING id",
+                Long.class, "x".repeat(250));
+        Long offreId = jdbc.queryForObject(
+                "INSERT INTO jobs (external_id, title, company, description, "
+                        + "offer_type, domain, origin) VALUES "
+                        + "('JOB-999', 't', 'c', 'd', 'job', 'autre', 'PUBLISHED') "
+                        + "RETURNING id", Long.class);
+        Long matchId = jdbc.queryForObject(
+                "INSERT INTO match_results (cv_id, job_id, score, score_skills, "
+                        + "score_projects, score_education, score_global, config_version) "
+                        + "VALUES (?, ?, 0.5, 0.5, 0.5, 0.5, 0.5, 'frozen-test') "
+                        + "RETURNING id", Long.class, cvId, offreId);
+        try {
+            // MISSING avec sa similarite mesuree : accepte depuis V6.
+            jdbc.update("INSERT INTO match_skill_results (match_id, job_skill, weight, "
+                    + "label, similarity) VALUES (?, 'ci-cd', 2, 'MISSING', 0.2973)",
+                    matchId);
+            // MISSING sans similarite : accepte aussi, les deux sont legitimes.
+            jdbc.update("INSERT INTO match_skill_results (match_id, job_skill, weight, "
+                    + "label) VALUES (?, 'kafka', 2, 'MISSING')", matchId);
+            // SEMANTIC sans similarite : toujours refuse.
+            assertThat(refuse("INSERT INTO match_skill_results (match_id, job_skill, "
+                    + "weight, label, cv_skill) VALUES (" + matchId
+                    + ", 'api-development', 1, 'SEMANTIC', 'rest-api')"))
+                    .as("SEMANTIC sans similarite n'explique pas son rapprochement")
+                    .isTrue();
+            // EXACT avec similarite : toujours refuse.
+            assertThat(refuse("INSERT INTO match_skill_results (match_id, job_skill, "
+                    + "weight, label, cv_skill, similarity) VALUES (" + matchId
+                    + ", 'java', 2, 'EXACT', 'java', 0.94)"))
+                    .as("un nombre a cote de EXACT laisserait croire a une mesure")
+                    .isTrue();
+        } finally {
+            jdbc.update("DELETE FROM match_skill_results WHERE match_id = ?", matchId);
+            jdbc.update("DELETE FROM match_results WHERE id = ?", matchId);
+            jdbc.update("DELETE FROM jobs WHERE id = ?", offreId);
+            jdbc.update("DELETE FROM cvs WHERE id = ?", cvId);
+        }
+    }
+
+    private boolean refuse(String sql) {
+        try {
+            jdbc.update(sql);
+            return false;
+        } catch (org.springframework.dao.DataIntegrityViolationException attendu) {
+            return true;
+        }
     }
 }

@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tn.isimm.matchmycv.ai.AiIndisponible;
 import tn.isimm.matchmycv.ai.AiRefus;
 import tn.isimm.matchmycv.cv.CvService;
+import tn.isimm.matchmycv.match.AnalyseService;
+import tn.isimm.matchmycv.match.MatchService;
 
 /**
  * Traduit les refus en reponses HTTP, avec un message lisible.
@@ -88,6 +90,53 @@ public class GestionnaireErreurs {
     public ResponseEntity<Probleme> dictionnaireDivergent(
             CvService.CompetenceHorsDictionnaire erreur) {
         return reponse(HttpStatus.INTERNAL_SERVER_ERROR, erreur.getMessage());
+    }
+
+    @ExceptionHandler(MatchService.MatchIntrouvable.class)
+    public ResponseEntity<Probleme> matchIntrouvable(MatchService.MatchIntrouvable erreur) {
+        return reponse(HttpStatus.NOT_FOUND, erreur.getMessage());
+    }
+
+    /**
+     * 404 pour une offre inconnue ET pour une offre du corpus.
+     *
+     * <p>Les deux cas sont volontairement indistinguables de l'exterieur. Repondre
+     * 403 pour une offre du corpus confirmerait qu'elle existe en base, alors que
+     * R12 veut precisement qu'elle n'existe pas pour l'application.
+     */
+    @ExceptionHandler(MatchService.OffreIntrouvable.class)
+    public ResponseEntity<Probleme> offreIntrouvable(MatchService.OffreIntrouvable erreur) {
+        return reponse(HttpStatus.NOT_FOUND, erreur.getMessage());
+    }
+
+    /**
+     * 409 et non 500 : la base est saine, c'est le catalogue qui n'a pas ete
+     * charge. Le message dit quoi faire, parce que c'est le premier ecueil d'un
+     * clone propre (section 25).
+     */
+    @ExceptionHandler(MatchService.CatalogueVide.class)
+    public ResponseEntity<Probleme> catalogueVide(MatchService.CatalogueVide erreur) {
+        return reponse(HttpStatus.CONFLICT, erreur.getMessage());
+    }
+
+    @ExceptionHandler(AnalyseService.TexteVide.class)
+    public ResponseEntity<Probleme> texteVide(AnalyseService.TexteVide erreur) {
+        return reponse(HttpStatus.BAD_REQUEST, erreur.getMessage());
+    }
+
+    /**
+     * Corps de requete invalide : {@code cvId} absent, texte colle vide ou au-dela
+     * des 20 000 caracteres de la section 17.2. 400, pas 500 -- l'entree est
+     * fautive, le serveur va bien.
+     */
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    public ResponseEntity<Probleme> corpsInvalide(
+            org.springframework.web.bind.MethodArgumentNotValidException erreur) {
+        String details = erreur.getBindingResult().getFieldErrors().stream()
+                .map(f -> f.getField() + " " + f.getDefaultMessage())
+                .collect(java.util.stream.Collectors.joining(" ; "));
+        return reponse(HttpStatus.BAD_REQUEST,
+                details.isBlank() ? "Corps de requete invalide." : details);
     }
 
     private static ResponseEntity<Probleme> reponse(HttpStatus code, String message) {

@@ -232,8 +232,16 @@ class SkillResult(Base):
     similarity: float | None = Field(
         default=None,
         description=(
-            "Présente pour SEMANTIC seulement, et jamais sous τ : la section 8 "
-            "n'accorde aucun crédit partiel en dessous du seuil."
+            "OBLIGATOIRE pour SEMANTIC, interdite pour EXACT et ALIAS, "
+            "FACULTATIVE pour MISSING. La description précédente disait "
+            "« présente pour SEMANTIC seulement » : c'était faux, et mesuré le "
+            "2026-12-06 — le moteur gelé rend aussi la similarité mesurée quand "
+            "elle est SOUS τ (`ci-cd` à 0,2973 en MISSING). La section 8 "
+            "interdit le crédit partiel sous le seuil, pas la traçabilité de la "
+            "mesure. Pour EXACT et ALIAS, en revanche, aucun cosinus n'est "
+            "calculé : mᵢ vaut 1 par identité d'identifiant canonique, et un "
+            "nombre y laisserait croire à une mesure de proximité. Contrainte "
+            "correspondante en base : migration V6."
         ),
     )
     evidence: list[str] | None = Field(

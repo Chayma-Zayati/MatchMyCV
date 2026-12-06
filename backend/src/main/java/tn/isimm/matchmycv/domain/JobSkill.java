@@ -21,8 +21,24 @@ import jakarta.persistence.Table;
 @Table(name = "job_skills")
 public class JobSkill {
 
+    /**
+     * INSTANCIEE DES LE DEPART, et ce n'est pas un detail de style.
+     *
+     * <p>Avec {@code @EmbeddedId} + {@code @MapsId}, c'est Hibernate qui ecrit
+     * les deux parties de la cle au flush, a partir des entites associees. Il
+     * ecrit DANS l'objet trouve sur ce champ : s'il est nul, l'ecriture echoue
+     * sur un {@code NullPointerException} enveloppe dans un
+     * « Could not set value of type [java.lang.Long] », message qui ne nomme pas
+     * la vraie cause.
+     *
+     * <p>Le defaut ne pouvait pas se voir avant d'ecrire pour de bon en base :
+     * un depot simule n'insere jamais, et les tests de controleur s'arretent
+     * avant la persistance. C'est le test d'identite de la section 17.1, premier
+     * a charger le catalogue dans PostgreSQL, qui l'a trouve -- sur {@code job_skills}
+     * d'abord, mais {@code cv_skills} portait exactement le meme defaut.
+     */
     @EmbeddedId
-    private JobSkillId id;
+    private JobSkillId id = new JobSkillId();
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("jobId")

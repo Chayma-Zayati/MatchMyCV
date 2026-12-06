@@ -78,8 +78,22 @@ public class ChargeurCatalogue {
     /**
      * Charge tous les {@code JOB-1*.json} d'un dossier.
      *
+     * <p>TRANSACTIONNELLE, et il a fallu une base reelle pour s'en apercevoir.
+     * Cette methode appelle {@link #chargerUne} directement, donc sans passer par
+     * le proxy de Spring : l'annotation portee par {@code chargerUne} etait
+     * <strong>inerte</strong>. Chaque appel au depot ouvrait alors sa propre
+     * transaction, les competences relues etaient DETACHEES a l'appel suivant, et
+     * Hibernate tentait de les reinserer -- « duplicate key value violates unique
+     * constraint skills_pkey ». Aucun test a depot simule ne pouvait le voir.
+     *
+     * <p>Une seule transaction pour tout le catalogue est aussi le bon decoupage :
+     * une offre du corpus glissee dans le dossier fait echouer le chargement
+     * ENTIER, au lieu d'en laisser quelques-unes a demi chargees. R12 veut un
+     * refus, pas un etat intermediaire.
+     *
      * @return le nombre d'offres chargees ou mises a jour
      */
+    @Transactional
     public int charger(Path dossier) {
         List<Path> fichiers;
         try (Stream<Path> flux = Files.list(dossier)) {
