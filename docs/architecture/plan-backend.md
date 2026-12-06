@@ -131,8 +131,36 @@ C'est ce détour qui a mis au jour le **seul vrai défaut** de la journée : une
 contrainte sur un paramètre de requête remontait en **500**, donc le serveur annonçait une
 panne là où l'entrée était invalide. Corrigé par un gestionnaire dédié, qui rend 400.
 
-Reste le jour 3 : `POST /api/matches` (avec et sans `jobId`), `GET /api/matches/{id}`,
-`GET /api/jobs`, `POST /api/analyses` et le test d'identité de §17.1.
+### Jour 3 terminé le 2026-12-06 — la règle d'identité est mesurée
+
+Les six endpoints de §17.2 sont écrits. **78 tests, 0 échec, 0 ignoré**, dont les 7 de la
+règle d'identité, qui exigent PostgreSQL **et** le moteur gelé derrière FastAPI.
+
+Résultat principal : pour les **7 offres** du catalogue, vérifier une offre seule et la
+retrouver dans le classement entier donnent le même score, les mêmes quatre sous-scores et les
+mêmes étiquettes, à **1e-6** près (tolérance D-035, les deux parcours ne soumettant pas les
+mêmes lots d'encodage). Et une analyse ponctuelle ne crée **aucune ligne** dans aucune des neuf
+tables — compté, pas supposé.
+
+**Écart §26 / §17.2 signalé** : un texte collé ne porte pas de domaine, donc `S_education = 0`,
+donc l'égalité « exacte » que §26 demande n'est pas atteignable pour une offre à domaine. Les
+tests mesurent les deux cas. Détail et décision à prendre : `CLAUDE.md` §36.
+
+**Trois défauts trouvés en écrivant pour de bon en base**, qu'aucun test à dépôt simulé ne
+pouvait voir : clés composites non instanciées, `@Transactional` inerte par auto-invocation
+dans le chargeur de catalogue, et une contrainte de similarité trop stricte pour `MISSING`
+(migration `V6`). Détail dans `CLAUDE.md` §36.
+
+**Commande de vérification**, avec `db` et `ai` démarrés par `docker compose up -d db ai` :
+le conteneur Maven rejoint le réseau interne, puisque ni la base ni FastAPI n'exposent de port
+(§15).
+
+```bash
+docker run --rm --network matchmycv_interne   -v "C:/ISIMM/Master1/MatchMyCV:/depot:ro" -v "C:/Users/WSI/.m2:/root/.m2"   -e MATCHMYCV_DB_URL="jdbc:postgresql://db:5432/matchmycv"   -e MATCHMYCV_AI_URL="http://ai:8000"   -e POSTGRES_USER=matchmycv -e POSTGRES_PASSWORD="<celui du .env>"   -e MATCHMYCV_CV_STORAGE=/travail/cvs   maven:3.9-eclipse-temurin-21 sh -c "mkdir -p /travail/backend /travail/ai-engine/data     /travail/config /travail/database /travail/dataset/cvs   && cp -r /depot/backend/src /depot/backend/pom.xml /travail/backend/   && cp /depot/ai-engine/data/*.yaml /travail/ai-engine/data/   && cp /depot/config/*.yaml /travail/config/   && cp -r /depot/database/migrations /depot/database/seeds /travail/database/   && cp -r /depot/dataset/cvs/synthetic /travail/dataset/cvs/   && cd /travail/backend && mvn -B -ntp test"
+```
+
+Reste le front end, une seule page (D-014), puis le rapport, le README, les figures et la
+vidéo.
 
 ---
 
