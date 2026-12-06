@@ -42,6 +42,10 @@ export function CarteOffre({ resultat, rang }: { resultat: Match; rang: number }
           <h3 className="truncate text-base font-semibold">
             <Link
               to={`/classement/${resultat.offreId}`}
+              // Repere de retour du focus a la fermeture du panneau. Le panneau
+              // etant une route, il se monte deja ouvert et Radix n'a aucun
+              // element d'origine a restaurer : c'est l'ecran qui s'en charge.
+              data-offre={resultat.offreId ?? undefined}
               className="rounded hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               {/* Le rang est repete ici pour les lecteurs d'ecran : la

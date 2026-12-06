@@ -117,6 +117,19 @@ mérite le plus de soin.
 - **Badge « section incertaine »** quand `sectionReliable` est faux. À ne pas masquer : le
   découpage en colonnes est une limite connue (D-028), et taire la réserve donnerait une fausse
   impression de sûreté.
+  **Constaté le 2026-12-06 à l'écriture : ce champ n'existe pas sur ce trajet.** Le moteur gelé
+  aplatit les preuves d'un résultat de matching en chaînes de caractères
+  (`scoring.Resultat.evidence: tuple[str, ...]`, et `explication()` les rend telles quelles —
+  c'est d'ailleurs ce que montre l'exemple de §13). `sectionReliable` ne survit donc pas
+  jusqu'à `POST /api/matches` : il n'est structuré que sur `GET /api/cvs/{id}`, où
+  `schemas.Evidence` le transporte champ par champ. **Aucune des deux voies de contournement
+  n'est prise sans décision** : reconstruire l'information côté front en recoupant le CV
+  chargé serait la fabriquer plutôt que l'afficher, et la faire porter par l'enveloppe
+  (jointure sur `competenceCv` dans `ai-engine/app/moteur.py`) modifierait le contrat que R9
+  surveille, sur quatre couches. **Ce que le panneau affiche à la place** : les
+  `avertissements` du moteur, qui portent la réserve de segmentation au niveau du CV — donc la
+  réserve est bien visible, mais non rattachée à une compétence précise. Le badge par
+  compétence est tenu sur l'écran **« Mon CV »**, où la donnée existe.
 - **Avertissements du moteur** affichés tels quels (`warnings`). Mesure qui justifie cet
   écran : au test, **6 CV sur 12** sont signalés non fiables par le moteur lui-même.
 - **`MISSING` ne se présente jamais comme « proche »**. τ = 0,85 et D-031 sont clairs : sous le
@@ -204,7 +217,7 @@ Composants propres au projet :
 | `BarresSousScores` | les quatre sous-scores | gère le cas « non évaluable » |
 | `PastilleCompetence` | une compétence + son étiquette | **icône + couleur + texte** |
 | `PreuveCompetence` | la preuve tirée du CV | **en clair**, sous la pastille |
-| `BadgeSectionIncertaine` | réserve de segmentation | `sectionReliable === false` |
+| `BadgeSectionIncertaine` | réserve de segmentation | `sectionReliable === false`, sur **« Mon CV »** seulement : le champ n'existe pas sur le trajet du matching (voir écran 3) |
 | `AvertissementsMoteur` | les `warnings` | jamais masqués |
 | `PanneauOffre` | le détail en `Sheet` | `Échap`, focus piégé |
 | `ZoneOffreCollee` | texte + domaine facultatif | compteur 20 000 |

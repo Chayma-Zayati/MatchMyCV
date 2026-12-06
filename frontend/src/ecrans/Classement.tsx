@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CarteOffre } from '@/composants/CarteOffre'
 import { CommentLeScoreEstCalcule } from '@/composants/CommentLeScoreEstCalcule'
 import { EtatErreur } from '@/composants/EtatErreur'
+import { PanneauDetail } from '@/composants/PanneauDetail'
 import { classer } from '@/api/matchmycv'
 import type { Classement as ClassementVue, ConfigurationGelee, Cv } from '@/api/types'
 
@@ -37,6 +38,9 @@ interface Proprietes {
 export function Classement({ cv, configuration, classement, onClassement }: Proprietes) {
   const [erreur, setErreur] = useState<unknown>(null)
   const [essai, setEssai] = useState(0)
+  const { offreId } = useParams()
+  const naviguer = useNavigate()
+  const derniereOuverte = useRef<string | null>(null)
 
   const cvId = cv?.id ?? null
   const dejaCharge = classement !== null && classement.cvId === cvId
@@ -60,8 +64,32 @@ export function Classement({ cv, configuration, classement, onClassement }: Prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cvId, dejaCharge, essai])
 
+  /*
+   * Le focus REVIENT sur la carte d'origine à la fermeture.
+   *
+   * Radix restaure le focus sur l'élément qui avait ouvert le panneau, mais ici
+   * le panneau est une ROUTE : il se monte déjà ouvert, donc il n'y a rien à
+   * restaurer de son point de vue. Sans cet effet, la fermeture renverrait le
+   * focus au début du document et il faudrait retraverser toute la page au
+   * clavier pour retrouver l'offre qu'on vient de lire. Le cas de la touche
+   * Échap et celui du bouton « retour » du navigateur passent tous deux par là,
+   * puisque les deux changent la route.
+   */
+  useEffect(() => {
+    const precedente = derniereOuverte.current
+    derniereOuverte.current = offreId ?? null
+    if (offreId || !precedente) return
+    document
+      .querySelector<HTMLElement>(`[data-offre="${precedente}"]`)
+      ?.focus()
+  }, [offreId])
+
   // Sans CV, il n'y a rien a classer. Retour au depot plutot qu'un ecran vide.
   if (cv === null) return <Navigate to="/" replace />
+
+  const selectionnee = dejaCharge
+    ? (classement.resultats.find((r) => r.offreId === offreId) ?? null)
+    : null
 
   return (
     <section className="grid gap-8 lg:grid-cols-[1fr_18rem]">
@@ -119,6 +147,21 @@ export function Classement({ cv, configuration, classement, onClassement }: Prop
           est calculé sur les valeurs complètes.
         </p>
       </aside>
+
+      {/*
+        Le panneau lit `selectionnee`, prise dans le classement DEJA CHARGE.
+        Aucun appel reseau n'est declenche par son ouverture (D-044), et il ne
+        recoit aucune fonction d'appel : la regle est structurelle.
+
+        `replace` a la fermeture : sans lui, le bouton « retour » reouvrirait le
+        panneau qu'on vient de fermer.
+      */}
+      {selectionnee && (
+        <PanneauDetail
+          resultat={selectionnee}
+          onFermer={() => naviguer('/classement', { replace: true })}
+        />
+      )}
     </section>
   )
 }
