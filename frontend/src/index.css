@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+  Thème unique, clair. Pas de mode sombre : il doublerait la surface à vérifier
+  en contraste (§5 du plan) pour un bénéfice nul le jour de la soutenance.
+
+  Les quatre couleurs d'étiquette sont déclarées ICI et nulle part ailleurs.
+  Raison : la section 8 fixe quatre étiquettes et quatre seulement, et une
+  couleur écrite en dur dans un composant finirait par diverger d'un écran à
+  l'autre. Elles ne sont JAMAIS le seul porteur de l'information — chaque
+  pastille porte aussi une icône et un texte (WCAG 1.4.1).
+*/
+
+@theme {
+  --color-background: oklch(0.976 0.004 270);
+  --color-foreground: oklch(0.21 0.03 266);
+
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.21 0.03 266);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.21 0.03 266);
+
+  --color-primary: oklch(0.511 0.226 277);
+  --color-primary-foreground: oklch(0.99 0 0);
+
+  --color-secondary: oklch(0.967 0.008 272);
+  --color-secondary-foreground: oklch(0.28 0.04 270);
+
+  --color-muted: oklch(0.967 0.008 272);
+  --color-muted-foreground: oklch(0.505 0.025 268);
+
+  --color-accent: oklch(0.955 0.018 277);
+  --color-accent-foreground: oklch(0.34 0.09 277);
+
+  --color-destructive: oklch(0.53 0.19 27);
+  --color-destructive-foreground: oklch(0.99 0 0);
+
+  --color-border: oklch(0.915 0.009 272);
+  --color-input: oklch(0.915 0.009 272);
+  --color-ring: oklch(0.511 0.226 277);
+
+  /* La barre latérale de la maquette : navy profond, accent indigo. */
+  --color-sidebar: oklch(0.205 0.045 275);
+  --color-sidebar-foreground: oklch(0.86 0.02 272);
+  --color-sidebar-accent: oklch(0.511 0.226 277);
+  --color-sidebar-accent-foreground: oklch(0.99 0 0);
+  --color-sidebar-border: oklch(0.29 0.04 275);
+  --color-sidebar-muted: oklch(0.63 0.03 272);
+
+  /*
+    Les quatre étiquettes de la section 8, du plus sûr au moins sûr.
+    MISSING est ARDOISE et non rouge, délibérément : le rouge dirait « rejeté »,
+    mot que la section 14 interdit. Une compétence absente est un constat, pas
+    un verdict sur une personne.
+  */
+  --color-exact: oklch(0.52 0.13 157);
+  --color-exact-soft: oklch(0.955 0.035 157);
+  --color-alias: oklch(0.52 0.14 240);
+  --color-alias-soft: oklch(0.955 0.03 240);
+  --color-semantic: oklch(0.55 0.13 70);
+  --color-semantic-soft: oklch(0.96 0.045 85);
+  --color-missing: oklch(0.49 0.02 268);
+  --color-missing-soft: oklch(0.955 0.005 270);
+
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+    Respecté, et non seulement raccourci : une animation réduite reste une
+    animation. Les personnes qui règlent cette préférence le font souvent pour
+    des raisons vestibulaires.
+  */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

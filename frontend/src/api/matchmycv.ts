@@ -1,0 +1,94 @@
+import { get, postForm, postJson } from './client'
+import type { Classement, Cv, Match } from './types'
+
+/**
+ * Les appels du parcours candidate, et eux seuls.
+ *
+ * `POST /api/jobs` existe côté serveur (§17.2) mais n'apparaît PAS ici : la
+ * publication d'offres est hors périmètre (D-014, D-044), et le catalogue se
+ * charge par script. `GET /api/jobs` n'y est pas non plus — le classement
+ * porte déjà titre, entreprise, type et domaine de chaque offre.
+ */
+
+export const TAILLE_MAX_PDF = 5 * 1024 * 1024
+export const LONGUEUR_MAX_OFFRE = 20_000
+
+/** Le motif de §27 : un libellé de CV est anonyme par construction. */
+export const MOTIF_LIBELLE = /^[A-Za-z0-9_-]{1,32}$/
+
+/**
+ * Les douze domaines de `dataset/schema/job.schema.json`, dans l'ordre du
+ * schéma. Recopiés comme `DomainesOffre.java` les recopie, et pour la même
+ * raison : le domaine facultatif d'une offre collée (D-043) doit être choisi
+ * dans une liste, pas saisi. Le serveur revalide et refuse en 400 ce qui n'en
+ * fait pas partie — « fullstak » passerait sinon pour une mesure.
+ */
+export const DOMAINES = [
+  { valeur: 'backend', libelle: 'Backend' },
+  { valeur: 'frontend', libelle: 'Frontend' },
+  { valeur: 'fullstack', libelle: 'Fullstack' },
+  { valeur: 'data', libelle: 'Data' },
+  { valeur: 'ia', libelle: 'Intelligence artificielle' },
+  { valeur: 'cybersecurite', libelle: 'Cybersécurité' },
+  { valeur: 'mobile', libelle: 'Mobile' },
+  { valeur: 'devops', libelle: 'DevOps' },
+  { valeur: 'genie-logiciel', libelle: 'Génie logiciel' },
+  { valeur: 'reseaux', libelle: 'Réseaux' },
+  { valeur: 'embarque', libelle: 'Embarqué' },
+  { valeur: 'autre', libelle: 'Autre' },
+] as const
+
+/** `POST /api/cvs` — téléversement multipart. */
+export function deposerCv(fichier: File, libelle: string): Promise<Cv> {
+  const corps = new FormData()
+  corps.append('file', fichier)
+  corps.append('label', libelle)
+  return postForm<Cv>('/cvs', corps)
+}
+
+/** `GET /api/cvs/{id}` — ce que l'extraction a compris, sans aucune offre. */
+export function lireCv(id: number): Promise<Cv> {
+  return get<Cv>(`/cvs/${id}`)
+}
+
+/**
+ * `POST /api/matches` sans `jobId` — le catalogue ENTIER classé (D-040).
+ *
+ * Chaque élément porte déjà les sous-scores, les étiquettes et les preuves,
+ * donc le panneau de détail n'a aucun second appel à faire.
+ */
+export function classer(cvId: number): Promise<Classement> {
+  return postJson<Classement>('/matches', { cvId })
+}
+
+/**
+ * `POST /api/matches` avec `jobId` — une offre seule.
+ *
+ * Réservé au LIEN DIRECT vers une offre, ouvert sans passer par le classement.
+ * Appelé depuis le classement, il rendrait des valeurs à 1e-6 près de celles
+ * déjà affichées (D-035, composition des lots d'encodage) : la carte et son
+ * panneau montreraient deux nombres différents pour la même offre.
+ */
+export function classerUne(cvId: number, jobId: number): Promise<Match> {
+  return postJson<Match>('/matches', { cvId, jobId })
+}
+
+/**
+ * `POST /api/analyses` — rien n'est enregistré (§17.1).
+ *
+ * `domaine` est FACULTATIF (D-043). Fourni, le score est exactement celui
+ * qu'on obtiendrait si l'offre était au catalogue ; absent, la réponse porte
+ * `educationEvaluable = false` et la formation s'affiche « non évaluable »,
+ * surtout pas comme un zéro.
+ */
+export function analyser(
+  cvId: number,
+  texteOffre: string,
+  domaine?: string,
+): Promise<Match> {
+  return postJson<Match>('/analyses', {
+    cvId,
+    jobText: texteOffre,
+    ...(domaine ? { domain: domaine } : {}),
+  })
+}

@@ -1,0 +1,137 @@
+/**
+ * Miroir des DTO Java, écrit à la main.
+ *
+ * Décision du 2026-12-06 (D-044) : les types ne sont PAS générés depuis
+ * `springdoc-openapi`, bien qu'il soit déjà en place. Pour sept appels, une
+ * étape de build supplémentaire coûte plus qu'elle ne rapporte. Le garde-fou
+ * est le même que pour `AiContracts.java` face à `schemas.py` : un test de
+ * contrat côté Java (parade R9).
+ *
+ * Donc : toute modification d'un DTO Java se reporte ICI, à la main. Les noms
+ * de champs sont ceux que Jackson sérialise, caractère pour caractère.
+ */
+
+/** `CvDtos.PreuveVue` — une preuve tirée du CV, affichée en clair (§13). */
+export interface Preuve {
+  term: string
+  section: string
+  sectionTitle: string | null
+  excerpt: string
+  position: number
+  /**
+   * Faux quand le moteur n'est pas sûr de son découpage en sections : mise en
+   * page sur deux colonnes, titre détaché (D-028). L'interface affiche alors un
+   * badge « section incertaine ». À ne jamais masquer : taire la réserve
+   * donnerait une fausse impression de sûreté.
+   */
+  sectionReliable: boolean
+}
+
+/** `CvDtos.CompetenceVue`. Aucun niveau de maîtrise : §13 l'interdit. */
+export interface CompetenceCv {
+  skillId: string
+  label: string
+  category: string | null
+  /** Les écritures trouvées dans le CV (« Postgres », « PostgreSQL »). */
+  terms: string[]
+  evidence: Preuve[]
+}
+
+/** `CvDtos.FormationVue`. Le NIVEAU du diplôme n'entre pas dans S_education (§9.3). */
+export interface Formation {
+  degree: string
+  fieldDomain: string | null
+}
+
+/** `CvDtos.CvVue`. Un CV n'est désigné que par son libellé anonyme (§27). */
+export interface Cv {
+  id: number
+  label: string
+  synthetic: boolean
+  createdAt: string
+  skills: CompetenceCv[]
+  projects: string[]
+  education: Formation[]
+  warnings: string[]
+}
+
+/** Les quatre étiquettes de §8, du plus sûr au moins sûr. */
+export type Etiquette = 'EXACT' | 'ALIAS' | 'SEMANTIC' | 'MISSING'
+
+/** `MatchDtos.SousScoresVue`. Affichés, jamais recomposés (§15). */
+export interface SousScores {
+  skills: number
+  projects: number
+  education: number
+  global: number
+}
+
+/** `MatchDtos.CompetenceResultatVue` — le sort d'une compétence de l'offre. */
+export interface CompetenceResultat {
+  competenceOffre: string
+  /** 2 = requise, 1 = souhaitée. Calculé par le moteur, jamais ici. */
+  poids: number
+  etiquette: Etiquette
+  competenceCv: string | null
+  termeCv: string | null
+  /**
+   * Obligatoire pour `SEMANTIC`, interdite pour `EXACT` et `ALIAS`, FACULTATIVE
+   * pour `MISSING` — le moteur rend la similarité mesurée sous τ (`ci-cd` à
+   * 0,2973). §8 interdit le CRÉDIT partiel sous le seuil, pas la traçabilité de
+   * la mesure. L'interface ne doit donc JAMAIS présenter un `MISSING` comme un
+   * rapprochement : sous τ, il n'y a rien.
+   */
+  similarite: number | null
+  preuves: string[]
+}
+
+/** `MatchDtos.MatchVue` — un score et son explication. */
+export interface Match {
+  /** `null` pour une analyse ponctuelle, qui n'enregistre rien (§17.1). */
+  id: number | null
+  offreId: string | null
+  offreTitre: string | null
+  offreEntreprise: string | null
+  offreType: string | null
+  offreDomaine: string | null
+  /**
+   * Arrondi à quatre décimales par le moteur. Deux offres séparées de moins de
+   * 5e-5 portent donc le même nombre à l'écran alors que leur ORDRE est juste
+   * (D-041) : c'est pourquoi le rang est affiché.
+   */
+  score: number
+  pourcentage: number
+  sousScores: SousScores
+  competences: CompetenceResultat[]
+  avertissements: string[]
+  versionConfiguration: string
+  /**
+   * Faux UNIQUEMENT pour une offre collée sans domaine (D-043). `S_education`
+   * vaut alors 0, mais ce 0 n'est pas une mesure : afficher « non évaluable :
+   * domaine non précisé ». À distinguer du vrai zéro du domaine `autre`
+   * (D-042), où `educationEvaluable` vaut true.
+   */
+  educationEvaluable: boolean
+  calculeLe: string | null
+}
+
+/**
+ * `MatchDtos.ClassementVue`.
+ *
+ * L'ordre de `resultats` EST le classement : il vient du moteur, qui départage
+ * les égalités par identifiant d'offre. Le retrier côté client serait une
+ * seconde implémentation du classement.
+ */
+export interface Classement {
+  cvId: number
+  cvLibelle: string
+  versionConfiguration: string
+  resultats: Match[]
+}
+
+/** `GestionnaireErreurs.Probleme` — le corps d'une réponse d'erreur. */
+export interface Probleme {
+  status: number
+  message: string
+  timestamp: string
+}
