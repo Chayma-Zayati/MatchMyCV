@@ -315,6 +315,59 @@ class IdentiteParcoursTest {
         assertThat(relu.sousScores()).isEqualTo(calcule.sousScores());
         assertThat(relu.versionConfiguration()).isEqualTo(calcule.versionConfiguration());
         assertThat(etiquettes(relu)).isEqualTo(etiquettes(calcule));
+        // La reserve de decoupage traverse l'enregistrement : c'est ce que `V7`
+        // sert a garantir. Sans la colonne, le badge serait present au sortir du
+        // classement et perdu a la relecture, donc deux reponses differentes pour
+        // la meme ligne -- ce que la regle d'identite de la section 17.1 refuse.
+        assertThat(fiabilites(relu)).isEqualTo(fiabilites(calcule));
+    }
+
+    /**
+     * La reserve de decoupage arrive du MOTEUR, et pas d'un simulacre.
+     *
+     * <p>Test de contrat de la quatrieme couche (parade R9) : le champ est
+     * produit par l'enveloppe FastAPI ({@code cv_section_reliable}), transporte
+     * par Jackson dans {@code AiContracts.SkillResult}, recopie dans
+     * {@code MatchDtos.CompetenceResultatVue}. Un moteur simule rendrait ce
+     * qu'on lui dicte et ne prouverait rien ; ici c'est le moteur gele qui
+     * repond.
+     *
+     * <p>Ce qui est verifie est la REGLE, pas une valeur : une competence du CV
+     * en face implique une reserve renseignee, et son absence implique l'inverse.
+     * Affirmer « SYN-01 a tant de sections douteuses » figerait un resultat
+     * d'extraction dans un test d'integration.
+     */
+    @Test
+    void la_reserve_de_decoupage_vient_du_moteur_et_suit_la_cascade() {
+        List<MatchDtos.MatchVue> resultats = matchs.classer(cvId, null).resultats();
+
+        int renseignees = 0;
+        for (MatchDtos.MatchVue vue : resultats) {
+            for (MatchDtos.CompetenceResultatVue competence : vue.competences()) {
+                if (competence.competenceCv() == null) {
+                    // Aucune competence du CV en face : il n'y a aucune preuve a
+                    // qualifier. `null` et non `false` -- une reserve inconnue
+                    // n'est pas une reserve constatee.
+                    assertThat(competence.sectionFiable())
+                            .as("%s / %s : MISSING sans competence du CV",
+                                    vue.offreId(), competence.competenceOffre())
+                            .isNull();
+                } else {
+                    assertThat(competence.sectionFiable())
+                            .as("%s / %s : %s avec « %s » en face",
+                                    vue.offreId(), competence.competenceOffre(),
+                                    competence.etiquette(), competence.competenceCv())
+                            .isNotNull();
+                    renseignees++;
+                }
+            }
+        }
+
+        // Sans ce garde-fou, le test passerait sur un classement ou AUCUNE
+        // competence n'est appariee : il ne verifierait alors que des `null`.
+        assertThat(renseignees)
+                .as("au moins une competence appariee, sinon le test ne teste rien")
+                .isPositive();
     }
 
     // =========================================================================
@@ -358,6 +411,13 @@ class IdentiteParcoursTest {
         return vue.competences().stream()
                 .map(c -> c.competenceOffre() + "=" + c.etiquette())
                 .sorted()
+                .toList();
+    }
+
+    /** Les reserves de decoupage, dans l'ordre des competences. */
+    private static List<Boolean> fiabilites(MatchDtos.MatchVue vue) {
+        return vue.competences().stream()
+                .map(MatchDtos.CompetenceResultatVue::sectionFiable)
                 .toList();
     }
 

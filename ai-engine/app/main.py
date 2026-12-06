@@ -200,8 +200,12 @@ def apparier(requete: schemas.MatchRequest) -> schemas.MatchResponse:
         projets=list(requete.cv.projects),
         domaines_cv=list(requete.cv.education_domains),
     )
+    # La fiabilite du decoupage est lue UNE FOIS sur la charge utile recue, puis
+    # transportee telle quelle. Elle n'entre dans aucun calcul : le classement
+    # ci-dessus est deja fait quand on la lit.
+    fiabilites = moteur.fiabilite_des_sections(requete.cv)
     return schemas.MatchResponse(
-        results=[moteur.resultat_en_json(oid, r) for oid, r in classement],
+        results=[moteur.resultat_en_json(oid, r, fiabilites) for oid, r in classement],
         config_version=service.cfg.version,
     )
 

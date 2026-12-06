@@ -117,7 +117,17 @@ mérite le plus de soin.
 - **Badge « section incertaine »** quand `sectionReliable` est faux. À ne pas masquer : le
   découpage en colonnes est une limite connue (D-028), et taire la réserve donnerait une fausse
   impression de sûreté.
-  **Constaté le 2026-12-06 à l'écriture : ce champ n'existe pas sur ce trajet.** Le moteur gelé
+  **RÉSOLU le 2026-12-06 au soir : le champ existe désormais, porté par l'enveloppe.** Le
+  paragraphe qui suit décrit l'état d'avant, conservé parce qu'il explique pourquoi le champ a
+  dû être ajouté et ce que la jointure est — la réserve est reprise de la compétence du CV que
+  `cv_skill` désigne, donc la même que celle dont viennent les preuves affichées ;
+  l'enveloppe la transporte, elle ne la déduit pas. Le badge n'apparaît que sur `false` : sur
+  `null`, il n'y a aucune compétence du CV en face, donc aucun découpage à qualifier.
+  Conditions tenues : champ **ajouté** seulement, les **300 paires** identiques en local et
+  dans l'image, et les tests de contrat des quatre couches dans le même commit. `V7` persiste
+  la colonne pour que `GET /api/matches/{id}` rende la même chose que le classement.
+
+  **État d'avant, pour mémoire — ce champ n'existait pas sur ce trajet.** Le moteur gelé
   aplatit les preuves d'un résultat de matching en chaînes de caractères
   (`scoring.Resultat.evidence: tuple[str, ...]`, et `explication()` les rend telles quelles —
   c'est d'ailleurs ce que montre l'exemple de §13). `sectionReliable` ne survit donc pas
@@ -126,10 +136,10 @@ mérite le plus de soin.
   n'est prise sans décision** : reconstruire l'information côté front en recoupant le CV
   chargé serait la fabriquer plutôt que l'afficher, et la faire porter par l'enveloppe
   (jointure sur `competenceCv` dans `ai-engine/app/moteur.py`) modifierait le contrat que R9
-  surveille, sur quatre couches. **Ce que le panneau affiche à la place** : les
-  `avertissements` du moteur, qui portent la réserve de segmentation au niveau du CV — donc la
-  réserve est bien visible, mais non rattachée à une compétence précise. Le badge par
-  compétence est tenu sur l'écran **« Mon CV »**, où la donnée existe.
+  surveille, sur quatre couches. **Arbitrage rendu** : la première est écartée pour la raison
+  donnée, la seconde est retenue et faite. Le panneau affiche **aussi** les `avertissements` du
+  moteur, qui portent la réserve au niveau du CV : les deux se complètent, l'un dit où, l'autre
+  dit que le découpage entier était douteux.
 - **Avertissements du moteur** affichés tels quels (`warnings`). Mesure qui justifie cet
   écran : au test, **6 CV sur 12** sont signalés non fiables par le moteur lui-même.
 - **`MISSING` ne se présente jamais comme « proche »**. τ = 0,85 et D-031 sont clairs : sous le
@@ -217,7 +227,7 @@ Composants propres au projet :
 | `BarresSousScores` | les quatre sous-scores | gère le cas « non évaluable » |
 | `PastilleCompetence` | une compétence + son étiquette | **icône + couleur + texte** |
 | `PreuveCompetence` | la preuve tirée du CV | **en clair**, sous la pastille |
-| `BadgeSectionIncertaine` | réserve de segmentation | `sectionReliable === false`, sur **« Mon CV »** seulement : le champ n'existe pas sur le trajet du matching (voir écran 3) |
+| `BadgeSectionIncertaine` | réserve de segmentation | `sectionFiable === false` dans le panneau (champ porté par l'enveloppe depuis le 2026-12-06), `sectionReliable === false` sur « Mon CV » |
 | `AvertissementsMoteur` | les `warnings` | jamais masqués |
 | `PanneauOffre` | le détail en `Sheet` | `Échap`, focus piégé |
 | `ZoneOffreCollee` | texte + domaine facultatif | compteur 20 000 |

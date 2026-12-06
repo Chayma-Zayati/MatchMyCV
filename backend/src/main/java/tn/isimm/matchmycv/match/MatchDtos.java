@@ -52,6 +52,19 @@ public final class MatchDtos {
      *     contrainte relachee par {@code V6} : une regle ecrite d'apres une lecture
      *     du texte, pas d'apres une execution. L'interface ne doit JAMAIS la
      *     presenter comme un rapprochement : sous tau, il n'y a rien
+     * @param sectionFiable faux si AU MOINS UNE preuve de la competence du CV
+     *     vient d'une section au decoupage incertain (colonnes entrelacees,
+     *     titre detache : D-028) ; {@code null} s'il n'y a aucune competence du
+     *     CV en face, donc pour tout {@code MISSING} -- y ecrire {@code true}
+     *     affirmerait une surete qu'on n'a pas mesuree. L'interface en fait le
+     *     badge « section incertaine » qu'exige la section 18. CHAMP AJOUTE le
+     *     2026-12-06 : le moteur gele aplatit les preuves d'un resultat en
+     *     chaines de caracteres, donc la reserve arrivait sur
+     *     {@code /ai/extract-cv} et se perdait sur {@code /ai/match} ;
+     *     l'enveloppe FastAPI la reconduit depuis la competence du CV que
+     *     {@code competenceCv} designe, et {@code V7} la persiste pour que
+     *     {@code GET /api/matches/{id}} rende la meme chose que le classement.
+     *     Aucun score n'en depend
      */
     public record CompetenceResultatVue(
             String competenceOffre,
@@ -60,7 +73,8 @@ public final class MatchDtos {
             String competenceCv,
             String termeCv,
             Double similarite,
-            List<String> preuves) {
+            List<String> preuves,
+            Boolean sectionFiable) {
     }
 
     /**

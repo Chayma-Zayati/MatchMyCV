@@ -679,3 +679,118 @@ def test_il_n_y_a_pas_d_endpoint_embed(client):
     """
     chemins = set(client.get("/openapi.json").json()["paths"])
     assert chemins == {"/health", "/ai/extract-cv", "/ai/extract-job", "/ai/match"}
+
+
+# =============================================================================
+# cv_section_reliable — le champ ajouté le 2026-12-06
+# =============================================================================
+
+
+def _charge_de_match(section_fiable: bool) -> dict:
+    """Une paire minimale, écrite ici et non tirée d'une fixture.
+
+    Le CV porte **deux** compétences dont une seule est douteuse : un CV
+    entièrement fiable ou entièrement douteux ne distinguerait pas un champ bien
+    propagé d'un champ constant.
+    """
+    return {
+        "cv": {
+            "raw_text": (
+                "Ingénieur logiciel. Formation : Master informatique. "
+                "Compétences : Java, Python. Projets : API de gestion."
+            ),
+            "skills": [
+                {
+                    "skill_id": "java",
+                    "terms": ["Java"],
+                    "evidence": [
+                        {
+                            "term": "Java",
+                            "section": "competences",
+                            "excerpt": "Compétences : Java",
+                            "section_reliable": section_fiable,
+                        }
+                    ],
+                },
+                {
+                    "skill_id": "python",
+                    "terms": ["Python"],
+                    "evidence": [
+                        {
+                            "term": "Python",
+                            "section": "competences",
+                            "excerpt": "Compétences : Python",
+                            "section_reliable": True,
+                        }
+                    ],
+                },
+            ],
+            "projects": ["API de gestion"],
+            "education_domains": ["informatique"],
+            "warnings": [],
+        },
+        "jobs": [
+            {
+                "id": "JOB-TEST",
+                "title": "Développeur",
+                "description": "Java et Python requis. Kafka est un plus.",
+                "domain": "backend",
+                "skills": [
+                    {"skill_id": "java", "term": "Java", "requirement": "REQUIRED"},
+                    {"skill_id": "python", "term": "Python", "requirement": "REQUIRED"},
+                    {"skill_id": "kafka", "term": "Kafka", "requirement": "PREFERRED"},
+                ],
+            }
+        ],
+    }
+
+
+def test_la_reserve_de_decoupage_atteint_le_resultat_du_matching(client):
+    """Section 18 : le badge « section incertaine » par compétence.
+
+    Avant ce champ, l'information se perdait : le moteur gelé aplatit les
+    preuves d'un résultat en chaînes de caractères, donc `section_reliable`
+    arrivait bien sur `/ai/extract-cv` et jamais sur `/ai/match`. L'interface ne
+    pouvait pas poser le badge, et la seule réserve disponible était celle du CV
+    entier.
+    """
+    reponse = client.post("/ai/match", json=_charge_de_match(section_fiable=False))
+    assert reponse.status_code == 200, reponse.text
+    par_competence = {s["job_skill"]: s for s in reponse.json()["results"][0]["skills"]}
+
+    # La competence dont la preuve est douteuse, et elle seule.
+    assert par_competence["java"]["cv_section_reliable"] is False
+    assert par_competence["python"]["cv_section_reliable"] is True
+
+
+def test_un_missing_ne_declare_aucune_fiabilite(client):
+    """`None`, et surtout pas `True`.
+
+    Sous τ il n'y a aucune compétence du CV en face, donc aucune preuve et aucun
+    découpage à qualifier. Mettre `True` affirmerait une sûreté qu'on n'a pas
+    mesurée — la même faute que présenter une similarité sous le seuil comme un
+    crédit partiel.
+    """
+    reponse = client.post("/ai/match", json=_charge_de_match(section_fiable=True))
+    par_competence = {s["job_skill"]: s for s in reponse.json()["results"][0]["skills"]}
+
+    assert par_competence["kafka"]["label"] == "MISSING"
+    assert par_competence["kafka"]["cv_section_reliable"] is None
+
+
+def test_la_reserve_de_decoupage_ne_change_aucun_score(client):
+    """Condition posée avec la décision : champ ajouté, rien d'autre.
+
+    Le même calcul avec une preuve douteuse et avec une preuve sûre doit rendre
+    le MÊME score, les mêmes sous-scores et les mêmes étiquettes. C'est la
+    vérification locale de ce que les 300 paires vérifient en grand : le moteur
+    n'est pas modifié (D-039), l'enveloppe transporte une information de plus.
+    """
+    douteux = client.post("/ai/match", json=_charge_de_match(False)).json()["results"][0]
+    sur = client.post("/ai/match", json=_charge_de_match(True)).json()["results"][0]
+
+    assert douteux["score"] == sur["score"]
+    assert douteux["subscores"] == sur["subscores"]
+    assert [s["label"] for s in douteux["skills"]] == [
+        s["label"] for s in sur["skills"]
+    ]

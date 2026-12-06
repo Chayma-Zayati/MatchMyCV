@@ -323,7 +323,10 @@ class MatchServiceTest {
                         "JOB-101", 0.3, 30,
                         new AiContracts.Subscores(0.3, 0.0, 0.0, 0.4),
                         List.of(new AiContracts.SkillResult(
-                                "kafka", 2, "MISSING", null, null, null, List.of())),
+                                // MISSING : aucune competence du CV en face, donc
+                                // aucun decoupage a qualifier -- `null`, pas `true`.
+                                "kafka", 2, "MISSING", null, null, null, List.of(),
+                                null)),
                         List.of(), "frozen-v1", List.of())),
                 "frozen-v1"));
 
@@ -336,6 +339,9 @@ class MatchServiceTest {
         assertThat(detail.getSimilarity()).isNull();
         assertThat(detail.getCvSkill()).isNull();
         assertThat(detail.getEvidence()).isEqualTo("[]");
+        // `null` et non `false` : la reserve de decoupage n'est pas « douteuse »,
+        // elle est INCONNUE, puisqu'il n'y a aucune preuve a qualifier (V7).
+        assertThat(detail.getCvSectionReliable()).isNull();
     }
 
     // =========================================================================
@@ -403,7 +409,7 @@ class MatchServiceTest {
                     new AiContracts.Subscores(0.79, 0.66, 1.0, 0.58),
                     List.of(new AiContracts.SkillResult(
                             "spring-boot", 2, "EXACT", "spring-boot", "Spring Boot",
-                            null, List.of("Competences"))),
+                            null, List.of("Competences"), true)),
                     List.of(), "frozen-v1", List.of()));
         }
         return new AiContracts.MatchResponse(resultats, "frozen-v1");

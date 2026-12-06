@@ -308,7 +308,7 @@ class MatchControllerTest {
                 new MatchDtos.SousScoresVue(0.79, 0.66, 1.0, 0.58),
                 List.of(new MatchDtos.CompetenceResultatVue(
                         "selenium", 2, "EXACT", "selenium", "Selenium", null,
-                        List.of("Competences"))),
+                        List.of("Competences"), true)),
                 List.of(), "frozen-v1", true, null);
     }
 

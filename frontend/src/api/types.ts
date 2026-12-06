@@ -83,6 +83,21 @@ export interface CompetenceResultat {
    */
   similarite: number | null
   preuves: string[]
+  /**
+   * Faux quand au moins une preuve vient d'une section au découpage incertain
+   * (colonnes entrelacées, titre détaché : D-028) ; `null` quand il n'y a aucune
+   * compétence du CV en face, donc pour tout `MISSING` — une réserve INCONNUE
+   * n'est pas une réserve constatée, et afficher un badge sur `null` serait
+   * affirmer un doute qu'on n'a pas mesuré.
+   *
+   * Champ **ajouté** le 2026-12-06. Avant lui, l'information se perdait : le
+   * moteur gelé aplatit les preuves d'un résultat de matching en chaînes de
+   * caractères, donc `sectionReliable` arrivait sur `GET /api/cvs/{id}` et
+   * jamais sur `POST /api/matches`. L'enveloppe FastAPI la reconduit depuis la
+   * compétence du CV que `competenceCv` désigne, et `V7` la persiste pour que
+   * `GET /api/matches/{id}` rende la même chose que le classement.
+   */
+  sectionFiable: boolean | null
 }
 
 /** `MatchDtos.MatchVue` — un score et son explication. */

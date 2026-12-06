@@ -111,9 +111,33 @@ public final class AiContracts {
             String label,
             @JsonProperty("cv_skill") String cvSkill,
             @JsonProperty("cv_term") String cvTerm,
-            /** Pour {@code SEMANTIC} seulement, et jamais sous tau (section 8). */
+            /**
+             * OBLIGATOIRE pour {@code SEMANTIC}, interdite pour {@code EXACT} et
+             * {@code ALIAS}, FACULTATIVE pour {@code MISSING}. La description
+             * precedente disait « pour SEMANTIC seulement, et jamais sous tau » :
+             * elle etait fausse, et c'est la meme correction que dans
+             * {@code schemas.py} et {@code MatchDtos}. Le moteur gele rend bien la
+             * similarite mesuree SOUS tau (`ci-cd` a 0,2973) ; la section 8 interdit
+             * le CREDIT partiel en dessous du seuil, pas la tracabilite de la mesure
+             * (contrainte correspondante : migration V6).
+             */
             Double similarity,
-            List<String> evidence) {
+            List<String> evidence,
+            /**
+             * Faux quand au moins une preuve de la competence du CV vient d'une
+             * section au decoupage incertain (D-028) ; {@code null} quand il n'y a
+             * aucune competence du CV en face, donc pour tout {@code MISSING}.
+             *
+             * <p>CHAMP AJOUTE le 2026-12-06, rien n'a ete modifie ni retire. Le
+             * moteur gele aplatit les preuves d'un resultat de matching en chaines
+             * de caracteres, donc cette reserve arrivait sur
+             * {@code /ai/extract-cv} et se perdait sur {@code /ai/match} :
+             * l'interface ne pouvait pas poser le badge « section incertaine » par
+             * competence qu'exige la section 18. L'enveloppe FastAPI la reconduit
+             * depuis la MEME competence du CV que le moteur a appariee, celle que
+             * {@code cvSkill} designe. Aucun score n'en depend.
+             */
+            @JsonProperty("cv_section_reliable") Boolean cvSectionReliable) {
     }
 
     public record Subscores(

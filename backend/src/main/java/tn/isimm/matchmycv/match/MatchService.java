@@ -113,7 +113,8 @@ public class MatchService {
                         detail.getCvSkill(),
                         detail.getCvTerm(),
                         detail.getSimilarity(),
-                        chaines(detail.getEvidence())))
+                        chaines(detail.getEvidence()),
+                        detail.getCvSectionReliable()))
                 .toList();
         return new MatchDtos.MatchVue(
                 ligne.getId(),
@@ -190,6 +191,7 @@ public class MatchService {
             detail.setSimilarity(competence.similarity());
             detail.setEvidence(enJson(
                     competence.evidence() == null ? List.of() : competence.evidence()));
+            detail.setCvSectionReliable(competence.cvSectionReliable());
             ligne.addSkill(detail);
         }
         return resultats.save(ligne);
@@ -225,7 +227,8 @@ public class MatchService {
                                 competence.cvTerm(),
                                 competence.similarity(),
                                 competence.evidence() == null
-                                        ? List.of() : competence.evidence()))
+                                        ? List.of() : competence.evidence(),
+                                competence.cvSectionReliable()))
                         .toList(),
                 resultat.warnings() == null ? List.of() : resultat.warnings(),
                 resultat.configVersion(),

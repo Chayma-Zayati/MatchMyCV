@@ -247,6 +247,28 @@ class SkillResult(Base):
     evidence: list[str] | None = Field(
         default=None, description="Preuves mises en forme pour l'affichage."
     )
+    cv_section_reliable: bool | None = Field(
+        default=None,
+        description=(
+            "Faux quand AU MOINS UNE preuve de la compétence du CV vient d'une "
+            "section au découpage incertain (colonnes entrelacées, titre "
+            "détaché : D-028). `None` quand il n'y a pas de compétence du CV en "
+            "face, donc pour tout `MISSING`.\n\n"
+            "**Champ AJOUTÉ le 2026-12-06, rien n'a été modifié ni retiré.** "
+            "Pourquoi il est nécessaire : le moteur gelé aplatit les preuves "
+            "d'un résultat de matching en chaînes de caractères "
+            "(`scoring.ResultatCompetence.evidence: tuple[str, ...]`), donc "
+            "`section_reliable`, que `Evidence` transporte bien sur "
+            "`/ai/extract-cv`, ne survivait pas jusqu'à `/ai/match`. "
+            "L'interface ne pouvait donc pas poser le badge « section "
+            "incertaine » par compétence qu'exige la section 18.\n\n"
+            "**Ce que ce champ n'est pas** : une information reconstruite. Elle "
+            "est reprise de la MÊME compétence du CV que le moteur a appariée, "
+            "désignée par `cv_skill`, dans la charge utile reçue. L'enveloppe la "
+            "transporte, elle ne la déduit pas — et elle ne touche à aucun "
+            "score : le moteur n'est pas modifié (D-039)."
+        ),
+    )
 
 
 class Subscores(Base):

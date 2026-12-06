@@ -52,8 +52,28 @@ public class MatchSkillResult {
     @Column(name = "cv_term")
     private String cvTerm;
 
-    /** Renseignee pour {@code SEMANTIC} seulement. */
+    /**
+     * OBLIGATOIRE pour {@code SEMANTIC}, interdite pour {@code EXACT} et
+     * {@code ALIAS}, FACULTATIVE pour {@code MISSING} : sous tau, la similarite
+     * est une mesure reelle, trop basse pour accorder du credit (section 8,
+     * contrainte relachee par {@code V6}).
+     */
     private Double similarity;
+
+    /**
+     * Faux si au moins une preuve de la competence du CV vient d'une section au
+     * decoupage incertain (D-028) ; {@code null} si aucune competence du CV en
+     * face, donc pour tout {@code MISSING}.
+     *
+     * <p>Persistee par {@code V7} et non seulement transportee :
+     * {@code GET /api/matches/{id}} reconstruit sa reponse depuis cette table,
+     * sans rappeler le moteur. Sans la colonne, le meme appariement porterait le
+     * badge au sortir du classement et l'aurait perdu une fois relu.
+     *
+     * <p>Explication seulement (section 13) : aucun score n'en depend.
+     */
+    @Column(name = "cv_section_reliable")
+    private Boolean cvSectionReliable;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(nullable = false)
@@ -117,6 +137,14 @@ public class MatchSkillResult {
 
     public void setSimilarity(Double similarity) {
         this.similarity = similarity;
+    }
+
+    public Boolean getCvSectionReliable() {
+        return cvSectionReliable;
+    }
+
+    public void setCvSectionReliable(Boolean cvSectionReliable) {
+        this.cvSectionReliable = cvSectionReliable;
     }
 
     public String getEvidence() {

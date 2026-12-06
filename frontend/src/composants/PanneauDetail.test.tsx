@@ -28,6 +28,7 @@ function competence(partiel: Partial<CompetenceResultat>): CompetenceResultat {
     termeCv: null,
     similarite: null,
     preuves: [],
+    sectionFiable: true,
     ...partiel,
   }
 }
@@ -55,6 +56,8 @@ const RESULTAT: Match = {
       etiquette: 'ALIAS',
       termeCv: 'Postgres',
       preuves: ['Compétences : Postgres'],
+      // La seule competence dont le decoupage etait douteux (D-028).
+      sectionFiable: false,
     }),
     competence({
       competenceOffre: 'ci-cd',
@@ -63,6 +66,8 @@ const RESULTAT: Match = {
       // Le moteur gele rend bien une similarite sous tau : c'est une mesure
       // reelle, trop basse pour accorder du credit (section 8, V6).
       similarite: 0.2973,
+      // Aucune competence du CV en face, donc aucun decoupage a qualifier.
+      sectionFiable: null,
     }),
     competence({
       competenceOffre: 'api-development',
@@ -165,6 +170,24 @@ describe("le panneau d'explication", () => {
     expect(within(corps).getByText('Présente, écrite autrement')).toBeInTheDocument()
     expect(within(corps).getByText('Proche')).toBeInTheDocument()
     expect(within(corps).getByText('Absente')).toBeInTheDocument()
+  })
+
+  it('pose le badge « section incertaine » sur la compétence concernée', () => {
+    monter()
+    const badges = within(panneau()).getAllByText(/section incertaine/)
+    // Une seule competence est douteuse dans la fixture : `postgresql`. Si le
+    // badge apparaissait partout, il ne voudrait plus rien dire.
+    expect(badges).toHaveLength(1)
+  })
+
+  it("ne pose aucun badge sur un MISSING, dont la réserve est INCONNUE", () => {
+    monter()
+    // `sectionFiable` vaut `null` : il n'y a aucune preuve a qualifier.
+    // Afficher un doute non mesure serait la meme faute que presenter une
+    // similarite sous le seuil comme un credit partiel.
+    const ligne = within(panneau()).getByText('ci-cd').closest('li')
+    expect(ligne).not.toBeNull()
+    expect(within(ligne as HTMLElement).queryByText(/section incertaine/)).toBeNull()
   })
 
   it('montre les réserves du moteur sans rien déplier', () => {

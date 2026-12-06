@@ -745,3 +745,15 @@
 {"horodatage": "2026-12-06T12:47:45+00:00", "evenement": "ouverture", "commit": "6d68096", "pid": 12036, "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-06T12:47:45+00:00", "evenement": "lecture", "commit": "6d68096", "pid": 12036, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-06T12:47:45+00:00", "evenement": "fermeture", "commit": "6d68096", "pid": 12036, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:55:48+00:00", "evenement": "ouverture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-06T20:55:48+00:00", "evenement": "fermeture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "ouverture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "lecture", "commit": "c87ae12", "pid": 23528, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "fermeture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "ouverture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "fermeture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "ouverture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "fermeture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "ouverture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "lecture", "commit": "c87ae12", "pid": 23528, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "fermeture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}

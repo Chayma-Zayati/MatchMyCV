@@ -132,19 +132,63 @@ def extraction_offre_en_json(
     )
 
 
-def resultat_en_json(job_id: str, resultat: scoring.Resultat) -> schemas.MatchResult:
+def fiabilite_des_sections(charge: schemas.CvPayload) -> dict[str, bool]:
+    """Pour chaque compétence du CV : son découpage était-il sûr ?
+
+    Faux dès qu'**une** preuve vient d'une section incertaine. Le choix est
+    volontairement pessimiste : si une seule des preuves affichées peut venir
+    d'un découpage douteux, la réserve doit être montrée. L'inverse — n'avertir
+    que si TOUTES les preuves sont douteuses — tairait le cas le plus fréquent,
+    celui d'une compétence vue une fois dans une colonne mal séparée.
+
+    Une compétence sans aucune preuve n'apparaît pas dans le résultat : son
+    découpage n'est ni sûr ni douteux, il est inconnu, et `None` le dira.
+    """
+    return {
+        c.skill_id: all(e.section_reliable for e in c.evidence)
+        for c in charge.skills
+        if c.evidence
+    }
+
+
+def resultat_en_json(
+    job_id: str,
+    resultat: scoring.Resultat,
+    fiabilites: dict[str, bool] | None = None,
+) -> schemas.MatchResult:
     """Traduit un `Resultat` sans rien recalculer.
 
     Le score et les sous-scores viennent de `Resultat.explication()`, déjà écrit
     et déjà testé, et non d'une seconde mise en forme faite ici.
+
+    `fiabilites` est le seul ajout du 2026-12-06, et il ne touche aucun score :
+    la fiabilité du découpage est reprise de la compétence du CV que le moteur a
+    appariée, désignée par `cv_skill`. Le moteur aplatit ses preuves en chaînes
+    de caractères, donc cette information se perdait entre `/ai/extract-cv`, qui
+    la transporte, et `/ai/match`, qui ne la transportait pas. L'enveloppe la
+    reconduit — elle ne la déduit pas, et elle ne consulte pas une autre source
+    que celle que le moteur a lue.
     """
     explication = resultat.explication()
+    fiabilites = fiabilites or {}
+
+    competences = []
+    for brute in explication["skills"]:
+        vue = schemas.SkillResult.model_validate(brute)
+        cv_skill = vue.cv_skill
+        # `None` et non `True` quand il n'y a rien en face : pour un MISSING, il
+        # n'y a aucune preuve, donc aucun decoupage a qualifier. Mettre `True`
+        # affirmerait une surete qu'on n'a pas mesuree.
+        if cv_skill is not None and cv_skill in fiabilites:
+            vue = vue.model_copy(update={"cv_section_reliable": fiabilites[cv_skill]})
+        competences.append(vue)
+
     return schemas.MatchResult(
         job_id=job_id,
         score=explication["score"],
         percentage=resultat.pourcentage,
         subscores=schemas.Subscores.model_validate(explication["subscores"]),
-        skills=[schemas.SkillResult.model_validate(s) for s in explication["skills"]],
+        skills=competences,
         conditions=explication["conditions"],
         config_version=explication["config_version"],
         warnings=explication["warnings"],

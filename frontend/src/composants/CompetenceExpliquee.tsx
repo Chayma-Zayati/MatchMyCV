@@ -1,4 +1,4 @@
-import { Check, CircleDashed, Repeat2, Waypoints } from 'lucide-react'
+import { AlertTriangle, Check, CircleDashed, Repeat2, Waypoints } from 'lucide-react'
 import type { CompetenceResultat, Etiquette } from '@/api/types'
 
 /**
@@ -91,6 +91,21 @@ export function CompetenceExpliquee({ resultat }: { resultat: CompetenceResultat
         <p className="mt-1 text-xs text-muted-foreground">
           Similarité mesurée sous le seuil ({virgule(resultat.similarite)}) :{' '}
           <span className="font-medium">aucun crédit</span>.
+        </p>
+      )}
+
+      {/*
+        La reserve de decoupage, par competence (section 18).
+
+        Le badge n'apparait que sur `false`. Sur `null` il n'y a rien a dire :
+        aucune competence du CV en face, donc aucune preuve a qualifier -- et
+        afficher un doute non mesure serait la meme faute que presenter une
+        similarite sous le seuil comme un credit.
+      */}
+      {resultat.sectionFiable === false && (
+        <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-xs text-amber-900">
+          <AlertTriangle aria-hidden="true" className="size-3 shrink-0" />
+          section incertaine : le découpage du CV était ambigu ici
         </p>
       )}
 

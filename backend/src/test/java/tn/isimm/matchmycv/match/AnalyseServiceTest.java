@@ -207,7 +207,8 @@ class AnalyseServiceTest {
                         "COLLEE", 0.4211, 42,
                         new AiContracts.Subscores(0.4, 0.5, 0.0, 0.6),
                         List.of(new AiContracts.SkillResult(
-                                "java", 2, "EXACT", "java", "Java", null, List.of())),
+                                "java", 2, "EXACT", "java", "Java", null, List.of(),
+                                true)),
                         List.of(), "frozen-v1", List.of())),
                 "frozen-v1");
     }
