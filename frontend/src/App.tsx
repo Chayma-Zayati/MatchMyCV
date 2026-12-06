@@ -1,23 +1,47 @@
-import { useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { Disposition } from '@/composants/Disposition'
-import type { Classement, Cv } from '@/api/types'
+import { DepotCv } from '@/ecrans/DepotCv'
+import { lireConfiguration } from '@/api/matchmycv'
+import type { Classement, ConfigurationGelee, Cv } from '@/api/types'
 
 /**
- * L'état partagé tient en deux valeurs : le CV déposé et son classement.
+ * L'état partagé tient en trois valeurs : la configuration gelée, le CV déposé
+ * et son classement.
  *
  * Pas de bibliothèque d'état, et pas de `@tanstack/react-query` (D-044) :
  * sept appels ne le justifient pas, et c'est une dépendance de moins à figer
  * dans `package-lock.json` (§25).
  */
 export default function App() {
+  const [configuration, setConfiguration] = useState<ConfigurationGelee | null>(null)
   const [cv, setCv] = useState<Cv | null>(null)
   const [classement, setClassement] = useState<Classement | null>(null)
+  const naviguer = useNavigate()
 
-  // Les écrans arrivent aux étapes 2 à 5 du plan. Les routes existent déjà
-  // pour que la navigation et les liens directs soient en place d'emblée.
-  void setCv
-  void setClassement
+  // La configuration est lue une fois, au démarrage. Son absence n'empêche pas
+  // de déposer un CV : elle ne sert qu'à EXPLIQUER le score, jamais à le
+  // calculer. L'interface affiche alors « configuration non encore lue »
+  // plutôt qu'un chiffre inventé.
+  useEffect(() => {
+    let annule = false
+    lireConfiguration()
+      .then((lue) => {
+        if (!annule) setConfiguration(lue)
+      })
+      .catch(() => {
+        if (!annule) setConfiguration(null)
+      })
+    return () => {
+      annule = true
+    }
+  }, [])
+
+  function surDepot(depose: Cv) {
+    setCv(depose)
+    setClassement(null)
+    naviguer('/cv')
+  }
 
   return (
     <Routes>
@@ -26,11 +50,16 @@ export default function App() {
           <Disposition
             cvCharge={cv !== null}
             nombreOffres={classement?.resultats.length ?? null}
-            versionConfiguration={classement?.versionConfiguration ?? null}
+            versionConfiguration={
+              classement?.versionConfiguration ?? configuration?.configVersion ?? null
+            }
           />
         }
       >
-        <Route path="/" element={<EnConstruction titre="Déposer un CV" />} />
+        <Route
+          path="/"
+          element={<DepotCv configuration={configuration} onDepose={surDepot} />}
+        />
         <Route path="/classement" element={<EnConstruction titre="Classement" />} />
         <Route path="/classement/:offreId" element={<EnConstruction titre="Détail" />} />
         <Route path="/cv" element={<EnConstruction titre="Mon CV" />} />

@@ -42,6 +42,11 @@ matchmycv:
     base-url: ${MATCHMYCV_AI_URL:http://ai:8000}
     timeout-seconds: 60
   cv-storage: ${MATCHMYCV_CV_STORAGE:/var/lib/matchmycv/cvs}
+  # La configuration gelee, lue au demarrage et exposee par GET /api/config.
+  # L'interface y prend tau et les quatre poids plutot que de les ecrire en
+  # dur : une seconde source finirait par diverger de frozen.yaml. Le
+  # demarrage ECHOUE si le fichier est absent (section 24).
+  frozen-config: ${MATCHMYCV_FROZEN_CONFIG:../config/frozen.yaml}
 
 server:
   port: 8080

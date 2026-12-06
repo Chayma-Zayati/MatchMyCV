@@ -1,5 +1,5 @@
 import { get, postForm, postJson } from './client'
-import type { Classement, Cv, Match } from './types'
+import type { Classement, ConfigurationGelee, Cv, Match } from './types'
 
 /**
  * Les appels du parcours candidate, et eux seuls.
@@ -37,6 +37,19 @@ export const DOMAINES = [
   { valeur: 'embarque', libelle: 'Embarqué' },
   { valeur: 'autre', libelle: 'Autre' },
 ] as const
+
+/**
+ * `GET /api/config` — la configuration gelée, lue par le serveur dans
+ * `config/frozen.yaml`.
+ *
+ * Appelé pour que τ et les quatre poids ne soient écrits NULLE PART dans ce
+ * code. Les y écrire créerait une seconde source à côté de `frozen.yaml` : le
+ * jour où l'une bouge, l'interface annoncerait des poids que le moteur
+ * n'applique pas, et le jury lirait des chiffres faux.
+ */
+export function lireConfiguration(): Promise<ConfigurationGelee> {
+  return get<ConfigurationGelee>('/config')
+}
 
 /** `POST /api/cvs` — téléversement multipart. */
 export function deposerCv(fichier: File, libelle: string): Promise<Cv> {

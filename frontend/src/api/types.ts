@@ -135,3 +135,32 @@ export interface Probleme {
   message: string
   timestamp: string
 }
+
+/** `ConfigurationGelee.Poids` — les quatre poids de §9.6, jeu B (D-032). */
+export interface PoidsConfiguration {
+  skills: number
+  projects: number
+  education: number
+  global: number
+}
+
+/** `ConfigurationGelee.Modele` — nom ET révision (§12, D-021). */
+export interface ModeleConfiguration {
+  nom: string
+  revision: string
+}
+
+/**
+ * `ConfigurationGelee.Vue` — ce que `GET /api/config` rend.
+ *
+ * Ces valeurs sont AFFICHÉES, jamais appliquées. Le front ne calcule aucun
+ * score (§15) : τ et les poids servent à expliquer à l'écran ce que le moteur
+ * a fait, et à le faire depuis `frozen.yaml` plutôt que depuis une copie qui
+ * pourrait diverger.
+ */
+export interface ConfigurationGelee {
+  configVersion: string
+  seuilSemantique: number
+  poids: PoidsConfiguration
+  modele: ModeleConfiguration
+}

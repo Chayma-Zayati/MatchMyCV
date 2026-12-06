@@ -13,6 +13,15 @@ npm run build    # vérification TypeScript puis build de production
 npm test         # Vitest
 ```
 
+### Un aléa observé, à ne pas confondre avec un test faux
+
+Le **premier** `npm test` lancé juste après l'ajout d'un fichier de test peut
+échouer avec « Vitest failed to find the current suite », message sans rapport
+avec le contenu du test. Observé deux fois le 2026-12-06, puis **quatre
+exécutions consécutives vertes** et une exécution verte sur cache vidé
+(`node_modules/.vite`) : c'est l'optimiseur de dépendances de Vite, pas le
+code. Relancer suffit.
+
 Le serveur de développement relaie `/api` vers `http://localhost:8080`, ou vers
 `MATCHMYCV_API_URL` si la variable est posée.
 
