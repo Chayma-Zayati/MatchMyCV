@@ -85,6 +85,69 @@ def test_l_image_telecharge_le_modele_a_la_construction():
     )
 
 
+def test_le_telechargement_est_filtre_par_une_liste_blanche():
+    """Le filtre énumère des fichiers, il n'écarte pas des formats.
+
+    Une liste noire (« pas d'ONNX, pas d'OpenVINO ») laisserait entrer en
+    silence un format publié plus tard. Une liste blanche ne peut que manquer
+    un fichier, et ce manque est bruyant : `sentence-transformers` refuse alors
+    de charger le modèle.
+    """
+    from scripts.telecharger_modele import FICHIERS_UTILES, main
+
+    source = Path(main.__code__.co_filename).read_text(encoding="utf-8")
+    assert "allow_patterns=list(FICHIERS_UTILES)" in source
+    assert "ignore_patterns" not in source, "une liste noire ne protège de rien"
+
+    # Aucun joker : `*.json` ferait entrer les configurations des variantes, et
+    # `*` ferait entrer les poids convertis.
+    for motif in FICHIERS_UTILES:
+        assert "*" not in motif and "?" not in motif, motif
+
+    # Les quatre formats que le moteur n'utilise pas ne doivent apparaître
+    # nulle part dans la liste.
+    inutiles = ("onnx", "openvino", "tf_model", "rust_model", "pytorch_model.bin")
+    for motif in FICHIERS_UTILES:
+        assert not any(mot in motif.lower() for mot in inutiles), motif
+
+
+def test_la_liste_blanche_couvre_ce_que_sentence_transformers_ouvre():
+    """Les fichiers énumérés sont ceux du cache dont le moteur évalué se sert.
+
+    Le contrôle est fait contre le cache local présent sur la machine, et non
+    contre une liste écrite deux fois : si le cache qui a produit les résultats
+    du rapport contient un fichier absent de la liste blanche, l'image allégée
+    ne pourrait pas charger le même modèle.
+    """
+    from huggingface_hub import try_to_load_from_cache  # noqa: F401
+    from scripts.telecharger_modele import FICHIERS_UTILES, revision_figee
+
+    nom, revision = revision_figee(RACINE)
+    from huggingface_hub.constants import HF_HUB_CACHE
+
+    dossier = (
+        Path(HF_HUB_CACHE)
+        / f"models--sentence-transformers--{nom}"
+        / "snapshots"
+        / revision
+    )
+    if not dossier.exists():
+        pytest.skip("pas de cache local du modèle sur cette machine")
+
+    presents = {
+        f.relative_to(dossier).as_posix()
+        for f in dossier.rglob("*")
+        if f.is_file() or f.is_symlink()
+    }
+    # README.md est la seule exception admise : c'est de la documentation, et
+    # `sentence-transformers` ne l'ouvre pas.
+    manquants = presents - set(FICHIERS_UTILES) - {"README.md"}
+    assert not manquants, (
+        "le cache du moteur évalué contient des fichiers que la liste blanche "
+        f"n'autorise pas : {sorted(manquants)}"
+    )
+
+
 # =============================================================================
 # Le conteneur démarre hors ligne, et n'expose rien
 # =============================================================================
