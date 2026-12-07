@@ -20,6 +20,7 @@ touché : l'évaluation est close (D-039) et le verrou de `split` reste fermé.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -101,6 +102,12 @@ def test_le_service_annonce_la_configuration_gelee(client):
         "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
         "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
         "frozen": True,
+        # Vide hors conteneur, l'empreinte gravee a l'interieur. Lue dans
+        # l'environnement et non ecrite en dur : ce test tourne aussi DANS
+        # l'image, ou le champ est justement renseigne. L'egalite reste
+        # stricte sur le dictionnaire entier -- s'il disparaissait du contrat,
+        # ce test le dirait, et c'est lui qui a attrape son ajout.
+        "image_empreinte": os.environ.get("MATCHMYCV_EMPREINTE_IMAGE", ""),
     }
 
 

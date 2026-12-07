@@ -172,6 +172,17 @@ public final class AiContracts {
             @JsonProperty("config_version") String configVersion,
             @JsonProperty("embedding_model") String embeddingModel,
             @JsonProperty("embedding_revision") String embeddingRevision,
-            boolean frozen) {
+            boolean frozen,
+            /**
+             * Empreinte du contenu de {@code ai-engine/} sur lequel l'image du
+             * service a ete construite ; vide hors conteneur.
+             *
+             * <p>CHAMP AJOUTE le 2026-12-07, rien de modifie. Il existe parce
+             * que le 2026-12-06 la suite a parle neuf heures durant a une image
+             * perimee, et que l'echec a ete cherche dans le code avant de
+             * l'etre dans l'environnement. {@code ImageAiAJourTest} compare
+             * cette valeur a l'empreinte du depot. Aucun calcul n'en depend.
+             */
+            @JsonProperty("image_empreinte") String imageEmpreinte) {
     }
 }

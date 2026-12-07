@@ -757,3 +757,27 @@
 {"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "ouverture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "lecture", "commit": "c87ae12", "pid": 23528, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
 {"horodatage": "2026-12-06T20:56:20+00:00", "evenement": "fermeture", "commit": "c87ae12", "pid": 23528, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:25+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-07T13:57:25+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-07T13:57:56+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:56+00:00", "evenement": "lecture", "commit": "579cb45", "pid": 27968, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:56+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:56+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:56+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:57+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:57+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:57+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:57+00:00", "evenement": "lecture", "commit": "579cb45", "pid": 27968, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T13:57:57+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27968, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:03+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-07T14:08:03+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou de configuration"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "lecture", "commit": "579cb45", "pid": 27860, "cv": "CVT-01", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "ouverture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "lecture", "commit": "579cb45", "pid": 27860, "cv": "CVT-02", "raison": "test automatisé du garde-fou"}
+{"horodatage": "2026-12-07T14:08:35+00:00", "evenement": "fermeture", "commit": "579cb45", "pid": 27860, "raison": "test automatisé du garde-fou"}

@@ -152,12 +152,49 @@ dans le chargeur de catalogue, et une contrainte de similarité trop stricte pou
 (migration `V6`). Détail dans `CLAUDE.md` §36.
 
 **Commande de vérification**, avec `db` et `ai` démarrés par `docker compose up -d db ai` :
-le conteneur Maven rejoint le réseau interne, puisque ni la base ni FastAPI n'exposent de port
-(§15).
 
 ```bash
-docker run --rm --network matchmycv_interne   -v "C:/ISIMM/Master1/MatchMyCV:/depot:ro" -v "C:/Users/WSI/.m2:/root/.m2"   -e MATCHMYCV_DB_URL="jdbc:postgresql://db:5432/matchmycv"   -e MATCHMYCV_AI_URL="http://ai:8000"   -e POSTGRES_USER=matchmycv -e POSTGRES_PASSWORD="<celui du .env>"   -e MATCHMYCV_CV_STORAGE=/travail/cvs   maven:3.9-eclipse-temurin-21 sh -c "mkdir -p /travail/backend /travail/ai-engine/data     /travail/config /travail/database /travail/dataset/cvs /travail/dataset/schema   && cp -r /depot/backend/src /depot/backend/pom.xml /travail/backend/   && cp /depot/ai-engine/data/*.yaml /travail/ai-engine/data/   && cp /depot/config/*.yaml /travail/config/   && cp -r /depot/database/migrations /depot/database/seeds /travail/database/   && cp -r /depot/dataset/cvs/synthetic /travail/dataset/cvs/   && cp /depot/dataset/schema/*.json /travail/dataset/schema/   && cd /travail/backend && mvn -B -ntp test"
+py -3 backend/scripts/tests_java.py
+py -3 backend/scripts/tests_java.py -- -Dtest=ImageAiAJourTest
 ```
+
+**La ligne de `docker run` qui figurait ici a été remplacée par ce script le 2026-12-07**, et
+pas par confort. Elle avait déjà été fausse une fois — elle ne copiait pas `dataset/schema/`,
+donc `DomainesOffreTest` échouait sur un fichier absent, le test ayant été écrit après la
+recette. Une recette qu'on recopie à la main dérive de ce qu'elle doit lancer. Le script porte
+la liste des copies **en données** et y ajoute ce que la recette ne pouvait pas deviner :
+`MATCHMYCV_EMPREINTE_ATTENDUE`, l'empreinte de `ai-engine/` calculée au lancement, sans
+laquelle `ImageAiAJourTest` **échoue** au lieu de se taire.
+
+Il conserve les deux propriétés de la recette : le conteneur Maven rejoint le réseau interne
+(ni la base ni FastAPI n'exposent de port, §15), et les sources sont **copiées** dans
+`/travail`, jamais montées en bind — un bind mount expose le système de fichiers de l'hôte,
+donc le faux positif de Kaspersky s'y appliquerait encore.
+
+### Le garde-fou contre une image périmée (2026-12-07)
+
+Trois contrôles, parce qu'aucun des trois ne couvre seul tous les cas. L'ordre dans lequel ils
+ont été écrits est celui dans lequel les trous ont été **constatés en les provoquant**, non
+raisonnés :
+
+| contrôle | où | ce qu'il voit | ce qu'il ne voit pas |
+|---|---|---|---|
+| étiquette de l'image | sur l'hôte, `tests_image.py` et `tests_java.py` | tout, y compris une image **sans** étiquette ou antérieure au garde-fou | rien |
+| empreinte gravée contre empreinte attendue | dans l'image, `ai-engine/tests/conftest.py` | une image périmée **qui contient déjà le garde-fou** | une image trop vieille pour le contenir |
+| `GET /health` | suite Java, `ImageAiAJourTest` | un conteneur `ai` **en cours d'exécution** sur une ancienne image | — |
+
+Le deuxième a laissé passer les images de la veille **deux fois** : d'abord parce qu'elles ne
+gravaient aucune empreinte — « pas d'empreinte » était lu comme « hors conteneur », donc
+l'image la plus périmée de toutes était la seule à passer —, puis, ce trou comblé par
+`/.dockerenv`, parce qu'elles ne contenaient pas encore le `conftest.py` qui l'aurait vu. **Un
+garde-fou intégré à ce qu'il surveille ne peut pas détecter sa propre absence.** C'est de là
+que vient le contrôle depuis l'hôte, qui lui est antérieur dans la chaîne et postérieur dans
+l'écriture.
+
+S'y ajoute un **plancher** du nombre de tests collectés (`PLANCHER` dans `conftest.py`) : une
+suite qui maigrit sans rien dire est un silence de la même nature. Il s'est déclenché à sa
+première exécution, à tort — `session.testscollected` n'est renseigné qu'**après** le hook de
+collecte — ce qui est au moins la preuve qu'il se déclenche.
 
 Reste le front end, une seule page (D-014), puis le rapport, le README, les figures et la
 vidéo.

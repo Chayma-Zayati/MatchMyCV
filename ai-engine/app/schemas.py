@@ -337,3 +337,13 @@ class HealthResponse(Base):
             "gelée. Exposé pour que la démonstration puisse le MONTRER."
         )
     )
+    image_empreinte: str = Field(
+        default="",
+        description=(
+            "Empreinte du contenu de `ai-engine/` sur lequel l'image a été "
+            "construite, gravée par le Dockerfile. Vide hors conteneur. "
+            "CHAMP AJOUTÉ le 2026-12-07, rien de modifié : il permet à la suite "
+            "Java de détecter qu'elle parle à un service `ai` PÉRIMÉ, ce qui a "
+            "coûté une fausse piste le 2026-12-06. Aucun calcul n'en dépend."
+        ),
+    )

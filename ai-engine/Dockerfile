@@ -71,6 +71,29 @@ RUN python ai-engine/scripts/telecharger_modele.py
 # =============================================================================
 FROM base AS runtime
 
+# =============================================================================
+# L'EMPREINTE DE `ai-engine/`, POUR QU'UNE IMAGE PÉRIMÉE SE DÉNONCE
+# =============================================================================
+# Le 2026-12-06, un test Java a échoué en nommant une compétence alors que le
+# code était juste : le conteneur `ai` tournait depuis neuf heures, donc sur
+# l'image d'avant la modification. Et reconstruire `ai` ne reconstruit pas
+# `ai-tests`, dont les tests sont intégrés à l'image — la suite a tourné sur
+# 28 tests au lieu de 33 sans le dire.
+#
+# L'empreinte est calculée sur l'hôte par `ai-engine/scripts/empreinte.py` et
+# passée ici. Elle est posée à DEUX endroits, pour deux usages distincts :
+#   * une ÉTIQUETTE, lisible par `docker image inspect` sans démarrer quoi que
+#     ce soit — utile pour comprendre après coup ;
+#   * une VARIABLE D'ENVIRONNEMENT, lisible par le code qui tourne DANS
+#     l'image — c'est elle que `conftest.py` compare, et que `/health` expose
+#     pour que la suite Java détecte un `ai` périmé.
+#
+# La valeur par défaut est `inconnue` et non vide : une image construite sans
+# l'argument se signale au lieu de passer pour à jour.
+ARG EMPREINTE_AI_ENGINE=inconnue
+ENV MATCHMYCV_EMPREINTE_IMAGE=$EMPREINTE_AI_ENGINE
+LABEL org.matchmycv.empreinte-ai-engine=$EMPREINTE_AI_ENGINE
+
 # `matching_engine/` est copié TEL QUEL depuis le dépôt : l'image ne contient
 # aucune variante du moteur évalué (D-039).
 COPY ai-engine/matching_engine/ ./ai-engine/matching_engine/
@@ -113,11 +136,40 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 # image, qui se partage encore plus facilement qu'un dépôt.
 FROM runtime AS tests
 
+# Ré-déclarée : un `ARG` ne traverse pas une étape. Sans cette ligne, l'image
+# de tests porterait l'étiquette de l'étape `runtime` mais pas la sienne, et
+# c'est précisément celle-ci qui se périme sans qu'on y pense (ses tests sont
+# intégrés à l'image, pas montés).
+ARG EMPREINTE_AI_ENGINE=inconnue
+LABEL org.matchmycv.empreinte-ai-engine=$EMPREINTE_AI_ENGINE
+
 USER root
 COPY ai-engine/tests/ ./ai-engine/tests/
+# `scripts/`, le `Dockerfile` et le `docker-compose.yml` entrent ICI et nulle
+# part ailleurs : `test_garde_fou_image.py` verifie que l'empreinte est bien
+# gravee sur les DEUX etapes et passee aux DEUX services. Un test de la chaine
+# de construction qui ne tournerait pas dans l'image serait le genre de test
+# qu'on croit vert alors qu'il est absent -- exactement le silence du
+# 2026-12-06.
+COPY ai-engine/scripts/ ./ai-engine/scripts/
+COPY ai-engine/Dockerfile ./ai-engine/Dockerfile
+COPY docker-compose.yml ./docker-compose.yml
 COPY dataset/ ./dataset/
 COPY evaluation/ ./evaluation/
 COPY database/seeds/ ./database/seeds/
+# Ajoutes le 2026-12-07, quand la suite ENTIERE a tourne dans l'image pour la
+# premiere fois : `test_migrations.py` et `test_demo.py` echouaient sur des
+# fichiers absents, et non sur un defaut. Les executions precedentes etaient
+# toutes filtrees par `-k`, donc ces 20 tests n'avaient jamais tourne ici --
+# un troisieme silence de la meme famille.
+COPY database/migrations/ ./database/migrations/
+# Le generateur, parce que `test_migrations.py` le relance avec `--verifier`
+# au lieu de refaire son travail : deux implementations du meme SQL
+# divergeraient. Sans lui, le sous-processus echoue sans sortie, et le test
+# accuse `V4` de ne plus correspondre a `skills.yaml` -- il nommait donc la
+# mauvaise cause, comme l'echec du 2026-12-06.
+COPY database/scripts/ ./database/scripts/
+COPY demo/ ./demo/
 COPY docs/moteur_fige.json ./docs/moteur_fige.json
 RUN chown -R ai:ai /srv
 USER ai

@@ -52,6 +52,12 @@ services:
       context: .
       dockerfile: ai-engine/Dockerfile
       target: runtime
+      args:
+        # Empreinte du contenu de `ai-engine/`, posée en étiquette et en
+        # variable dans l'image. `ai-engine/scripts/tests_image.py` la calcule
+        # et la passe ; une construction à la main sans elle donne `inconnue`,
+        # et les tests le disent au lieu de la croire à jour.
+        EMPREINTE_AI_ENGINE: ${EMPREINTE_AI_ENGINE:-inconnue}
     environment:
       # LE POINT LE PLUS IMPORTANT DE CE FICHIER.
       # Sans HF_HUB_OFFLINE=1, sentence-transformers peut résoudre le modèle en
@@ -97,10 +103,23 @@ services:
       context: .
       dockerfile: ai-engine/Dockerfile
       target: tests
+      args:
+        EMPREINTE_AI_ENGINE: ${EMPREINTE_AI_ENGINE:-inconnue}
     environment:
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"
       HF_HOME: /opt/hf
+      # LE GARDE-FOU : l'empreinte ATTENDUE, calculee sur l'hote au moment du
+      # lancement. `conftest.py` la compare a celle qui est gravee dans
+      # l'image et refuse de collecter si elles diffèrent.
+      #
+      # Interpolee avec `:-` et non `:?` DELIBEREMENT : Compose interpole tout
+      # le fichier a chaque commande, y compris `docker compose up db ai`, donc
+      # un `:?` ici ferait echouer le demarrage de la demonstration. L'absence
+      # de la variable est donc traitee ou elle doit l'etre, dans `conftest.py`,
+      # qui ECHOUE au lieu de passer : lancer les tests sans dire quelle
+      # empreinte on attend redeviendrait le silence qu'on supprime.
+      MATCHMYCV_EMPREINTE_ATTENDUE: ${EMPREINTE_AI_ENGINE:-}
     networks:
       - interne
 

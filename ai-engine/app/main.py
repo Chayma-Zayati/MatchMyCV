@@ -22,9 +22,9 @@ CE QUE CE SERVICE NE FAIT PAS
 
 from __future__ import annotations
 
-import logging
-
 import contextlib
+import logging
+import os
 from collections.abc import AsyncIterator
 
 from fastapi import FastAPI, File, HTTPException, UploadFile, status
@@ -96,6 +96,11 @@ def sante() -> schemas.HealthResponse:
         embedding_model=service.cfg.modele_embeddings,
         embedding_revision=service.cfg.revision_embeddings or "",
         frozen=service.cfg.gelee,
+        # Gravée dans l'image par le Dockerfile, vide hors conteneur. Exposée
+        # pour que la suite Java puisse constater qu'elle parle à un service
+        # `ai` périmé, au lieu de chercher la cause dans son propre code
+        # (fausse piste du 2026-12-06).
+        image_empreinte=os.environ.get("MATCHMYCV_EMPREINTE_IMAGE", ""),
     )
 
 

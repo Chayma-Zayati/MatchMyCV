@@ -58,6 +58,14 @@ D-033 — informative only, never used to choose).
 ```bash
 # tests, including the metric checks against scikit-learn
 cd ai-engine && py -m pytest tests/ -q
+
+# the same suite inside the Docker image, which is where the pinned CPU build of
+# torch is actually exercised. Builds BOTH the `ai` and `ai-tests` targets and
+# refuses to run against a stale image.
+py -3 ai-engine/scripts/tests_image.py
+
+# the Java suite, against PostgreSQL and the frozen engine
+py -3 backend/scripts/tests_java.py
 ```
 
 Tuning scripts, development split only:
