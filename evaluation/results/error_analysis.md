@@ -342,3 +342,66 @@ deux causes sans pouvoir les départager. v2 les sépare : le décodage des puce
 **n'explique rien** des résultats. La mise en page sur deux colonnes porte l'essentiel du
 problème — ce qui était déjà la réserve de D-028, désormais chiffrée par l'absence d'effet
 de l'autre correctif.
+
+---
+
+## 8. Biais en faveur des offres courtes — constaté le 2026-12-06, hors évaluation
+
+**D'où vient ce constat, et ce qu'il n'est pas.** Il ne vient pas de l'évaluation. Il a été
+observé au premier démarrage de bout en bout de l'application, sur le **catalogue de
+démonstration** (`JOB-101` à `JOB-107`, `origin: PUBLISHED`, jamais évalué, §5.1) et avec
+`SYN-01`, un CV de **développement**. Aucune métrique de §21 n'en dépend, aucun chiffre de
+`eval-test-v1` n'est modifié, et le moteur n'est pas touché (D-039). Il est consigné ici
+parce que c'est le bon endroit pour une cause de mauvais classement, et parce qu'il
+**précise** une cause déjà comptée au §4.
+
+### 8.1 Le fait
+
+Pour `SYN-01`, profil fullstack Java, `JOB-102` (« Ingénieur AI ») arrive **devant**
+`JOB-106` (« FullStack & Mobile »). Le classement surprend ; l'explication le justifie.
+
+| contribution au score | `JOB-102` (rang 1, 49 %) | `JOB-106` (rang 2, 45 %) |
+|---|---|---|
+| `S_skills` (×0,70) | 0,4286 → **0,3000** | 0,3333 → **0,2333** |
+| `S_projects` (×0,15) | 0,4879 → 0,0732 | 0,6620 → **0,0993** |
+| `S_education` (×0,05) | 1,0000 → 0,0500 | 1,0000 → 0,0500 |
+| `S_global` (×0,10) | 0,7047 → 0,0705 | 0,6903 → 0,0690 |
+
+### 8.2 La cause, mesurée et non supposée
+
+**`S_global` n'y est pour rien** : l'écart de contribution vaut **0,0015**. `S_projects`
+**favorise** l'offre perdante (+0,0261). La totalité de l'écart vient de `S_skills`, et
+précisément de son **dénominateur** : `JOB-102` nomme **7** compétences dont 3 sont couvertes
+(`docker`, `python`, `rest-api` en `EXACT`), `JOB-106` en nomme **9** dont 3 (`git`, `java`
+en `EXACT`, `jakarta-ee` en `ALIAS`). Même numérateur, dénominateur plus petit.
+
+Cette mesure **corrige une hypothèse** qui avait été avancée — la troncature à 128 tokens
+(§3). Elle est réelle, mais elle n'explique pas ce cas. Règle à retenir pour le rapport :
+on n'attribue pas un effet à une cause sans l'avoir mesuré.
+
+### 8.3 Ce n'est pas un bug, et à quoi cela se rattache
+
+`S_skills = Σ wᵢ·mᵢ / Σ wᵢ` est une **proportion** (§9.1). À compétences trouvées égales,
+une offre qui demande moins est donc plus facile à bien scorer. Le code applique exactement
+la formule : critère de D-036 non rempli, aucune relance.
+
+C'est la **même famille** que la cause « pondération » du §4 (3 occurrences sur les quinze
+offres mal placées du test) : la formule traite toutes les compétences d'une offre à
+égalité, qu'elles soient centrales ou secondaires. Le §4 l'observait **au sein** d'une
+offre ; le présent constat l'observe **entre** offres de longueurs différentes. Le décompte
+du §4 n'est pas modifié : il porte sur le test, ces deux offres n'en font pas partie.
+
+Voisin de **D-017** mais distinct : D-017 porte sur les alternatives « X ou Y » *dans* une
+offre, celui-ci sur la comparaison *entre* offres. Et contrairement à D-017, le biais n'est
+pas à sens unique — il **avantage** les offres peu exigeantes au lieu de pénaliser le
+candidat.
+
+### 8.4 Ce qu'on en fait
+
+- **Limites (§31)** : le constat, écrit comme ci-dessus, avec le lien vers la cause
+  « pondération » du §4.
+- **Perspectives (§32)** : pondérer les compétences selon leur importance dans l'offre
+  (centralité), ce qui corrigerait les deux faces du même problème.
+- **Soutenance** : c'est un bon moment de démonstration et non une gêne. Le classement
+  surprend, le panneau le justifie compétence par compétence, et c'est le panneau qui a fait
+  découvrir le biais. C'est exactement l'usage attendu de l'explicabilité (§13).
