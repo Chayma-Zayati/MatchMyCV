@@ -156,6 +156,21 @@ et leurs écritures, projets détectés, formation et domaine rattaché, avertis
 Utile à la démonstration : il sépare « ce que l'extraction a trouvé » de « ce que le matching
 en fait », ce qui est exactement la distinction de QR3.
 
+**Écrit le 2026-12-07, et c'est le seul écran où le badge « section incertaine » est complet.**
+`GET /api/cvs/{id}` rend les preuves **structurées**, chacune avec sa section et son
+`sectionReliable` : la réserve s'affiche donc **preuve par preuve**, et pas seulement au niveau
+de la compétence comme dans l'écran 3 — où le moteur gelé aplatit les preuves en chaînes de
+caractères, l'enveloppe ne pouvant y reconduire que la réserve de la compétence.
+
+**Aucun appel réseau** : `POST /api/cvs` rend déjà la vue complète, la même que
+`GET /api/cvs/{id}`. Le redemander ne changerait rien et ouvrirait la possibilité que les deux
+réponses diffèrent.
+
+**Mesuré en vrai le 2026-12-07** : sur `CV-demo-deux-colonnes.pdf` (`SYN-07`), 11 compétences,
+2 projets, 1 formation et **aucun** avertissement — donc **le badge ne se voit pas sur les CV
+de démonstration**. Il est exercé par les CV de test, dont 6 sur 12 sont signalés non fiables
+(§31). À savoir avant la soutenance : ce n'est pas la démonstration qui montrera cette réserve.
+
 ### Écran 4 — Analyser une offre collée  (`/cv/:cvId/analyse`)
 
 - Zone de texte, **compteur de caractères** et limite à **20 000** (§17.2). Le serveur refuse
@@ -171,6 +186,24 @@ en fait », ce qui est exactement la distinction de QR3.
     domaine non précisé »** et **non un zéro**. Distinction essentielle : un vrai zéro existe,
     celui du domaine `autre` (D-042), et confondre les deux ferait passer une absence
     d'information pour une mesure.
+
+**Écrit le 2026-12-07.** Deux écarts avec ce plan, tous deux assumés et testés.
+
+1. **Liste déroulante native** (`<select>`) et non le composant `Select` de shadcn. Un
+   `<select>` est navigable au clavier et annoncé par un lecteur d'écran sans qu'on ait rien à
+   écrire, et il reste pilotable dans un test (`selectOptions`). Pour un champ à douze valeurs
+   fixes, la version stylée n'apporte rien et ajoute deux comportements à vérifier.
+2. **« Non précisé » porte la valeur vide**, surtout pas `autre` : `autre` *est* un domaine, et
+   son `S_education = 0` est une vraie mesure (D-042). Un test vérifie les deux, et qu'aucun
+   domaine n'est transmis quand rien n'est précisé.
+
+**Mesuré en vrai contre le backend le 2026-12-07**, sur la fixture
+`avidea_qa_automatisation.txt` : avec `domain=genie-logiciel`, **48 %** et
+`education = 1,0000`, `educationEvaluable = true` ; sans domaine, **43 %** et
+`education = 0,0000`, `educationEvaluable = false`. `id` vaut `null` dans les deux cas — rien
+n'est enregistré. Les clés JSON des deux réponses correspondent **exactement** à
+`frontend/src/api/types.ts`, ce qu'aucun test ne vérifie encore : les types sont un miroir
+écrit à la main (D-044).
 
 ---
 
@@ -351,7 +384,7 @@ changer l'architecture en silence. **Tranchés le 2026-12-06 :**
 | 2 | Écran 1 et `POST /api/cvs`, avec les trois états | c'est le seul écran dont tous les autres dépendent |
 | 3 | Écran 2, cartes et barres | premier écran montrable |
 | 4 | **Écran 3**, pastilles, preuves, réserves | le plus important, donc **pas** le dernier |
-| 5 | Écran 3bis et écran 4 | se nourrissent des composants déjà écrits |
+| 5 | ~~Écran 3bis et écran 4~~ — **faits le 2026-12-07** | se nourrissent des composants déjà écrits |
 | 6 | Tests Vitest, accessibilité, `docker-compose` | — |
 
 L'écran 3 est placé **avant** les écrans secondaires exprès : si le temps manque, c'est l'écran
