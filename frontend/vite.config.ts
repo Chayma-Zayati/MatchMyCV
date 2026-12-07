@@ -56,5 +56,23 @@ export default defineConfig({
       '@testing-library/user-event',
       '@testing-library/jest-dom',
     ],
+    /*
+     * Vitest et ses modules internes ne doivent JAMAIS etre pre-bundles. La
+     * liste ci-dessus ne suffisait pas : sur un cache froid, la pre-bundling
+     * invalidait le module `vitest` lui-meme en cours de collecte, et les six
+     * fichiers echouaient ensemble sur « Cannot read properties of undefined
+     * (reading 'config') » -- l'etat du runner avait disparu sous leurs pieds.
+     * MESURE DE PRECAUTION, ET ELLE N'EST PAS PROUVEE. Cinq executions sur
+     * cache froid passent AVEC comme SANS cette ligne, et quatre executions
+     * apres modification d'un fichier de test passent aussi : le defaut n'est
+     * pas reproductible a la demande, donc on ne peut pas lui attribuer de
+     * correctif. La ligne est gardee parce qu'elle est juste en soi -- le cadre
+     * de test n'a aucune raison d'etre pre-bundle -- et non parce qu'une mesure
+     * la soutiendrait. Le dire ainsi evite de croire le point referme.
+     * Signature et conduite a tenir : frontend/README.md.
+     */
+    exclude: ['vitest', '@vitest/expect', '@vitest/runner', '@vitest/spy', '@vitest/utils'],
   },
 })
+
+

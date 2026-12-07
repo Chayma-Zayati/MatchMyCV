@@ -3,6 +3,8 @@ import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { Disposition } from '@/composants/Disposition'
 import { Classement as EcranClassement } from '@/ecrans/Classement'
 import { DepotCv } from '@/ecrans/DepotCv'
+import { AnalyseOffre } from '@/ecrans/AnalyseOffre'
+import { MonCv } from '@/ecrans/MonCv'
 import { lireConfiguration } from '@/api/matchmycv'
 import type { Classement, ConfigurationGelee, Cv } from '@/api/types'
 
@@ -87,19 +89,10 @@ export default function App() {
             />
           }
         />
-        <Route path="/cv" element={<EnConstruction titre="Mon CV" />} />
-        <Route path="/analyse" element={<EnConstruction titre="Analyser une offre" />} />
+        <Route path="/cv" element={<MonCv cv={cv} />} />
+        <Route path="/analyse" element={<AnalyseOffre cv={cv} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
-  )
-}
-
-function EnConstruction({ titre }: { titre: string }) {
-  return (
-    <section>
-      <h1 className="text-2xl font-semibold">{titre}</h1>
-      <p className="mt-2 text-muted-foreground">Écran à venir.</p>
-    </section>
   )
 }

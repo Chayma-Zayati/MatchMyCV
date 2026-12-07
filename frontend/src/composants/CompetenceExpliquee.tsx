@@ -1,4 +1,5 @@
-import { AlertTriangle, Check, CircleDashed, Repeat2, Waypoints } from 'lucide-react'
+import { Check, CircleDashed, Repeat2, Waypoints } from 'lucide-react'
+import { BadgeSectionIncertaine } from '@/composants/BadgeSectionIncertaine'
 import type { CompetenceResultat, Etiquette } from '@/api/types'
 
 /**
@@ -102,12 +103,7 @@ export function CompetenceExpliquee({ resultat }: { resultat: CompetenceResultat
         afficher un doute non mesure serait la meme faute que presenter une
         similarite sous le seuil comme un credit.
       */}
-      {resultat.sectionFiable === false && (
-        <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-xs text-amber-900">
-          <AlertTriangle aria-hidden="true" className="size-3 shrink-0" />
-          section incertaine : le découpage du CV était ambigu ici
-        </p>
-      )}
+      {resultat.sectionFiable === false && <BadgeSectionIncertaine className="mt-1" />}
 
       {/* LA PREUVE, en clair. Rien a survoler, rien a deplier. */}
       {resultat.preuves.length > 0 && (

@@ -13,21 +13,52 @@ npm run build    # vérification TypeScript puis build de production
 npm test         # Vitest
 ```
 
-### Un aléa observé, puis corrigé
+### Un aléa du lanceur de tests, NON refermé
 
-Le **premier** `npm test` lancé juste après l'ajout d'un fichier de test
-échouait parfois avec « Vitest failed to find the current suite », message sans
-rapport avec le contenu du test. Observé deux fois le 2026-12-06 : c'est
-l'optimiseur de dépendances de Vite, qui découvrait des paquets pendant la
-collecte et rechargeait le module en cours de route.
+**Signature** : les **six** fichiers échouent ensemble, avant tout test, et le
+rapport annonce `Test Files 6 failed` avec `Tests no tests`. Le message est
+`TypeError: Cannot read properties of undefined (reading 'config')` pointé sur un
+`describe` de premier niveau, ou, dans sa forme du 2026-12-06,
+« Vitest failed to find the current suite ». Dans les deux cas le message **n'a
+aucun rapport avec le contenu du test** : c'est l'état du lanceur qui a disparu
+sous les pieds des fichiers, l'optimiseur de dépendances de Vite ayant rechargé
+un module pendant la collecte.
 
-**Corrigé le 2026-12-06** en pré-déclarant ces paquets dans `optimizeDeps.include`
-(`vite.config.ts`). Il n'y a plus rien à découvrir, donc plus de rechargement.
-Mesuré après le correctif : l'ajout d'un fichier de test ne déclenche plus
-l'échec, et la suite passe aussi sur cache vidé (`node_modules/.vite`).
+**Conduite à tenir** : sur cette signature exacte — *tous* les fichiers, *aucun*
+test exécuté — relancer une fois. Si elle persiste, ce n'est pas l'aléa. Un
+échec réel ne fait jamais tomber les six fichiers avant le premier test.
 
-La raison de ne pas s'en contenter comme d'un aléa : un test qui échoue
-« parfois » finit par ne plus être cru, même quand il a raison.
+**Ce qui a été tenté, et ce qu'on en sait.** Le 2026-12-06, les paquets ont été
+pré-déclarés dans `optimizeDeps.include` ; le 2026-12-07, `vitest` et ses modules
+internes ont été ajoutés à `optimizeDeps.exclude` — un cadre de test n'a aucune
+raison d'être pré-bundlé. **Aucune des deux mesures n'est prouvée.** Observé
+**cinq fois en deux jours** — deux le 2026-12-06, trois le 2026-12-07, dont une
+**après** la pose de l'exclusion —, le défaut **ne se reproduit pas à la
+demande** :
+
+| condition | passages | résultat |
+|---|---|---|
+| cache `node_modules/.vite` vidé, avec l'exclusion | 5 | tous verts |
+| cache vidé, **sans** l'exclusion | 5 | tous verts |
+| fichier de test modifié, sans l'exclusion | 4 | tous verts |
+| `vite.config.ts` modifié, avec l'exclusion | 3 | tous verts |
+
+Les trois occurrences du 2026-12-07 sont survenues juste après une écriture — deux
+fichiers de test créés, un fichier de test modifié, puis la configuration
+modifiée — mais les quinze tentatives de reproduction dans ces mêmes conditions
+sont vertes. Le déclencheur n'est donc **pas** identifié, et une relance suffit
+jusqu'ici à passer.
+
+Comme la base est elle-même instable, cinq passages verts ne démontrent rien, et
+l'écrire autrement serait attribuer un effet à une cause sans l'avoir mesuré. Le
+correctif du 2026-12-06 avait un effet secondaire **réel et mesuré**, lui : la
+suite est passée de 22 s à 2,6 s.
+
+**Pourquoi on ne s'en contente pas, et pourquoi on n'en fait pas plus** : un test
+qui échoue « parfois » finit par ne plus être cru, même quand il a raison. Mais
+cet aléa-ci **échoue bruyamment** — code de sortie non nul, et une signature
+qu'on ne peut pas confondre avec un échec réel. Il reste consigné ici comme une
+limite d'outillage, non comme un point refermé.
 
 Le serveur de développement relaie `/api` vers `http://localhost:8080`, ou vers
 `MATCHMYCV_API_URL` si la variable est posée.
