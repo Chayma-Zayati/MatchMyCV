@@ -49,13 +49,18 @@ IMAGE_MAVEN = "maven:3.9-eclipse-temurin-21"
 # Rien n'est monté : tout est copié de `/depot` (lecture seule) vers `/travail`.
 COPIES = [
     "mkdir -p /travail/backend /travail/ai-engine/data /travail/config"
-    " /travail/database /travail/dataset/cvs /travail/dataset/schema",
+    " /travail/database /travail/dataset/cvs /travail/dataset/schema"
+    " /travail/frontend/src/api",
     "cp -r /depot/backend/src /depot/backend/pom.xml /travail/backend/",
     "cp /depot/ai-engine/data/*.yaml /travail/ai-engine/data/",
     "cp /depot/config/*.yaml /travail/config/",
     "cp -r /depot/database/migrations /depot/database/seeds /travail/database/",
     "cp -r /depot/dataset/cvs/synthetic /travail/dataset/cvs/",
     "cp /depot/dataset/schema/*.json /travail/dataset/schema/",
+    # Les types du front, lus par `ContratTypeScriptTest` : le miroir ecrit a la
+    # main de D-044 n'avait aucun garde-fou. Ajoute en meme temps que le test,
+    # pour ne pas repeter l'oubli de `dataset/schema/`.
+    "cp /depot/frontend/src/api/types.ts /travail/frontend/src/api/",
 ]
 
 
