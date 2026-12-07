@@ -10,6 +10,7 @@ avoir modifié un fichier de `ai-engine/`).
 from __future__ import annotations
 
 import hashlib
+import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -90,6 +91,41 @@ def test_renommer_sans_modifier_change_aussi_l_empreinte(tmp_path: Path, monkeyp
     sous_a = module_empreinte.empreinte(racine=tmp_path)
     monkeypatch.setattr(module_empreinte, "fichiers_suivis", lambda *a, **k: ["ai-engine/b.py"])
     assert module_empreinte.empreinte(racine=tmp_path) != sous_a
+
+
+@depot
+def test_indexer_un_fichier_ne_change_PAS_l_empreinte(tmp_path: Path) -> None:
+    """Le defaut que la premiere version avait, constate en vrai.
+
+    Elle ne retenait que les fichiers indexes. Juste apres le commit qui
+    ajoutait le garde-fou, l'empreinte a donc change sans qu'aucun contenu ne
+    change, et des images parfaitement a jour ont ete declarees perimees. Un
+    garde-fou qui se declenche sur l'acte de commiter est un garde-fou qu'on
+    apprend a ignorer.
+    """
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "ai-engine").mkdir()
+    (tmp_path / "ai-engine" / "nouveau.py").write_text("contenu", encoding="utf-8")
+
+    avant = module_empreinte.empreinte(racine=tmp_path)
+    subprocess.run(["git", "-C", str(tmp_path), "add", "ai-engine"], check=True)
+
+    assert module_empreinte.empreinte(racine=tmp_path) == avant
+
+
+@depot
+def test_un_fichier_ignore_ne_change_pas_l_empreinte(tmp_path: Path) -> None:
+    """Sinon un cache suffirait a crier au loup."""
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+    (tmp_path / "ai-engine").mkdir()
+    (tmp_path / "ai-engine" / "vrai.py").write_text("contenu", encoding="utf-8")
+
+    avant = module_empreinte.empreinte(racine=tmp_path)
+    (tmp_path / "ai-engine" / "__pycache__").mkdir()
+    (tmp_path / "ai-engine" / "__pycache__" / "vrai.pyc").write_bytes(b"nimporte quoi")
+
+    assert module_empreinte.empreinte(racine=tmp_path) == avant
 
 
 def test_un_fichier_indexe_mais_absent_ne_fait_pas_exploser_le_calcul(

@@ -17,15 +17,23 @@ des tests conteneurisés** (`ai-engine/tests/conftest.py` côté Python,
 
 CE QU'ELLE COUVRE, ET POURQUOI AINSI
 ------------------------------------
-Tous les fichiers de `ai-engine/` **suivis par Git**, lus **sur le disque** et
-non dans l'index. Les deux choix comptent :
+Tous les fichiers de `ai-engine/` que Git **connaît ou accepterait**
+(`--cached --others --exclude-standard`), lus **sur le disque**. Les deux choix
+comptent, et le second a été corrigé après l'avoir vu échouer :
 
-  * suivis par Git — un fichier de travail non versionné (sortie de script,
-    cache) ne doit pas faire basculer l'empreinte, sinon le garde-fou crierait
-    au loup et on finirait par le désactiver ;
-  * lus sur le disque — c'est le cas NORMAL de l'oubli : on modifie un fichier,
-    on ne le commite pas encore, et on relance les tests. Une empreinte prise
-    sur le dernier commit (`git rev-parse HEAD:ai-engine`) ne verrait rien.
+  * non ignorés par Git — un fichier ignoré (cache `__pycache__`, sortie de
+    script) ne doit pas faire basculer l'empreinte, sinon le garde-fou
+    crierait au loup et on finirait par le désactiver ;
+  * lus sur le disque, **indexés ou non** — c'est le cas NORMAL de l'oubli : on
+    modifie un fichier, on ne le commite pas encore, et on relance les tests.
+    Une empreinte prise sur le dernier commit (`git rev-parse HEAD:ai-engine`)
+    ne verrait rien.
+
+La première version ne retenait que les fichiers **indexés**, et le défaut s'est
+montré tout seul : juste après le commit qui ajoutait ces fichiers, l'empreinte
+a changé **sans qu'aucun contenu ne change**, et le garde-fou a déclaré périmées
+des images parfaitement à jour. Un garde-fou qui se déclenche sur l'acte de
+commiter est un garde-fou qu'on apprend à ignorer.
 
 La portée est `ai-engine/` entier : le moteur gelé, l'enveloppe, les données,
 les tests, les scripts et `requirements.txt`. Tout cela entre dans l'une des
@@ -69,13 +77,25 @@ LONGUEUR = 16
 
 
 def fichiers_suivis(racine: Path = RACINE, portee: str = PORTEE) -> list[str]:
-    """Les chemins suivis par Git sous `portee`, triés."""
+    """Les chemins que Git connaît ou accepterait sous `portee`, triés.
+
+    `--cached` : les fichiers indexés. `--others --exclude-standard` : ceux qui
+    sont présents mais pas encore indexés, SAUF ceux que `.gitignore` exclut.
+    L'empreinte ne dépend donc pas de ce qui a été commité, mais de ce qui est
+    là.
+    """
     sortie = subprocess.run(
-        ["git", "-C", str(racine), "ls-files", "-z", "--", portee],
+        [
+            "git", "-C", str(racine), "ls-files", "-z",
+            "--cached", "--others", "--exclude-standard",
+            "--", portee,
+        ],
         capture_output=True,
         check=True,
     ).stdout
-    return sorted(c.decode("utf-8") for c in sortie.split(b"\0") if c)
+    # `--cached` et `--others` peuvent nommer le meme chemin : dedupliquer,
+    # sinon son contenu entrerait deux fois dans le condensat.
+    return sorted({c.decode("utf-8") for c in sortie.split(b"\0") if c})
 
 
 def empreinte(racine: Path = RACINE, portee: str = PORTEE) -> str:

@@ -41,8 +41,12 @@ import tn.isimm.matchmycv.repository.SkillRepository;
  * l'application -- elles sont la matiere de l'evaluation, qui importe le
  * moteur directement.
  *
- * <p>Idempotent : rejouer le chargement met a jour les offres existantes au
- * lieu de les dupliquer, l'identifiant d'offre faisant foi.
+ * <p>IDEMPOTENT, et prouve par un double chargement depuis le 2026-12-07
+ * ({@code ChargeurIdempotentTest}) : rejouer met a jour les offres existantes au
+ * lieu de les dupliquer, l'identifiant d'offre faisant foi. La propriete etait
+ * ANNONCEE ici avant d'etre vraie -- le premier vrai redemarrage sur une base
+ * remplie echouait par {@code NonUniqueObjectException}. Voir
+ * {@code majCompetences}.
  */
 @Service
 public class ChargeurCatalogue {
@@ -150,18 +154,55 @@ public class ChargeurCatalogue {
         offre.setLocation(texte(doc, "location"));
         offre.setOrigin(ORIGINE_ADMISE);
 
-        // Les competences sont remplacees et non completees : le dictionnaire
-        // ou le texte ayant pu changer, garder les anciennes lignes
-        // melangerait deux extractions.
-        offre.getSkills().clear();
-        for (AiContracts.JobSkill trouvee : extrait.skills()) {
-            JobSkill ligne = new JobSkill();
-            ligne.setSkill(dictionnaire.get(trouvee.skillId()));
+        majCompetences(offre, extrait.skills(), dictionnaire);
+        return offres.save(offre);
+    }
+
+    /**
+     * Aligne les lignes {@code job_skills} sur l'extraction, SANS vider d'abord.
+     *
+     * <p>LE DEFAUT QUE CETTE METHODE CORRIGE. La version precedente faisait
+     * {@code getSkills().clear()} puis recreait une ligne par competence. Sur une
+     * base vierge, cela marche ; sur une base DEJA CHARGEE, Hibernate echoue par
+     * {@code NonUniqueObjectException} -- avec {@code orphanRemoval}, la
+     * suppression des anciennes lignes et l'insertion des nouvelles tombent dans
+     * le MEME flush, et une ligne neuve porte la meme cle composite
+     * {@code (job_id, skill_id)} qu'une ligne encore attachee a la session.
+     *
+     * <p>Ce n'etait pas theorique : le javadoc de la classe annoncait
+     * « idempotent », et le premier vrai {@code docker compose up} relance sur une
+     * base remplie a plante. Une demonstration, c'est {@code docker compose up}
+     * relance plusieurs fois, y compris le matin de la soutenance.
+     *
+     * <p>CE QUI EST FAIT A LA PLACE : les lignes dont la competence n'est plus
+     * demandee sont retirees (orphelines, donc supprimees), celles qui restent
+     * sont MISES A JOUR en place -- meme instance, meme cle, donc aucune collision
+     * d'identite -- et seules les competences nouvelles donnent une ligne neuve.
+     * Le resultat observable est le meme qu'un remplacement : l'offre porte
+     * exactement les competences de l'extraction courante, le dictionnaire ou le
+     * texte ayant pu changer.
+     */
+    private void majCompetences(Job offre,
+                                List<AiContracts.JobSkill> trouvees,
+                                Map<String, Skill> dictionnaire) {
+        List<String> voulues = trouvees.stream().map(AiContracts.JobSkill::skillId).toList();
+
+        // Pas de `clear()` : on ne retire que ce qui n'est plus demande.
+        offre.getSkills().removeIf(ligne -> !voulues.contains(ligne.getSkill().getSkillId()));
+
+        Map<String, JobSkill> existantes = offre.getSkills().stream()
+                .collect(Collectors.toMap(l -> l.getSkill().getSkillId(), Function.identity()));
+
+        for (AiContracts.JobSkill trouvee : trouvees) {
+            JobSkill ligne = existantes.get(trouvee.skillId());
+            if (ligne == null) {
+                ligne = new JobSkill();
+                ligne.setSkill(dictionnaire.get(trouvee.skillId()));
+                offre.addSkill(ligne);
+            }
             ligne.setRawTerm(trouvee.term());
             ligne.setRequirement(trouvee.requirement());
-            offre.addSkill(ligne);
         }
-        return offres.save(offre);
     }
 
     // -------------------------------------------------------------------------

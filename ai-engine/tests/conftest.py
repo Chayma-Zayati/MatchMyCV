@@ -61,7 +61,7 @@ MARQUEUR_CONTENEUR = "/.dockerenv"
 # sans rien casser, en retirer silencieusement le fait échouer. À relever à la
 # main quand la suite grandit durablement, jamais à baisser pour faire passer
 # une exécution — baisser le plancher, c'est supprimer le garde-fou.
-PLANCHER = 520
+PLANCHER = 525
 
 
 def _manquant(cle: str) -> bool:
