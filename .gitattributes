@@ -25,6 +25,45 @@
 Makefile text eol=lf
 Dockerfile text eol=lf
 
+# =============================================================================
+# EXCEPTION : les deux fichiers de données dont `frozen.yaml` enregistre le
+# SHA-256 des OCTETS BRUTS. Trouvée le 2026-12-08 par l'essai de clone neuf.
+# =============================================================================
+# Le symptôme : dans un clone propre, le service `ai` REFUSE DE DÉMARRER —
+# « Un fichier de données a changé depuis le gel de la configuration ». Le
+# garde-fou faisait exactement son travail ; c'étaient les octets qui n'étaient
+# pas les mêmes.
+#
+# La cause, mesurée : dans la copie de travail où le gel a eu lieu, ces deux
+# fichiers sont en CRLF (431 et 120 fins de ligne), et les empreintes de
+# `frozen.yaml` décrivent donc des octets CRLF. La règle `*.yaml text eol=lf`
+# ci-dessus, ajoutée APRÈS le gel, fait sortir ces fichiers en LF à tout nouveau
+# clone : même contenu, autres octets, autre SHA-256.
+#
+# POURQUOI ON CORRIGE ICI ET NON DANS `frozen.yaml`. Les deux autres issues sont
+# fermées, et pour de bonnes raisons :
+#   - `matching_engine/config.py` hache les octets bruts (ligne 148) et il est
+#     GELÉ au tag `eval-test-v2` (D-039) : on n'y touche pas, même pour une
+#     normalisation qui serait juste en soi. `test_gel_moteur.py`, écrit plus
+#     tard, normalise déjà les fins de ligne — la leçon a été apprise après
+#     l'écriture de `config.py`, pas avant.
+#   - réécrire les deux empreintes de `config/frozen.yaml` reviendrait à
+#     modifier le fichier gelé APRÈS l'évaluation. Et ce serait faux au fond :
+#     ces empreintes attestent des octets que l'évaluation a réellement lus. Les
+#     remplacer ferait dire à l'attestation autre chose que ce qui s'est passé.
+#
+# Ce que cette ligne obtient : TOUTE machine, quel que soit son système,
+# retrouve au prix d'un `git checkout` les octets exacts sur lesquels le moteur
+# a été évalué. C'est la reproductibilité de §25, pas un contournement du
+# garde-fou — le garde-fou reste armé, et il vérifie désormais quelque chose de
+# vrai partout.
+#
+# Ce que cette ligne ne prétend pas être : élégant. Deux fichiers de données en
+# CRLF au milieu d'un dépôt en LF est une bizarrerie, et elle est le prix d'une
+# empreinte prise sur des octets non normalisés. À écrire dans les limites.
+ai-engine/data/skills.yaml            text eol=crlf
+ai-engine/data/education_domains.yaml text eol=crlf
+
 # Scripts Windows : CRLF, sinon cmd.exe ne les lit pas.
 *.bat  text eol=crlf
 *.cmd  text eol=crlf
