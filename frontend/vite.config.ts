@@ -13,8 +13,13 @@ import { defineConfig } from 'vitest/config'
  * donc le CORS ne se pose pas dans ce mode, et le code n'a aucune URL d'hôte
  * écrite en dur — en conteneur, c'est le serveur qui sert les fichiers statiques
  * qui relaiera.
+ *
+ * La configuration prend la forme d'une fonction pour pouvoir distinguer le mode
+ * `test` du mode développement : l'optimiseur de dépendances est désactivé pour
+ * les tests seulement (voir plus bas), et le développement garde le sien, qui
+ * rend le serveur de développement rapide.
  */
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -34,45 +39,44 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    /*
+     * Optimiseur de dépendances désactivé explicitement pour les deux
+     * environnements. C'est déjà le défaut de Vitest 5, mais l'écrire a une
+     * valeur : la ligne dit que le choix est voulu, donc l'activer un jour sera
+     * une décision et non un effet de bord d'une mise à jour.
+     */
+    deps: {
+      optimizer: {
+        client: { enabled: false },
+        ssr: { enabled: false },
+      },
+    },
   },
   /*
-   * Dépendances pré-déclarées pour l'optimiseur de Vite. Sans cette liste, le
-   * PREMIER `npm test` suivant l'ajout d'un fichier de test échouait parfois sur
-   * « Vitest failed to find the current suite » — message sans rapport avec le
-   * contenu du test : l'optimiseur découvrait ces paquets pendant la collecte et
-   * rechargeait le module en cours de route.
+   * DÉSACTIVATION DE L'OPTIMISEUR DE VITE PENDANT LES TESTS, et seulement
+   * pendant les tests.
    *
-   * Un test qui échoue « parfois » finit par ne plus être cru, même quand il a
-   * raison. Les nommer d'avance supprime la découverte, donc le rechargement.
+   * Historique, à garder parce qu'il dit ce qui est prouvé et ce qui ne l'est
+   * pas. Un aléa du lanceur fait tomber les six fichiers de test ENSEMBLE,
+   * avant le premier test, sur « Cannot read properties of undefined (reading
+   * 'config') » — l'état du runner disparaît sous leurs pieds pendant la
+   * collecte. La première tentative a été de NOMMER d'avance les paquets que
+   * l'optimiseur découvrait (`optimizeDeps.include`), donc de deviner ce qu'il
+   * allait trouver ; elle n'a pas tenu, l'aléa est revenu trois fois le
+   * 2026-12-07, dont une fois après la mesure.
+   *
+   * On ne devine plus : `noDiscovery` coupe la découverte à la racine et
+   * `include: []` empêche tout pré-bundling, donc il n'y a plus de rechargement
+   * de module possible en cours de collecte. Le coût est un démarrage de suite
+   * un peu plus lent, ce qui est sans importance ici.
+   *
+   * CE QUI RESTE VRAI : le défaut n'est pas reproductible à la demande, donc
+   * une série d'exécutions vertes ne prouve pas que cette ligne le supprime.
+   * Elle est gardée parce qu'elle est juste en soi — un lanceur de tests n'a
+   * aucun besoin d'un cache de pré-bundling — et non parce qu'une mesure la
+   * soutiendrait. Signature et conduite à tenir : frontend/README.md.
    */
-  optimizeDeps: {
-    include: [
-      'react',
-      'react/jsx-dev-runtime',
-      'react-dom',
-      'react-dom/client',
-      'react-router-dom',
-      '@testing-library/react',
-      '@testing-library/user-event',
-      '@testing-library/jest-dom',
-    ],
-    /*
-     * Vitest et ses modules internes ne doivent JAMAIS etre pre-bundles. La
-     * liste ci-dessus ne suffisait pas : sur un cache froid, la pre-bundling
-     * invalidait le module `vitest` lui-meme en cours de collecte, et les six
-     * fichiers echouaient ensemble sur « Cannot read properties of undefined
-     * (reading 'config') » -- l'etat du runner avait disparu sous leurs pieds.
-     * MESURE DE PRECAUTION, ET ELLE N'EST PAS PROUVEE. Cinq executions sur
-     * cache froid passent AVEC comme SANS cette ligne, et quatre executions
-     * apres modification d'un fichier de test passent aussi : le defaut n'est
-     * pas reproductible a la demande, donc on ne peut pas lui attribuer de
-     * correctif. La ligne est gardee parce qu'elle est juste en soi -- le cadre
-     * de test n'a aucune raison d'etre pre-bundle -- et non parce qu'une mesure
-     * la soutiendrait. Le dire ainsi evite de croire le point referme.
-     * Signature et conduite a tenir : frontend/README.md.
-     */
-    exclude: ['vitest', '@vitest/expect', '@vitest/runner', '@vitest/spy', '@vitest/utils'],
-  },
-})
-
-
+  ...(mode === 'test'
+    ? { optimizeDeps: { noDiscovery: true, include: [] as string[] } }
+    : {}),
+}))

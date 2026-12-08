@@ -28,13 +28,25 @@ un module pendant la collecte.
 test exécuté — relancer une fois. Si elle persiste, ce n'est pas l'aléa. Un
 échec réel ne fait jamais tomber les six fichiers avant le premier test.
 
-**Ce qui a été tenté, et ce qu'on en sait.** Le 2026-12-06, les paquets ont été
-pré-déclarés dans `optimizeDeps.include` ; le 2026-12-07, `vitest` et ses modules
-internes ont été ajoutés à `optimizeDeps.exclude` — un cadre de test n'a aucune
-raison d'être pré-bundlé. **Aucune des deux mesures n'est prouvée.** Observé
-**cinq fois en deux jours** — deux le 2026-12-06, trois le 2026-12-07, dont une
-**après** la pose de l'exclusion —, le défaut **ne se reproduit pas à la
-demande** :
+**Ce qui a été tenté, et ce qu'on en sait.** Trois tentatives, dans cet ordre :
+
+1. **2026-12-06** — pré-déclarer les paquets que l'optimiseur découvrait
+   (`optimizeDeps.include`). C'était **deviner** ce qu'il allait trouver.
+2. **2026-12-07** — ajouter `vitest` et ses modules internes à
+   `optimizeDeps.exclude`. L'aléa est revenu **après** cette pose.
+3. **2026-12-08, dernière tentative** — ne plus deviner : **désactiver
+   l'optimiseur de dépendances pendant les tests**, à la racine. La
+   configuration prend la forme d'une fonction et, en `mode === 'test'`
+   seulement, pose `optimizeDeps: { noDiscovery: true, include: [] }` ;
+   `test.deps.optimizer` est désactivé explicitement pour les deux
+   environnements. Il n'y a donc plus de découverte, plus de pré-bundling, et
+   plus de rechargement de module possible pendant la collecte. Le mode
+   développement garde son optimiseur, qui n'a jamais été en cause.
+
+**Aucune des trois mesures n'est prouvée**, et la troisième pas davantage que les
+deux premières. Observé **cinq fois en deux jours** — deux le 2026-12-06, trois le
+2026-12-07, dont une **après** la pose de l'exclusion —, le défaut **ne se
+reproduit pas à la demande** :
 
 | condition | passages | résultat |
 |---|---|---|
@@ -42,17 +54,28 @@ demande** :
 | cache vidé, **sans** l'exclusion | 5 | tous verts |
 | fichier de test modifié, sans l'exclusion | 4 | tous verts |
 | `vite.config.ts` modifié, avec l'exclusion | 3 | tous verts |
+| cache vidé, **optimiseur désactivé** (2026-12-08) | 5 | tous verts |
+| fichier de test modifié, optimiseur désactivé | 2 | tous verts |
+| à chaud, optimiseur désactivé | 2 | tous verts |
 
 Les trois occurrences du 2026-12-07 sont survenues juste après une écriture — deux
 fichiers de test créés, un fichier de test modifié, puis la configuration
-modifiée — mais les quinze tentatives de reproduction dans ces mêmes conditions
-sont vertes. Le déclencheur n'est donc **pas** identifié, et une relance suffit
-jusqu'ici à passer.
+modifiée — mais les **vingt-quatre** tentatives de reproduction dans ces mêmes
+conditions sont vertes. Le déclencheur n'est donc **pas** identifié, et une
+relance suffit jusqu'ici à passer.
 
-Comme la base est elle-même instable, cinq passages verts ne démontrent rien, et
-l'écrire autrement serait attribuer un effet à une cause sans l'avoir mesuré. Le
-correctif du 2026-12-06 avait un effet secondaire **réel et mesuré**, lui : la
-suite est passée de 22 s à 2,6 s.
+Comme la base est elle-même instable, une série de passages verts ne démontre
+rien, et l'écrire autrement serait attribuer un effet à une cause sans l'avoir
+mesuré. Ce qu'on peut dire de la mesure du 2026-12-08 est plus faible et plus
+honnête : elle **retire le mécanisme** auquel la signature est imputée, au lieu
+d'en anticiper le contenu — un lanceur de tests n'a aucun besoin d'un cache de
+pré-bundling. Si l'aléa revient malgré elle, c'est que la cause est ailleurs.
+
+Effets secondaires **réels et mesurés** sur la durée de la suite : 22 s avant le
+2026-12-06, 2,6 s avec le pré-bundling, **8 s** sans optimiseur (36 s sur cache
+vidé, où `jsdom` pèse les trois quarts du temps). On paie donc ~5 s par exécution
+pour supprimer un rechargement de module en cours de collecte, ce qui est sans
+importance sur une suite de 58 tests.
 
 **Pourquoi on ne s'en contente pas, et pourquoi on n'en fait pas plus** : un test
 qui échoue « parfois » finit par ne plus être cru, même quand il a raison. Mais
