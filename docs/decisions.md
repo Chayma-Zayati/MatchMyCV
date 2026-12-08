@@ -45,6 +45,17 @@ système, retrouve par un simple `git checkout` les octets **exacts** sur lesque
 armé, et il vérifie désormais quelque chose de vrai partout. Vérifié : le clone reconstruit rend
 le **même classement aux mêmes pourcentages** que le dépôt d'origine.
 
+**Décision confirmée le 2026-12-08** : on ne regèle pas `frozen.yaml`. **Les trois phrases à
+écrire au rapport**, dans la partie reproductibilité, où c'est un bon exemple plutôt qu'un aveu —
+le garde-fou a prouvé son utilité sur un cas réel :
+
+1. Le gel a été fait sous Windows, et les empreintes portent sur les octets **CRLF**
+   effectivement lus.
+2. Un `.gitattributes` ajouté plus tard livrait ces fichiers en **LF** sur un clone neuf, et le
+   garde-fou l'a **détecté**.
+3. Plutôt que de modifier l'attestation, c'est la **livraison** qui a été corrigée, pour
+   restituer les octets d'origine.
+
 **Ce que la décision coûte.** Deux fichiers de données en CRLF au milieu d'un dépôt en LF est une
 bizarrerie, et c'est le prix d'une empreinte prise sur des octets non normalisés. À écrire dans
 les limites (§31). Elle est tenue par `ai-engine/tests/test_fins_de_ligne_gelees.py`, qui

@@ -118,7 +118,21 @@ est hors de tout dossier synchronisé — ni Defender, dont la protection en tem
 désactivée. La suppression suit le **contenu** de la classe compilée, partout sur le disque,
 et la bisection montre qu'aucun test ne la déclenche seul : détection heuristique générique.
 Correctif propre : une **exclusion Kaspersky** sur le dossier du projet, à poser avant la
-soutenance. **Route de vérification retenue, à utiliser tant que la cause n'est pas identifiée** :
+soutenance.
+
+> **Précisé le 2026-12-08, par la mesure.** Le fichier supprimé est **nommé** :
+> `backend/target/test-classes/tn/isimm/matchmycv/cv/TeleversementCvTest.class`. La suppression
+> est **intermittente** — elle n'arrive pas à chaque compilation —, donc `mvn test` passe
+> parfois : ce jour-là, 108 tests, 0 échec, 25 ignorés, `TeleversementCvTest` compris. Le test
+> en cause porte la signature `%PDF` dans son code.
+>
+> **Et le conteneur n'est PAS un secours : c'est la route normale.** Les **25** tests ignorés en
+> local le resteront **même avec l'exclusion**, parce qu'ils exigent PostgreSQL et FastAPI et
+> que §15 interdit de publier leurs ports — depuis l'hôte, ils sont inatteignables par
+> construction. L'exclusion ne débloque que les **83** tests qui ne touchent ni la base ni le
+> moteur.
+
+**Route de vérification retenue, et c'est la route normale de la suite complète** :
 copier les sources *dans* un conteneur Maven, et non les monter en bind (un bind mount
 expose le système de fichiers de l'hôte, donc le suppresseur s'applique encore et la panne se
 reproduit — ce qui m'a d'abord fait croire, à tort, que le code était en cause).
