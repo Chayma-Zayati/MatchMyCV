@@ -23,5 +23,13 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  /*
+    Ce test lit `src/index.css` sur le disque, donc il importe `node:fs`. Il est
+    type-verifie par `tsconfig.node.json`, qui porte les types de Node, et
+    EXCLU ici : ajouter `node` aux types de l'application autoriserait du code
+    d'interface a importer `node:fs`, ce qui ne tiendrait pas dans un
+    navigateur. L'absence de ces types est donc un garde-fou, pas une lacune.
+  */
+  "exclude": ["src/test/contrastes.test.ts"]
 }

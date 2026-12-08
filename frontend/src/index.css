@@ -35,8 +35,23 @@
   --color-destructive: oklch(0.53 0.19 27);
   --color-destructive-foreground: oklch(0.99 0 0);
 
+  /*
+    `border` et `input` avaient la même valeur. Ils sont séparés depuis la
+    mesure des contrastes du 2026-12-08, parce que les deux ne relèvent pas de
+    la même exigence :
+
+    - `border` délimite des cartes et des séparateurs, qui sont décoratifs : rien
+      ne dépend de leur perception, donc WCAG 1.4.11 ne s'y applique pas et
+      1,20 contre le fond est acceptable ;
+    - `input` délimite un CHAMP. C'est le seul indice visuel qui dit où écrire,
+      donc 1.4.11 demande 3:1, et 1,20 échouait. Mesuré à **3,27** contre le
+      fond et 3,50 sur une carte.
+
+    Garder une valeur unique aurait imposé de choisir entre un échec sur les
+    champs et des cartes cerclées de gris foncé.
+  */
   --color-border: oklch(0.915 0.009 272);
-  --color-input: oklch(0.915 0.009 272);
+  --color-input: oklch(0.63 0.015 272);
   --color-ring: oklch(0.511 0.226 277);
 
   /* La barre latérale de la maquette : navy profond, accent indigo. */
@@ -57,7 +72,13 @@
   --color-exact-soft: oklch(0.955 0.035 157);
   --color-alias: oklch(0.52 0.14 240);
   --color-alias-soft: oklch(0.955 0.03 240);
-  --color-semantic: oklch(0.55 0.13 70);
+  /*
+    `semantic` est passé de 0.55 à 0.53 le 2026-12-08 : à 0.55 il donnait
+    **4,42** sur `semantic-soft`, donc sous les 4,5 de WCAG 1.4.3 — le seul des
+    quatre à échouer, et de peu. À 0.53 : 4,81 sur sa pastille, 5,42 sur une
+    carte. L'ambre reste de l'ambre ; c'est 2 centièmes de clarté.
+  */
+  --color-semantic: oklch(0.53 0.13 70);
   --color-semantic-soft: oklch(0.96 0.045 85);
   --color-missing: oklch(0.49 0.02 268);
   --color-missing-soft: oklch(0.955 0.005 270);

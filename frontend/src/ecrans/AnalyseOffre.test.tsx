@@ -141,6 +141,26 @@ describe("l'analyse d'une offre collée", () => {
     expect(await screen.findByText(/non évaluable/)).toBeInTheDocument()
   })
 
+  it("annonce l'arrivée du résultat dans une région « live »", async () => {
+    // Le resultat s'insere plus bas dans la page sans deplacer le focus : sans
+    // region `live`, rien n'en avertit une personne qui utilise un lecteur
+    // d'ecran. Une phrase, pas les quatre sous-scores : faire relire tout le
+    // detail par une region `live` serait penible.
+    const utilisateur = userEvent.setup()
+    analyser.mockResolvedValue(resultat({ pourcentage: 48 }))
+    monter()
+
+    const region = screen.getByRole('status')
+    expect(region).toHaveAttribute('aria-live', 'polite')
+
+    await utilisateur.type(screen.getByLabelText(/Texte de l'offre/), 'Developpeur Java')
+    await utilisateur.click(screen.getByRole('button', { name: /Analyser cette offre/ }))
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(/Analyse terminée : 48 %/),
+    )
+  })
+
   it('groupe les requises avant les souhaitées', async () => {
     const utilisateur = userEvent.setup()
     analyser.mockResolvedValue(resultat())

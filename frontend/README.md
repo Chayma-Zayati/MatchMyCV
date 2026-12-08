@@ -43,9 +43,26 @@ test exécuté — relancer une fois. Si elle persiste, ce n'est pas l'aléa. Un
    plus de rechargement de module possible pendant la collecte. Le mode
    développement garde son optimiseur, qui n'a jamais été en cause.
 
-**Aucune des trois mesures n'est prouvée**, et la troisième pas davantage que les
-deux premières. Observé **cinq fois en deux jours** — deux le 2026-12-06, trois le
-2026-12-07, dont une **après** la pose de l'exclusion —, le défaut **ne se
+**LA TROISIÈME TENTATIVE N'A PAS TENU NON PLUS, et c'est la conclusion.** L'aléa
+est réapparu le **2026-12-08 à 20:26:11**, soit **après** la désactivation de
+l'optimiseur, sur une exécution d'un seul fichier (`Classement.test.tsx`) lancée
+juste après l'avoir modifié : `Test Files 1 failed`, `Tests no tests`, et la
+relance immédiate verte, 11 tests. C'est la **sixième** occurrence et la
+**troisième** survenue après une mesure censée la supprimer.
+
+Conformément à ce qui était fixé d'avance — un dernier essai, puis on arrête —
+**la recherche s'arrête là et l'aléa reste une limite d'outillage consignée**. La
+désactivation de l'optimiseur est **gardée** parce qu'elle est juste en soi, pas
+parce qu'elle corrige quoi que ce soit : elle ne corrige rien de démontré.
+
+Ce que l'épisode apprend, et qui vaut plus que le correctif manquant : **trois
+mesures de suite ont été attribuées à une cause qu'aucune n'a éliminée.** La
+signature pointait l'optimiseur de dépendances ; l'avoir coupé à la racine sans
+que le défaut disparaisse dit que la cause est ailleurs, et qu'on ne l'a jamais
+mesurée.
+
+**Aucune des trois mesures n'est prouvée.** Observé **six fois en trois jours** —
+deux le 2026-12-06, trois le 2026-12-07, une le 2026-12-08 —, le défaut **ne se
 reproduit pas à la demande** :
 
 | condition | passages | résultat |
@@ -85,6 +102,32 @@ limite d'outillage, non comme un point refermé.
 
 Le serveur de développement relaie `/api` vers `http://localhost:8080`, ou vers
 `MATCHMYCV_API_URL` si la variable est posée.
+
+## Accessibilité : ce qui est mesuré, et ce qui ne l'est pas
+
+**Mesuré par un test** (`src/test/contrastes.test.ts`, 26 cas) : les contrastes
+WCAG des 24 couples de couleurs effectivement affichés, calculés depuis
+`src/index.css` — oklch → sRGB → luminance relative. Le test **lit** la feuille
+de style et n'y recopie aucune valeur : une valeur recopiée en ferait une seconde
+source, et il mesurerait des couleurs qui ne sont plus à l'écran.
+
+Deux seuils, parce que WCAG en fixe deux : **4,5:1** pour du texte (1.4.3) et
+**3:1** pour ce qui délimite un composant (1.4.11). `--color-border` est
+**délibérément** sous 3:1 et le test l'affirme, pour que ce choix ne passe pas
+pour un oubli : il délimite des cartes et des séparateurs, qui sont décoratifs.
+Ce qui délimite un **champ** est `--color-input`, et c'est pour cette raison que
+les deux ont été séparés.
+
+**Vérifié par les tests d'écran** : les quatre étiquettes portent une icône et un
+texte en plus de la couleur ; le rang et le score de chaque carte sont annoncés ;
+les états d'attente et les erreurs sont dans une région `aria-live` ; les preuves
+sont dans le document et non derrière un survol.
+
+**NON mesuré, et il faut le dire** : aucun test ne vérifie qu'un couple affiché
+ensemble figure bien dans la liste du test de contrastes — elle est écrite à la
+main, donc un couple oublié n'est pas mesuré. Et rien n'a été vérifié avec un
+**vrai** lecteur d'écran : les tests contrôlent les attributs, pas ce qu'on
+entend.
 
 ## Ce que cette interface ne fait pas
 

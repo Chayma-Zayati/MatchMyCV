@@ -95,7 +95,15 @@ export function Classement({ cv, configuration, classement, onClassement }: Prop
     <section className="grid gap-8 lg:grid-cols-[1fr_18rem]">
       <div className="min-w-0">
         <h1 className="text-2xl font-semibold">Classement des opportunités</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        {/*
+          `role="status"` et `aria-live="polite"` : le classement arrive après
+          plusieurs secondes d'encodage, sans que rien ne bouge au clavier. Sans
+          cette région, une personne qui utilise un lecteur d'écran n'apprendrait
+          jamais que le calcul est terminé — elle entendrait « Calcul en cours »
+          puis plus rien. `polite` et non `assertive` : l'attente est prévue, on
+          n'interrompt pas la lecture en cours.
+        */}
+        <p role="status" aria-live="polite" className="mt-1 text-sm text-muted-foreground">
           {dejaCharge
             ? `Les ${classement.resultats.length} offres du catalogue, classées pour ${classement.cvLibelle}.`
             : `Calcul en cours pour ${cv.label}…`}

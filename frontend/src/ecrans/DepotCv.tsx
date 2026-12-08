@@ -190,7 +190,10 @@ export function DepotCv({
               aria-invalid={!libelleValide || undefined}
               aria-describedby="aide-libelle"
               onChange={(evenement) => setLibelle(evenement.target.value)}
-              className="h-10 w-40 rounded-lg border bg-background px-3 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-invalid:border-destructive"
+              // `border-input` et non `border` : c'est un champ, donc sa bordure
+              // est le seul indice visuel qui dit où écrire (WCAG 1.4.11, 3:1).
+              // Voir la mesure dans `src/index.css`.
+              className="h-10 w-40 rounded-lg border border-input bg-background px-3 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-invalid:border-destructive"
             />
             <p id="aide-libelle" className="max-w-xs text-xs text-muted-foreground">
               Lettres, chiffres, tirets. Pas de nom ni prénom : le libellé reste anonyme.

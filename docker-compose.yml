@@ -8,11 +8,17 @@
 # des données, et exposer PostgreSQL ouvrirait la base sans authentification
 # (le MVP est local et n'en a pas, section 27).
 #
-# Les services `backend` (Spring Boot) et `frontend` (React) sont ajoutés les
-# 7 et 8 décembre. Ce fichier est écrit pour qu'ils n'aient qu'à se brancher.
+# Les services `backend` (Spring Boot) et `frontend` (React) ont été ajoutés le
+# 2026-12-08. Les deux exposent un port, et ce sont les SEULS.
 #
-# Démarrage :  docker compose up --build
-# Jour 1 :     docker compose up --build ai
+# Démarrage :  docker compose up --build       →  interface sur http://localhost:8081
+# Un service :  docker compose up --build ai
+#
+# `docker compose up` suffit depuis un clone propre (§29) : les migrations sont
+# appliquées par Flyway, le catalogue de démonstration est chargé par le profil
+# `seed`, et le modèle d'embeddings est déjà DANS l'image `ai` — donc aucun
+# téléchargement et aucun réseau au démarrage. Le seul préalable est un `.env`
+# portant `POSTGRES_PASSWORD` (voir `.env.example`).
 # =============================================================================
 
 name: matchmycv
@@ -122,6 +128,86 @@ services:
       MATCHMYCV_EMPREINTE_ATTENDUE: ${EMPREINTE_AI_ENGINE:-}
     networks:
       - interne
+
+  # ---------------------------------------------------------------------------
+  # Spring Boot — l'API REST, seul propriétaire des données (§15)
+  # ---------------------------------------------------------------------------
+  # Le contexte de construction est la racine du dépôt : l'application lit
+  # `database/migrations/`, `database/seeds/jobs/` et `config/frozen.yaml`, qui
+  # vivent hors de `backend/`. Détail dans `backend/Dockerfile`.
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        # `service_healthy` et non `service_started` : le chargement du modèle
+        # prend quelques secondes, et `POST /api/cvs` appellerait FastAPI avant
+        # qu'il ne réponde. L'erreur serait un 503 au premier dépôt de CV,
+        # c'est-à-dire au premier geste de la démonstration.
+        condition: service_healthy
+    environment:
+      MATCHMYCV_DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-matchmycv}
+      POSTGRES_USER: ${POSTGRES_USER:-matchmycv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant - voir .env.example}
+      MATCHMYCV_AI_URL: http://ai:8000
+      # Le catalogue de démonstration est chargé au démarrage. Le chargeur est
+      # idempotent depuis le 2026-12-07 (`ChargeurIdempotentTest`), donc
+      # relancer `docker compose up` sur une base déjà remplie ne casse rien —
+      # c'est exactement ce qui arrive le matin de la soutenance.
+      SPRING_PROFILES_ACTIVE: seed
+      # Limité au serveur de développement de Vite (§27). Dans cette pile, le
+      # relais nginx fait que le navigateur ne voit qu'une origine, donc le CORS
+      # n'est pas exercé ici ; la valeur sert au cas où le front serait servi
+      # autrement, et surtout elle garde la liste COURTE et explicite.
+      MATCHMYCV_CORS_ORIGINS: ${MATCHMYCV_CORS_ORIGINS:-http://localhost:5173,http://localhost:8081}
+    volumes:
+      # §27 : les PDF sont stockés hors du dossier servi, et jamais dans le
+      # dépôt ni dans l'image. Un volume nommé, donc effacé par
+      # `docker compose down -v` et par rien d'autre.
+      - cvfiles:/var/lib/matchmycv/cvs
+    networks:
+      - interne
+    ports:
+      # §15 autorise exactement deux ports : celui-ci et celui du front.
+      - "8080:8080"
+    healthcheck:
+      # `bash` explicitement, et non `CMD-SHELL` : l'image Temurin est basée sur
+      # Ubuntu, dont le `/bin/sh` est `dash`, qui n'a pas `/dev/tcp`. Le test
+      # échouerait toujours, le service ne serait jamais « healthy », et
+      # `frontend` ne démarrerait jamais — pour une raison sans rapport avec
+      # l'application. Vérifié dans l'image plutôt que supposé.
+      #
+      # Et c'est `GET /api/config` qui est interrogé, pas un port ouvert : cet
+      # endpoint ne répond 200 que si `frozen.yaml` a été lu (§17.2). Un port
+      # qui accepte une connexion ne dit pas que l'application est prête.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080 && printf 'GET /api/config HTTP/1.0\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q ' 200'"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 90s
+
+  # ---------------------------------------------------------------------------
+  # React — l'interface, servie en statique par nginx
+  # ---------------------------------------------------------------------------
+  # nginx relaie `/api` vers `backend`, donc le navigateur ne voit qu'une seule
+  # origine et le code du front n'a aucune URL d'hôte écrite en dur. Même
+  # principe que le proxy du serveur de développement. Détail dans
+  # `frontend/nginx.conf`.
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - interne
+    ports:
+      # 8081 et non 80 : un port privilégié demanderait des droits sur certaines
+      # machines, et 3000 comme 5173 sont souvent déjà pris.
+      - "8081:80"
 
 networks:
   interne:

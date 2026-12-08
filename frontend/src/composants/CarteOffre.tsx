@@ -91,6 +91,10 @@ export function CarteOffre({ resultat, rang }: { resultat: Match; rang: number }
           <p className="text-right">
             {/* `pourcentage` vient du serveur. Le recalculer depuis `score`
                 serait un second arrondi, donc une seconde verite possible. */}
+            {/* Sans ce libelle, un lecteur d'ecran annonce « 49 pour cent »
+                apres les quatre sous-scores, sans dire de quoi il s'agit : le
+                chiffre le plus important de la carte serait le seul sans nom. */}
+            <span className="sr-only">Score de correspondance : </span>
             <span className="text-3xl font-bold tabular-nums">
               {resultat.pourcentage}
             </span>

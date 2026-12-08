@@ -308,6 +308,34 @@ client intitulé « informaticien » par exemple.
 Pas une case à cocher : la moitié de ces points est **la condition** pour que l'explicabilité
 soit réellement lisible.
 
+> **Étape 6 faite le 2026-12-08.** Ce qui a été **mesuré**, et les deux défauts trouvés :
+>
+> - **Contraste.** Les 24 couples affichés ont été calculés (oklch → sRGB → luminance relative),
+>   pas estimés. **Deux échecs réels**, corrigés : `semantic` sur sa pastille donnait **4,42**,
+>   sous les 4,5 de WCAG 1.4.3 — seule des quatre étiquettes à échouer, et de peu, portée à
+>   `L = 0.53` (4,81) ; et la bordure d'un **champ** donnait **1,20**, sous les 3:1 de WCAG
+>   1.4.11. `--color-border` et `--color-input` partageaient une valeur et ont été **séparés** :
+>   une bordure de carte est décorative, celle d'un champ est le seul indice visuel qui dit où
+>   écrire. `input` est à **3,27** contre le fond. La mesure est devenue un test
+>   (`src/test/contrastes.test.ts`, 26 cas) qui **lit `index.css`** et n'y recopie aucune valeur
+>   — sinon il mesurerait des couleurs qui ne sont plus affichées. Contrôlé par mutation :
+>   `semantic` remis à 0.55, le test échoue en nommant le rapport obtenu.
+> - **Régions annoncées.** Il en manquait deux. Le classement arrive après plusieurs secondes
+>   sans que rien ne bouge au clavier : une personne qui utilise un lecteur d'écran entendait
+>   « Calcul en cours » **puis plus rien**. Idem pour le résultat d'une offre collée, qui
+>   s'insère plus bas dans la page sans déplacer le focus. Les deux portent désormais
+>   `role="status" aria-live="polite"` — `polite` et non `assertive` : l'attente est prévue, on
+>   n'interrompt pas une lecture en cours.
+> - **Un nom pour le score.** Sur une carte, le pourcentage était le **seul** nombre annoncé
+>   sans dire de quoi il s'agit : un lecteur d'écran lisait les quatre sous-scores étiquetés,
+>   puis « 49 pour cent ». Libellé ajouté.
+>
+> Ce qui était **déjà juste** et qu'il n'a pas fallu toucher : `<html lang="fr">`, les icônes
+> décoratives en `aria-hidden`, `prefers-reduced-motion` réellement respecté (animations
+> supprimées, pas raccourcies), le rang annoncé en `sr-only` sur chaque carte, les barres de
+> sous-scores porteuses d'un texte équivalent, et le champ fichier masqué en `sr-only` plutôt
+> que par `display: none`, qui l'aurait retiré de l'ordre de tabulation.
+
 - **Jamais la couleur seule.** Les quatre étiquettes portent une **icône** et un **texte**.
   C'est la règle WCAG 1.4.1, et surtout : un jury qui projette sur un vidéoprojecteur pâle verra
   les icônes, pas les nuances de vert.
@@ -369,10 +397,27 @@ changer l'architecture en silence. **Tranchés le 2026-12-06 :**
    main suffisent, et une dépendance de moins est une dépendance de moins à figer dans
    `package-lock.json` (§25).
 
-**Également à prévoir, et qui n'existe pas encore** : les services `backend` et `frontend` dans
-`docker-compose.yml`. Le fichier est écrit pour qu'ils n'aient qu'à se brancher, et §15 dit que
-**seuls React et Spring Boot exposent un port**. Il faudra aussi limiter le **CORS** au front
-(§27).
+**~~Également à prévoir, et qui n'existe pas encore~~ — fait le 2026-12-08** : les services
+`backend` et `frontend` sont dans `docker-compose.yml`, et ce sont les **seuls** à exposer un
+port (§15) — `8080` pour Spring Boot, `8081` pour l'interface.
+
+- **`backend/Dockerfile`** construit avec Maven **dans l'image** (la machine porte un Java 25,
+  le projet cible 21) et son contexte est la **racine** du dépôt : l'application lit
+  `database/migrations/`, `database/seeds/jobs/` et `config/frozen.yaml`, qui vivent hors de
+  `backend/`. Profil `seed` actif, donc le catalogue se charge au démarrage — ce qui n'est
+  tenable que depuis que le chargeur est idempotent (2026-12-07).
+- **`frontend/Dockerfile`** construit avec `npm ci` (et non `install` : `package-lock.json` est
+  un fichier de version figée, §25), puis sert les fichiers par nginx. `nginx.conf` relaie
+  `/api` vers `backend`, donc **le navigateur ne voit qu'une seule origine** et le code du front
+  garde des chemins relatifs, exactement comme avec le proxy de Vite. Le `try_files` est
+  nécessaire : sans lui, recharger `/classement/JOB-103` rendrait un 404 au lieu de l'écran.
+- **Le CORS de §27 n'existait pas** et il est écrit : `ConfigurationCors`, limité à une liste
+  courte et explicite, jamais un joker — le MVP n'a aucune authentification, donc une origine
+  autorisée est une origine qui peut lire et écrire par l'API. **Il n'est exercé dans aucun des
+  deux modes prévus**, puisque les deux passent par un relais ; il couvre le cas où le front
+  serait servi depuis une autre origine. Son test donne des origines **de test** et vérifie
+  surtout qu'une origine inconnue est **refusée** : sans cette moitié, une configuration qui
+  autorise tout le monde passerait.
 
 ---
 
@@ -385,7 +430,7 @@ changer l'architecture en silence. **Tranchés le 2026-12-06 :**
 | 3 | Écran 2, cartes et barres | premier écran montrable |
 | 4 | **Écran 3**, pastilles, preuves, réserves | le plus important, donc **pas** le dernier |
 | 5 | ~~Écran 3bis et écran 4~~ — **faits le 2026-12-07** | se nourrissent des composants déjà écrits |
-| 6 | Tests Vitest, accessibilité, `docker-compose` | — |
+| 6 | ~~Tests Vitest, accessibilité, `docker-compose`~~ — **faite le 2026-12-08** | — |
 
 L'écran 3 est placé **avant** les écrans secondaires exprès : si le temps manque, c'est l'écran
 qui montre l'explicabilité qu'il faut avoir fini, pas celui qui relit un CV.

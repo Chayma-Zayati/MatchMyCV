@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Classement } from './Classement'
@@ -86,6 +86,36 @@ describe('le classement', () => {
       'Rang 2 : Deuxieme',
       'Rang 3 : Troisieme',
     ])
+  })
+
+  it("annonce la fin du calcul dans une région « live », et pas seulement à l'écran", async () => {
+    // Le classement arrive apres plusieurs secondes d'encodage, sans que rien
+    // ne bouge au clavier. Sans region `live`, une personne qui utilise un
+    // lecteur d'ecran entendrait « Calcul en cours » puis plus rien.
+    classer.mockResolvedValue(reponse([offre({ offreTitre: 'Une offre' })]))
+    monter(null)
+
+    const attente = screen.getByRole('status')
+    expect(attente).toHaveAttribute('aria-live', 'polite')
+    expect(attente).toHaveTextContent(/Calcul en cours/)
+
+    // Le resultat remonte au parent, qui le repasse en propriete : on remonte
+    // l'ecran avec, plutot que d'attendre un re-rendu qui ne viendra pas ici.
+    await waitFor(() => expect(classer).toHaveBeenCalled())
+    cleanup()
+    monter(reponse([offre({ offreTitre: 'Une offre' })]))
+
+    const fini = screen.getByRole('status')
+    expect(fini).toHaveAttribute('aria-live', 'polite')
+    expect(fini).toHaveTextContent(/class[eé]es pour/i)
+  })
+
+  it('donne un nom au score de chaque carte', () => {
+    // Le pourcentage est le chiffre le plus important de la carte ; sans
+    // libelle, il est le seul a etre annonce sans dire de quoi il s'agit.
+    monter(reponse([offre({ offreTitre: 'Une offre', pourcentage: 49 })]))
+
+    expect(screen.getByText(/Score de correspondance/)).toBeInTheDocument()
   })
 
   it('distingue par le rang deux offres au même pourcentage (D-041)', () => {

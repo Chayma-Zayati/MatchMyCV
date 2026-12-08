@@ -47,6 +47,11 @@ matchmycv:
   # dur : une seconde source finirait par diverger de frozen.yaml. Le
   # demarrage ECHOUE si le fichier est absent (section 24).
   frozen-config: ${MATCHMYCV_FROZEN_CONFIG:../config/frozen.yaml}
+  # §27 : CORS limite au front. Liste courte et explicite, jamais un joker -- le
+  # MVP n'a aucune authentification, donc une origine autorisee est une origine
+  # qui peut lire et ecrire par l'API. Non exerce dans les deux modes prevus, ou
+  # un relais fait que le navigateur ne voit qu'une seule origine.
+  cors-origins: ${MATCHMYCV_CORS_ORIGINS:http://localhost:5173,http://localhost:8081}
 
 server:
   port: 8080

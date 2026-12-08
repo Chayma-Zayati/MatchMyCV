@@ -137,6 +137,22 @@ export function AnalyseOffre({ cv }: Proprietes) {
         </Button>
       </form>
 
+      {/*
+        Le résultat s'insère plus bas dans la page, sans déplacer le focus — le
+        bouton reste sous les doigts. Une personne qui utilise un lecteur d'écran
+        n'entendrait donc rien du tout. Cette région annonce la transition, et
+        elle le fait en une phrase : le détail reste à lire dans la carte, et
+        faire relire les quatre sous-scores par une région `live` serait pénible.
+        Visuellement masquée (`sr-only`) parce que le résultat est déjà visible.
+      */}
+      <p role="status" aria-live="polite" className="sr-only">
+        {enCours
+          ? 'Analyse en cours.'
+          : resultat
+            ? `Analyse terminée : ${resultat.pourcentage} % de correspondance. Le détail suit.`
+            : ''}
+      </p>
+
       {erreur !== null && (
         <div className="mt-6">
           <EtatErreur erreur={erreur} />

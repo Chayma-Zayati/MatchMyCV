@@ -1,0 +1,16 @@
+# Le contexte de cette image est `frontend/`, donc le `.dockerignore` de la
+# racine ne s'y applique pas : il en faut un ici.
+#
+# `node_modules` est installé DANS l'image par `npm ci` : celui de la machine
+# est construit pour Windows et ne fonctionnerait pas sous Alpine.
+node_modules/
+
+# `dist` est reconstruit par l'étape de construction. Le copier ne servirait
+# qu'à faire entrer un build périmé dans le contexte.
+dist/
+
+# Rien de tout cela n'entre dans une image qui sert des fichiers statiques.
+.env
+.env.*
+!.env.example
+*.log

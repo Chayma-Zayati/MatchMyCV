@@ -122,12 +122,34 @@ another machine.
 - `gold_skills` and `gold_conditions` are **never** passed to the engine, which
   reads only `title` + `description` (§6.3).
 
+## Running the application
+
+The demonstrator runs on **exactly the evaluated engine** (`charger(gelee=True)`),
+so what the screen shows matches the numbers in the report.
+
+```bash
+cp .env.example .env     # then set POSTGRES_PASSWORD
+docker compose up --build
+```
+
+Then open **http://localhost:8081**.
+
+Nothing else is needed from a clean clone: Flyway applies the migrations, the
+`seed` profile loads the demonstration catalogue (`JOB-101`…`JOB-107`), and the
+embedding model is **already inside the `ai` image** — no download, no network at
+startup. Four services, and only two expose a port: the React front end (8081)
+and Spring Boot (8080). FastAPI and PostgreSQL stay on the internal network,
+because Spring Boot is the sole owner of the data (§15).
+
+Sample CVs to upload are in [demo/](demo/), with a README explaining what each
+one illustrates and which split it belongs to.
+
 ## Status
 
-Tuning is complete (τ = 0.85, weight set B, four calibration bounds). The
-remaining step before the single test run is step 5 of §11: writing the frozen
-configuration and freezing the code. The Spring Boot API, the React front end and
-the Docker Compose stack are not built yet.
+The engine is frozen at tag `eval-test-v2` and the single test run is done
+(§36 of [CLAUDE.md](CLAUDE.md) reports the figures). The Spring Boot API, the
+React front end and the Docker Compose stack are built; what remains is the
+written report.
 
 ## Scope
 
