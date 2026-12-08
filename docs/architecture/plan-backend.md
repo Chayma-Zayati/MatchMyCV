@@ -117,8 +117,13 @@ seul test est supprimé quelques secondes après que Maven l'a écrit, alors que
 est hors de tout dossier synchronisé — ni Defender, dont la protection en temps réel est
 désactivée. La suppression suit le **contenu** de la classe compilée, partout sur le disque,
 et la bisection montre qu'aucun test ne la déclenche seul : détection heuristique générique.
-Correctif propre : une **exclusion Kaspersky** sur le dossier du projet, à poser avant la
-soutenance.
+Correctif propre : une **exclusion Kaspersky** sur le dossier du projet. **Posée par
+l'étudiante le 2026-12-08, et vérifiée** : trois `mvnw -o clean test-compile` d'affilée donnent
+18 classes de test sur 18, `TeleversementCvTest.class` présente aux trois passages (8 948 octets
+identiques), puis la suite entière sur l'hôte — 108 tests, 0 échec, 25 ignorés, et **aucune**
+occurrence de `Unable to create test class`. La suppression étant **intermittente**, ces trois
+passages ne prouvent pas qu'elle ne reviendra jamais : si elle revient, vérifier d'abord que
+c'est **ce fichier-là** qui manque, avant de soupçonner le code.
 
 > **Précisé le 2026-12-08, par la mesure.** Le fichier supprimé est **nommé** :
 > `backend/target/test-classes/tn/isimm/matchmycv/cv/TeleversementCvTest.class`. La suppression
