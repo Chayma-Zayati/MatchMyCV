@@ -12,6 +12,46 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-08 — la démonstration
 
+### D-046 — les fins de ligne des deux fichiers gelés sont corrigées dans `.gitattributes`, pas dans `frozen.yaml`
+
+**Décision.** `ai-engine/data/skills.yaml` et `ai-engine/data/education_domains.yaml` sont fixés
+en **CRLF** à la sortie du dépôt (`.gitattributes`, `text eol=crlf`), à contre-courant de la
+règle `*.yaml text eol=lf` qui vaut pour tout le reste. `config/frozen.yaml` n'est **pas**
+modifié.
+
+**Ce qui s'est passé.** L'essai de clone neuf du 2026-12-08 a échoué : dans un clone propre,
+`docker compose up` s'arrête, le service `ai` refusant de démarrer sur
+« Un fichier de données a changé depuis le gel de la configuration ». **Le garde-fou faisait
+exactement son travail** ; ce sont les octets qui différaient. Cause mesurée : dans la copie de
+travail où le gel a eu lieu, ces deux fichiers sont en CRLF (431 et 120 fins de ligne), donc les
+empreintes de `frozen.yaml` décrivent des octets CRLF ; la règle `*.yaml text eol=lf`, ajoutée
+**après** le gel (2026-12-05), les fait sortir en LF à tout nouveau clone. Même contenu, autres
+octets, autre SHA-256.
+
+**Pourquoi là et pas ailleurs.** Les deux autres issues sont fermées :
+
+- `matching_engine/config.py` hache les **octets bruts** (ligne 148) et il est **gelé** au tag
+  `eval-test-v2` (D-039). On n'y touche pas, même pour une normalisation juste en soi. À noter :
+  `test_gel_moteur.py`, écrit plus tard, normalise **déjà** les fins de ligne — la leçon avait
+  été apprise, mais après l'écriture de `config.py`.
+- Réécrire les deux empreintes de `frozen.yaml` modifierait le fichier gelé **après**
+  l'évaluation. Et ce serait faux au fond : ces empreintes **attestent des octets que
+  l'évaluation a réellement lus**. Les remplacer ferait dire à l'attestation autre chose que ce
+  qui s'est passé.
+
+**Ce que la décision obtient**, et c'est la raison de fond : toute machine, quel que soit son
+système, retrouve par un simple `git checkout` les octets **exacts** sur lesquels le moteur a été
+évalué. C'est la reproductibilité de §25, et non un contournement du garde-fou — celui-ci reste
+armé, et il vérifie désormais quelque chose de vrai partout. Vérifié : le clone reconstruit rend
+le **même classement aux mêmes pourcentages** que le dépôt d'origine.
+
+**Ce que la décision coûte.** Deux fichiers de données en CRLF au milieu d'un dépôt en LF est une
+bizarrerie, et c'est le prix d'une empreinte prise sur des octets non normalisés. À écrire dans
+les limites (§31). Elle est tenue par `ai-engine/tests/test_fins_de_ligne_gelees.py`, qui
+contrôle **deux** choses et non une : que la règle Git est posée (`git check-attr` — l'intention)
+et que les octets sur le disque la respectent (le fait). Une règle juste sur un fichier jamais
+recoché laisserait passer précisément le cas qui a échoué.
+
 ### D-045 — un seul CV de test entre dans `demo/`, pour rendre le badge visible
 
 **Décision.** `dataset/cvs/test/CVT-01.pdf` est copié dans `demo/` sous le nom
