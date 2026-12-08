@@ -11,6 +11,12 @@
 > §32 perspectives). Si le Word numérote autrement, corriger les renvois ci-dessous avant de
 > commencer.
 >
+> **Forme du document : une version 3.0, pas une v2.0 réécrite** (demandé le 2026-12-08).
+> Garder le fichier v2.0 **tel quel** et créer une **v3.0**, ouverte par un tableau
+> « Historique des versions » : v2.0 = la spécification initiale, v3.0 = les décisions D-014 à
+> D-046 et les écarts de réalisation. Raison : le jury voit alors un projet qui a évolué de
+> façon **tracée**, au lieu d'une spécification qui pourrait sembler arrangée après coup.
+>
 > **Deux règles qui valent partout dans ce travail.**
 > 1. **Ne jamais écrire que l'encadrant a validé quoi que ce soit** (D-016). Aucune validation
 >    n'a eu lieu.
@@ -115,6 +121,11 @@ Word est plus sûr et plus rapide que de la reconstruire.
 
 Ils n'ont pas de « D-xx » parce qu'ils sont nés de l'écriture du code, mais ce sont de vrais
 écarts avec le cahier des charges, et un jury qui lit le Word puis le dépôt les verrait.
+
+**Ces écarts ont leur place dans les DEUX documents** (demandé le 2026-12-08) : dans le Word,
+**une ligne chacun**, puisque c'est la spécification à jour ; dans le rapport, une section
+« Écarts entre la spécification et la réalisation », avec leurs raisons — elle montre qu'on sait
+ce qu'on a construit.
 
 | Écart | Section | Ce qu'il faut écrire |
 |---|---|---|
