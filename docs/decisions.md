@@ -10,6 +10,53 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-08 — la démonstration
+
+### D-045 — un seul CV de test entre dans `demo/`, pour rendre le badge visible
+
+**Décision.** `dataset/cvs/test/CVT-01.pdf` est copié dans `demo/` sous le nom
+`CV-demo-section-incertaine.pdf`. C'est le **seul** `CVT-*` autorisé dans ce dossier ;
+`ai-engine/tests/test_demo.py` le nomme explicitement, vérifie qu'il est identique à
+l'octet à son original, et refuse tout autre CV de test — contrôle fait sur le
+**contenu** des fichiers, pas sur leurs noms, donc un `CVT-*` renommé ne passe pas.
+`demo/README.md` déclare son découpage et dit que **ses scores sont ceux de
+l'évaluation**.
+
+**Raison — et c'est une mesure, pas une préférence.** Le badge « section incertaine »
+est l'un des meilleurs arguments d'explicabilité du projet, et il était **invisible**
+avec les trois seuls CV de développement : `SYN-07`, la mise en page sur deux colonnes,
+rend 11 compétences, 2 projets, 1 formation et **aucun** avertissement. L'inventaire du
+2026-12-08 sur les douze CV de test donne le reste :
+
+| | CV concernés |
+|---|---|
+| avertissement **au niveau du CV** | 6 sur 12 : `CVT-01`, `05`, `06`, `07`, `10`, `12` |
+| au moins une preuve à `section_fiable = false`, donc **badge par compétence** | **1 sur 12 : `CVT-01`** (`java`, `sql`, `javascript`, `python`) |
+
+Les deux proposées à la discussion ne conviennent pas : **`CVT-03` ne porte aucun
+avertissement du tout**, et `CVT-10` en porte deux au niveau du CV mais **aucune preuve
+douteuse**, donc ne montre pas le badge. Seul `CVT-01` le montre. Il apporte deux
+limites de §31 en prime : mise en page **mixte** (le cas que D-028 a dû couvrir en plus
+des deux colonnes) et **0 projet détecté**, donc `S_projects = 0`.
+
+**Pourquoi ce n'est pas une infraction à §24.** L'anti-fuite interdit de **régler** sur
+le test : enrichir `skills.yaml`, créer un alias, choisir τ, les poids ou les bornes,
+modifier une règle, ou regarder des résultats avant le gel. Ici l'évaluation est
+**close** (D-039), le moteur est gelé au tag `eval-test-v2`, son chargement vérifie les
+empreintes de ses données, et afficher ce CV ne modifie **aucune** de ces choses.
+Afficher un résultat n'est pas régler. La lecture des douze PDF pour cet inventaire est
+passée par `split.unlock_test` avec sa raison, donc elle est tracée dans le journal
+d'accès.
+
+**Ce que la décision coûte.** Une exception à une règle simple — « les `CVT-*` ne
+servent pas à la démonstration » — et une exception s'élargit si on la laisse sans
+garde-fou. D'où la forme retenue : **un fichier nommé**, pas un motif ; un test qui
+échoue si un second apparaît ; et un contrôle par contenu, pour que renommer ne suffise
+pas. L'alternative écartée était de montrer le badge en vidéo ou par une capture dans
+le rapport : c'est moins convaincant en direct, et une capture ne se vérifie pas.
+
+---
+
 ## 2026-12-06 — le front end
 
 ### D-044 — D-014 réduisait le périmètre, pas la surface : quatre écrans, tous côté candidate

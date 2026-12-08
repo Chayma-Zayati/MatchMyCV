@@ -1,15 +1,17 @@
 # CV de démonstration
 
-Trois CV **synthétiques**, à déposer pendant la démonstration. Ce sont des
-copies à l'octet près de `dataset/cvs/synthetic/`, renommées pour dire ce
-qu'elles illustrent. Aucune donnée personnelle : ils ont été générés à partir de
-fiches de profil, sans consulter aucune offre (§5.4).
+Quatre CV **synthétiques**, à déposer pendant la démonstration. Ce sont des
+copies à l'octet près de `dataset/cvs/`, renommées pour dire ce qu'elles
+illustrent. Aucune donnée personnelle : ils ont été générés à partir de fiches de
+profil, sans consulter aucune offre (§5.4) ; les douze CV de test le sont aussi
+(D-013).
 
-| Fichier | Original | Ce qu'il montre |
-|---|---|---|
-| `CV-demo-fullstack.pdf` | `SYN-01` | le cas nominal : profil fullstack, deux projets, bon classement |
-| `CV-demo-deux-colonnes.pdf` | `SYN-07` | une mise en page **sur deux colonnes**, le cas qui a révélé trois défauts d'extraction (D-028) |
-| `CV-demo-hors-domaine.pdf` | `SYN-10` | un profil **hors domaine** (gestion), **sans section Projets** : `S_projects = 0` et des scores bas, honnêtement |
+| Fichier | Original | Découpage | Ce qu'il montre |
+|---|---|---|---|
+| `CV-demo-fullstack.pdf` | `SYN-01` | développement | le cas nominal : profil fullstack, deux projets, bon classement |
+| `CV-demo-deux-colonnes.pdf` | `SYN-07` | développement | une mise en page **sur deux colonnes**, le cas qui a révélé trois défauts d'extraction (D-028) |
+| `CV-demo-hors-domaine.pdf` | `SYN-10` | développement | un profil **hors domaine** (gestion), **sans section Projets** : `S_projects = 0` et des scores bas, honnêtement |
+| `CV-demo-section-incertaine.pdf` | **`CVT-01`** | **test** | le **badge « section incertaine »**, et le seul CV du dépôt qui le fait apparaître (D-045) |
 
 ## Pourquoi un dépôt manuel plutôt qu'un bouton « CV d'exemple »
 
@@ -27,24 +29,63 @@ système qui ne mesure rien. Le montrer est un argument, pas un aveu.
 synthétiques, le rapport le déclare, et le présenter autrement serait une
 falsification de données (§5.2).
 
-## Ce que ces fichiers ne sont pas
+## `CV-demo-section-incertaine.pdf` est un CV de TEST, et il faut le dire (D-045)
 
-Ce ne sont **pas** les CV de test. Ceux-là sont les `CVT-*`, utilisés une seule
-fois après le gel (§5.3), et ils ne servent pas à la démonstration.
+Les trois premiers sont des `SYN-*`, du développement. **Le quatrième est
+`CVT-01`, un CV de test** — à ne jamais présenter autrement.
 
-## Ces CV viennent du DÉVELOPPEMENT, pas du test
+**Pourquoi lui.** Le badge « section incertaine » est l'un des meilleurs
+arguments d'explicabilité du projet, et il était **invisible** avec les trois
+seuls CV de développement : mesuré le 2026-12-08, `SYN-07` rend 11 compétences,
+2 projets, 1 formation et **aucun** avertissement. Côté test, 6 CV sur 12
+portent un avertissement **au niveau du CV**, mais un seul porte une preuve dont
+la section est douteuse, donc un seul fait apparaître le badge **par
+compétence** : `CVT-01`, sur `java`, `sql`, `javascript` et `python`. Ni
+`CVT-03` (aucun avertissement du tout) ni `CVT-10` ne le montrent.
 
-Les trois sont des `SYN-*`, donc des CV sur lesquels τ, les quatre bornes de
+**Ce que ce CV montre d'autre** : une mise en page **mixte** — c'est le cas que
+D-028 a dû couvrir en plus des deux colonnes —, 20 compétences, et **0 projet
+détecté**, donc `S_projects = 0`. Deux limites de §31 visibles sur un seul
+fichier.
+
+**Ce que son usage ici n'est pas.** Ce n'est **pas** une réutilisation du test au
+sens de §24 : l'évaluation est **close** (D-039), le moteur est gelé au tag
+`eval-test-v2`, et afficher ce CV ne modifie ni `skills.yaml`, ni τ, ni les
+poids, ni une métrique. Afficher un résultat n'est pas régler.
+
+**La conséquence est inverse de celle des trois autres, et elle est bonne** :
+
+> **Les scores affichés sur ce CV SONT ceux de l'évaluation.** `CVT-01` fait
+> partie des 12 CV de l'exécution unique du tag `eval-test-v1`, et le moteur est
+> le même. C'est le seul des quatre dont on peut dire cela.
+
+Si le jury demande « et sur un CV que le système n'a jamais vu ? », c'est ce
+fichier-là qu'il faut déposer.
+
+## Les trois autres viennent du DÉVELOPPEMENT
+
+`SYN-01`, `SYN-07` et `SYN-10` sont des CV sur lesquels τ, les quatre bornes de
 calibration et les poids ont été réglés (D-020, D-029). C'est le bon choix pour
 une démonstration — ils sont versionnés, sans donnée personnelle, et chacun
 illustre un cas précis — mais il a une conséquence qu'il faut dire :
 
-> **Les scores affichés pendant la démonstration ne sont pas des résultats
+> **Les scores affichés sur ces trois CV ne sont pas des résultats
 > d'évaluation.** Ils décrivent le comportement du moteur sur des CV qui ont
 > servi à le régler.
 
 Les chiffres qui comptent sont ceux de l'exécution unique sur le test, tag
 `eval-test-v1` : **NDCG@5 moyen 0,8417 sur les 12 CV `CVT-*`**, contre 0,7484
-pour B1 et 0,6115 pour B2. C'est la réponse à donner si le jury demande « et
-sur un CV que le système n'a jamais vu ? » — pas ce qui s'affiche à l'écran ce
-jour-là.
+pour B1 et 0,6115 pour B2 — et non ce qui s'affiche à l'écran sur un `SYN-*`.
+
+## Ce que `ai-engine/tests/test_demo.py` vérifie
+
+Trois choses, parce qu'une copie finit toujours par diverger de son original :
+
+1. chacun des quatre fichiers est son original **à l'octet** ;
+2. le dossier ne contient **aucun autre PDF** que les quatre décrits ici ;
+3. **un seul** CV de test est autorisé, et le contrôle porte sur le **contenu**,
+   pas sur le nom : renommer un autre `CVT-*` en `CV-demo-quelque-chose.pdf` ne
+   le fait pas passer.
+
+Vérifié par mutation le 2026-12-08 : `CVT-10` glissé dans `demo/` sous un nom
+anodin est détecté et **nommé**.
