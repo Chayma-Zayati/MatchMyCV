@@ -10,6 +10,65 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-09 — l'interface
+
+### D-047 — l'interface disait « votre CV entier comparé à l'offre entière », et c'était faux
+
+**Décision.** Corriger le texte de l'interface, et seulement le texte : la description du
+sous-score « Profil global » devient « ressemblance d'ensemble entre le **début** de votre CV et
+le début de l'offre. Le modèle ne lit qu'environ les **128 premiers mots** de chaque texte : ce
+sous-score donne une tendance générale, pas une comparaison complète. C'est pour cela qu'il pèse
+peu. » Une phrase est ajoutée sur l'échelle, et un sous-score **calibré** exactement égal à 1
+porte la mention « **100 % (maximum de l'échelle)** » dans les vues de détail.
+
+**Ce qui s'est passé.** L'étudiante a déposé un vrai CV dans l'application et a vu « Similarité
+globale **100 %** ». Le nombre est **juste** — la calibration de §9.5 plafonne tout cosinus brut
+supérieur à `b_global = 0,5596` — mais son objection l'était aussi : « l'utilisateur ne peut pas
+comprendre ça ». En cherchant comment mieux l'expliquer à l'écran, on a trouvé **pire
+qu'obscur** : la seule phrase qui l'expliquait affirmait que le moteur compare les textes
+**entiers**, alors que §31 mesure depuis le 2026-12-05 qu'il tronque à **128 tokens** en silence
+(25 à 31 % d'un CV encodé, 30 offres sur 30 tronquées). **L'interface affirmait au jury le
+contraire de ce que le rapport écrit, et aucun test ne tombait.**
+
+**Ce que ce n'est pas.** Ce n'est **pas** un cas de **D-036** : D-036 encadre un bug du **moteur**
+découvert après l'exécution sur le test, et décide s'il faut relancer l'évaluation. Ici rien du
+moteur ne change, aucun score ne bouge, aucune métrique n'est recalculée — seul un texte
+d'interface est corrigé. Ce n'est **pas** une fonctionnalité non plus, donc le gel du 2026-12-08
+ne s'y oppose pas : c'est une correction de bug, et le bug est que l'application **mentait sur ce
+qu'elle fait**.
+
+**Deux choix dans la mise en œuvre, à assumer.**
+
+1. **La mention de plafond vaut pour `S_projects` AUSSI, pas seulement pour `S_global`.** La
+   consigne ne nommait que `S_global`, mais §9.2 passe par le même `cal()` : un `S_projects` à 1
+   est donc tout autant un plafond d'échelle. Ne nommer que l'un des deux aurait laissé croire
+   que l'autre est une vraie valeur. À l'inverse, `S_skills` et `S_education` n'y ont **pas**
+   droit : un `skills` à 1 veut dire que toutes les compétences demandées sont là, un
+   `education` à 1 que les domaines coïncident (§9.3) — ce sont des **mesures**, et les nommer
+   « maximum » serait la faute symétrique de celle que **D-043** évite entre un zéro mesuré et
+   une absence d'information.
+2. **Le journal n'est pas réécrit.** La même formulation figure dans **D-019**
+   (« un CV entier face à une offre entière ») et **D-031** (« qui comparent des textes
+   entiers »), tous deux écrits **avant** la découverte du 2026-12-05. Ce sont des traces datées
+   de ce qu'on croyait alors : les corriger après coup effacerait précisément ce que le journal
+   sert à montrer. La présente entrée dit comment les lire. En revanche `CLAUDE.md` est la
+   spécification **en vigueur** : §9.6 et §31 sont corrigées, en signalant la correction.
+
+**Garde-fou.** `DepotCv.test.tsx` échoue si « cv entier », « offre entière » ou « textes
+entiers » réapparaît dans cette fenêtre, et vérifie que « 128 premiers mots » y est. Le contrôle
+porte sur le **mot**, pas sur la phrase entière : une reformulation reste permise, pas celle qui
+réaffirmerait la comparaison complète. **Contrôlé par mutation** : la phrase fausse remise, le
+test échoue en citant `cv entier`. `BarresSousScores.test.tsx` (7 tests) vérifie les deux moitiés
+de la règle du plafond, dont la plus importante — qu'un `education` à 1 ne la porte **pas** — et
+qu'un 0,9996, qui s'affiche pourtant « 100 % » par l'arrondi de §9.6, ne la porte pas non plus.
+
+**Pour le rapport.** L'épisode a sa place dans « menaces à la validité et outillage », à côté du
+garde-fou d'image périmée : **une limite écrite dans le rapport n'empêche pas l'interface
+d'affirmer le contraire**, et seul un test l'empêche. C'est la même famille de silence, trouvée
+cette fois par un utilisateur qui regardait l'écran — pas par une mesure.
+
+---
+
 ## 2026-12-08 — la démonstration
 
 ### D-046 — les fins de ligne des deux fichiers gelés sont corrigées dans `.gitattributes`, pas dans `frozen.yaml`

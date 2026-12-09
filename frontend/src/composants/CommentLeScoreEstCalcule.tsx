@@ -25,9 +25,23 @@ const LIBELLES: Record<keyof ConfigurationGelee['poids'], { titre: string; detai
     titre: 'Formation',
     detail: 'votre domaine de formation face au domaine de l’offre',
   },
+  /*
+    ATTENTION a cette description, elle a deja ete fausse.
+    Elle disait « votre CV entier compare a l'offre entiere » : c'est
+    FAUX, et §31 le mesure depuis le 2026-12-05. Le modele a un
+    `max_seq_length` de 128 et `sentence-transformers` tronque en silence,
+    donc 25 a 31 % d'un CV est encode et les 30 offres sur 30 du corpus le
+    sont aussi. L'interface affirmait donc au jury le contraire de ce que le
+    rapport ecrit. Un test de `DepotCv.test.tsx` echoue si « entier » ou
+    « entiere » revient ici.
+  */
   global: {
     titre: 'Profil global',
-    detail: 'votre CV entier comparé à l’offre entière',
+    detail:
+      'ressemblance d’ensemble entre le DÉBUT de votre CV et le début de l’offre. ' +
+      'Le modèle ne lit qu’environ les 128 premiers mots de chaque texte : ce ' +
+      'sous-score donne une tendance générale, pas une comparaison complète. ' +
+      'C’est pour cela qu’il pèse peu.',
   },
 }
 
@@ -69,6 +83,22 @@ export function CommentLeScoreEstCalcule({
           par proximité de sens, à partir d’une similarité de{' '}
           <span className="tabular-nums">{seuilSemantique.toFixed(2).replace('.', ',')}</span>.
           En dessous, elle est comptée comme absente : aucun crédit partiel.
+        </p>
+
+        {/*
+          Pourquoi un sous-score peut afficher 100 %. La calibration de §9.5
+          ETIRE la plage utile sur [0 ; 1] : au-dela de la borne haute (le
+          centile 95 du developpement), toutes les valeurs se confondent. Sans
+          cette phrase, « 100 % » se lit « textes identiques », ce qu'il ne veut
+          pas dire. Aucun nombre n'est ecrit ici : les bornes sont dans
+          `frozen.yaml` et ne sont pas exposees par l'API.
+        */}
+        <p className="border-t pt-3 text-xs text-muted-foreground">
+          Les sous-scores « Projets » et « Profil global » sont ramenés à une échelle
+          relative, construite sur les similarités observées pendant le développement.
+          <span className="font-medium"> 100 % signifie que la ressemblance atteint le
+          haut de l’échelle observée</span> : au-delà, toutes les valeurs s’affichent à
+          100 %.
         </p>
 
         {/*

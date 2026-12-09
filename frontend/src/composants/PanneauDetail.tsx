@@ -101,6 +101,7 @@ export function PanneauDetail({ resultat, onFermer }: Proprietes) {
           <BarresSousScores
             sousScores={resultat.sousScores}
             educationEvaluable={resultat.educationEvaluable}
+            nommerPlafond
           />
 
           {/*

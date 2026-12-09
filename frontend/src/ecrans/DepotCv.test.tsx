@@ -153,6 +153,42 @@ describe('la fenêtre « Comment le score est calculé »', () => {
     }
   })
 
+  /*
+    LE TEST QUI MANQUAIT, et il est ne d'une phrase fausse.
+
+    « votre CV entier compare a l'offre entiere » s'est affichee dans cette
+    fenetre jusqu'au 2026-12-09. §31 mesure depuis le 2026-12-05 que le modele
+    tronque a 128 tokens : l'interface disait donc au jury le contraire de ce
+    que le rapport ecrit, et aucun test ne tombait.
+
+    Le controle porte sur le MOT, pas sur la phrase entiere : une reformulation
+    future reste permise, mais pas celle qui reaffirmerait la comparaison
+    complete.
+  */
+  it('ne pretend PAS comparer les textes entiers (§31 : 128 tokens)', () => {
+    const { container } = render(
+      <DepotCv configuration={CONFIGURATION} onDepose={vi.fn()} />,
+    )
+    const texte = container.textContent!.toLowerCase()
+
+    for (const faux of ['cv entier', 'offre entiere', 'offre entière', 'textes entiers']) {
+      expect(texte).not.toContain(faux)
+    }
+
+    // Et la phrase vraie est bien la : le nombre de mots lus est dit.
+    expect(texte).toContain('128 premiers mots')
+  })
+
+  it('explique qu’un sous-score calibre peut PLAFONNER a 100 %', () => {
+    const { container } = render(
+      <DepotCv configuration={CONFIGURATION} onDepose={vi.fn()} />,
+    )
+    const texte = container.textContent!.toLowerCase()
+
+    // Sans cette phrase, « 100 % » se lit « textes identiques ».
+    expect(texte).toContain('haut de l’échelle observée')
+  })
+
   it('n’affiche rien tant que la configuration n’est pas lue', () => {
     render(<DepotCv configuration={null} onDepose={vi.fn()} />)
 

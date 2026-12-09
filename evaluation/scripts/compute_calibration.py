@@ -15,6 +15,16 @@ longs et hétérogènes, un projet face à une offre deux textes courts et cibl�
 Des bornes communes écraseraient l'une des deux échelles et videraient
 S_projects de son pouvoir de discrimination.
 
+NOTE DU 2026-12-09, sur les mots « entier » ci-dessus. Ils décrivent ce qu'on
+DONNE à encoder — tout le texte du CV d'un côté, un seul projet de l'autre — et
+à ce titre ils restent justes : c'est bien cette différence d'échelle qui
+justifie D-019. Ils ne décrivent PAS ce que le modèle lit : §31 mesure depuis le
+2026-12-05 qu'il tronque à 128 tokens en silence. Les bornes publiées dans
+`frozen.yaml` sont donc les centiles de similarités calculées sur des textes
+tronqués — ce sont les bonnes valeurs pour le moteur évalué, mais elles ne
+décrivent pas la distribution qu'on croyait mesurer. Aucun calcul n'est modifié
+ici : ce serait toucher à ce qui a produit la configuration gelée.
+
 POURQUOI CALIBRER
 =================
 Les similarités cosinus d'un modèle de phrases ne s'étalent pas sur [0, 1] :

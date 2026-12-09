@@ -186,6 +186,7 @@ export function AnalyseOffre({ cv }: Proprietes) {
                 <BarresSousScores
                   sousScores={resultat.sousScores}
                   educationEvaluable={resultat.educationEvaluable}
+                  nommerPlafond
                 />
               </div>
             </div>
