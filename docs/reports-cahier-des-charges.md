@@ -1,8 +1,8 @@
-# Reports à faire dans le cahier des charges Word — D-014 à D-047
+# Reports à faire dans le cahier des charges Word — D-014 à D-048
 
 > **À quoi sert ce fichier.** Le cahier des charges v2.0 (Word) est le document académique ;
 > `CLAUDE.md` en est la version opérationnelle, et c'est lui qui a suivi les décisions. Trente-
-> quatre décisions ont été prises depuis, et le Word ne les porte pas. Ce fichier dit, pour
+> cinq décisions ont été prises depuis, et le Word ne les porte pas. Ce fichier dit, pour
 > chacune, **quelle section réécrire** et **ce qu'il faut y mettre**.
 >
 > **Hypothèse à vérifier en premier** : la numérotation des sections du Word est supposée
@@ -72,6 +72,7 @@ des charges).
 | **D-045** | §5.3, §26 | Déclarer l'**exception** : un seul CV de test, **`CVT-01`**, entre dans `demo/`, parce que c'est le seul des douze qui fait apparaître le badge « section incertaine » — 6 CV sur 12 portent un avertissement, un seul porte une preuve à `section_fiable = false`. Dire pourquoi ce n'est pas une infraction à §24 : l'évaluation est close, le moteur gelé, et **afficher un résultat n'est pas régler**. Et la conséquence, qui est favorable : **les scores affichés sur ce CV sont ceux de l'évaluation**. | A |
 | **D-046** | §25, §31, §32 | Trois phrases suffisent, dans la partie **reproductibilité**, où c'est un bon exemple plutôt qu'un aveu : (1) le gel a été fait sous Windows et les empreintes portent sur les octets **CRLF** effectivement lus ; (2) un `.gitattributes` ajouté plus tard livrait ces fichiers en **LF** sur un clone neuf, et le garde-fou l'a **détecté** ; (3) plutôt que de modifier l'attestation, c'est la **livraison** qui a été corrigée. En limites : deux fichiers en CRLF au milieu d'un dépôt en LF, prix d'une empreinte prise sur des octets non normalisés. Perspective : hacher un contenu normalisé. | A |
 | **D-047** | §9.4 surtout, puis §9.6, §13, §18, §31 | **L'interface affirmait « votre CV entier comparé à l'offre entière »**, ce que la troncature à 128 tokens démentait depuis le 2026-12-05 — corrigé le 2026-12-09. Deux reports. (1) Partout où le Word décrit `S_global`, écrire qu'il compare un **début** de texte, pas deux textes ; **§9.4 est l'endroit principal**. Attention en §9.6 : « pas de double comptage » reste **vrai**, seul le mot « entier » est faux. (2) En §13 et §18, dire que l'interface **nomme le plafond** d'un sous-score calibré — « 100 % (maximum de l'échelle) » — et pourquoi : au-delà de la borne haute, `cal()` confond toutes les valeurs, donc 100 % ne signifie pas « textes identiques ». Deux sous-scores seulement sont concernés, `S_projects` et `S_global` ; un `S_skills` ou un `S_education` à 1 est une **mesure**. | R + A |
+| **D-047 bis / D-048** | §18, §17.2, §29 | **Un CINQUIÈME écran, « Catalogue »**, ajouté le 2026-12-09 : les offres publiées, par `GET /api/jobs`, **sans exiger de CV**. §18 passe donc de quatre à **cinq** écrans plus « Mon CV » — c'est la **seconde** réécriture de §18 après D-044, à faire d'un seul tenant. En §17.2, noter que `GET /api/jobs` est désormais appelé par le front (ce n'était pas le cas). Ce qu'il faut écrire et qui est testé : **aucun score** — il n'en existe pas sans CV —, l'ordre de l'API jamais retrié, aucune adresse (§28), aucune offre du corpus (R12). Aucune fonction entreprise ne revient : `POST /api/jobs` reste hors du front. | R |
 
 ---
 

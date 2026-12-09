@@ -179,3 +179,43 @@ export interface ConfigurationGelee {
   poids: PoidsConfiguration
   modele: ModeleConfiguration
 }
+
+/**
+ * `JobController.CompetenceOffreVue` — une compétence d'une offre du catalogue.
+ *
+ * `exigence` vaut `REQUIRED` ou `PREFERRED`. **Le poids (2 ou 1) n'est PAS
+ * rendu par l'API** et n'est pas déduit ici : il appartient à la configuration
+ * gelée et c'est le moteur qui l'applique (§9.1). L'écran affiche donc le
+ * marqueur, jamais un nombre.
+ */
+export interface CompetenceOffre {
+  competenceId: string
+  libelle: string
+  termeOffre: string
+  exigence: 'REQUIRED' | 'PREFERRED'
+}
+
+/**
+ * `JobController.OffreVue` — ce que `GET /api/jobs` rend, pour l'écran
+ * Catalogue (D-048).
+ *
+ * **Aucun score ici, et c'est structurel** : un score n'existe qu'au regard
+ * d'un CV (§9), et cet écran s'ouvre sans CV. Aucun champ d'adresse non plus
+ * (§28) : la colonne de traçabilité du corpus n'est même pas créée en base, et
+ * l'application ne visite jamais de lien.
+ *
+ * Le mot interdit n'est pas écrit ici volontairement : `ContratTypeScriptTest`
+ * cherche la chaîne dans le FICHIER, commentaires compris, et il a raison —
+ * un champ d'adresse commence souvent par être mentionné.
+ */
+export interface Offre {
+  id: number
+  offreId: string
+  titre: string
+  entreprise: string
+  type: string
+  domaine: string
+  localisation: string | null
+  description: string
+  competences: CompetenceOffre[]
+}

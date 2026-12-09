@@ -18,6 +18,7 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import tn.isimm.matchmycv.config.ConfigurationGelee;
 import tn.isimm.matchmycv.cv.CvDtos;
+import tn.isimm.matchmycv.job.JobController;
 import tn.isimm.matchmycv.match.MatchDtos;
 
 /**
@@ -65,7 +66,10 @@ class ContratTypeScriptTest {
             Map.entry("Probleme", GestionnaireErreurs.Probleme.class),
             Map.entry("PoidsConfiguration", ConfigurationGelee.Poids.class),
             Map.entry("ModeleConfiguration", ConfigurationGelee.Modele.class),
-            Map.entry("ConfigurationGelee", ConfigurationGelee.Vue.class));
+            Map.entry("ConfigurationGelee", ConfigurationGelee.Vue.class),
+            // L'ecran Catalogue (D-048), ajoute le 2026-12-09.
+            Map.entry("CompetenceOffre", JobController.CompetenceOffreVue.class),
+            Map.entry("Offre", JobController.OffreVue.class));
 
     @Test
     void chaque_interface_du_front_porte_exactement_les_champs_de_son_dto() throws IOException {
@@ -96,6 +100,38 @@ class ContratTypeScriptTest {
                         Un champ renomme cote Java devient `undefined` a l'ecran, donc une
                         absence silencieuse -- et pour `sectionFiable`, une absence de reserve.
                         Reporter la modification dans frontend/src/api/types.ts.
+                        """)
+                .isEmpty();
+    }
+
+    /**
+     * LE TROU QUE CE TEST FERME. Le test precedent ne parcourt que {@code MIROIR} :
+     * une interface ajoutee a {@code types.ts} et oubliee ici serait donc la seule
+     * couche du contrat que RIEN ne verifie -- exactement ce que D-044 voulait
+     * empecher. Constate le 2026-12-09 en ajoutant {@code Offre} et
+     * {@code CompetenceOffre} pour l'ecran Catalogue (D-048).
+     *
+     * <p>Meme famille que le garde-fou d'image perimee : un controle qui ne voit
+     * que ce qu'on lui declare ne peut pas detecter ce qu'on a oublie de lui
+     * declarer.
+     */
+    @Test
+    void aucune_interface_du_front_n_echappe_a_la_comparaison() throws IOException {
+        String source = Files.readString(TYPES, StandardCharsets.UTF_8);
+        Matcher declarations = Pattern.compile("export interface (\\w+)").matcher(source);
+
+        Set<String> nonCouvertes = new LinkedHashSet<>();
+        while (declarations.find()) {
+            if (!MIROIR.containsKey(declarations.group(1))) {
+                nonCouvertes.add(declarations.group(1));
+            }
+        }
+
+        assertThat(nonCouvertes)
+                .as("""
+                        Une interface de types.ts n'est comparee a aucun record Java.
+                        L'ajouter a MIROIR, ou expliquer ici pourquoi elle n'a pas de
+                        contrepartie cote serveur.
                         """)
                 .isEmpty();
     }

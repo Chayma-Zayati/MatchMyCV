@@ -1,13 +1,14 @@
 import { get, postForm, postJson } from './client'
-import type { Classement, ConfigurationGelee, Cv, Match } from './types'
+import type { Classement, ConfigurationGelee, Cv, Match, Offre } from './types'
 
 /**
  * Les appels du parcours candidate, et eux seuls.
  *
  * `POST /api/jobs` existe côté serveur (§17.2) mais n'apparaît PAS ici : la
  * publication d'offres est hors périmètre (D-014, D-044), et le catalogue se
- * charge par script. `GET /api/jobs` n'y est pas non plus — le classement
- * porte déjà titre, entreprise, type et domaine de chaque offre.
+ * charge par script. C'est la seule absence qui reste — `GET /api/jobs` a été
+ * ajouté le 2026-12-09 pour l'écran Catalogue (D-048), qui s'ouvre SANS CV et
+ * ne peut donc pas lire les offres dans un classement.
  */
 
 export const TAILLE_MAX_PDF = 5 * 1024 * 1024
@@ -49,6 +50,17 @@ export const DOMAINES = [
  */
 export function lireConfiguration(): Promise<ConfigurationGelee> {
   return get<ConfigurationGelee>('/config')
+}
+
+/**
+ * `GET /api/jobs` — les offres publiées dans l'application.
+ *
+ * Ne rend que l'origine `PUBLISHED` : les 30 offres du corpus scientifique
+ * n'entrent jamais dans l'application (R12), et le serveur ne les expose pas.
+ * Aucun score : il n'en existe pas sans CV.
+ */
+export function lireOffres(): Promise<Offre[]> {
+  return get<Offre[]>('/jobs')
 }
 
 /** `POST /api/cvs` — téléversement multipart. */

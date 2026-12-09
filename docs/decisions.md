@@ -12,6 +12,67 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-09 — l'interface
 
+### D-048 — un cinquième écran, « Catalogue », qui s'ouvre sans CV
+
+**Décision.** Ajouter une route `/offres` qui liste les offres publiées dans l'application, par
+`GET /api/jobs`, **sans exiger de CV**. §18 est donc portée à **cinq écrans** plus la vue
+« Mon CV ». Aucun score n'y figure, et aucun ne pourra y figurer : un score n'existe qu'au
+regard d'un CV (§9).
+
+**Demande.** L'étudiante, le 2026-12-09 : « il y a une page où je vois toutes les offres
+disponibles sur l'app ». Le besoin est réel et il n'était pas couvert : le classement montre bien
+le catalogue **entier** — D-040 l'exige — mais seulement **après** le dépôt d'un CV. Rien ne
+permettait de voir ce que l'application contient avant d'y déposer un document personnel.
+
+**Ce que la décision coûte, et pourquoi elle a quand même été prise.** Elle rouvre §18 une
+seconde fois après D-044, et elle contredit le gel des fonctionnalités du 2026-12-08. Les deux
+points ont été signalés **avant** d'écrire une ligne, avec les deux autres issues possibles — ne
+rien ajouter, ou glisser une liste compacte sur l'écran de dépôt — et l'étudiante a choisi
+l'écran. C'est sa décision, et elle est tracée ici pour cette raison.
+
+Trois choses rendent le coût faible : **le serveur ne change pas** (`GET /api/jobs` existait
+depuis le jour 3 du backend, c'est le front qui ne l'appelait pas), aucune migration n'est
+nécessaire, et l'écran est en **lecture seule**. Aucune fonction du côté entreprise ne revient :
+`POST /api/jobs` reste hors du front (D-014, D-044).
+
+**Quatre règles que cet écran ne pouvait pas enfreindre, et qui sont testées.**
+
+1. **Aucun score, aucun pourcentage.** Un test vérifie que le caractère `%` n'apparaît nulle
+   part dans l'écran. En afficher un — même un « 0 % » — serait inventer une valeur que le
+   moteur n'a pas calculée, la même faute que D-043 évite entre un zéro mesuré et une absence
+   d'information.
+2. **L'ordre de l'API est respecté, jamais retrié côté client** (§15). Le test fournit une liste
+   volontairement ni alphabétique ni ordonnée par identifiant : avec des données déjà triées, il
+   passerait quoi qu'il arrive.
+3. **Aucune adresse, aucun lien** (§28) : un test cherche `a[href^="http"]` et la chaîne `http`
+   dans le rendu.
+4. **Aucune offre du corpus** (R12) : `GET /api/jobs` ne rend que l'origine `PUBLISHED`, et le
+   cloisonnement est un **refus côté serveur**, pas un filtre d'affichage.
+
+**UN TROU TROUVÉ DANS LE TEST DE CONTRAT, et c'est le gain inattendu de la journée.**
+`ContratTypeScriptTest` — la contrepartie de D-044 — ne parcourait que **sa propre table** de
+correspondances. Les deux interfaces ajoutées pour cet écran (`Offre`, `CompetenceOffre`)
+auraient donc été la **seule couche du contrat que rien ne vérifie**, précisément ce que D-044
+voulait empêcher. Un test est ajouté : **toute** interface déclarée dans `types.ts` doit avoir
+un `record` Java en face, sinon la suite échoue en la nommant. **Contrôlé par mutation** :
+l'entrée `Offre` retirée comme un oubli, le test tombe et nomme l'interface ; fichier restauré.
+
+C'est la **même famille** que le garde-fou d'image périmée du 2026-12-07 : un contrôle qui ne
+voit que ce qu'on lui déclare ne peut pas détecter ce qu'on a **oublié** de lui déclarer.
+
+**Un second test a eu raison contre moi.** Le commentaire que j'avais écrit dans `types.ts`
+mentionnait littéralement le nom de la colonne d'adresse du corpus, pour expliquer qu'elle
+n'existe pas. `ContratTypeScriptTest` cherche cette chaîne dans le **fichier**, commentaires
+compris, et a donc échoué — à juste titre : un champ d'adresse commence souvent par être
+mentionné. Commentaire reformulé sans le mot.
+
+**Mesuré** : **112 tests Vitest** (103 → 112), **109 tests Java** (108 → 109), `npm run build`
+vert, route `/offres` servie en 200 depuis l'image reconstruite, les 7 offres affichées.
+
+---
+
+## 2026-12-09 — l'interface
+
 ### D-047 — l'interface disait « votre CV entier comparé à l'offre entière », et c'était faux
 
 **Décision.** Corriger le texte de l'interface, et seulement le texte : la description du

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { Disposition } from '@/composants/Disposition'
+import { Catalogue } from '@/ecrans/Catalogue'
 import { Classement as EcranClassement } from '@/ecrans/Classement'
 import { DepotCv } from '@/ecrans/DepotCv'
 import { AnalyseOffre } from '@/ecrans/AnalyseOffre'
@@ -89,6 +90,8 @@ export default function App() {
             />
           }
         />
+        {/* Le catalogue s'ouvre SANS CV (D-048) : c'est sa raison d'etre. */}
+        <Route path="/offres" element={<Catalogue cvCharge={cv !== null} />} />
         <Route path="/cv" element={<MonCv cv={cv} />} />
         <Route path="/analyse" element={<AnalyseOffre cv={cv} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
