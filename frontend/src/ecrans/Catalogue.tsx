@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Building2, MapPin } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Building2, MapPin, X } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { EtatErreur } from '@/composants/EtatErreur'
 import { lireOffres } from '@/api/matchmycv'
@@ -86,12 +86,55 @@ function Pastilles({ competences }: { competences: CompetenceOffre[] }) {
   )
 }
 
+const TOUS = '__tous__'
+
+/**
+ * Le filtre, demande le 2026-12-09 (D-049).
+ *
+ * Il porte sur le CATALOGUE, pas sur le classement. La distinction n'est pas
+ * cosmetique : D-044 a ecarte les filtres du classement et D-040 EXIGE que le
+ * catalogue entier y soit classe, quel que soit son effectif. Filtrer un
+ * classement cacherait des offres dont le rang est le resultat publie ; filtrer
+ * une liste descriptive ne cache aucun resultat.
+ *
+ * Les listes deroulantes sont construites a partir des offres RECUES, pas des
+ * douze domaines du schema : proposer un domaine qui ne rendrait aucune offre
+ * donnerait l'impression d'un catalogue vide.
+ */
+function filtrer(
+  offres: Offre[],
+  type: string,
+  domaine: string,
+  texte: string,
+): Offre[] {
+  const recherche = texte.trim().toLowerCase()
+  return offres.filter((offre) => {
+    if (type !== TOUS && offre.type !== type) return false
+    if (domaine !== TOUS && offre.domaine !== domaine) return false
+    if (recherche === '') return true
+    // La recherche porte sur ce qui est AFFICHE, plus les ecritures des
+    // competences : chercher « java » doit trouver une offre qui le demande.
+    const champs = [
+      offre.titre,
+      offre.entreprise,
+      offre.localisation ?? '',
+      offre.offreId,
+      ...offre.competences.map((competence) => competence.termeOffre),
+      ...offre.competences.map((competence) => competence.competenceId),
+    ]
+    return champs.some((champ) => champ.toLowerCase().includes(recherche))
+  })
+}
+
 export function Catalogue({ cvCharge }: Proprietes) {
   const [offres, setOffres] = useState<Offre[] | null>(null)
   // `unknown` et non une chaine : `EtatErreur` lit le STATUT de l'erreur pour
   // decider si reessayer a un sens, et rend le message du serveur tel quel.
   const [erreur, setErreur] = useState<unknown>(null)
   const [tentative, setTentative] = useState(0)
+  const [type, setType] = useState(TOUS)
+  const [domaine, setDomaine] = useState(TOUS)
+  const [texte, setTexte] = useState('')
 
   const reessayer = useCallback(() => {
     setErreur(null)
@@ -116,6 +159,29 @@ export function Catalogue({ cvCharge }: Proprietes) {
     }
   }, [tentative])
 
+  const visibles = useMemo(
+    () => (offres === null ? null : filtrer(offres, type, domaine, texte)),
+    [offres, type, domaine, texte],
+  )
+  const filtreActif = type !== TOUS || domaine !== TOUS || texte.trim() !== ''
+
+  // Construites depuis les offres RECUES : une option qui ne rendrait rien
+  // ferait croire a un catalogue vide.
+  const typesPresents = useMemo(
+    () => [...new Set((offres ?? []).map((offre) => offre.type))].sort(),
+    [offres],
+  )
+  const domainesPresents = useMemo(
+    () => [...new Set((offres ?? []).map((offre) => offre.domaine))].sort(),
+    [offres],
+  )
+
+  function reinitialiser() {
+    setType(TOUS)
+    setDomaine(TOUS)
+    setTexte('')
+  }
+
   return (
     <section className="max-w-3xl">
       <h1 className="text-2xl font-semibold">Catalogue</h1>
@@ -134,25 +200,106 @@ export function Catalogue({ cvCharge }: Proprietes) {
       )}
 
       {/*
+        LE FILTRE. Des <select> et un <input> natifs : ils sont accessibles au
+        clavier sans une ligne de code, annonces par les lecteurs d'ecran, et
+        n'ajoutent aucune dependance. Chaque commande porte un <label> VISIBLE
+        -- un placeholder seul disparait des qu'on tape.
+      */}
+      {offres !== null && offres.length > 0 && (
+        <div className="mt-6 flex flex-wrap items-end gap-3 rounded-lg border p-3">
+          <div className="min-w-[12rem] flex-1">
+            <label htmlFor="filtre-texte" className="block text-xs font-medium">
+              Rechercher
+            </label>
+            <input
+              id="filtre-texte"
+              type="search"
+              value={texte}
+              onChange={(evenement) => setTexte(evenement.target.value)}
+              placeholder="titre, entreprise, compétence…"
+              className="mt-1 w-full rounded-md border border-input px-2 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="filtre-type" className="block text-xs font-medium">
+              Type
+            </label>
+            <select
+              id="filtre-type"
+              value={type}
+              onChange={(evenement) => setType(evenement.target.value)}
+              className="mt-1 rounded-md border border-input px-2 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <option value={TOUS}>Tous</option>
+              {typesPresents.map((valeur) => (
+                <option key={valeur} value={valeur}>
+                  {TYPES[valeur] ?? valeur}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="filtre-domaine" className="block text-xs font-medium">
+              Domaine
+            </label>
+            <select
+              id="filtre-domaine"
+              value={domaine}
+              onChange={(evenement) => setDomaine(evenement.target.value)}
+              className="mt-1 rounded-md border border-input px-2 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <option value={TOUS}>Tous</option>
+              {domainesPresents.map((valeur) => (
+                <option key={valeur} value={valeur}>
+                  {nomDomaine(valeur)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {filtreActif && (
+            <button
+              type="button"
+              onClick={reinitialiser}
+              className="inline-flex items-center gap-1.5 rounded-md border border-input px-2 py-1.5 text-sm hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <X aria-hidden="true" className="size-3.5" />
+              Tout afficher
+            </button>
+          )}
+        </div>
+      )}
+
+      {/*
         La region est ANNONCEE : l'appel prend un instant et rien ne bouge au
-        clavier pendant ce temps. Meme correction que le classement et l'offre
-        collee, faite a l'etape 6 du front.
+        clavier pendant ce temps, et le nombre d'offres change ensuite a chaque
+        frappe dans le filtre -- une personne qui ne voit pas la liste doit
+        l'entendre. Meme correction que le classement et l'offre collee.
       */}
       <div role="status" aria-live="polite" className="mt-6">
         {offres === null && erreur === null && (
           <p className="text-sm text-muted-foreground">Chargement du catalogue…</p>
         )}
-        {offres !== null && (
+        {offres !== null && visibles !== null && (
           <p className="text-sm text-muted-foreground">
-            {offres.length} offre{offres.length > 1 ? 's' : ''} publiée
-            {offres.length > 1 ? 's' : ''}.
+            {filtreActif
+              ? `${visibles.length} offre${visibles.length > 1 ? 's' : ''} sur ${offres.length}.`
+              : `${offres.length} offre${offres.length > 1 ? 's' : ''} publiée${offres.length > 1 ? 's' : ''}.`}
           </p>
         )}
       </div>
 
-      {offres !== null && (
+      {visibles !== null && visibles.length === 0 && (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Aucune offre ne correspond à ce filtre. Le catalogue en compte {offres?.length ?? 0}.
+        </p>
+      )}
+
+      {visibles !== null && (
         <ul className="mt-4 grid gap-4">
-          {offres.map((offre) => (
+          {visibles.map((offre) => (
             <li key={offre.id}>
               <Card>
                 <CardContent className="pt-6">

@@ -51,10 +51,17 @@ const OFFRES: Offre[] = [
       { competenceId: 'docker', libelle: 'Docker', termeOffre: 'Docker', exigence: 'PREFERRED' },
     ],
   }),
-  offre({ id: 1, titre: 'Agents de Support Technique', entreprise: 'Oxahost', domaine: 'autre' }),
+  offre({
+    id: 1,
+    titre: 'Agents de Support Technique',
+    entreprise: 'Oxahost',
+    domaine: 'autre',
+    type: 'internship',
+  }),
   offre({
     id: 2,
     titre: 'Ingénieur AI - Agentic AI',
+    type: 'internship',
     competences: [
       { competenceId: 'python', libelle: 'Python', termeOffre: 'Python', exigence: 'REQUIRED' },
     ],
@@ -173,5 +180,96 @@ describe("l'écran Catalogue", () => {
     await userEvent.click(screen.getByRole('button', { name: /réessayer/i }))
 
     await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+  })
+
+  /*
+    LE FILTRE (D-049). Il porte sur le Catalogue et sur lui seul : le
+    classement montre le catalogue ENTIER (D-040) et n'en recoit aucun.
+
+    Le test qui compte n'est pas « le filtre filtre » mais celui qui verifie
+    que le filtre ne REORDONNE pas : filtrer sur un type ne doit laisser
+    passer que les offres de ce type, DANS L'ORDRE DE L'API. Un filtre ecrit
+    avec un tri serait le second classement que §15 interdit.
+  */
+  it('filtre par type sans changer l’ordre rendu par l’API', async () => {
+    lire.mockResolvedValue(OFFRES)
+    render(<Catalogue cvCharge={false} />)
+    await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+
+    await userEvent.selectOptions(screen.getByLabelText(/^type$/i), 'internship')
+
+    await waitFor(() => expect(screen.getByText(/2 offres sur 3/i)).toBeInTheDocument())
+    const titres = screen.getAllByRole('heading', { level: 2 }).map((n) => n.textContent)
+    expect(titres).toEqual(['Agents de Support Technique', 'Ingénieur AI - Agentic AI'])
+  })
+
+  it('filtre par domaine', async () => {
+    lire.mockResolvedValue(OFFRES)
+    render(<Catalogue cvCharge={false} />)
+    await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+
+    await userEvent.selectOptions(screen.getByLabelText(/^domaine$/i), 'autre')
+
+    await waitFor(() => expect(screen.getByText(/1 offre sur 3/i)).toBeInTheDocument())
+    expect(
+      screen.getByRole('heading', { name: 'Agents de Support Technique' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /Ingénieur AI/ })).toBeNull()
+  })
+
+  it('cherche dans le titre, l’entreprise ET les compétences', async () => {
+    lire.mockResolvedValue(OFFRES)
+    render(<Catalogue cvCharge={false} />)
+    await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+    const champ = screen.getByLabelText(/rechercher/i)
+
+    // une competence, pas un mot du titre : c'est ce qui rend la recherche utile
+    await userEvent.type(champ, 'selenium')
+    await waitFor(() => expect(screen.getByText(/1 offre sur 3/i)).toBeInTheDocument())
+    expect(screen.getByRole('heading', { name: /Ingénieur QA/ })).toBeInTheDocument()
+
+    await userEvent.clear(champ)
+    await userEvent.type(champ, 'oxahost')
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: 'Agents de Support Technique' })).toBeInTheDocument(),
+    )
+  })
+
+  it('dit quand le filtre ne laisse rien passer, et rappelle l’effectif réel', async () => {
+    lire.mockResolvedValue(OFFRES)
+    render(<Catalogue cvCharge={false} />)
+    await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+
+    await userEvent.type(screen.getByLabelText(/rechercher/i), 'kubernetes')
+
+    await waitFor(() =>
+      expect(screen.getByText(/aucune offre ne correspond à ce filtre/i)).toBeInTheDocument(),
+    )
+    expect(screen.getByText(/le catalogue en compte 3/i)).toBeInTheDocument()
+    expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0)
+  })
+
+  it('« Tout afficher » n’apparaît qu’avec un filtre actif, et le lève', async () => {
+    lire.mockResolvedValue(OFFRES)
+    render(<Catalogue cvCharge={false} />)
+    await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+    expect(screen.queryByRole('button', { name: /tout afficher/i })).toBeNull()
+
+    await userEvent.selectOptions(screen.getByLabelText(/^domaine$/i), 'autre')
+    await waitFor(() => expect(screen.getByText(/1 offre sur 3/i)).toBeInTheDocument())
+
+    await userEvent.click(screen.getByRole('button', { name: /tout afficher/i }))
+    await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+    expect(screen.queryByRole('button', { name: /tout afficher/i })).toBeNull()
+  })
+
+  it('le filtre n’introduit AUCUN pourcentage', async () => {
+    lire.mockResolvedValue(OFFRES)
+    const { container } = render(<Catalogue cvCharge={false} />)
+    await waitFor(() => expect(screen.getByText(/3 offres publiées/i)).toBeInTheDocument())
+
+    await userEvent.selectOptions(screen.getByLabelText(/^type$/i), 'internship')
+    await waitFor(() => expect(screen.getByText(/2 offres sur 3/i)).toBeInTheDocument())
+    expect(container.textContent).not.toContain('%')
   })
 })

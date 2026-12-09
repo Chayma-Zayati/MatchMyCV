@@ -12,6 +12,43 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-09 — l'interface
 
+### D-049 — un filtre sur le Catalogue, et sur lui seul ; pas de lien d'inscription
+
+**Décision.** Le Catalogue (D-048) porte un filtre — recherche libre, type d'opportunité,
+domaine — qui agit **uniquement sur cet écran**. Le classement n'en reçoit aucun, ce que D-044
+avait déjà tranché et que D-040 exige : le classement montre le catalogue **entier**. La demande
+d'un **lien d'inscription** sur chaque offre est **refusée**, et c'est le point qui engage.
+
+**Raison du filtre.** Il n'ajoute aucune fonction au produit et ne touche pas le serveur :
+`GET /api/jobs` rend la liste, le tri reste celui de l'API, et le filtre ne fait que **masquer**
+des lignes. Un écran de consultation sans moyen de chercher est inutilisable dès que le
+catalogue grandit — et il grandira hors M1 (§32). Trois règles sont **testées** plutôt que
+promises : filtrer ne **réordonne** pas (un filtre écrit avec un tri serait la seconde
+implémentation du classement que §15 interdit, et la mutation le confirme : un `sort` glissé
+dans la fonction fait échouer le test d'ordre), le filtre n'introduit **aucun pourcentage**, et
+un filtre qui ne laisse rien passer **le dit** en rappelant l'effectif réel du catalogue — sans
+quoi une liste vide se lirait comme « l'application ne contient rien ».
+
+**Raison du refus du lien.** Ce n'est pas un choix de périmètre, c'est **l'absence de la
+donnée**, mesurée : les **sept** graines de `database/seeds/jobs/` portent `source_url: null`, et
+la table `jobs` **n'a aucune colonne d'adresse** (`id`, `external_id`, `title`, `company`,
+`description`, `offer_type`, `domain`, `location`, `origin`, `created_at`, `embedding`). L'ajouter
+ne serait pas un petit travail d'affichage mais une infraction à quatre endroits : §28 met l'URL
+d'offre **hors périmètre M1**, §29 pose « publication sans URL · aucune récupération depuis une
+URL » en **critère d'acceptation**, §6.2 réserve `source_url` à la **traçabilité du corpus** —
+jamais à l'application —, et trois tests de `ContratTypeScriptTest` échouent sur la seule
+**chaîne** « url » dans `types.ts`, ce qui a déjà été constaté le 2026-12-07 sur un simple
+commentaire. Le besoin reste légitime et il est déjà écrit en **perspective** (§32, « analyse
+d'une offre à partir de son URL ») avec sa raison d'être reportée : structures web variées, pages
+dynamiques, contraintes d'accès.
+
+**Ce que cela coûte à la démonstration** : une offre du catalogue ne renvoie nulle part. C'est
+cohérent avec ce que l'outil est — une aide au candidat pour **comprendre** une correspondance,
+pas un agrégateur d'annonces (§31, dernière clause).
+
+**Mesuré** : 118 tests Vitest (112 → 118), `npm run build` vert, le serveur et la base
+**inchangés**, aucune migration.
+
 ### D-048 — un cinquième écran, « Catalogue », qui s'ouvre sans CV
 
 **Décision.** Ajouter une route `/offres` qui liste les offres publiées dans l'application, par
