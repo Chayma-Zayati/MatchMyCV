@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tn.isimm.matchmycv.ai.AiIndisponible;
 import tn.isimm.matchmycv.ai.AiRefus;
+import tn.isimm.matchmycv.job.PublicationService;
 import tn.isimm.matchmycv.cv.CvService;
 import tn.isimm.matchmycv.match.AnalyseService;
 import tn.isimm.matchmycv.match.MatchService;
@@ -127,6 +128,18 @@ public class GestionnaireErreurs {
 
     @ExceptionHandler(AnalyseService.TexteVide.class)
     public ResponseEntity<Probleme> texteVide(AnalyseService.TexteVide erreur) {
+        return reponse(HttpStatus.BAD_REQUEST, erreur.getMessage());
+    }
+
+    /**
+     * Type ou domaine hors des valeurs du schema a la publication : 400.
+     *
+     * <p>Sans ce handler, la contrainte {@code CHECK} de {@code V2} rendrait une
+     * erreur d'integrite -- donc un 500 -- pour une faute de frappe dans un menu
+     * deroulant. L'entree est fautive, le serveur va bien.
+     */
+    @ExceptionHandler(PublicationService.ChampInvalide.class)
+    public ResponseEntity<Probleme> champInvalide(PublicationService.ChampInvalide erreur) {
         return reponse(HttpStatus.BAD_REQUEST, erreur.getMessage());
     }
 

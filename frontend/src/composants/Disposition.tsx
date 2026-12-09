@@ -3,6 +3,7 @@ import {
   FileText,
   ClipboardList,
   LayoutList,
+  Megaphone,
   Store,
   PanelLeftClose,
   PanelLeftOpen,
@@ -47,6 +48,9 @@ const ENTREES = [
   // `exigeCv: false` -- le catalogue s'ouvre sans CV (D-048), c'est le seul
   // ecran avec le depot dans ce cas.
   { vers: '/offres', libelle: 'Catalogue', icone: Store, exigeCv: false },
+  // `exigeCv: false` -- c'est le parcours d'une entreprise (D-050), qui ne
+  // depose aucun CV. Sans compte : §28 garde l'authentification hors perimetre.
+  { vers: '/publier', libelle: 'Publier une offre', icone: Megaphone, exigeCv: false },
   { vers: '/classement', libelle: 'Classement', icone: LayoutList, exigeCv: true },
   { vers: '/cv', libelle: 'Mon CV', icone: FileText, exigeCv: true },
   { vers: '/analyse', libelle: 'Analyser une offre', icone: ClipboardList, exigeCv: true },

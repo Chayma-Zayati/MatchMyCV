@@ -2,8 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Building2, MapPin, X } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { EtatErreur } from '@/composants/EtatErreur'
-import { lireOffres } from '@/api/matchmycv'
-import { DOMAINES } from '@/api/matchmycv'
+import { DOMAINES, TYPES_OFFRE, lireOffres } from '@/api/matchmycv'
 import type { CompetenceOffre, Offre } from '@/api/types'
 
 /**
@@ -35,12 +34,14 @@ interface Proprietes {
   cvCharge: boolean
 }
 
-const TYPES: Record<string, string> = {
-  internship: 'Stage',
-  apprenticeship: 'Alternance',
-  junior_job: 'Emploi débutant',
-  job: 'Emploi',
-}
+/*
+  La liste vient de `matchmycv.ts`, partagee avec le formulaire de publication
+  (D-050) : deux copies divergeraient, et c'est un test Java qui tient celle-la
+  alignee sur `job.schema.json`.
+*/
+const TYPES: Record<string, string> = Object.fromEntries(
+  TYPES_OFFRE.map(({ valeur, libelle }) => [valeur, libelle]),
+)
 
 /** Le libellé lisible d'un domaine, ou la valeur brute si elle est inconnue. */
 function nomDomaine(valeur: string): string {

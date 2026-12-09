@@ -69,7 +69,8 @@ class ContratTypeScriptTest {
             Map.entry("ConfigurationGelee", ConfigurationGelee.Vue.class),
             // L'ecran Catalogue (D-048), ajoute le 2026-12-09.
             Map.entry("CompetenceOffre", JobController.CompetenceOffreVue.class),
-            Map.entry("Offre", JobController.OffreVue.class));
+            Map.entry("Offre", JobController.OffreVue.class),
+            Map.entry("DemandePublication", JobController.DemandePublication.class));
 
     @Test
     void chaque_interface_du_front_porte_exactement_les_champs_de_son_dto() throws IOException {

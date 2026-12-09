@@ -219,3 +219,32 @@ export interface Offre {
   description: string
   competences: CompetenceOffre[]
 }
+
+/**
+ * `JobController.DemandePublication` — ce que le formulaire de publication
+ * envoie à `POST /api/jobs` (D-050, parcours 4 de §17.1).
+ *
+ * **Publication SANS COMPTE** : §17.1 l'écrit (« démonstration locale ») et
+ * l'authentification reste hors périmètre M1 (§28). Il n'y a donc ni
+ * identifiant d'entreprise, ni session, ni propriétaire.
+ *
+ * **Trois champs manquent volontairement**, et chacun pour une raison :
+ * - l'identifiant d'offre : le serveur le génère. Le fournir permettrait
+ *   d'écraser une offre existante, l'upsert étant idempotent — et sans comptes,
+ *   n'importe qui pourrait remplacer le contenu d'une autre entreprise ;
+ * - l'origine : forcée à `PUBLISHED` côté serveur, ce qui rend R12 structurel ;
+ * - une adresse : §28 la met hors périmètre, §29 en fait un critère
+ *   d'acceptation, et la colonne n'existe pas en base (D-049).
+ *
+ * Les compétences ne sont pas saisies non plus : c'est le moteur qui les
+ * extrait du texte (§7.6). Une offre dont il extrait moins de trois
+ * compétences est refusée par un 422 portant son message.
+ */
+export interface DemandePublication {
+  titre: string
+  entreprise: string
+  description: string
+  type: string
+  domaine: string
+  localisation: string
+}

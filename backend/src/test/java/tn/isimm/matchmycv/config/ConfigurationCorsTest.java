@@ -13,6 +13,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tn.isimm.matchmycv.job.JobController;
+import tn.isimm.matchmycv.job.PublicationService;
 import tn.isimm.matchmycv.repository.JobRepository;
 
 /**
@@ -36,6 +37,10 @@ class ConfigurationCorsTest {
 
     @MockitoBean
     private JobRepository offres;
+
+    /** Le controleur en a besoin pour exister ; le CORS ne l'appelle pas. */
+    @MockitoBean
+    private PublicationService publication;
 
     @Test
     void une_origine_autorisee_passe() throws Exception {

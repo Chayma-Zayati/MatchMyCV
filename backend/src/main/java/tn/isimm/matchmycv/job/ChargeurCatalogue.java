@@ -5,32 +5,29 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tn.isimm.matchmycv.ai.AiClient;
-import tn.isimm.matchmycv.ai.AiContracts;
 import tn.isimm.matchmycv.ai.AiRefus;
 import tn.isimm.matchmycv.domain.Job;
-import tn.isimm.matchmycv.domain.JobSkill;
-import tn.isimm.matchmycv.domain.Skill;
-import tn.isimm.matchmycv.repository.JobRepository;
-import tn.isimm.matchmycv.repository.SkillRepository;
 
 /**
  * Charge le catalogue de demonstration depuis {@code database/seeds/jobs/}.
  *
- * <p>{@code POST /api/jobs} n'existe pas (D-014) : la publication par
- * formulaire est coupee, et le catalogue se charge par ce service, appele par
- * un {@code CommandLineRunner} active par profil.
+ * <p>Le catalogue se charge par ce service, appele par un
+ * {@code CommandLineRunner} active par profil. Depuis D-050, ce n'est plus la
+ * SEULE porte d'entree : {@code POST /api/jobs} publie une offre saisie au
+ * formulaire. Les deux passent par {@link PublicationService}, qui est le seul
+ * endroit ou une offre s'ecrit -- deux upserts concurrents feraient entrer la
+ * meme offre differemment selon la porte employee.
+ *
+ * <p>CE QUI RESTE PROPRE A CE SERVICE : lire un fichier JSON, et refuser une
+ * offre du corpus. Le formulaire n'a besoin ni de l'un ni de l'autre -- il ne
+ * lit aucun fichier, et l'origine y est forcee, donc le refus n'a pas d'objet.
  *
  * <p><strong>Le cloisonnement corpus / catalogue est applique ici, et c'est un
  * refus, pas un filtre.</strong> Une offre dont {@code origin} n'est pas
@@ -68,15 +65,11 @@ public class ChargeurCatalogue {
     static final List<String> CHAMPS_IGNORES =
             List.of("gold_skills", "gold_conditions", "source_url", "notes");
 
-    private final AiClient ia;
-    private final JobRepository offres;
-    private final SkillRepository competences;
+    private final PublicationService publication;
     private final ObjectMapper json = new ObjectMapper();
 
-    public ChargeurCatalogue(AiClient ia, JobRepository offres, SkillRepository competences) {
-        this.ia = ia;
-        this.offres = offres;
-        this.competences = competences;
+    public ChargeurCatalogue(PublicationService publication) {
+        this.publication = publication;
     }
 
     /**
@@ -133,98 +126,24 @@ public class ChargeurCatalogue {
             throw new OffreDuCorpusRefusee(identifiant, origine);
         }
 
-        AiContracts.ExtractJobResponse extrait;
+        PublicationService.DonneesOffre donnees = new PublicationService.DonneesOffre(
+                texte(doc, "title"),
+                texte(doc, "company"),
+                texte(doc, "description"),
+                texte(doc, "offer_type"),
+                texte(doc, "domain"),
+                texte(doc, "location"));
         try {
-            extrait = ia.extraireOffre(texte(doc, "title"), texte(doc, "description"));
+            // Upsert sur l'identifiant d'offre : rejouer ne duplique pas.
+            return publication.enregistrer(identifiant, donnees);
         } catch (AiRefus refus) {
             // Moins de 3 competences extraites (section 7.6). C'est le
             // comportement voulu pour une publication : l'offre n'entre pas.
+            // Le chargeur NOMME le fichier en faute -- le formulaire, lui,
+            // laisse le refus remonter tel quel en 422, parce que l'entreprise
+            // qui publie n'a pas d'identifiant a se voir reprocher.
             throw new OffreTropPauvre(identifiant, refus.getMessage());
         }
-        Map<String, Skill> dictionnaire = verifier(identifiant, extrait.skills());
-
-        // Upsert sur l'identifiant d'offre : rejouer ne duplique pas.
-        Job offre = offres.findByExternalId(identifiant).orElseGet(Job::new);
-        offre.setExternalId(identifiant);
-        offre.setTitle(texte(doc, "title"));
-        offre.setCompany(texte(doc, "company"));
-        offre.setDescription(texte(doc, "description"));
-        offre.setOfferType(texte(doc, "offer_type"));
-        offre.setDomain(texte(doc, "domain"));
-        offre.setLocation(texte(doc, "location"));
-        offre.setOrigin(ORIGINE_ADMISE);
-
-        majCompetences(offre, extrait.skills(), dictionnaire);
-        return offres.save(offre);
-    }
-
-    /**
-     * Aligne les lignes {@code job_skills} sur l'extraction, SANS vider d'abord.
-     *
-     * <p>LE DEFAUT QUE CETTE METHODE CORRIGE. La version precedente faisait
-     * {@code getSkills().clear()} puis recreait une ligne par competence. Sur une
-     * base vierge, cela marche ; sur une base DEJA CHARGEE, Hibernate echoue par
-     * {@code NonUniqueObjectException} -- avec {@code orphanRemoval}, la
-     * suppression des anciennes lignes et l'insertion des nouvelles tombent dans
-     * le MEME flush, et une ligne neuve porte la meme cle composite
-     * {@code (job_id, skill_id)} qu'une ligne encore attachee a la session.
-     *
-     * <p>Ce n'etait pas theorique : le javadoc de la classe annoncait
-     * « idempotent », et le premier vrai {@code docker compose up} relance sur une
-     * base remplie a plante. Une demonstration, c'est {@code docker compose up}
-     * relance plusieurs fois, y compris le matin de la soutenance.
-     *
-     * <p>CE QUI EST FAIT A LA PLACE : les lignes dont la competence n'est plus
-     * demandee sont retirees (orphelines, donc supprimees), celles qui restent
-     * sont MISES A JOUR en place -- meme instance, meme cle, donc aucune collision
-     * d'identite -- et seules les competences nouvelles donnent une ligne neuve.
-     * Le resultat observable est le meme qu'un remplacement : l'offre porte
-     * exactement les competences de l'extraction courante, le dictionnaire ou le
-     * texte ayant pu changer.
-     */
-    private void majCompetences(Job offre,
-                                List<AiContracts.JobSkill> trouvees,
-                                Map<String, Skill> dictionnaire) {
-        List<String> voulues = trouvees.stream().map(AiContracts.JobSkill::skillId).toList();
-
-        // Pas de `clear()` : on ne retire que ce qui n'est plus demande.
-        offre.getSkills().removeIf(ligne -> !voulues.contains(ligne.getSkill().getSkillId()));
-
-        Map<String, JobSkill> existantes = offre.getSkills().stream()
-                .collect(Collectors.toMap(l -> l.getSkill().getSkillId(), Function.identity()));
-
-        for (AiContracts.JobSkill trouvee : trouvees) {
-            JobSkill ligne = existantes.get(trouvee.skillId());
-            if (ligne == null) {
-                ligne = new JobSkill();
-                ligne.setSkill(dictionnaire.get(trouvee.skillId()));
-                offre.addSkill(ligne);
-            }
-            ligne.setRawTerm(trouvee.term());
-            ligne.setRequirement(trouvee.requirement());
-        }
-    }
-
-    // -------------------------------------------------------------------------
-
-    private Map<String, Skill> verifier(String identifiant, List<AiContracts.JobSkill> trouvees) {
-        List<String> identifiants = trouvees.stream()
-                .map(AiContracts.JobSkill::skillId)
-                .toList();
-        Map<String, Skill> connues = competences.findBySkillIdIn(identifiants).stream()
-                .collect(Collectors.toMap(Skill::getSkillId, Function.identity()));
-        List<String> inconnues = new ArrayList<>();
-        for (String id : identifiants) {
-            if (!connues.containsKey(id) && !inconnues.contains(id)) {
-                inconnues.add(id);
-            }
-        }
-        if (!inconnues.isEmpty()) {
-            throw new IllegalStateException(
-                    identifiant + " : competences absentes du dictionnaire versionne "
-                            + inconnues + ". La base et le moteur ont diverge.");
-        }
-        return connues;
     }
 
     private JsonNode lire(Path fichier) {

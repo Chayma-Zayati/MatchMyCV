@@ -1,5 +1,12 @@
 import { get, postForm, postJson } from './client'
-import type { Classement, ConfigurationGelee, Cv, Match, Offre } from './types'
+import type {
+  Classement,
+  ConfigurationGelee,
+  Cv,
+  DemandePublication,
+  Match,
+  Offre,
+} from './types'
 
 /**
  * Les appels du parcours candidate, et eux seuls.
@@ -16,6 +23,24 @@ export const LONGUEUR_MAX_OFFRE = 20_000
 
 /** Le motif de §27 : un libellé de CV est anonyme par construction. */
 export const MOTIF_LIBELLE = /^[A-Za-z0-9_-]{1,32}$/
+
+/**
+ * Les quatre `offer_type` de `dataset/schema/job.schema.json`, dans l'ordre du
+ * schéma. Recopiés comme `TypesOffre.java` les recopie, et un test Java compare
+ * cette liste-là au schéma.
+ *
+ * §5.1 : le type ne change JAMAIS le score. Il décrit l'opportunité, il ne la
+ * note pas — l'expérience demandée relève du module de conditions.
+ *
+ * La liste vit ici et non dans un écran : elle sert au formulaire de
+ * publication ET au filtre du catalogue, et deux copies divergeraient.
+ */
+export const TYPES_OFFRE = [
+  { valeur: 'internship', libelle: 'Stage' },
+  { valeur: 'apprenticeship', libelle: 'Alternance' },
+  { valeur: 'junior_job', libelle: 'Emploi débutant' },
+  { valeur: 'job', libelle: 'Emploi' },
+] as const
 
 /**
  * Les douze domaines de `dataset/schema/job.schema.json`, dans l'ordre du
@@ -59,6 +84,18 @@ export function lireConfiguration(): Promise<ConfigurationGelee> {
  * n'entrent jamais dans l'application (R12), et le serveur ne les expose pas.
  * Aucun score : il n'en existe pas sans CV.
  */
+/**
+ * `POST /api/jobs` — publication d'une offre, sans compte (D-050).
+ *
+ * Rend l'offre telle que le catalogue la rendra : l'entreprise voit donc
+ * aussitôt CE QUE LE MOTEUR A COMPRIS de son texte. C'est la contrepartie du
+ * refus à moins de trois compétences, et le seul moyen de corriger une annonce
+ * mal rédigée.
+ */
+export function publierOffre(demande: DemandePublication): Promise<Offre> {
+  return postJson<Offre>('/jobs', demande)
+}
+
 export function lireOffres(): Promise<Offre[]> {
   return get<Offre[]>('/jobs')
 }

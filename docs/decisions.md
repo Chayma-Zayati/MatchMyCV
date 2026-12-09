@@ -12,6 +12,82 @@ ne descendent ici qu'une fois tranchées.
 
 ## 2026-12-09 — l'interface
 
+### D-050 — le formulaire de publication est écrit, les comptes restent hors périmètre
+
+**Demande.** « Un profil pour utilisateur et un autre pour les sociétés, où les sociétés
+remplissent un formulaire des jobs ou de stages qui sera affiché dans catalogue, et les jobs à
+tester pour les compétences. »
+
+**Décision.** La demande est coupée en deux, parce que ses deux moitiés n'ont pas le même statut.
+
+1. **Le formulaire de publication est écrit** : `POST /api/jobs` et un sixième écran
+   « Publier une opportunité ». **Sans compte**, comme §17.1 l'écrit déjà (« démonstration
+   locale »).
+2. **Les comptes et les profils sont refusés.** §28 met « authentification, comptes entreprises,
+   rôles » hors périmètre M1, §27 justifie l'absence d'authentification par le caractère local du
+   MVP, `V2__schema_initial.sql` porte en commentaire « **PAS DE TABLE `users`**, et ce n'est pas
+   un oubli », et §0.3 interdit d'ajouter une authentification sans validation. À onze jours du
+   rendu, avec le rapport comme plus gros travail restant, ouvrir ce chantier — table, hachage,
+   rôles, session, filtrage par propriétaire sur sept endpoints, tests de sécurité — serait le
+   risque le plus mal placé du projet.
+
+**Pourquoi le formulaire, lui, ne rouvre rien.** Il **referme un écart** : §28 le classe en
+**P0** (« publication par formulaire »), §17.1 en fait le **parcours 4**, et la rédaction
+d'origine de §18 portait une page « Publier une opportunité ». Surtout, §17.2 **comptait déjà**
+`POST /api/jobs` parmi ses sept endpoints — et il n'existait pas. **Deux textes du dépôt
+l'affirmaient à tort** : §17.2 dans sa liste, et D-044 (« `POST /api/jobs` existe dans le
+backend mais le front ne l'appelle pas »). Seuls six endpoints étaient écrits. L'écrire rend
+§17.2 **vraie** au lieu d'ajouter une fonction.
+
+**Trois champs n'existent pas, et chacun pour une raison mesurable.**
+- **Aucun identifiant d'offre** : le serveur le génère (`JOB-1xx`, à partir de 101). C'est la
+  **seule protection possible sans comptes** : l'upsert étant idempotent, un identifiant reçu
+  permettrait de publier sous `JOB-103` et d'**écraser** l'offre d'une autre entreprise. Un test
+  vérifie la **forme** du record — un champ d'identifiant ajouté un jour ferait échouer le test
+  avant que le trou ne soit exploitable.
+- **Aucune origine** : forcée à `PUBLISHED`. **R12 devient structurel** — aucune requête HTTP ne
+  peut poser une offre `CORPUS` en base, donc le cloisonnement ne dépend plus d'une validation
+  qu'on pourrait oublier.
+- **Aucune adresse** : D-049, inchangé.
+
+**Aucune compétence n'est saisie non plus**, et c'est le cœur du volet « les jobs à tester pour
+les compétences » : le moteur les **extrait** du texte (§7.6). Les faire saisir ferait du
+formulaire une seconde source, et la même offre serait décrite différemment selon qu'elle vient
+du script ou du formulaire.
+
+**Un seul endroit écrit une offre.** `PublicationService` est extrait de `ChargeurCatalogue`,
+qui délègue désormais et ne garde que ce qui lui est propre : lire un fichier et refuser une
+offre du corpus. Deux upserts concurrents, c'est le « deux implémentations, deux résultats » que
+§15 interdit — même raison qui avait fait regrouper les charges utiles du moteur dans
+`match/Payloads.java`. Le test du chargeur reçoit un **vrai** `PublicationService` branché sur
+les mêmes simulacres : simuler la délégation aurait vidé ses sept assertions.
+
+**Le refus est une fonction, pas une panne.** Une offre dont le moteur extrait moins de trois
+compétences est refusée en **422**, avec **son** message. Vérifié en vrai sur un texte de chef de
+projet : « ne nomme que 0 compétence(s) reconnue(s) […] décrit probablement un poste en termes de
+missions ou d'architecture plutôt qu'en nommant des technologies ». Sans ce refus, l'offre
+recevrait `S_skills = 0` pour tout le monde et figurerait au classement sans qu'aucun score ne
+veuille dire quoi que ce soit.
+
+**Après succès, l'écran montre ce que le moteur a compris** — compétences requises avant
+souhaitées. C'est la contrepartie du refus et le seul moyen de corriger une annonce mal rédigée ;
+la réponse de `POST /api/jobs` étant déjà l'offre que le catalogue rendra, il n'y a **aucun
+second appel** (même raison que D-044 pour le panneau de détail).
+
+**Mesuré** : **135 tests Java** (109 → 135), **130 tests Vitest** (118 → 130), build vert,
+`test_gel_moteur.py` passe — le moteur n'est pas touché (D-039). Vérifié **en vrai** contre la
+pile : 201 et `JOB-108` généré avec 5 compétences extraites, 422 sur une offre pauvre, 400 sur
+`fullstak` en nommant les douze valeurs, route `/publier` servie. L'offre d'essai a été retirée
+de la base ensuite.
+
+**Observation à garder pour la soutenance**, constatée sur ce passage et **non supposée** : le
+texte d'essai contenait « Docker est apprécié », et le moteur gelé a classé **les cinq**
+compétences en `PREFERRED`, pas seulement Docker. Le marqueur agit donc sur le segment et non sur
+la seule compétence qui le porte. Ce n'est pas un défaut introduit ici — le moteur est gelé
+(D-039) — mais c'est à savoir avant de rédiger une offre de démonstration, et cela éclaire la
+limite de §31 sur la distinction `required` / `preferred` « peu éprouvée » : 8 offres du corpus
+seulement portent un marqueur `preferred`.
+
 ### D-049 — un filtre sur le Catalogue, et sur lui seul ; pas de lien d'inscription
 
 **Décision.** Le Catalogue (D-048) porte un filtre — recherche libre, type d'opportunité,

@@ -48,7 +48,12 @@ class ChargeurCatalogueTest {
         ia = mock(AiClient.class);
         offres = mock(JobRepository.class);
         competences = mock(SkillRepository.class);
-        chargeur = new ChargeurCatalogue(ia, offres, competences);
+        // Un VRAI service de publication branche sur les memes simulacres, et
+        // non un simulacre de plus : ce qui est teste ici est le trajet complet
+        // d'ecriture d'une offre -- extraction, verification du dictionnaire,
+        // upsert. Simuler PublicationService ne verifierait que la delegation,
+        // et les sept assertions ci-dessous deviendraient creuses.
+        chargeur = new ChargeurCatalogue(new PublicationService(ia, offres, competences));
 
         when(offres.findByExternalId(anyString())).thenReturn(Optional.empty());
         when(offres.save(any(Job.class))).thenAnswer(appel -> appel.getArgument(0));
