@@ -19,10 +19,10 @@ S_match = 0.70·S_skills + 0.15·S_projects + 0.05·S_education + 0.10·S_global
 
 Each offer skill is labelled `EXACT`, `ALIAS`, `SEMANTIC` (cosine ≥ τ) or
 `MISSING` (no partial credit below τ). τ = 0.85, the weights above and the four
-separate calibration bounds were tuned on the development split only; they
-currently live in [config/matching.yaml](config/matching.yaml) and will be
-written to `config/frozen.yaml` at step 5 of §11, before the code freeze — that
-file is still empty.
+separate calibration bounds were tuned on the development split only, then
+**frozen** in [config/frozen.yaml](config/frozen.yaml) on 2026-12-05 (tag
+`frozen-v1`). The engine refuses to run if any data file it was frozen with has
+changed, and the application refuses to start without that file.
 
 The engine is **deterministic**: same input and same configuration give the same
 score. No LLM takes part in any score.
@@ -88,6 +88,13 @@ reason:
 py -m evaluation.run --split test --raison "single evaluation run, section 24"
 ```
 
+**That run has already taken place**, on 2026-12-05 (tags `eval-test-v1`, then
+`eval-test-v2` after one proven bug fix that changed no metric). The figures are
+reported in §36 of [CLAUDE.md](CLAUDE.md), the console output is kept in
+`evaluation/results/`, and the evaluation is **closed**: any defect found since
+goes to the declared limitations (§31) or to future work (§32), never into
+another run.
+
 ### A `Makefile` is available as a shortcut only
 
 [Makefile](Makefile) wraps the commands above (`make evaluate`, `make test`, …).
@@ -127,12 +134,42 @@ another machine.
 The demonstrator runs on **exactly the evaluated engine** (`charger(gelee=True)`),
 so what the screen shows matches the numbers in the report.
 
+**All you need is Docker Desktop** (tested with 29.10.1 / Compose v5.8.1). No
+Python, no Java, no Node on the host: everything builds inside the images.
+
 ```bash
-cp .env.example .env     # then set POSTGRES_PASSWORD
+git clone <this repository>
+cd MatchMyCV
+cp .env.example .env
+# then open .env and give POSTGRES_PASSWORD any value, e.g. POSTGRES_PASSWORD=demo
 docker compose up --build
 ```
 
+`POSTGRES_PASSWORD` is **deliberately empty** in `.env.example` and the stack
+**fails fast** without it: a default password eventually becomes the real one.
+Any value works — the database exposes no port to the host.
+
 Then open **http://localhost:8081**.
+
+The **first build takes a while** (Maven compiles, npm installs, and the image
+embeds the embedding model at its pinned revision — the `ai` image is ~3.9 GB).
+Network is needed **for the build only**, never at startup. Later runs are fast,
+and `docker compose up` can be re-run on a database that is already populated:
+the catalogue loader is idempotent, and a test proves it.
+
+To check you are running the evaluated engine and not a variant:
+
+```bash
+curl http://localhost:8081/api/config
+# {"configVersion":"frozen-v1","seuilSemantique":0.85,
+#  "poids":{"skills":0.7,"projects":0.15,"education":0.05,"global":0.1}, ...}
+```
+
+Those values are read from `config/frozen.yaml` at startup, not written in the
+front end — which is why that endpoint exists.
+
+Stop with `Ctrl+C`, then `docker compose down`; add `-v` to also wipe the
+database volume.
 
 Nothing else is needed from a clean clone: Flyway applies the migrations, the
 `seed` profile loads the demonstration catalogue (`JOB-101`…`JOB-107`), and the
