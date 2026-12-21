@@ -13,6 +13,36 @@ profil, sans consulter aucune offre (§5.4) ; les douze CV de test le sont aussi
 | `CV-demo-hors-domaine.pdf` | `SYN-10` | développement | un profil **hors domaine** (gestion), **sans section Projets** : `S_projects = 0` et des scores bas, honnêtement |
 | `CV-demo-section-incertaine.pdf` | **`CVT-01`** | **test** | le **badge « section incertaine »**, et le seul CV du dépôt qui le fait apparaître (D-045) |
 
+## Avant de montrer l'application — quatre lignes, dans cet ordre
+
+À suivre sans réfléchir, parce que c'est précisément ce dont on ne se souvient
+pas sous le stress.
+
+1. `docker compose down -v` puis `docker compose up -d` — repart d'une base
+   vierge, que Flyway remigre et que le profil `seed` remplit.
+2. Vérifier **4 services `healthy`** (`docker compose ps`) et **7 offres** dans
+   le catalogue (`curl http://localhost:8081/api/jobs`, ou l'écran
+   « Catalogue »).
+3. **Ne plus lancer aucun test ensuite**, et **aucun clone d'essai sur la même
+   machine**.
+4. Garder les quatre PDF de ce dossier ouverts dans l'explorateur de fichiers.
+
+**Pourquoi le point 3 est le seul qui compte vraiment.** Deux choses vident la
+base de démonstration, et les deux ont été constatées pour de vrai :
+
+- **La suite Java d'intégration vide les neuf tables**, catalogue compris
+  (`PublicationBoutEnBoutTest`). Constaté le 2026-12-21 : le filtre du catalogue
+  n'affichait plus qu'un seul type d'offre, parce qu'il ne restait qu'une offre
+  — la fixture d'un test.
+- **Un clone du dépôt sur la même machine porte le même nom de projet Compose**,
+  donc son `docker compose down -v` supprime les volumes `matchmycv_pgdata` et
+  `matchmycv_cvfiles` de **la pile principale**. Constaté le 2026-12-21 aussi.
+
+Dans les deux cas, `docker compose restart backend` recharge les 7 offres en une
+trentaine de secondes : le chargeur du catalogue est idempotent et un test le
+prouve. Ce n'est donc pas une panne, mais ce n'est pas une chose à découvrir
+devant quelqu'un.
+
 ## Pourquoi un dépôt manuel plutôt qu'un bouton « CV d'exemple »
 
 Décidé le 2026-12-06 : un bouton préchargé convaincrait moins qu'un vrai dépôt

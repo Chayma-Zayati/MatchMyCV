@@ -210,7 +210,12 @@ and Spring Boot (8080). FastAPI and PostgreSQL stay on the internal network,
 because Spring Boot is the sole owner of the data (§15).
 
 Sample CVs to upload are in [demo/](demo/), with a README explaining what each
-one illustrates and which split it belongs to.
+one illustrates and which split it belongs to. That README also carries a
+**four-line checklist to run before showing the application**: two things empty
+the demonstration database — the Java integration suite, and a second clone of
+this repository on the same machine (same Compose project name, hence the same
+volumes). Neither is a failure, but neither is something to discover in front of
+someone.
 
 ## Status
 
