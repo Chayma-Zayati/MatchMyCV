@@ -250,8 +250,11 @@ describe("le panneau d'explication", () => {
 
     await utilisateur.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    // On est bien revenu SUR le classement, et non sur une page vide : le
+    // titre de l'ecran est le repere. (Il a change a la refonte du
+    // 2026-12-15 ; ce qui est verifie, c'est le retour, pas le libelle.)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Classement des opportunités',
+      /tout le catalogue/i,
     )
   })
 })

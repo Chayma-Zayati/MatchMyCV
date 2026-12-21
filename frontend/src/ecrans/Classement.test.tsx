@@ -208,3 +208,63 @@ describe('le classement', () => {
     expect(within(alerte).getByRole('button', { name: /Réessayer/ })).toBeInTheDocument()
   })
 })
+
+describe('les étapes pendant le calcul', () => {
+  /*
+    LES TROIS PREMIÈRES ÉTAPES SONT CONFIRMÉES PAR UNE RÉPONSE DÉJÀ REÇUE.
+
+    Le CV a été déposé : ses compétences, ses projets et sa formation sont
+    dans `cv`. Les afficher comme terminées n'est donc pas une supposition, et
+    les nombres affichés viennent de cette réponse — le test le prouve en
+    fournissant un CV dont les effectifs sont reconnaissables.
+  */
+  it('tient les étapes du CV pour terminées, avec SES nombres', () => {
+    classer.mockReturnValue(new Promise(() => {}))
+    render(
+      <MemoryRouter initialEntries={['/classement']}>
+        <Classement
+          cv={{
+            ...CV,
+            skills: Array.from({ length: 11 }, () => ({})) as Cv['skills'],
+            projects: ['Projet A', 'Projet B', 'Projet C'],
+            education: [{}] as Cv['education'],
+          }}
+          configuration={null}
+          classement={null}
+          onClassement={vi.fn()}
+        />
+      </MemoryRouter>,
+    )
+
+    const etapes = within(
+      screen.getByRole('list', { name: /étapes du traitement/i }),
+    ).getAllByRole('listitem')
+
+    expect(etapes[1]).toHaveTextContent('11 compétences reconnues.')
+    expect(etapes[2]).toHaveTextContent('3 projets, 1 formation.')
+    // Et l'appel en vol : les deux dernieres ensemble, sans ordre invente.
+    expect(etapes[3]).toHaveTextContent('Calcul des similarités — en cours')
+    expect(etapes[4]).toHaveTextContent('Classement des résultats — en cours')
+  })
+
+  it('n’affiche aucun pourcentage d’avancement pendant le calcul', () => {
+    classer.mockReturnValue(new Promise(() => {}))
+    render(
+      <MemoryRouter initialEntries={['/classement']}>
+        <Classement
+          cv={CV}
+          configuration={null}
+          classement={null}
+          onClassement={vi.fn()}
+        />
+      </MemoryRouter>,
+    )
+
+    const liste = screen.getByRole('list', { name: /étapes du traitement/i })
+    expect(liste.textContent).not.toMatch(/%/)
+    // Et la note dit POURQUOI il n'y en a pas.
+    expect(
+      screen.getByText(/aucun avancement intermédiaire n’est transmis/i),
+    ).toBeInTheDocument()
+  })
+})

@@ -1,0 +1,287 @@
+import { useState } from 'react'
+import {
+  ArrowUpRight,
+  Briefcase,
+  FileText,
+  FileUp,
+  ListOrdered,
+  Menu,
+  ScanSearch,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { cn } from 'cn'
+import { MarqueMatchMyCV } from '@/composants/MarqueMatchMyCV'
+
+/**
+ * La navigation principale : une barre HORIZONTALE, en haut.
+ *
+ * Elle remplace la barre latérale sombre du 2026-12-06. Le changement vient
+ * de la seconde maquette, dont l'organisation a été préférée, et il n'est pas
+ * seulement esthétique : la barre latérale prenait 16 rem sur toute la hauteur
+ * pour six liens, c'est-à-dire la place que le panneau de détail et les
+ * preuves réclament. Ici, le contenu d'un écran dispose de la largeur entière.
+ *
+ * DEUX GROUPES, ET LA SÉPARATION EST LE POINT. À gauche, le parcours de la
+ * candidate ; à droite, détachée par un filet, la seule entrée destinée à une
+ * entreprise (D-050). Les deux publics ne se mélangent pas dans une liste
+ * unique où « Publier une offre » voisinerait avec « Mon CV » — c'est ce que
+ * faisait la barre latérale, et on ne voyait pas qu'il s'agissait de deux
+ * parcours.
+ *
+ * CE QUI NE CHANGE PAS AVEC LA REFONTE :
+ * - les entrées qui exigent un CV restent VISIBLES et annoncent `aria-disabled`.
+ *   Les masquer ferait disparaître la structure de l'application pour un
+ *   lecteur d'écran, qui n'apprendrait jamais qu'un classement existe ;
+ * - sous `lg`, les liens passent dans un tiroir, et le bouton qui l'ouvre est
+ *   ATTEINT AU CLAVIER. Une navigation qu'on peut fermer sans pouvoir la
+ *   rouvrir au clavier serait un piège, pas un confort. C'est la moitié
+ *   fonctionnelle que les tests gardent, et elle survit au changement de
+ *   mise en page.
+ */
+
+export interface EntreeNavigation {
+  vers: string
+  libelle: string
+  /** Faux pour les écrans qui s'ouvrent sans CV : accueil, catalogue, dépôt. */
+  exigeCv: boolean
+  /**
+   * L'icône de l'entrée. **Jamais seule porteuse de l'information** : le
+   * libellé est toujours écrit à côté (WCAG 1.4.1 vaut aussi pour les
+   * pictogrammes), et elle est `aria-hidden`. Elle sert au repérage rapide et
+   * donne prise à la micro-animation de survol.
+   */
+  icone: LucideIcon
+}
+
+/**
+ * Le parcours candidate, dans l'ordre où on le suit. « Publier une offre »
+ * n'y figure pas : c'est l'autre public, et il a sa place à part.
+ */
+export const ENTREES: EntreeNavigation[] = [
+  { vers: '/offres', libelle: 'Catalogue', exigeCv: false, icone: Briefcase },
+  { vers: '/depot', libelle: 'Déposer mon CV', exigeCv: false, icone: FileUp },
+  { vers: '/classement', libelle: 'Classement', exigeCv: true, icone: ListOrdered },
+  { vers: '/cv', libelle: 'Mon CV', exigeCv: true, icone: FileText },
+  { vers: '/analyse', libelle: 'Analyser une offre', exigeCv: true, icone: ScanSearch },
+]
+
+function classesLien(actif: boolean, inactif: boolean): string {
+  return cn(
+    'group/lien relative flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200',
+    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+    actif && !inactif && 'bg-accent text-accent-foreground',
+    !actif && !inactif && 'text-muted-foreground hover:bg-muted hover:text-foreground',
+    inactif && 'cursor-not-allowed text-muted-foreground/60 hover:bg-transparent',
+  )
+}
+
+function Lien({
+  entree,
+  cvCharge,
+  nombreOffres,
+  onNavigation,
+}: {
+  entree: EntreeNavigation
+  cvCharge: boolean
+  nombreOffres: number | null
+  onNavigation?: () => void
+}) {
+  const inactif = entree.exigeCv && !cvCharge
+
+  return (
+    <NavLink
+      to={entree.vers}
+      aria-disabled={inactif || undefined}
+      onClick={(evenement) => {
+        if (inactif) {
+          evenement.preventDefault()
+          return
+        }
+        onNavigation?.()
+      }}
+      className={({ isActive }) => classesLien(isActive, inactif)}
+    >
+      {({ isActive }) => (
+        <>
+          {/*
+            MICRO-ANIMATION DE L'ICÔNE AU SURVOL : deux pixels et un dixième
+            d'échelle, pas davantage. Elle est `aria-hidden` et le libellé est
+            toujours écrit à côté — l'icône ne porte jamais l'information.
+          */}
+          <entree.icone
+            aria-hidden="true"
+            className={cn(
+              'size-4 transition-transform duration-200',
+              !inactif && 'group-hover/lien:-translate-y-px group-hover/lien:scale-110',
+            )}
+          />
+          <span>{entree.libelle}</span>
+          {entree.vers === '/classement' && nombreOffres !== null && (
+            <span className="rounded-md bg-foreground/10 px-1.5 py-0.5 text-xs tabular-nums">
+              {nombreOffres}
+            </span>
+          )}
+
+          {/*
+            L'INDICATEUR DE L'ENTRÉE COURANTE, ET IL NE RETARDE AUCUNE
+            NAVIGATION.
+
+            Un indicateur qui GLISSE d'une entrée à l'autre demanderait de
+            mesurer les positions des liens en JavaScript, donc de lire la mise
+            en page après chaque changement de route. Celui-ci est une barre
+            propre à chaque entrée, qui s'ouvre depuis son centre par
+            `scale-x` : du CSS seul, aucune mesure, et la route est déjà
+            affichée quand l'animation commence.
+
+            Il est décoratif (`aria-hidden`) : l'état courant est annoncé par
+            l'`aria-current="page"` que `NavLink` pose lui-même, et il est déjà
+            visible par le fond jaune. Trois signaux pour l'entrée courante,
+            c'est voulu — c'est la seule qui doive être reconnue sans hésiter.
+          */}
+          <span
+            aria-hidden="true"
+            data-indicateur={isActive && !inactif ? 'actif' : undefined}
+            className={cn(
+              'absolute inset-x-2 -bottom-px h-0.5 origin-center rounded-full bg-foreground/70 transition-transform duration-300',
+              isActive && !inactif ? 'scale-x-100' : 'scale-x-0',
+            )}
+          />
+        </>
+      )}
+    </NavLink>
+  )
+}
+
+function LienPublier({ onNavigation }: { onNavigation?: () => void }) {
+  return (
+    <NavLink
+      to="/publier"
+      onClick={() => onNavigation?.()}
+      className={({ isActive }) =>
+        cn(
+          'inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors',
+          'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+          isActive
+            ? 'border-transparent bg-primary text-primary-foreground'
+            : 'border-input hover:bg-muted',
+        )
+      }
+    >
+      Publier une offre
+      <ArrowUpRight aria-hidden="true" className="size-4" />
+    </NavLink>
+  )
+}
+
+export function BarreNavigation({
+  cvCharge,
+  nombreOffres,
+}: {
+  cvCharge: boolean
+  nombreOffres: number | null
+}) {
+  const { pathname } = useLocation()
+  /*
+    Le tiroir se referme quand la route change, et c'est DERIVE plutot que
+    pose par un effet : on retient la route sur laquelle il a ete ouvert, et
+    il n'est ouvert que tant qu'on y est. Un `useEffect` qui appellerait
+    `setMenuOuvert(false)` a chaque changement de route provoquerait un second
+    rendu en cascade pour un etat qu'on peut calculer. Le « retour » du
+    navigateur est couvert de la meme facon, sans code supplementaire.
+
+    Sans cette fermeture, le tiroir resterait ouvert par-dessus l'ecran qu'on
+    vient d'ouvrir -- et sur telephone il couvre precisement son titre.
+  */
+  const [ouvertDepuis, setOuvertDepuis] = useState<string | null>(null)
+  const menuOuvert = ouvertDepuis === pathname
+  const setMenuOuvert = (ouvert: boolean) => setOuvertDepuis(ouvert ? pathname : null)
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-3">
+        <Link
+          to="/"
+          className="rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          <MarqueMatchMyCV />
+          <span className="sr-only">Accueil</span>
+        </Link>
+
+        <nav
+          aria-label="Navigation principale"
+          className="ml-4 hidden flex-1 items-center gap-1 lg:flex"
+        >
+          {ENTREES.map((entree) => (
+            <Lien
+              key={entree.vers}
+              entree={entree}
+              cvCharge={cvCharge}
+              nombreOffres={nombreOffres}
+            />
+          ))}
+        </nav>
+
+        {/* Le filet qui sépare les deux publics. Décoratif : la séparation est
+            aussi portée par l'`aria-label` du groupe ci-dessous. */}
+        <div
+          aria-hidden="true"
+          className="ml-auto hidden h-6 w-px bg-border lg:block"
+        />
+        <div
+          role="group"
+          aria-label="Espace entreprise"
+          className="hidden lg:block"
+        >
+          <LienPublier />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMenuOuvert(!menuOuvert)}
+          aria-expanded={menuOuvert}
+          aria-controls="menu-navigation"
+          className="ml-auto inline-flex items-center gap-2 rounded-lg border border-input px-3 py-2 text-sm font-medium hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden"
+        >
+          {menuOuvert ? (
+            <X aria-hidden="true" className="size-4" />
+          ) : (
+            <Menu aria-hidden="true" className="size-4" />
+          )}
+          {menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'}
+        </button>
+      </div>
+
+      {/*
+        Le tiroir est MONTÉ ou DÉMONTÉ, il n'est pas seulement masqué par une
+        classe : un menu caché en CSS garde ses liens dans l'ordre de
+        tabulation, donc le clavier traverserait une navigation invisible.
+      */}
+      {menuOuvert && (
+        <nav
+          id="menu-navigation"
+          aria-label="Menu de navigation"
+          className="anime-apparition border-t border-border bg-card px-6 py-4 lg:hidden"
+        >
+          <ul className="flex flex-col gap-1">
+            {ENTREES.map((entree) => (
+              <li key={entree.vers}>
+                <Lien
+                  entree={entree}
+                  cvCharge={cvCharge}
+                  nombreOffres={nombreOffres}
+                  onNavigation={() => setMenuOuvert(false)}
+                />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 border-t border-border pt-4">
+            <p className="eyebrow mb-2">Espace entreprise</p>
+            <LienPublier onNavigation={() => setMenuOuvert(false)} />
+          </div>
+        </nav>
+      )}
+    </header>
+  )
+}

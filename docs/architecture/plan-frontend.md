@@ -9,7 +9,16 @@
 > plutôt qu'en popover, filtres du classement supprimés, et panneau de détail nourri par le
 > classement sans second appel.
 >
-> Dernière mise à jour : 2026-12-06. Pile demandée : React, Vite, Tailwind CSS, shadcn/ui.
+> **Refondu le 2026-12-15 (D-051)** : la mise en page de ce plan — barre latérale sombre,
+> quatre écrans — a été remplacée par une barre de navigation horizontale, une page
+> d'accueil distincte du dépôt, et une palette jaune. **Ce qui est décrit plus bas reste
+> vrai des appels, des états, des règles et de l'accessibilité** ; seule la disposition a
+> changé. Les composants partagés extraits à cette occasion (`EnTetePage`, `champs`,
+> `etiquettes`, `libelles`, `BarreNavigation`, `PiedDePage`, `CarteExplication`,
+> `EtapesParcours`, `FiltreOffres`, `Surligne`, `MarqueMatchMyCV`) ne figuraient pas dans ce
+> plan : ils sortent de recopies constatées à l'écriture, et le détail est dans D-051.
+>
+> Dernière mise à jour : 2026-12-15. Pile demandée : React, Vite, Tailwind CSS, shadcn/ui.
 
 ---
 

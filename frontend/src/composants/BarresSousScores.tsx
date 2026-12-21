@@ -75,7 +75,7 @@ export function BarresSousScores({
         return (
           <div
             key={cle}
-            className="grid grid-cols-[9rem_1fr_3rem] items-center gap-x-3 gap-y-0.5"
+            className="grid grid-cols-[6.5rem_1fr_2.75rem] items-center gap-x-2 gap-y-0.5 sm:grid-cols-[9rem_1fr_3rem] sm:gap-x-3"
           >
             <dt className="text-xs text-muted-foreground">{libelle}</dt>
             {nonEvaluable ? (
@@ -85,10 +85,18 @@ export function BarresSousScores({
             ) : (
               <>
                 <dd className="contents">
+                  {/*
+                    LA BARRE SE REMPLIT JUSQU'À LA VALEUR DU MOTEUR, et ne
+                    peut pas s'arrêter ailleurs : `--decalage` porte la
+                    position finale, qui est aussi celle que Radix pose en
+                    style en ligne. L'animation n'a donc aucune valeur propre
+                    — elle ne fait que parcourir le trajet.
+                  */}
                   <Progress
                     value={pourcentage}
                     aria-label={`${libelle} : ${pourcentage} %`}
-                    className="h-2"
+                    className="anime-barre h-2"
+                    style={{ ['--decalage' as string]: `-${100 - pourcentage}%` }}
                   />
                   <span className="text-right text-xs font-medium tabular-nums">
                     {pourcentage} %

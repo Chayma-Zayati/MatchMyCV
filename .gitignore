@@ -61,3 +61,5 @@ htmlcov/
 *.tmp
 *.temp
 *.bak
+# Fichiers de verrouillage Word (document ouvert)
+~$*

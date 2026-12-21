@@ -2,65 +2,90 @@
 
 /*
   Thème unique, clair. Pas de mode sombre : il doublerait la surface à vérifier
-  en contraste (§5 du plan) pour un bénéfice nul le jour de la soutenance.
+  en contraste pour un bénéfice nul le jour de la soutenance.
+
+  IDENTITÉ VISUELLE — refonte du 2026-12-15.
+  Fond crème, encre sombre, et un JAUNE SURLIGNEUR comme unique couleur
+  d'accent. Le jaune ne porte jamais du texte : il est trop clair pour
+  atteindre 4,5:1 sur un fond clair, et le poser en couleur de texte aurait
+  obligé à le foncer jusqu'à ce qu'il ne soit plus jaune. Il sert de FOND —
+  surlignage d'un mot, pastille du logo, puce d'une étape — avec de l'encre
+  par-dessus. C'est aussi ce qu'un surligneur fait sur du papier.
 
   Les quatre couleurs d'étiquette sont déclarées ICI et nulle part ailleurs.
   Raison : la section 8 fixe quatre étiquettes et quatre seulement, et une
   couleur écrite en dur dans un composant finirait par diverger d'un écran à
   l'autre. Elles ne sont JAMAIS le seul porteur de l'information — chaque
-  pastille porte aussi une icône et un texte (WCAG 1.4.1).
+  pastille porte aussi une icône et un texte (WCAG 1.4.1). Elles n'ont pas
+  changé à la refonte : leurs contrastes avaient été mesurés le 2026-12-08, et
+  les retoucher aurait demandé de refaire cette mesure sans rien y gagner.
 */
 
 @theme {
-  --color-background: oklch(0.976 0.004 270);
-  --color-foreground: oklch(0.21 0.03 266);
+  /* Crème, et non blanc : c'est le fond qui porte l'identité, les cartes
+     restant blanches. Sans lui, une carte blanche sur fond blanc n'existe
+     plus et toute la mise en page repose sur des bordures. */
+  --color-background: oklch(0.978 0.013 95);
+  --color-foreground: oklch(0.22 0.02 85);
 
   --color-card: oklch(1 0 0);
-  --color-card-foreground: oklch(0.21 0.03 266);
+  --color-card-foreground: oklch(0.22 0.02 85);
   --color-popover: oklch(1 0 0);
-  --color-popover-foreground: oklch(0.21 0.03 266);
+  --color-popover-foreground: oklch(0.22 0.02 85);
 
-  --color-primary: oklch(0.511 0.226 277);
-  --color-primary-foreground: oklch(0.99 0 0);
+  /* L'encre : la couleur des actions. Les boutons de la maquette sont sombres,
+     pas jaunes — le jaune y est l'accent, jamais l'appel à l'action. */
+  --color-primary: oklch(0.27 0.07 278);
+  --color-primary-foreground: oklch(0.99 0.008 95);
 
-  --color-secondary: oklch(0.967 0.008 272);
-  --color-secondary-foreground: oklch(0.28 0.04 270);
+  --color-secondary: oklch(0.955 0.015 92);
+  --color-secondary-foreground: oklch(0.3 0.03 85);
 
-  --color-muted: oklch(0.967 0.008 272);
-  --color-muted-foreground: oklch(0.505 0.025 268);
+  --color-muted: oklch(0.958 0.012 92);
+  --color-muted-foreground: oklch(0.47 0.02 85);
 
-  --color-accent: oklch(0.955 0.018 277);
-  --color-accent-foreground: oklch(0.34 0.09 277);
+  /* Le jaune. `accent` est un FOND ; `accent-foreground` est ce qu'on écrit
+     dessus. L'inverse — du jaune sur du clair — est interdit par le contraste
+     et le test le vérifie. */
+  --color-accent: oklch(0.9 0.165 97);
+  --color-accent-foreground: oklch(0.27 0.055 85);
+  /* Le trait de surligneur derrière un mot du titre. Plus saturé que `accent`
+     parce qu'il ne couvre qu'une ligne de texte et non une surface. */
+  --color-surligne: oklch(0.9 0.175 100);
+  --color-surligne-foreground: oklch(0.22 0.02 85);
 
-  --color-destructive: oklch(0.53 0.19 27);
+  --color-destructive: oklch(0.52 0.19 27);
   --color-destructive-foreground: oklch(0.99 0 0);
 
   /*
-    `border` et `input` avaient la même valeur. Ils sont séparés depuis la
-    mesure des contrastes du 2026-12-08, parce que les deux ne relèvent pas de
-    la même exigence :
+    `border` et `input` ont des valeurs différentes, et ce n'est pas un
+    oubli — mesure du 2026-12-08, conservée à la refonte :
 
-    - `border` délimite des cartes et des séparateurs, qui sont décoratifs : rien
-      ne dépend de leur perception, donc WCAG 1.4.11 ne s'y applique pas et
-      1,20 contre le fond est acceptable ;
+    - `border` délimite des cartes et des séparateurs, qui sont décoratifs :
+      rien ne dépend de leur perception, donc WCAG 1.4.11 ne s'y applique pas ;
     - `input` délimite un CHAMP. C'est le seul indice visuel qui dit où écrire,
-      donc 1.4.11 demande 3:1, et 1,20 échouait. Mesuré à **3,27** contre le
-      fond et 3,50 sur une carte.
+      donc 1.4.11 demande 3:1.
 
     Garder une valeur unique aurait imposé de choisir entre un échec sur les
     champs et des cartes cerclées de gris foncé.
   */
-  --color-border: oklch(0.915 0.009 272);
-  --color-input: oklch(0.63 0.015 272);
-  --color-ring: oklch(0.511 0.226 277);
+  --color-border: oklch(0.9 0.012 92);
+  --color-input: oklch(0.6 0.02 90);
+  --color-ring: oklch(0.27 0.07 278);
 
-  /* La barre latérale de la maquette : navy profond, accent indigo. */
-  --color-sidebar: oklch(0.205 0.045 275);
-  --color-sidebar-foreground: oklch(0.86 0.02 272);
-  --color-sidebar-accent: oklch(0.511 0.226 277);
-  --color-sidebar-accent-foreground: oklch(0.99 0 0);
-  --color-sidebar-border: oklch(0.29 0.04 275);
-  --color-sidebar-muted: oklch(0.63 0.03 272);
+  /*
+    LA SURFACE D'ENCRE : le pied de page et le tiroir de navigation sur
+    téléphone. Ces jetons s'appelaient `sidebar-*` tant que la navigation était
+    une barre latérale sombre ; la refonte l'a remplacée par une barre
+    horizontale claire (organisation reprise de la seconde maquette), et le nom
+    a suivi. Garder « sidebar » aurait désigné un composant qui n'existe plus.
+  */
+  --color-encre: oklch(0.2 0.025 280);
+  --color-encre-foreground: oklch(0.88 0.015 90);
+  --color-encre-muted: oklch(0.67 0.02 90);
+  --color-encre-accent: oklch(0.88 0.17 98);
+  --color-encre-accent-foreground: oklch(0.22 0.03 85);
+  --color-encre-border: oklch(0.3 0.03 280);
 
   /*
     Les quatre étiquettes de la section 8, du plus sûr au moins sûr.
@@ -75,8 +100,7 @@
   /*
     `semantic` est passé de 0.55 à 0.53 le 2026-12-08 : à 0.55 il donnait
     **4,42** sur `semantic-soft`, donc sous les 4,5 de WCAG 1.4.3 — le seul des
-    quatre à échouer, et de peu. À 0.53 : 4,81 sur sa pastille, 5,42 sur une
-    carte. L'ambre reste de l'ambre ; c'est 2 centièmes de clarté.
+    quatre à échouer, et de peu.
   */
   --color-semantic: oklch(0.53 0.13 70);
   --color-semantic-soft: oklch(0.96 0.045 85);
@@ -85,6 +109,21 @@
 
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /*
+    Aucune police n'est téléchargée. Une `@import` vers un fournisseur de
+    polices serait une requête sortante au premier affichage, donc une
+    dépendance réseau là où la démonstration doit tourner hors ligne, et une
+    adresse de plus dans un projet qui n'en veut aucune. La pile ci-dessous
+    nomme des polices largement installées et retombe sur celle du système.
+  */
+  --font-sans:
+    "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    "Inter Tight", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui,
+    -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
@@ -95,6 +134,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -111,6 +151,190 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+    LE SURLIGNEUR. Un fond qui ne couvre que le bas du mot, comme un feutre
+    passé sur du papier : le texte garde la couleur de l'encre, donc son
+    contraste est celui du texte courant et non celui du jaune.
+
+    `box-decoration-break` pour qu'un titre qui passe à la ligne soit surligné
+    sur ses deux lignes au lieu d'un seul long trait.
+  */
+  .surligneur {
+    background-image: linear-gradient(
+      to top,
+      var(--color-surligne) 0%,
+      var(--color-surligne) 82%,
+      transparent 82%
+    );
+    background-repeat: no-repeat;
+    padding-inline: 0.12em;
+    color: var(--color-surligne-foreground);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Le petit libellé en capitales au-dessus d'un titre de page. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  /*
+    LES ANIMATIONS DE L'ILLUSTRATION D'ACCUEIL.
+
+    Elles sont déclarées ici, avec les couleurs, et non dans le composant :
+    une animation écrite en style en ligne échapperait à la règle
+    `prefers-reduced-motion` du bloc `base`, qui ramène toute durée à 0,01 ms.
+
+    Cette règle suffit pour les trois, et c'est voulu : à 0,01 ms,
+    `apparition` et `remplissage` atteignent instantanément leur état final
+    — `forwards` le conserve —, donc le contenu reste LISIBLE et complet
+    sans la moindre animation. Seul le `animation-delay` y échappe : il est
+    annulé plus bas, sans quoi une carte resterait invisible une demi-seconde
+    pour quelqu'un qui a précisément demandé qu'il ne se passe rien.
+  */
+  @keyframes flottement {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* La largeur visée est passée par `--cible` : une animation par valeur
+     aurait demandé une règle CSS par barre. */
+  @keyframes remplissage {
+    from {
+      width: 0;
+    }
+    to {
+      width: var(--cible, 0%);
+    }
+  }
+
+  .anime-flottement {
+    animation: flottement 4.5s ease-in-out infinite;
+  }
+
+  .anime-apparition {
+    opacity: 0;
+    animation: apparition 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .anime-remplissage {
+    width: 0;
+    animation: remplissage 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+  }
+
+  /*
+    LA BARRE INDÉTERMINÉE DU DÉPÔT, et pourquoi elle ne porte aucun nombre.
+
+    `POST /api/cvs` est une requête unique : le serveur ne renvoie aucun état
+    d'avancement, et il n'y en a pas à renvoyer. Mesure du 2026-12-15 sur la
+    pile réelle : 0,059 s, 0,129 s, et 0,158 s pour le premier dépôt suivant un
+    redémarrage du service `ai`. Un pourcentage serait donc un nombre inventé,
+    exactement ce que §0.2 interdit et ce que D-047 a déjà coûté une fois.
+    Cette barre dit « quelque chose est en cours » et rien de plus.
+  */
+  @keyframes indetermine {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(400%);
+    }
+  }
+
+  /* Le tracé de la coche. `stroke-dasharray` égale la longueur du chemin de
+     l'icône `Check` de lucide, arrondie au-dessus : le trait se dessine. */
+  @keyframes trace {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .anime-indetermine {
+    width: 25%;
+    animation: indetermine 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .anime-coche path {
+    stroke-dasharray: 36;
+    stroke-dashoffset: 36;
+    animation: trace 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+  }
+
+  /*
+    LA BARRE D'UN SOUS-SCORE QUI SE REMPLIT JUSQU'À SA VALEUR RÉELLE.
+
+    L'indicateur de `Progress` est positionné par `translateX(-(100 - valeur)%)`
+    posé en style en ligne. L'animation part de −100 % et **finit sur cette
+    même valeur**, lue dans `--decalage` : elle ne peut donc pas s'arrêter
+    ailleurs que sur le chiffre du moteur. Une animation l'emporte sur un style
+    en ligne dans la cascade, et `forwards` conserve la dernière image.
+
+    Fait en CSS et non en JavaScript pour une raison précise : un compteur
+    JavaScript qui piloterait la largeur pourrait, lui, s'arrêter sur une
+    valeur approchée.
+  */
+  @keyframes glissement {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(var(--decalage, 0%));
+    }
+  }
+
+  .anime-barre [data-slot='progress-indicator'] {
+    animation: glissement 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anime-apparition,
+    .anime-remplissage,
+    .anime-flottement,
+    .anime-barre [data-slot='progress-indicator'] {
+      animation-delay: 0ms !important;
+    }
+
+    /*
+      Ces deux-là ne peuvent PAS se contenter de la règle globale.
+      À 0,01 ms et une seule itération, la barre finirait hors du cadre et la
+      coche resterait à moitié tracée : l'état final d'une animation infinie
+      n'est pas son état utile. On remet donc l'état statique à la main — la
+      barre remplit son cadre, la coche est entière.
+    */
+    .anime-indetermine {
+      width: 100%;
+      transform: none;
+      animation: none !important;
+    }
+
+    .anime-coche path {
+      stroke-dashoffset: 0;
+      animation: none !important;
     }
   }
 }

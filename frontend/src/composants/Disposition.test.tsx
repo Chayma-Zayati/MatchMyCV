@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
@@ -6,10 +6,15 @@ import { describe, expect, it } from 'vitest'
 import { Disposition } from '@/composants/Disposition'
 
 /*
-  Les deux comportements demandes le 2026-12-09 : la barre ne defile pas, et on
-  peut la masquer. Ce sont des changements de presentation, mais le second a une
-  moitie fonctionnelle -- une barre qu'on masque sans pouvoir la rouvrir au
-  clavier serait un piege. C'est cette moitie que les tests gardent.
+  Le cadre, apres la refonte du 2026-12-15 : barre HORIZONTALE en haut, pied de
+  page d'encre. Les tests ne gardent pas la mise en page -- elle changera
+  encore -- mais les quatre proprietes qui ont une moitie fonctionnelle :
+
+  1. les deux publics sont separes (candidate / entreprise, D-050) ;
+  2. une entree qui exige un CV est DESACTIVEE, jamais masquee ;
+  3. sur petit ecran, le tiroir s'ouvre AU CLAVIER -- une navigation qu'on peut
+     fermer sans pouvoir la rouvrir enfermerait une personne au clavier ;
+  4. la version de configuration affichee est celle RECUE (§13).
 */
 
 function rendre(cvCharge = true) {
@@ -26,83 +31,114 @@ function rendre(cvCharge = true) {
           }
         >
           <Route path="/classement" element={<h1>Contenu de l’écran</h1>} />
+          <Route path="/offres" element={<h1>Catalogue</h1>} />
         </Route>
       </Routes>
     </MemoryRouter>,
   )
 }
 
-function navigation() {
-  return screen.getByRole('navigation', { name: /navigation principale/i })
-}
+const navigation = () => screen.getByRole('navigation', { name: /navigation principale/i })
+const tiroir = () => screen.queryByRole('navigation', { name: /menu de navigation/i })
 
-describe('la barre latérale ne défile pas avec le contenu', () => {
-  it('est collée en haut et haute d’un écran', () => {
+describe('la barre reste atteignable pendant qu’on défile', () => {
+  it('est collée en haut de la fenêtre', () => {
     rendre()
 
-    // `sticky top-0 h-screen` : la barre reste dans le flux -- donc le contenu
-    // n'a pas besoin d'une marge gauche ecrite a la main, qui se
-    // desynchroniserait de sa largeur le jour ou elle change.
-    const classes = navigation().className
+    // `sticky top-0` : le classement fait sept cartes et le panneau de detail
+    // est long, donc une barre qui defile disparait des qu'on descend.
+    const classes = screen.getByRole('banner').className
     expect(classes).toContain('sticky')
     expect(classes).toContain('top-0')
-    expect(classes).toContain('h-screen')
-  })
-
-  it('défile en interne si elle dépasse la hauteur de l’écran', () => {
-    rendre()
-
-    expect(navigation().className).toContain('overflow-y-auto')
   })
 })
 
-describe('on peut masquer la barre, et la retrouver', () => {
-  it('la masque et affiche un bouton pour la rouvrir', async () => {
+describe('les deux publics sont séparés', () => {
+  it('ne mêle pas « Publier une offre » au parcours candidate', () => {
     rendre()
-    expect(navigation()).toBeVisible()
 
-    await userEvent.click(screen.getByRole('button', { name: /masquer la navigation/i }))
-
-    expect(screen.queryByRole('navigation', { name: /navigation principale/i })).toBeNull()
+    // La separation n'est pas decorative : « Publier une offre » est le seul
+    // ecran destine a une entreprise (D-050), et une liste unique le ferait
+    // voisiner avec « Mon CV » sans qu'on voie qu'il s'agit d'un autre
+    // parcours.
     expect(
-      screen.getByRole('button', { name: /afficher la navigation/i }),
+      within(navigation()).queryByRole('link', { name: /publier une offre/i }),
+    ).toBeNull()
+
+    const entreprise = screen.getByRole('group', { name: /espace entreprise/i })
+    expect(
+      within(entreprise).getByRole('link', { name: /publier une offre/i }),
     ).toBeInTheDocument()
   })
 
-  it('la ramène, et l’état est annoncé par aria-expanded', async () => {
+  it('n’exige aucun CV pour le catalogue ni pour la publication', () => {
+    rendre(false)
+
+    expect(screen.getByRole('link', { name: /catalogue/i })).not.toHaveAttribute(
+      'aria-disabled',
+    )
+    expect(
+      screen.getByRole('link', { name: /publier une offre/i }),
+    ).not.toHaveAttribute('aria-disabled')
+  })
+})
+
+describe('le tiroir des petits écrans', () => {
+  it('n’est pas monté tant qu’il est fermé', () => {
     rendre()
 
-    const masquer = screen.getByRole('button', { name: /masquer la navigation/i })
-    expect(masquer).toHaveAttribute('aria-expanded', 'true')
-    expect(masquer).toHaveAttribute('aria-controls', 'navigation-principale')
-
-    await userEvent.click(masquer)
-    const afficher = screen.getByRole('button', { name: /afficher la navigation/i })
-    expect(afficher).toHaveAttribute('aria-expanded', 'false')
-    expect(afficher).toHaveAttribute('aria-controls', 'navigation-principale')
-
-    await userEvent.click(afficher)
-    expect(navigation()).toBeVisible()
+    // Monte-mais-masque-en-CSS, il garderait ses liens dans l'ordre de
+    // tabulation : le clavier traverserait une navigation invisible.
+    expect(tiroir()).toBeNull()
+    expect(screen.getByRole('button', { name: /ouvrir le menu/i })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
   })
 
-  it('reste atteignable AU CLAVIER une fois masquée', async () => {
-    // Le test qui compte. Un bouton de reouverture qui ne serait pas dans
-    // l'ordre de tabulation enfermerait une personne au clavier dans un
-    // ecran sans navigation.
+  it('s’ouvre, annonce son état, et porte les deux parcours', async () => {
     rendre()
 
-    await userEvent.click(screen.getByRole('button', { name: /masquer la navigation/i }))
+    await userEvent.click(screen.getByRole('button', { name: /ouvrir le menu/i }))
+
+    const ouvert = tiroir()!
+    expect(ouvert).toBeInTheDocument()
+    expect(within(ouvert).getByRole('link', { name: 'Mon CV' })).toBeInTheDocument()
+    expect(
+      within(ouvert).getByRole('link', { name: /publier une offre/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /fermer le menu/i })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
+  it('s’ouvre AU CLAVIER : le bouton suit le dernier lien de la barre', async () => {
+    // Le test qui compte. Un bouton d'ouverture hors de l'ordre de tabulation
+    // enfermerait une personne au clavier dans un ecran sans navigation.
+    // On part du DERNIER element focusable de la barre et on tabule une fois :
+    // balayer toute la page a coups de `tab()` prendrait des minutes.
+    rendre()
+    screen.getByRole('link', { name: /publier une offre/i }).focus()
+
     await userEvent.tab()
 
-    expect(screen.getByRole('button', { name: /afficher la navigation/i })).toHaveFocus()
+    const bouton = screen.getByRole('button', { name: /ouvrir le menu/i })
+    expect(bouton).toHaveFocus()
+
+    await userEvent.keyboard('{Enter}')
+    expect(tiroir()).toBeInTheDocument()
   })
 
-  it('n’empêche pas le contenu de s’afficher', async () => {
+  it('se referme quand on navigue', async () => {
     rendre()
+    await userEvent.click(screen.getByRole('button', { name: /ouvrir le menu/i }))
 
-    await userEvent.click(screen.getByRole('button', { name: /masquer la navigation/i }))
+    await userEvent.click(within(tiroir()!).getByRole('link', { name: /catalogue/i }))
 
-    expect(screen.getByRole('heading', { name: /contenu de l’écran/i })).toBeVisible()
+    // Sans cela, le tiroir resterait ouvert par-dessus l'ecran qu'on vient
+    // d'ouvrir -- et sur telephone il couvre justement son titre.
+    expect(tiroir()).toBeNull()
   })
 })
 
@@ -122,8 +158,106 @@ describe('la barre dit où on en est', () => {
       'aria-disabled',
       'true',
     )
-    expect(screen.getByRole('link', { name: /déposer un cv/i })).not.toHaveAttribute(
+    expect(screen.getByRole('link', { name: /déposer mon cv/i })).not.toHaveAttribute(
       'aria-disabled',
     )
+  })
+
+  it('n’empêche pas le contenu de s’afficher', () => {
+    rendre()
+
+    expect(screen.getByRole('heading', { name: /contenu de l’écran/i })).toBeVisible()
+  })
+})
+
+describe("l'entrée courante", () => {
+  /*
+    L'ÉTAT COURANT EST ANNONCÉ, PAS SEULEMENT DESSINÉ.
+
+    Le fond jaune et la barre sous l'entrée ne disent rien à un lecteur
+    d'écran. `NavLink` pose `aria-current="page"` sur l'entrée de la route
+    affichée, et c'est ce signal-là qui doit exister — les deux autres
+    l'appuient.
+  */
+  it('porte `aria-current` sur l’entrée de la route affichée, et sur elle seule', () => {
+    rendre()
+
+    const courantes = within(navigation())
+      .getAllByRole('link')
+      .filter((lien) => lien.getAttribute('aria-current') === 'page')
+
+    expect(courantes).toHaveLength(1)
+    expect(courantes[0]).toHaveTextContent('Classement')
+  })
+
+  /*
+    L'INDICATEUR NE PEUT PAS RETARDER UNE NAVIGATION, et c'est sa forme qui le
+    garantit. Un indicateur qui GLISSE d'une entrée à l'autre devrait mesurer
+    la position des liens après chaque changement de route ; celui-ci est une
+    barre propre à chaque entrée, ouverte par `scale-x` en CSS. Le test vérifie
+    qu'il y en a exactement un d'actif : s'il était unique et déplacé, il
+    faudrait du JavaScript pour le placer.
+  */
+  it('n’affiche son indicateur que sur l’entrée courante', () => {
+    const { container } = rendre()
+
+    expect(container.querySelectorAll('[data-indicateur="actif"]')).toHaveLength(1)
+    const actif = container.querySelector('[data-indicateur="actif"]')!
+    expect(actif.closest('a')).toHaveTextContent('Classement')
+    // Decoratif : l'information est portee par `aria-current`.
+    expect(actif).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('suit la route quand on navigue, sans rien demander au réseau', async () => {
+    const { container } = rendre()
+
+    await userEvent.click(within(navigation()).getByRole('link', { name: /catalogue/i }))
+
+    const actif = container.querySelector('[data-indicateur="actif"]')!
+    expect(actif.closest('a')).toHaveTextContent('Catalogue')
+    expect(container.querySelectorAll('[data-indicateur="actif"]')).toHaveLength(1)
+  })
+
+  it('ne marque pas comme courante une entrée désactivée', () => {
+    // Sans CV, « Classement » est desactive : il ne doit porter ni indicateur
+    // ni fond actif, meme si la route affichee est la sienne.
+    const { container } = rendre(false)
+
+    expect(container.querySelectorAll('[data-indicateur="actif"]')).toHaveLength(0)
+  })
+})
+
+describe('les icônes de la navigation', () => {
+  /*
+    UNE ICÔNE N'EST JAMAIS SEULE. WCAG 1.4.1 vaut aussi pour les pictogrammes :
+    chaque entrée écrit son libellé, et l'icône est `aria-hidden`. Une barre
+    d'icônes seules serait illisible pour qui ne les connaît pas — et c'est
+    souvent la première visite.
+  */
+  it('écrit toujours le libellé à côté de l’icône', () => {
+    rendre()
+
+    /*
+      Le texte des cinq entrées, dans l'ordre. Comparé en bloc plutôt
+      qu'entrée par entrée : « Mon CV » est contenu dans « Déposer mon CV », et
+      « Classement » porte la pastille du nombre d'offres — deux pièges qu'un
+      `getByRole` par nom traverse mal. Cette ligne pose aussi l'ordre du
+      parcours, qui est celui dans lequel on le suit.
+    */
+    expect(within(navigation()).getAllByRole('link').map((l) => l.textContent)).toEqual([
+      'Catalogue',
+      'Déposer mon CV',
+      'Classement7',
+      'Mon CV',
+      'Analyser une offre',
+    ])
+
+    // Et aucune icone n'est exposee aux outils d'assistance.
+    for (const svg of navigation().querySelectorAll('svg')) {
+      expect(svg.closest('[aria-hidden="true"]') ?? svg).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      )
+    }
   })
 })

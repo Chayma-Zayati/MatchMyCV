@@ -10,6 +10,8 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { BarresSousScores } from '@/composants/BarresSousScores'
 import { CompetenceExpliquee } from '@/composants/CompetenceExpliquee'
+import { grouperParPoids } from '@/composants/etiquettes'
+import { useCompteur } from '@/composants/useCompteur'
 import type { Match } from '@/api/types'
 
 /**
@@ -40,8 +42,10 @@ interface Proprietes {
 export function PanneauDetail({ resultat, onFermer }: Proprietes) {
   const titre = useRef<HTMLHeadingElement>(null)
 
-  const requises = resultat.competences.filter((c) => c.poids === 2)
-  const souhaitees = resultat.competences.filter((c) => c.poids !== 2)
+  const { requises, souhaitees } = grouperParPoids(resultat.competences)
+  // 0 → `resultat.pourcentage`, et la derniere image porte exactement cette
+  // valeur : le panneau et la carte affichent donc le meme chiffre (D-044).
+  const pourcentage = useCompteur(resultat.pourcentage, 900)
 
   return (
     <Sheet
@@ -74,7 +78,7 @@ export function PanneauDetail({ resultat, onFermer }: Proprietes) {
         className="w-full max-w-none overflow-y-auto sm:max-w-none md:w-[34rem] md:max-w-[34rem]"
       >
         <SheetHeader className="pr-12">
-          <SheetTitle ref={titre} tabIndex={-1} className="text-lg">
+          <SheetTitle ref={titre} tabIndex={-1} className="font-display text-xl font-bold text-balance">
             {resultat.offreTitre}
           </SheetTitle>
           <SheetDescription>
@@ -83,11 +87,11 @@ export function PanneauDetail({ resultat, onFermer }: Proprietes) {
           </SheetDescription>
         </SheetHeader>
 
-        <div className="space-y-6 px-4 pb-8">
+        <div className="space-y-6 px-4 pb-10">
           <div>
-            <p className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold tabular-nums">
-                {resultat.pourcentage}
+            <p className="flex items-baseline gap-1.5">
+              <span className="font-display text-5xl font-bold tabular-nums">
+                {pourcentage}
               </span>
               <span className="text-muted-foreground">% de compatibilité</span>
             </p>
@@ -111,12 +115,12 @@ export function PanneauDetail({ resultat, onFermer }: Proprietes) {
             cas rare.
           */}
           {resultat.avertissements.length > 0 && (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
-              <p className="flex items-center gap-2 text-xs font-medium text-amber-900">
+            <div className="rounded-xl border border-semantic/40 bg-semantic-soft p-4">
+              <p className="flex items-center gap-2 text-xs font-semibold text-semantic">
                 <AlertTriangle aria-hidden="true" className="size-4 shrink-0" />
                 Réserves de l'analyse
               </p>
-              <ul className="mt-2 space-y-1 pl-6 text-xs text-amber-900">
+              <ul className="mt-2 space-y-1 pl-6 text-xs">
                 {resultat.avertissements.map((avertissement, index) => (
                   <li key={index} className="list-disc">
                     {avertissement}
@@ -129,7 +133,7 @@ export function PanneauDetail({ resultat, onFermer }: Proprietes) {
           <Separator />
 
           <section>
-            <h3 className="text-sm font-semibold">
+            <h3 className="font-display text-sm font-semibold">
               Compétences requises{' '}
               <span className="font-normal text-muted-foreground">
                 ({requises.length})
@@ -141,10 +145,11 @@ export function PanneauDetail({ resultat, onFermer }: Proprietes) {
               </p>
             ) : (
               <ul className="mt-1">
-                {requises.map((competence) => (
+                {requises.map((competence, index) => (
                   <CompetenceExpliquee
                     key={competence.competenceOffre}
                     resultat={competence}
+                    index={index}
                   />
                 ))}
               </ul>
@@ -153,17 +158,18 @@ export function PanneauDetail({ resultat, onFermer }: Proprietes) {
 
           {souhaitees.length > 0 && (
             <section>
-              <h3 className="text-sm font-semibold">
+              <h3 className="font-display text-sm font-semibold">
                 Compétences souhaitées{' '}
                 <span className="font-normal text-muted-foreground">
                   ({souhaitees.length})
                 </span>
               </h3>
               <ul className="mt-1">
-                {souhaitees.map((competence) => (
+                {souhaitees.map((competence, index) => (
                   <CompetenceExpliquee
                     key={competence.competenceOffre}
                     resultat={competence}
+                    index={index}
                   />
                 ))}
               </ul>

@@ -90,14 +90,19 @@ const PAIRES: [string, string, number][] = [
   ['muted-foreground', 'card', 4.5],
   ['muted-foreground', 'muted', 4.5],
   ['secondary-foreground', 'secondary', 4.5],
-  ['accent-foreground', 'accent', 4.5],
   ['primary-foreground', 'primary', 4.5],
   ['destructive-foreground', 'destructive', 4.5],
   ['destructive', 'card', 4.5],
   ['primary', 'card', 4.5],
-  ['sidebar-foreground', 'sidebar', 4.5],
-  ['sidebar-muted', 'sidebar', 4.5],
-  ['sidebar-accent-foreground', 'sidebar-accent', 4.5],
+  // La surface d'encre : pied de page et tiroir de navigation sur telephone.
+  ['encre-foreground', 'encre', 4.5],
+  ['encre-muted', 'encre', 4.5],
+  ['encre-accent-foreground', 'encre-accent', 4.5],
+  ['encre-accent', 'encre', 4.5],
+  // Le jaune ne porte JAMAIS de texte : il est toujours un fond, et c'est
+  // l'encre qu'on ecrit dessus. Ces deux couples le verifient.
+  ['accent-foreground', 'accent', 4.5],
+  ['surligne-foreground', 'surligne', 4.5],
   // Les quatre étiquettes de §8, sur leur pastille et sur une carte
   ['exact', 'exact-soft', 4.5],
   ['alias', 'alias-soft', 4.5],

@@ -1,6 +1,7 @@
-import { Check, CircleDashed, Repeat2, Waypoints } from 'lucide-react'
+import { cn } from 'cn'
 import { BadgeSectionIncertaine } from '@/composants/BadgeSectionIncertaine'
-import type { CompetenceResultat, Etiquette } from '@/api/types'
+import { PastilleEtiquette } from '@/composants/etiquettes'
+import type { CompetenceResultat } from '@/api/types'
 
 /**
  * Une compétence de l'offre, son sort, et la preuve tirée du CV.
@@ -23,52 +24,48 @@ import type { CompetenceResultat, Etiquette } from '@/api/types'
  * absente. Il n'y a pas de pourcentage par compétence.
  */
 
-const ETIQUETTES: Record<
-  Etiquette,
-  { texte: string; icone: typeof Check; classe: string }
-> = {
-  // Le TEXTE accompagne toujours la couleur et l'icone : une pastille qui ne
-  // se distinguerait que par sa teinte serait illisible pour une personne
-  // daltonienne, et au videoprojecteur pour tout le monde.
-  EXACT: {
-    texte: 'Présente',
-    icone: Check,
-    classe: 'bg-exact-soft text-exact',
-  },
-  ALIAS: {
-    texte: 'Présente, écrite autrement',
-    icone: Repeat2,
-    classe: 'bg-alias-soft text-alias',
-  },
-  SEMANTIC: {
-    texte: 'Proche',
-    icone: Waypoints,
-    classe: 'bg-semantic-soft text-semantic',
-  },
-  MISSING: {
-    texte: 'Absente',
-    icone: CircleDashed,
-    classe: 'bg-missing-soft text-missing',
-  },
-}
+/*
+  La table des quatre etiquettes a ete DEPLACEE dans `composants/etiquettes.tsx`
+  a la refonte du 2026-12-15. Elle vivait ici, et son mot francais etait recopie
+  dans la fenetre « Comment le score est calcule » puis dans l'accueil : trois
+  ecritures pour quatre etiquettes que §8 fixe une fois.
+*/
 
 function virgule(valeur: number): string {
   return valeur.toFixed(2).replace('.', ',')
 }
 
-export function CompetenceExpliquee({ resultat }: { resultat: CompetenceResultat }) {
-  const { texte, icone: Icone, classe } = ETIQUETTES[resultat.etiquette]
+export function CompetenceExpliquee({
+  resultat,
+  /**
+   * Rang dans la liste, pour l'apparition décalée. Plafonné à l'appel : une
+   * offre de trente compétences ferait attendre la dernière une seconde et
+   * demie.
+   */
+  index = 0,
+}: {
+  resultat: CompetenceResultat
+  index?: number
+}) {
+  // Une competence ABSENTE porte un style distinct en plus de sa pastille :
+  // un filet a gauche et un nom en gris. La pastille garde son icone et son
+  // mot, qui restent les porteurs de l'information (§8, WCAG 1.4.1) -- la
+  // couleur et le filet ne font que les appuyer.
+  const absente = resultat.etiquette === 'MISSING'
 
   return (
-    <li className="border-b py-3 last:border-b-0">
+    <li
+      className={cn(
+        'anime-apparition border-b py-3 last:border-b-0',
+        absente && 'border-l-2 border-l-missing/30 pl-3',
+      )}
+      style={{ animationDelay: `${Math.min(index, 10) * 50}ms` }}
+    >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{resultat.competenceOffre}</span>
-        <span
-          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${classe}`}
-        >
-          <Icone aria-hidden="true" className="size-3" />
-          {texte}
+        <span className={cn('font-medium', absente && 'font-normal text-muted-foreground')}>
+          {resultat.competenceOffre}
         </span>
+        <PastilleEtiquette etiquette={resultat.etiquette} />
       </div>
 
       {/* Ce que le CV portait en face, quand ce n'est pas le meme mot. */}

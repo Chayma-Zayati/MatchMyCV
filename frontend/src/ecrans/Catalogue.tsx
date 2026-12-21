@@ -1,18 +1,28 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Building2, MapPin, X } from 'lucide-react'
-import { Card, CardContent } from '@/components/ui/card'
+import { Building2, Inbox, MapPin, SearchX } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { EnTetePage } from '@/composants/EnTetePage'
 import { EtatErreur } from '@/composants/EtatErreur'
-import { DOMAINES, TYPES_OFFRE, lireOffres } from '@/api/matchmycv'
+import {
+  FILTRE_VIDE,
+  FiltreOffres,
+  TOUS,
+  filtreActif,
+  type EtatFiltre,
+} from '@/composants/FiltreOffres'
+import { Surligne } from '@/composants/Surligne'
+import { TYPES_LISIBLES, nomDomaine } from '@/composants/libelles'
+import { lireOffres } from '@/api/matchmycv'
 import type { CompetenceOffre, Offre } from '@/api/types'
 
 /**
  * « Catalogue » — toutes les offres publiées dans l'application, SANS CV.
  *
- * Cinquième écran, ajouté le 2026-12-09 (**D-048**). §18 en décrivait quatre
- * plus « Mon CV » ; l'écart est consigné, et la raison tient en une phrase :
- * le classement montre déjà le catalogue ENTIER (D-040 l'exige), mais seulement
- * après le dépôt d'un CV, donc rien ne permettait de voir ce que
- * l'application contient avant d'y déposer un document personnel.
+ * Cinquième écran, ajouté le 2026-12-09 (**D-048**). Le classement montre déjà
+ * le catalogue ENTIER (D-040 l'exige), mais seulement après le dépôt d'un CV,
+ * donc rien ne permettait de voir ce que l'application contient avant d'y
+ * déposer un document personnel.
  *
  * **AUCUN SCORE, ET CE N'EST PAS UN OUBLI.** Un score n'existe qu'au regard
  * d'un CV (§9) ; en afficher un ici — ou une « popularité », ou un classement
@@ -34,20 +44,6 @@ interface Proprietes {
   cvCharge: boolean
 }
 
-/*
-  La liste vient de `matchmycv.ts`, partagee avec le formulaire de publication
-  (D-050) : deux copies divergeraient, et c'est un test Java qui tient celle-la
-  alignee sur `job.schema.json`.
-*/
-const TYPES: Record<string, string> = Object.fromEntries(
-  TYPES_OFFRE.map(({ valeur, libelle }) => [valeur, libelle]),
-)
-
-/** Le libellé lisible d'un domaine, ou la valeur brute si elle est inconnue. */
-function nomDomaine(valeur: string): string {
-  return DOMAINES.find((domaine) => domaine.valeur === valeur)?.libelle ?? valeur
-}
-
 function Pastilles({ competences }: { competences: CompetenceOffre[] }) {
   // Requises avant souhaitees, comme le panneau de detail : §13 impose cet
   // ordre, et ce n'est pas qu'une habitude -- une competence requise pese
@@ -56,22 +52,27 @@ function Pastilles({ competences }: { competences: CompetenceOffre[] }) {
   const souhaitees = competences.filter((c) => c.exigence === 'PREFERRED')
 
   return (
-    <div className="mt-3 space-y-2">
+    <div className="mt-4 space-y-3">
       {[
-        { titre: 'Requises', liste: requises },
-        { titre: 'Souhaitées', liste: souhaitees },
+        { titre: 'Requises', liste: requises, pointille: false },
+        { titre: 'Souhaitées', liste: souhaitees, pointille: true },
       ]
         .filter(({ liste }) => liste.length > 0)
-        .map(({ titre, liste }) => (
+        .map(({ titre, liste, pointille }) => (
           <div key={titre}>
             <h3 className="text-xs font-medium text-muted-foreground">
               {titre} ({liste.length})
             </h3>
-            <ul className="mt-1 flex flex-wrap gap-1.5">
+            <ul className="mt-1.5 flex flex-wrap gap-1.5">
               {liste.map((competence) => (
                 <li
                   key={competence.competenceId}
-                  className="rounded-md border border-input px-2 py-0.5 text-xs"
+                  className={
+                    'rounded-md px-2 py-0.5 text-xs ' +
+                    (pointille
+                      ? 'border border-dashed border-input text-muted-foreground'
+                      : 'bg-muted font-medium')
+                  }
                   // L'ECRITURE DE L'OFFRE est affichee, l'identifiant canonique
                   // est en infobulle : c'est la normalisation de §7.4 rendue
                   // visible, et c'est un argument d'explicabilite.
@@ -87,31 +88,16 @@ function Pastilles({ competences }: { competences: CompetenceOffre[] }) {
   )
 }
 
-const TOUS = '__tous__'
-
 /**
- * Le filtre, demande le 2026-12-09 (D-049).
- *
- * Il porte sur le CATALOGUE, pas sur le classement. La distinction n'est pas
- * cosmetique : D-044 a ecarte les filtres du classement et D-040 EXIGE que le
- * catalogue entier y soit classe, quel que soit son effectif. Filtrer un
- * classement cacherait des offres dont le rang est le resultat publie ; filtrer
- * une liste descriptive ne cache aucun resultat.
- *
- * Les listes deroulantes sont construites a partir des offres RECUES, pas des
- * douze domaines du schema : proposer un domaine qui ne rendrait aucune offre
- * donnerait l'impression d'un catalogue vide.
+ * Le filtrage lui-même. Il est ici, et non dans `FiltreOffres`, parce que
+ * c'est l'écran qui détient la liste : le composant de commandes n'a pas à
+ * connaître la forme d'une offre.
  */
-function filtrer(
-  offres: Offre[],
-  type: string,
-  domaine: string,
-  texte: string,
-): Offre[] {
-  const recherche = texte.trim().toLowerCase()
+function filtrer(offres: Offre[], filtre: EtatFiltre): Offre[] {
+  const recherche = filtre.texte.trim().toLowerCase()
   return offres.filter((offre) => {
-    if (type !== TOUS && offre.type !== type) return false
-    if (domaine !== TOUS && offre.domaine !== domaine) return false
+    if (filtre.type !== TOUS && offre.type !== filtre.type) return false
+    if (filtre.domaine !== TOUS && offre.domaine !== filtre.domaine) return false
     if (recherche === '') return true
     // La recherche porte sur ce qui est AFFICHE, plus les ecritures des
     // competences : chercher « java » doit trouver une offre qui le demande.
@@ -133,9 +119,7 @@ export function Catalogue({ cvCharge }: Proprietes) {
   // decider si reessayer a un sens, et rend le message du serveur tel quel.
   const [erreur, setErreur] = useState<unknown>(null)
   const [tentative, setTentative] = useState(0)
-  const [type, setType] = useState(TOUS)
-  const [domaine, setDomaine] = useState(TOUS)
-  const [texte, setTexte] = useState('')
+  const [filtre, setFiltre] = useState<EtatFiltre>(FILTRE_VIDE)
 
   const reessayer = useCallback(() => {
     setErreur(null)
@@ -161,10 +145,10 @@ export function Catalogue({ cvCharge }: Proprietes) {
   }, [tentative])
 
   const visibles = useMemo(
-    () => (offres === null ? null : filtrer(offres, type, domaine, texte)),
-    [offres, type, domaine, texte],
+    () => (offres === null ? null : filtrer(offres, filtre)),
+    [offres, filtre],
   )
-  const filtreActif = type !== TOUS || domaine !== TOUS || texte.trim() !== ''
+  const actif = filtreActif(filtre)
 
   // Construites depuis les offres RECUES : une option qui ne rendrait rien
   // ferait croire a un catalogue vide.
@@ -177,164 +161,152 @@ export function Catalogue({ cvCharge }: Proprietes) {
     [offres],
   )
 
-  function reinitialiser() {
-    setType(TOUS)
-    setDomaine(TOUS)
-    setTexte('')
-  }
-
   return (
-    <section className="max-w-3xl">
-      <h1 className="text-2xl font-semibold">Catalogue</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Les opportunités publiées dans l’application. Aucun score ici : un score n’existe
-        qu’au regard d’un CV.{' '}
-        {cvCharge
-          ? 'Votre classement est dans « Classement ».'
-          : 'Déposez un CV pour les voir classées et expliquées.'}
-      </p>
+    <div className="space-y-8">
+      <EnTetePage
+        eyebrow="Catalogue · ouvert à tous"
+        titre={
+          <>
+            Les offres, <Surligne>sans déposer</Surligne> de CV.
+          </>
+        }
+        introduction="Les opportunités publiées dans l’application, avec les compétences que le moteur y a reconnues. Aucun score ici : un score n’existe qu’au regard d’un CV."
+        actions={
+          cvCharge ? (
+            <Button asChild variant="outline">
+              <Link to="/classement">Votre classement est dans « Classement »</Link>
+            </Button>
+          ) : (
+            <Button asChild>
+              <Link to="/depot">Déposez un CV pour les voir classées</Link>
+            </Button>
+          )
+        }
+      />
 
-      {erreur !== null && (
-        <div className="mt-6">
-          <EtatErreur erreur={erreur} onReessayer={reessayer} />
-        </div>
-      )}
+      {erreur !== null && <EtatErreur erreur={erreur} onReessayer={reessayer} />}
 
-      {/*
-        LE FILTRE. Des <select> et un <input> natifs : ils sont accessibles au
-        clavier sans une ligne de code, annonces par les lecteurs d'ecran, et
-        n'ajoutent aucune dependance. Chaque commande porte un <label> VISIBLE
-        -- un placeholder seul disparait des qu'on tape.
-      */}
-      {offres !== null && offres.length > 0 && (
-        <div className="mt-6 flex flex-wrap items-end gap-3 rounded-lg border p-3">
-          <div className="min-w-[12rem] flex-1">
-            <label htmlFor="filtre-texte" className="block text-xs font-medium">
-              Rechercher
-            </label>
-            <input
-              id="filtre-texte"
-              type="search"
-              value={texte}
-              onChange={(evenement) => setTexte(evenement.target.value)}
-              placeholder="titre, entreprise, compétence…"
-              className="mt-1 w-full rounded-md border border-input px-2 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            />
+      <div className="grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+        {offres !== null && offres.length > 0 ? (
+          <FiltreOffres
+            filtre={filtre}
+            onChangement={setFiltre}
+            typesPresents={typesPresents}
+            domainesPresents={domainesPresents}
+          />
+        ) : (
+          // Rien a filtrer : la colonne reste vide plutot que de montrer des
+          // commandes qui ne pourraient agir sur aucune offre.
+          <div className="hidden lg:block" />
+        )}
+
+        <div className="min-w-0">
+          {/*
+            La region est ANNONCEE : l'appel prend un instant et rien ne bouge
+            au clavier pendant ce temps, et le nombre d'offres change ensuite a
+            chaque frappe dans le filtre -- une personne qui ne voit pas la
+            liste doit l'entendre.
+          */}
+          <div role="status" aria-live="polite">
+            {offres === null && erreur === null && (
+              <p className="text-sm text-muted-foreground">Chargement du catalogue…</p>
+            )}
+            {offres !== null && visibles !== null && (
+              <p className="text-sm text-muted-foreground">
+                {actif
+                  ? `${visibles.length} offre${visibles.length > 1 ? 's' : ''} sur ${offres.length}.`
+                  : `${offres.length} offre${offres.length > 1 ? 's' : ''} publiée${offres.length > 1 ? 's' : ''}.`}
+              </p>
+            )}
           </div>
 
-          <div>
-            <label htmlFor="filtre-type" className="block text-xs font-medium">
-              Type
-            </label>
-            <select
-              id="filtre-type"
-              value={type}
-              onChange={(evenement) => setType(evenement.target.value)}
-              className="mt-1 rounded-md border border-input px-2 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              <option value={TOUS}>Tous</option>
-              {typesPresents.map((valeur) => (
-                <option key={valeur} value={valeur}>
-                  {TYPES[valeur] ?? valeur}
-                </option>
+          {visibles !== null && visibles.length === 0 && offres !== null && (
+            /*
+              L'ÉTAT VIDE, ET SON ILLUSTRATION RESTE UNE ICÔNE.
+
+              Elle est `aria-hidden` : c'est la PHRASE qui porte l'information,
+              et elle dit toujours l'effectif réel du catalogue. Sans ce
+              rappel, une liste vide se lirait « l'application ne contient
+              rien » alors que seul le filtre ne rend rien (D-049).
+
+              Deux cas distincts, deux icônes : un catalogue réellement vide
+              n'est pas un filtre trop étroit, et les confondre enverrait
+              chercher le problème du mauvais côté.
+            */
+            <div className="anime-apparition mt-4 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-input px-6 py-10 text-center">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+                {offres.length === 0 ? (
+                  <Inbox aria-hidden="true" className="size-5" />
+                ) : (
+                  <SearchX aria-hidden="true" className="size-5" />
+                )}
+              </span>
+              <p className="max-w-sm text-sm text-muted-foreground">
+                {offres.length === 0
+                  ? 'Le catalogue ne contient aucune offre pour le moment.'
+                  : `Aucune offre ne correspond à ce filtre. Le catalogue en compte ${offres.length}.`}
+              </p>
+            </div>
+          )}
+
+          {visibles !== null && (
+            <ul className="mt-4 grid gap-4">
+              {visibles.map((offre, index) => (
+                /*
+                  LA CLÉ EST L'IDENTIFIANT DE L'OFFRE, ET C'EST CE QUI REND LE
+                  FILTRAGE SUPPORTABLE. React conserve alors le nœud d'une
+                  offre qui survit au filtre : elle ne rejoue pas son
+                  apparition à chaque frappe. Seules celles qui ENTRENT dans le
+                  résultat sont montées, donc animées — c'est exactement la
+                  transition voulue quand le résultat change, et rien de plus.
+                  Une clé fondée sur l'index ferait clignoter toute la liste.
+                */
+                <li key={offre.id}>
+                  <article
+                    /*
+                      Surélévation au survol : de l'ombre et deux pixels, pas
+                      de `cursor-pointer`. La carte n'est pas cliquable — il
+                      n'y a aucun lien vers l'offre, la donnée n'existe pas
+                      (§28, D-049) — et un curseur de main promettrait une
+                      destination qui n'existe pas.
+                    */
+                    className="anime-apparition rounded-2xl bg-card p-5 ring-1 ring-foreground/10 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(24,20,10,0.04),0_10px_28px_-14px_rgba(24,20,10,0.3)]"
+                    style={{ animationDelay: `${Math.min(index, 6) * 55}ms` }}
+                  >
+                    <h2 className="font-display text-base font-semibold text-balance">
+                      {offre.titre}
+                    </h2>
+
+                    <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <Building2 aria-hidden="true" className="size-3.5" />
+                        {offre.entreprise}
+                      </span>
+                      {offre.localisation !== null && offre.localisation !== '' && (
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin aria-hidden="true" className="size-3.5" />
+                          {offre.localisation}
+                        </span>
+                      )}
+                      <span>{TYPES_LISIBLES[offre.type] ?? offre.type}</span>
+                      <span>{nomDomaine(offre.domaine)}</span>
+                      <span className="font-mono text-[0.7rem]">{offre.offreId}</span>
+                    </p>
+
+                    {offre.competences.length > 0 ? (
+                      <Pastilles competences={offre.competences} />
+                    ) : (
+                      <p className="mt-3 text-xs italic text-muted-foreground">
+                        Aucune compétence extraite de cette offre.
+                      </p>
+                    )}
+                  </article>
+                </li>
               ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filtre-domaine" className="block text-xs font-medium">
-              Domaine
-            </label>
-            <select
-              id="filtre-domaine"
-              value={domaine}
-              onChange={(evenement) => setDomaine(evenement.target.value)}
-              className="mt-1 rounded-md border border-input px-2 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              <option value={TOUS}>Tous</option>
-              {domainesPresents.map((valeur) => (
-                <option key={valeur} value={valeur}>
-                  {nomDomaine(valeur)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {filtreActif && (
-            <button
-              type="button"
-              onClick={reinitialiser}
-              className="inline-flex items-center gap-1.5 rounded-md border border-input px-2 py-1.5 text-sm hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              <X aria-hidden="true" className="size-3.5" />
-              Tout afficher
-            </button>
+            </ul>
           )}
         </div>
-      )}
-
-      {/*
-        La region est ANNONCEE : l'appel prend un instant et rien ne bouge au
-        clavier pendant ce temps, et le nombre d'offres change ensuite a chaque
-        frappe dans le filtre -- une personne qui ne voit pas la liste doit
-        l'entendre. Meme correction que le classement et l'offre collee.
-      */}
-      <div role="status" aria-live="polite" className="mt-6">
-        {offres === null && erreur === null && (
-          <p className="text-sm text-muted-foreground">Chargement du catalogue…</p>
-        )}
-        {offres !== null && visibles !== null && (
-          <p className="text-sm text-muted-foreground">
-            {filtreActif
-              ? `${visibles.length} offre${visibles.length > 1 ? 's' : ''} sur ${offres.length}.`
-              : `${offres.length} offre${offres.length > 1 ? 's' : ''} publiée${offres.length > 1 ? 's' : ''}.`}
-          </p>
-        )}
       </div>
-
-      {visibles !== null && visibles.length === 0 && (
-        <p className="mt-4 text-sm text-muted-foreground">
-          Aucune offre ne correspond à ce filtre. Le catalogue en compte {offres?.length ?? 0}.
-        </p>
-      )}
-
-      {visibles !== null && (
-        <ul className="mt-4 grid gap-4">
-          {visibles.map((offre) => (
-            <li key={offre.id}>
-              <Card>
-                <CardContent className="pt-6">
-                  <h2 className="text-base font-semibold">{offre.titre}</h2>
-
-                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1">
-                      <Building2 aria-hidden="true" className="size-3.5" />
-                      {offre.entreprise}
-                    </span>
-                    {offre.localisation !== null && offre.localisation !== '' && (
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin aria-hidden="true" className="size-3.5" />
-                        {offre.localisation}
-                      </span>
-                    )}
-                    <span>{TYPES[offre.type] ?? offre.type}</span>
-                    <span>{nomDomaine(offre.domaine)}</span>
-                    <span className="font-mono text-[0.7rem]">{offre.offreId}</span>
-                  </p>
-
-                  {offre.competences.length > 0 ? (
-                    <Pastilles competences={offre.competences} />
-                  ) : (
-                    <p className="mt-3 text-xs italic text-muted-foreground">
-                      Aucune compétence extraite de cette offre.
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+    </div>
   )
 }

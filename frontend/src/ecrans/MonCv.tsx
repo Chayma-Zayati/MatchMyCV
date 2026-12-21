@@ -1,7 +1,8 @@
 import { AlertTriangle } from 'lucide-react'
-import { Navigate } from 'react-router-dom'
-import { Card, CardContent } from '@/components/ui/card'
+import { Link, Navigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
 import { BadgeSectionIncertaine } from '@/composants/BadgeSectionIncertaine'
+import { EnTetePage } from '@/composants/EnTetePage'
 import type { CompetenceCv, Cv, Preuve } from '@/api/types'
 
 /**
@@ -39,20 +40,47 @@ function reserveDeDecoupage(preuves: Preuve[]): boolean {
 
 export function MonCv({ cv }: Proprietes) {
   // Sans CV, il n'y a rien à montrer. Retour au dépôt plutôt qu'un écran vide.
-  if (cv === null) return <Navigate to="/" replace />
+  if (cv === null) return <Navigate to="/depot" replace />
 
   const competences = [...cv.skills].sort((a, b) => a.skillId.localeCompare(b.skillId))
 
   return (
-    <section className="max-w-3xl">
-      <h1 className="text-2xl font-semibold">Mon CV</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Ce que l'extraction a compris de <span className="font-medium">{cv.label}</span>,
-        sans aucune offre. {cv.skills.length} compétence
-        {cv.skills.length > 1 ? 's' : ''}, {cv.projects.length} projet
-        {cv.projects.length > 1 ? 's' : ''}, {cv.education.length} formation
-        {cv.education.length > 1 ? 's' : ''}.
-      </p>
+    <div className="space-y-8">
+      <EnTetePage
+        eyebrow="Parcours candidate · ce que le moteur a lu"
+        titre="Mon CV"
+        introduction={
+          <>
+            Ce que l’extraction a compris de{' '}
+            <span className="font-medium text-foreground">{cv.label}</span>, sans
+            aucune offre. C’est le seul écran où votre CV est montré tel que le
+            moteur l’a lu : un terme mal extrait se repère ici, pas dans un
+            classement.
+          </>
+        }
+        actions={
+          <Button asChild>
+            <Link to="/classement">Voir le classement</Link>
+          </Button>
+        }
+      />
+
+      {/* Trois nombres, parce que ce sont les trois entrees du score qui
+          viennent du CV (§9.1, §9.2, §9.3). */}
+      <dl className="grid gap-3 sm:grid-cols-3">
+        {[
+          { cle: 'Compétences extraites', valeur: cv.skills.length },
+          { cle: 'Projets détectés', valeur: cv.projects.length },
+          { cle: 'Formations', valeur: cv.education.length },
+        ].map(({ cle, valeur }) => (
+          <div key={cle} className="rounded-2xl bg-card p-5 ring-1 ring-foreground/10">
+            <dt className="eyebrow">{cle}</dt>
+            <dd className="mt-1 font-display text-3xl font-bold tabular-nums">
+              {valeur}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       {/*
         Les avertissements du moteur, VISIBLES SANS RIEN DEPLIER. Six CV de test
@@ -60,12 +88,12 @@ export function MonCv({ cv }: Proprietes) {
         donnerait une fausse impression de surete.
       */}
       {cv.warnings.length > 0 && (
-        <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-amber-900">
+        <div className="rounded-2xl border border-semantic/40 bg-semantic-soft p-5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-semantic">
             <AlertTriangle aria-hidden="true" className="size-4 shrink-0" />
             Ce que le moteur signale sur ce CV
           </h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-900">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {cv.warnings.map((avertissement, index) => (
               <li key={index}>{avertissement}</li>
             ))}
@@ -129,20 +157,20 @@ export function MonCv({ cv }: Proprietes) {
             ))}
           </ul>
         )}
-        <p className="mt-3 text-xs text-muted-foreground">
+        <p className="mt-4 text-xs text-muted-foreground">
           Le <strong>niveau</strong> du diplôme (Licence, Master, ingénieur) n'entre pas
           dans le sous-score Formation : seul le <strong>domaine</strong> compte, comparé
           à celui de l'offre.
         </p>
       </Section>
 
-      <p className="mt-8 text-xs text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {cv.synthetic
           ? 'Ce CV est déclaré synthétique.'
           : 'Ce CV est déclaré non synthétique.'}{' '}
         Déposé le {new Date(cv.createdAt).toLocaleString('fr-FR')}.
       </p>
-    </section>
+    </div>
   )
 }
 
@@ -193,7 +221,7 @@ function CompetenceDuCv({ competence }: { competence: CompetenceCv }) {
                 {preuve.sectionTitle ?? preuve.section}
               </span>
               {!preuve.sectionReliable && (
-                <span className="text-amber-800"> (découpage incertain)</span>
+                <span className="font-medium text-semantic"> (découpage incertain)</span>
               )}
               <span className="block italic">« {preuve.excerpt} »</span>
             </li>
@@ -206,12 +234,10 @@ function CompetenceDuCv({ competence }: { competence: CompetenceCv }) {
 
 function Section({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
-    <Card className="mt-6">
-      <CardContent className="pt-6">
-        <h2 className="text-sm font-semibold">{titre}</h2>
-        <div className="mt-3">{children}</div>
-      </CardContent>
-    </Card>
+    <section className="rounded-2xl bg-card p-6 ring-1 ring-foreground/10">
+      <h2 className="font-display text-base font-semibold">{titre}</h2>
+      <div className="mt-4">{children}</div>
+    </section>
   )
 }
 

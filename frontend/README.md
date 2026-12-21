@@ -28,6 +28,16 @@ un module pendant la collecte.
 test exécuté — relancer une fois. Si elle persiste, ce n'est pas l'aléa. Un
 échec réel ne fait jamais tomber les six fichiers avant le premier test.
 
+**Mise à jour du 2026-12-15 : « relancer une fois » ne suffit plus toujours.** La
+signature est apparue **quatre fois de suite** sur la suite complète, cache Vite
+vidé compris, alors que **chaque fichier passait isolément** et que les deux
+moitiés de la suite passaient aussi (8 fichiers / 90 tests, puis 7 / 97). La
+cinquième exécution complète est verte, 192 tests. La conduite à tenir devient
+donc : **relancer, et si cela persiste, lancer un seul fichier avant
+d'enquêter**. Un fichier seul qui passe sépare l'aléa d'un vrai échec en une
+exécution — et c'est le contrôle qui manquait, puisque la signature a déjà
+masqué un échec réel une fois.
+
 **Ce qui a été tenté, et ce qu'on en sait.** Trois tentatives, dans cet ordre :
 
 1. **2026-12-06** — pré-déclarer les paquets que l'optimiseur découvrait
@@ -73,6 +83,30 @@ reproduit pas à la demande** :
 | `vite.config.ts` modifié, avec l'exclusion | 3 | tous verts |
 | cache vidé, **optimiseur désactivé** (2026-12-08) | 5 | tous verts |
 | fichier de test modifié, optimiseur désactivé | 2 | tous verts |
+
+**Observation du 2026-12-15 (refonte de l'interface, D-051), et elle est plus
+précise que tout ce qui précède.** Sur une journée où presque chaque fichier de
+`src/` a été réécrit, l'aléa s'est manifesté **une douzaine de fois**, avec une
+régularité que les tentatives précédentes n'avaient pas vue :
+
+> **une exécution qui suit la modification d'un fichier SOURCE échoue souvent ;
+> relancer une ou deux fois suffit, sans rien changer d'autre.**
+
+Le compte exact de relances n'est pas fixe : une fois sur deux une seule suffit,
+et il est arrivé que **deux** exécutions tombent d'affilée avant une troisième
+verte (139 tests). C'est à distinguer de la ligne « fichier de **test** modifié »
+du tableau ci-dessus, restée verte quatre fois : ce qui semble compter est le
+changement du **graphe de modules sous test**, pas celui du fichier de test. Les deux
+signatures connues apparaissent indifféremment, toujours **avant le premier
+test**, avec `Tests no tests`.
+
+Ce n'est toujours **pas une cause mesurée**, et aucune mesure n'en est déduite :
+la quatrième tentative n'a pas eu lieu, le gel des fonctionnalités tenant encore.
+Ce que cela change est pratique : relancer une fois après une modification de
+source n'est plus un réflexe au hasard, c'est la conduite attendue. Vider
+`node_modules/.vite` a parfois suffi, parfois non — donc ce n'est pas non plus
+un remède.
+
 | à chaud, optimiseur désactivé | 2 | tous verts |
 
 Les trois occurrences du 2026-12-07 sont survenues juste après une écriture — deux

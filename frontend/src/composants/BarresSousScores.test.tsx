@@ -89,4 +89,35 @@ describe('les quatre barres', () => {
     // Surtout pas « 0 % » : une absence d'information n'est pas une mesure.
     expect(screen.queryByText('0 %')).not.toBeInTheDocument()
   })
+
+  /*
+    LA BARRE S'ARRÊTE SUR LA VALEUR DU MOTEUR, ET NULLE PART AILLEURS.
+
+    Le remplissage est une animation CSS qui part de −100 % et finit sur
+    `--decalage`. Ce test vérifie que cette borne d'arrivée est bien
+    `-(100 − valeur) %`, c'est-à-dire exactement la position que Radix pose
+    déjà pour la valeur reçue. Sans elle, l'animation pourrait s'achever sur un
+    autre remplissage que le score — une valeur « plus impressionnante » qui ne
+    serait plus celle du moteur.
+  */
+  it('fait finir l’animation sur la position du score reçu', () => {
+    const { container } = render(
+      <BarresSousScores
+        sousScores={{ skills: 0.4286, projects: 0, education: 1, global: 0.7047 }}
+      />,
+    )
+
+    const barres = [...container.querySelectorAll('[data-slot="progress"]')]
+    const bornes = barres.map((b) => b.getAttribute('style'))
+
+    // 43 %, 0 %, 100 %, 70 % -> les quatre bornes correspondantes.
+    expect(bornes[0]).toContain('--decalage: -57%')
+    expect(bornes[1]).toContain('--decalage: -100%')
+    expect(bornes[2]).toContain('--decalage: -0%')
+    expect(bornes[3]).toContain('--decalage: -30%')
+
+    for (const barre of barres) {
+      expect(barre.className).toContain('anime-barre')
+    }
+  })
 })

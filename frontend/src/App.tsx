@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { Disposition } from '@/composants/Disposition'
+import { Accueil } from '@/ecrans/Accueil'
 import { Catalogue } from '@/ecrans/Catalogue'
 import { PublierOffre } from '@/ecrans/PublierOffre'
 import { Classement as EcranClassement } from '@/ecrans/Classement'
@@ -61,8 +62,15 @@ export default function App() {
           />
         }
       >
+        {/*
+          L'ACCUEIL ET LE DEPOT SONT DEUX PAGES (refonte du 2026-12-15).
+          `/` portait le depot : la premiere chose qu'on voyait en arrivant
+          etait une zone de depot de document personnel, avant toute
+          explication de ce qui en serait fait.
+        */}
+        <Route path="/" element={<Accueil />} />
         <Route
-          path="/"
+          path="/depot"
           element={<DepotCv configuration={configuration} onDepose={surDepot} />}
         />
         {/* Les deux chemins rendent le MEME ecran : le detail est un panneau

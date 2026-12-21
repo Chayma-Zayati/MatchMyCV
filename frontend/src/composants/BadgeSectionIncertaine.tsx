@@ -17,12 +17,17 @@ import { AlertTriangle } from 'lucide-react'
  * Un seul composant pour les deux écrans, et c'est volontaire : deux badges
  * rédigés séparément finiraient par ne plus dire la même chose de la même
  * réserve.
+ *
+ * La couleur vient du jeton `semantic`, celui de l'étiquette « Proche », et
+ * non d'une teinte Tailwind écrite en dur : c'est la seule des quatre dont le
+ * contraste a été mesuré pour porter du texte sur son fond pâle (4,81:1), et
+ * une valeur en dur échapperait au test des contrastes.
  */
 export function BadgeSectionIncertaine({ className }: { className?: string }) {
   return (
     <p
       className={
-        'inline-flex items-center gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-xs text-amber-900' +
+        'inline-flex items-center gap-1 rounded bg-semantic-soft px-1.5 py-0.5 text-xs text-semantic' +
         (className ? ' ' + className : '')
       }
     >

@@ -215,6 +215,71 @@ describe("l'écran Publier une opportunité", () => {
     expect(publier).not.toHaveBeenCalled()
   })
 
+  it('marque VISIBLEMENT les champs obligatoires, et eux seuls', () => {
+    const { container } = afficher()
+
+    // Cinq champs obligatoires (§18.6) : intitule, entreprise, type, domaine,
+    // texte. La localisation est facultative -- un asterisque de plus la
+    // rendrait obligatoire a l'ecran sans l'etre dans le code.
+    const etoiles = container.querySelectorAll('label span[aria-hidden="true"]')
+    expect(etoiles).toHaveLength(5)
+    for (const etoile of etoiles) {
+      expect(etoile).toHaveTextContent('*')
+      expect(etoile.className).toContain('text-destructive')
+    }
+    // L'asterisque n'est pas l'information : `required` l'est.
+    expect(screen.getByLabelText(/intitulé du poste/i)).toBeRequired()
+    expect(screen.getByLabelText(/localisation/i)).not.toBeRequired()
+  })
+
+  it('pose une transition de bordure sur chaque champ, jamais sur un seul écran', () => {
+    afficher()
+
+    for (const champ of [
+      screen.getByLabelText(/intitulé du poste/i),
+      screen.getByLabelText(/^domaine/i),
+      screen.getByLabelText(/texte de l’offre/i),
+    ]) {
+      // Les trois formes de champ partagent `CLASSES_CHAMP` : la transition y
+      // est ecrite une fois, donc elle vaut aussi pour les autres ecrans.
+      expect(champ.className).toContain('transition-[border-color,box-shadow]')
+      expect(champ.className).toContain('border-input')
+    }
+  })
+
+  it('n’ajoute AUCUN tag de compétence saisi à la main, même après succès', async () => {
+    publier.mockResolvedValue(PUBLIEE)
+    afficher()
+    await remplir()
+    await userEvent.click(screen.getByRole('button', { name: /publier l’offre/i }))
+
+    await waitFor(() => expect(screen.getByText(/offre publiée/i)).toBeInTheDocument())
+
+    // Les pastilles sont celles que le MOTEUR rend : ni champ pour en ajouter,
+    // ni bouton pour en retirer. §18.6 et D-050 -- une offre corrigee a la main
+    // ne dirait plus ce que le moteur en a compris.
+    expect(screen.queryByLabelText(/ajouter une compétence|compétence/i)).toBeNull()
+    expect(screen.queryByRole('button', { name: /ajouter|retirer|supprimer/i })).toBeNull()
+    expect(screen.getByText('Java')).toBeInTheDocument()
+  })
+
+  it('fait apparaître les pastilles du moteur une à une, requises d’abord', async () => {
+    publier.mockResolvedValue(PUBLIEE)
+    afficher()
+    await remplir()
+    await userEvent.click(screen.getByRole('button', { name: /publier l’offre/i }))
+
+    await waitFor(() => expect(screen.getByText(/offre publiée/i)).toBeInTheDocument())
+
+    // Le decalage suit le RANG, et la file des souhaitees reprend apres les
+    // requises : une pastille souhaitee ne peut pas apparaitre avant une
+    // requise. 2 requises, donc la souhaitee est la troisieme (2 x 45 ms).
+    expect(screen.getByText('Java')).toHaveStyle({ animationDelay: '0ms' })
+    expect(screen.getByText('Spring Boot')).toHaveStyle({ animationDelay: '45ms' })
+    expect(screen.getByText('Docker')).toHaveStyle({ animationDelay: '90ms' })
+    expect(screen.getByText('Docker').className).toContain('anime-apparition')
+  })
+
   it('annonce l’attente dans une région vocalisée', async () => {
     publier.mockReturnValue(new Promise(() => {}))
     afficher()

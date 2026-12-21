@@ -1,4 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card'
+import { ETIQUETTES, ORDRE_ETIQUETTES } from '@/composants/etiquettes'
 import type { ConfigurationGelee } from '@/api/types'
 
 /**
@@ -111,18 +112,17 @@ export function CommentLeScoreEstCalcule({
         <div className="border-t pt-3">
           <h3 className="text-xs font-semibold">Les quatre étiquettes</h3>
           <dl className="mt-2 space-y-1 text-xs text-muted-foreground">
-            {[
-              ['EXACT', 'Présente', 'écrite comme dans l’offre'],
-              ['ALIAS', 'Présente, écrite autrement', '« Postgres » pour « PostgreSQL »'],
-              ['SEMANTIC', 'Proche', 'rapprochée par le sens, au-dessus du seuil'],
-              ['MISSING', 'Absente', 'sous le seuil : aucun crédit'],
-            ].map(([code, mot, detail]) => (
+            {/* Lues dans la MEME table que les pastilles des ecrans de
+                resultat : le glossaire ne peut pas dire autre chose que ce
+                qui est affiche. */}
+            {ORDRE_ETIQUETTES.map((code) => (
               <div key={code} className="flex gap-2">
                 <dt className="w-20 shrink-0 font-mono text-[0.7rem] text-foreground">
                   {code}
                 </dt>
                 <dd className="min-w-0">
-                  <span className="text-foreground">{mot}</span> — {detail}
+                  <span className="text-foreground">{ETIQUETTES[code].texte}</span> —{' '}
+                  {ETIQUETTES[code].detail}
                 </dd>
               </div>
             ))}

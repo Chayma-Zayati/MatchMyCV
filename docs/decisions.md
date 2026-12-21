@@ -10,6 +10,163 @@ ne descendent ici qu'une fois tranchées.
 
 ---
 
+## 2026-12-15 — l'interface
+
+### D-051 — refonte visuelle : identité d'une maquette, organisation de l'autre
+
+**Demande.** Deux vidéos de maquette, à combiner sans copier ni l'une ni l'autre : l'**identité
+visuelle** de la première (« SurLigne », jaune surligneur) et l'**organisation des
+fonctionnalités** de la seconde (« Affinité » : une page par fonction, navigation en haut,
+pages en deux colonnes).
+
+**Décision.** Les deux références sont appliquées **séparément**, chacune sur ce qu'elle
+apporte, et non mélangées écran par écran.
+
+- **Couleur et typographie** : fond crème, encre sombre pour les actions, et un jaune qui est
+  toujours un **fond** — surlignage d'un mot du titre, pastille du logo, puce d'une étape — et
+  jamais une couleur de texte. Un jaune assez foncé pour porter du texte à 4,5:1 ne serait plus
+  un jaune ; c'est la raison technique, et elle est vérifiée par
+  `src/test/contrastes.test.ts`, passé de 26 à **28 couples mesurés**.
+- **Organisation** : barre de navigation **horizontale** à la place de la barre latérale
+  sombre, **deux groupes séparés par un filet** (parcours candidate / espace entreprise,
+  D-050), et une **page d'accueil** distincte du dépôt.
+
+**Ce qui change dans le périmètre : un écran, et un seul.** `/` portait le **dépôt du CV** :
+la première chose que voyait une personne arrivant sur l'application était une zone de dépôt
+de document personnel, avant qu'aucune page n'ait expliqué ce qui en serait fait. L'accueil
+prend `/`, le dépôt passe à `/depot`. **Aucun appel d'API n'est ajouté** : l'accueil ne lit
+rien et n'appelle rien.
+
+**La contrainte principale de l'accueil est de NE RIEN INVENTER.** Les deux maquettes y
+montrent une carte de résultat avec des scores d'exemple (« 94 % », « 92 », « 84 »). Un score
+n'existe qu'au regard d'un CV (§9) : en afficher un sur une page qui n'en a aucun serait
+montrer une valeur que le moteur n'a jamais calculée. La carte de droite montre donc ce qu'il
+y a de vrai à montrer sans CV — **le vocabulaire des quatre étiquettes de §8**, lu dans la
+même table que les écrans de résultat. Un test vérifie qu'aucun `%` n'apparaît sur cet écran.
+
+**Architecture.** Douze composants partagés sont extraits, dont trois qui refermaient des
+recopies déjà divergentes : `champs.tsx` (onze copies de champ, trois hauteurs et deux rayons
+différents), `etiquettes.tsx` (la table de §8 était écrite à trois endroits) et `libelles.ts`
+(« internship → Stage » l'était à deux). `Disposition` ne fait plus que composer : la
+navigation et le pied de page sont des composants à part.
+
+**Un déplacement de module, pour une raison de test.** `TYPES_OFFRE` et `DOMAINES` passent de
+`api/matchmycv.ts` à `api/referentiels.ts`, et sont ré-exportés. Ce sont des **données**, pas
+des appels : un test d'écran qui simule le module réseau les perdait, et un composant partagé
+qui les lit n'a aucune raison d'être affecté par cette simulation.
+
+**Ce que la refonte ne touche pas.** Aucun fichier hors de `frontend/src/`. Le moteur reste
+gelé (D-039), aucun appel d'API n'est modifié, et les règles qui ont une moitié fonctionnelle
+sont toutes tenues par les tests qui les gardaient déjà : aucun score sur le catalogue, aucun
+retri côté client, rang affiché (D-041), preuves en clair (D-044), aucun champ d'adresse
+(§28, D-049), domaine facultatif et « non évaluable » distinct d'un zéro (D-043). **139 tests
+Vitest** (134 → 139), `npm run build` vert.
+
+**Complément du 2026-12-15 (soir) — l'illustration animée de l'accueil.** Demande suivante :
+rendre l'illustration vivante (carte centrale flottante, cartes satellites en apparition
+décalée, barre qui se remplit, pourcentage compté depuis zéro). Fait, et **la règle « aucun
+pourcentage sur l'accueil » est remplacée**, pas contournée : elle devient « aucun pourcentage
+qui puisse passer pour un résultat ». Les chiffres de l'illustration sont **ceux de l'exemple
+de §13 du cahier des charges** — déjà écrits dans la spécification, donc non inventés —, la
+carte porte la mention « exemple » **avant** le nombre dans l'ordre du document, et le test
+vérifie les deux moitiés. Une phrase de l'accueil affirmant « aucun score n'apparaît sur cette
+page » est devenue fausse dans l'opération : corrigée dans le même commit, c'est le défaut de
+D-047 repéré à temps. Les animations sont en CSS pour que `prefers-reduced-motion` les
+neutralise, `animation-delay` compris ; le compteur lit la même préférence. **146 tests**
+(139 → 146).
+
+**Complément du 2026-12-15 — la zone de dépôt, et la barre de progression qui n'en est pas une.**
+Demande suivante : survol, glisser-déposer, carte du fichier choisi, barre de progression, coche de
+validation. Tout est fait **sauf le pourcentage**, et c'est une mesure qui l'a tranché. Dépôt
+complet par l'interface, chronométré sur la pile réelle : **0,059 s**, **0,129 s**, et **0,158 s**
+pour le premier dépôt suivant un redémarrage du service `ai` — le modèle étant chargé au démarrage
+du conteneur, il n'y a pas de « premier appel lent ». `POST /api/cvs` est de plus une requête
+unique : le serveur ne renvoie aucun état d'avancement, et il n'y en a pas à renvoyer. Une barre
+graduée aurait donc affiché un nombre **inventé** (§0.2), la faute exacte que D-047 a déjà coûté
+une fois. La barre est **indéterminée**, sans `role="progressbar"`, et un test vérifie qu'aucun
+chiffre ni aucune durée ne l'accompagne. Conséquence : la phrase « cela prend quelques secondes »
+est retirée de l'écran, et §18 en est corrigée — elle n'est pas vraie conteneur sain. La zone est un
+`<label htmlFor>` et non un `<div onClick>` : le clic ouvre le sélecteur parce que le navigateur le
+fait, et le champ fichier reste la commande atteignable au clavier. **154 tests** (146 → 154).
+
+**Complément du 2026-12-15 — les cinq étapes du traitement.** Demande : une interface de
+progression en étapes, « connectée aux véritables réponses du backend », sans pourcentage inventé.
+Faite. Ce que le serveur confirme réellement, ce ne sont pas cinq étapes mais **deux groupes** : le
+dépôt (`POST /api/cvs` → lecture, compétences, projets et formation) et le classement
+(`POST /api/matches` → similarités, rang). À l'intérieur d'un appel, rien n'est transmis. Donc :
+les étapes d'un même appel passent « en cours » **ensemble**, les coches ne tombent qu'à la
+réponse, elles portent les **effectifs lus dans cette réponse**, et la ligne de progression ne se
+colore qu'en sortie d'une étape confirmée (contrôlé par mutation). Aucun minuteur, aucun compteur,
+aucun pourcentage. **Écart signalé** : l'étape « analyse des expériences » est renommée « Projets
+et formation », le moteur ne tirant rien de la section Expérience — §9 n'a pas de sous-score
+d'expérience et le module de conditions est abandonné (D-014). **166 tests** (154 → 166).
+
+**Complément du 2026-12-15 — les résultats animés, et la valeur qui ne bouge pas.** Demande :
+compteur sur le score, barre qui se remplit jusqu'au score réel, compétences progressives, style
+distinct pour les absentes, cartes en fondu montant, détail dépliable, aucun saut de page. Fait, et
+la contrainte « ne jamais modifier artificiellement les valeurs » est tenue par construction : le
+compteur (`useCompteur`, extrait de l'illustration) rend **exactement** la cible sur sa dernière
+image, et la barre est une animation **CSS** qui finit sur `--decalage`, c'est-à-dire sur la
+position que Radix pose déjà pour la valeur reçue — un compteur JavaScript pilotant la largeur
+pourrait, lui, s'arrêter sur une valeur approchée. Le dépliant de la carte montre les **pastilles**
+et non les preuves, qui restent en clair dans le panneau (D-044 les a sorties d'un popover pour
+cette raison même), et ne déclenche **aucun appel**. Deux défauts corrigés au passage : un hook
+appelé après une sortie anticipée (règles des hooks, vrai bug), et une recopie de la cible dans
+l'état sous `prefers-reduced-motion`. **179 tests** (166 → 179), contrôle par mutation sur le
+score de la carte.
+
+**Complément du 2026-12-15 — le catalogue interactif, et le tri refusé.** Demande : apparition
+progressive, surélévation au survol, transitions d'ombre, états de bouton cohérents, filtres
+immédiats, état vide illustré, « les filtres et le tri doivent rester réellement fonctionnels ».
+Tout est fait **sauf le tri** : il n'existe pas, et §18 comme D-049 interdisent de retrier côté
+client — un test fournit une liste non triée pour le prouver. Le filtre masque sans réordonner, et
+il reste réel. La pièce qui rend le filtrage supportable est la **clé de liste** : fondée sur
+l'identifiant de l'offre, elle conserve le nœud d'une offre qui survit au filtre, donc la liste ne
+rejoue pas son apparition à chaque frappe. Le premier test de cette propriété **ne discriminait
+pas** (l'offre observée était déjà en tête, donc son index ne changeait pas) ; reformulé sur une
+offre en deuxième position, puis contrôlé par mutation. Trois boutons restylés à la main passent
+désormais par `Button`, où survol, appui et focus sont écrits une fois. L'illustration de l'état
+vide est `aria-hidden` : c'est la phrase qui informe, et elle rappelle l'effectif réel.
+**183 tests** (179 → 183).
+
+**Complément du 2026-12-15 — la navigation, et la barre latérale qui n'existe plus.** Demande :
+indicateur animé de l'entrée courante, transitions douces, micro-animation des icônes, état actif
+net, **barre latérale repliable**, tiroir mobile. Les quatre premiers sont faits ; le tiroir mobile
+existait déjà depuis la refonte du matin. **La barre latérale, non** : la refonte l'a remplacée par
+la barre horizontale, à la demande de l'étudiante, et la rebâtir en silence reviendrait à défaire
+sa propre décision — la question lui est posée. L'indicateur est une **barre propre à chaque
+entrée**, ouverte par `scale-x` en CSS : un indicateur qui glisse devrait mesurer la position des
+liens après chaque changement de route, ce que la consigne « ne pas ralentir le changement de
+page » interdit. Il est décoratif ; l'état courant est porté par `aria-current="page"`. Les icônes
+ajoutées ne sont jamais seules (WCAG 1.4.1). Deux défauts dans mes propres tests corrigés
+(« Mon CV » contenu dans « Déposer mon CV », et la pastille du nombre d'offres dans le nom
+accessible de « Classement »). **188 tests** (183 → 188), contrôle par mutation sur l'indicateur.
+
+**Complément du 2026-12-15 — le formulaire de publication, et les tags de compétences refusés.**
+Demande : transition de bordure au focus, mise en évidence des champs obligatoires, messages de
+validation progressifs, **ajout de compétences sous forme de tags**, **suppression des tags avec
+transition**, état de chargement du bouton, succès animé après confirmation réelle du backend, le
+tout « sans modifier les règles métier du formulaire ». **Les deux points sur les tags contredisent
+cette dernière phrase** : §18.6 et D-050 écrivent « aucune compétence saisie — le moteur les
+extrait (§7.6) », et un test le vérifiait déjà. Retirer un tag irait plus loin : ce serait corriger
+à la main ce que le moteur a extrait, donc publier une offre qui ne dit plus ce que le moteur en a
+compris. Pour corriger une offre, on corrige son **texte**. Les tags animés sont ceux que le moteur
+**rend**, et un test vérifie qu'il n'existe ni champ de compétence ni bouton d'ajout ou de retrait.
+Trois des cinq autres points étaient **déjà tenus** (libellé du bouton, succès conditionné à la
+réponse réelle, message de refus rendu tel quel) et c'est dit plutôt que refait. La transition et
+l'astérisque sont écrits **dans `champs.tsx`**, donc sur les quatre écrans : les écrire pour un
+seul aurait recréé la divergence refermée le matin même. L'astérisque est visible et reste
+`aria-hidden` — `required` porte l'information. **192 tests** (188 → 192), deux contrôles par
+mutation (astérisque rendu partout ; décalage des souhaitées remis à zéro). **L'aléa Vitest a
+frappé quatre fois de suite sur la suite complète**, cache vidé compris, alors que chaque fichier
+passait isolément : la conduite à tenir devient « relancer, et vérifier qu'un fichier seul passe
+avant d'enquêter ».
+
+**Réserve.** La refonte intervient après le gel des fonctionnalités du 2026-12-08. Elle est
+une demande explicite de l'étudiante et ne porte que sur la présentation — hormis l'accueil,
+qui n'ajoute aucune fonction. Le risque est réel et assumé : à cinq jours du rendu, le temps
+passé ici ne l'est pas sur le rapport.
+
 ## 2026-12-09 — l'interface
 
 ### D-050 — le formulaire de publication est écrit, les comptes restent hors périmètre
