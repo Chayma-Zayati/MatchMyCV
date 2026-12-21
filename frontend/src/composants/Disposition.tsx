@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { BarreNavigation } from '@/composants/BarreNavigation'
 import { PiedDePage } from '@/composants/PiedDePage'
+import type { Entreprise } from '@/api/types'
 
 /**
  * Le cadre commun aux écrans : barre de navigation en haut, contenu au
@@ -22,6 +23,8 @@ export function Disposition({
   nombreOffres,
   versionConfiguration,
   cvCharge,
+  entreprise,
+  onDeconnexion,
 }: {
   /** Nombre d'offres classées, affiché en pastille. Null tant qu'aucun CV. */
   nombreOffres: number | null
@@ -31,12 +34,20 @@ export function Disposition({
    * n'est pas interprétable.
    */
   versionConfiguration: string | null
+  /** Le compte entreprise connecté, ou `null` (D-052). */
+  entreprise: Entreprise | null
+  onDeconnexion: () => void
   /** Faux tant qu'aucun CV n'est déposé : trois écrans attendent. */
   cvCharge: boolean
 }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <BarreNavigation cvCharge={cvCharge} nombreOffres={nombreOffres} />
+      <BarreNavigation
+        cvCharge={cvCharge}
+        nombreOffres={nombreOffres}
+        entreprise={entreprise}
+        onDeconnexion={onDeconnexion}
+      />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
         <Outlet />

@@ -2285,3 +2285,73 @@ fin de la semaine 6, et plus modifié ensuite.
 
 **Raison.** Le dictionnaire est passé de 154 à 223 compétences en une session. Sans
 date de gel, on ne peut pas dire quelle version a produit les résultats rapportés.
+
+---
+
+## Décisions postérieures au gel
+
+> Les décisions D-012 à D-051 sont consignées dans `CLAUDE.md` §36, où elles ont
+> été prises au fil du travail. Celle-ci est reportée ici **parce qu'elle touche
+> une règle que ce journal porte explicitement** : l'absence de comptes.
+
+### D-052 — Comptes entreprise pour publier une offre (2026-12-21)
+
+**Décision.** Une offre ne peut plus être publiée que par une **entreprise
+connectée**. Trois ajouts : la table `companies` (`V8`), quatre endpoints
+(`POST /api/companies`, `POST /api/sessions`, `DELETE /api/sessions`,
+`GET /api/companies/me`), et un écran de connexion / inscription. `POST /api/jobs`
+**exige une session** et lit le propriétaire **dans la session**, jamais dans le
+corps de la requête. Le reste de l'application — dépôt d'un CV, classement,
+analyse d'une offre collée, catalogue — **reste sans compte, et le restera**.
+
+**Qui l'a décidé.** L'étudiante, le 2026-12-21, après que la contradiction lui a
+été signalée **avant toute ligne de code** : §0.3 interdit d'ajouter une
+authentification sans validation, §27 justifie son absence par le caractère local
+du MVP, §28 met « authentification, comptes entreprises, rôles » hors périmètre
+M1, `V2__schema_initial.sql` écrit « **PAS DE TABLE `users`**, et ce n'est pas un
+oubli », et **D-050 est sa propre décision du 9 décembre**, où elle avait choisi
+« formulaire sans compte ». Sa demande vaut donc la validation que §0.3 exige, et
+elle est tracée ici pour cette raison.
+
+**Raison invoquée.** « Pas n'importe qui ne doit pouvoir publier une offre. » Le
+besoin est réel et il était déjà écrit : §31 porte « publication sans
+vérification de l'entreprise » comme une **limite**, et D-050 notait que, sans
+comptes, rien n'empêche d'écraser l'offre d'une autre entreprise — raison pour
+laquelle l'identifiant d'offre est généré par le serveur.
+
+**Ce que le compte prouve, et ce qu'il ne prouve pas.** Il établit la
+**propriété** d'une offre — qui l'a publiée — et **non l'identité** d'une
+société. Rien ne vérifie qu'une adresse appartient à l'entreprise qu'elle nomme :
+il n'y a ni courriel de confirmation, ni annuaire. **La limite de §31 ne bouge
+donc pas**, et l'écran l'écrit noir sur blanc. Prétendre le contraire serait
+exactement le défaut de D-047 — une interface qui affirme ce qu'elle ne fait pas.
+
+**Les quatre protections, chacune avec son test.**
+
+| Protection | Pourquoi | Test |
+|---|---|---|
+| Cookie `HttpOnly` + `SameSite=Strict` | Sans authentification, le cookie EST la preuve de propriété. `HttpOnly` l'empêche d'être lu par un script, `SameSite=Strict` l'empêche d'être joint depuis un autre site — c'est la parade CSRF, et sans elle il faudrait un jeton que ce MVP n'a pas | `CookieDeSessionTest` (4) |
+| `changeSessionId()` à la connexion | Fixation de session : un identifiant obtenu **avant** la connexion resterait valable **après**, donc authentifié | `CompanyControllerTest.la_connexion_change_l_identifiant_de_session` |
+| Même message pour adresse inconnue et mot de passe faux | Sinon il suffit d'essayer une adresse pour savoir si elle a un compte — énumération des entreprises inscrites | `CompanyServiceTest` et `CompanyControllerTest`, qui comparent les deux réponses **entre elles** |
+| Mot de passe de 8 caractères, **vérifié côté serveur** | Un contrôle fait seulement à la frontière HTTP se contourne ; le service le refait | `CompanyServiceTest`, qui passe par le service et non par l'annotation |
+
+**Ce qui est explicitement refusé.** Aucun compte pour les candidates, aucun
+rôle, aucun espace entreprise au-delà du formulaire, aucune récupération de mot
+de passe (elle demanderait l'envoi de courriels, donc une requête sortante que
+§15 interdit), aucune modification ni suppression d'une offre publiée.
+`spring-boot-starter-security` n'est **pas** utilisé : il verrouille tous les
+endpoints par défaut, donc il aurait mis en péril le parcours candidate et les
+135 tests Java existants. Seul `spring-security-crypto` est ajouté, pour BCrypt.
+
+**Le mot de passe n'existe que haché.** BCrypt, sel par compte, et la contrainte
+`mot_de_passe_hache` de `V8` (`length = 60`, préfixe `$2`) rend impossible
+d'écrire un mot de passe en clair dans la colonne, y compris par un script.
+
+**Deux écarts assumés avec le cahier des charges**, à reporter : §16 annonce
+**9 tables** — il y en a **10**, et « pas de table `users` » reste vrai, le compte
+étant celui d'une entreprise et non d'une personne ; §17.2 annonce **8 endpoints**
+— il y en a **12**.
+
+**Critère d'arrêt écrit d'avance**, et tenu : si l'authentification n'était pas
+verte — tests compris — le mardi 22 décembre à midi, elle était abandonnée et
+devenait une perspective, le rapport passant avant. Elle est verte le 21 au soir.

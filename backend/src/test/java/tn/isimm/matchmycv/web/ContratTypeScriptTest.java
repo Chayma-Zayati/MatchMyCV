@@ -16,6 +16,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
+import tn.isimm.matchmycv.company.CompanyController;
 import tn.isimm.matchmycv.config.ConfigurationGelee;
 import tn.isimm.matchmycv.cv.CvDtos;
 import tn.isimm.matchmycv.job.JobController;
@@ -70,7 +71,11 @@ class ContratTypeScriptTest {
             // L'ecran Catalogue (D-048), ajoute le 2026-12-09.
             Map.entry("CompetenceOffre", JobController.CompetenceOffreVue.class),
             Map.entry("Offre", JobController.OffreVue.class),
-            Map.entry("DemandePublication", JobController.DemandePublication.class));
+            Map.entry("DemandePublication", JobController.DemandePublication.class),
+            // L'espace entreprise (D-052), ajoute le 2026-12-21.
+            Map.entry("Entreprise", CompanyController.EntrepriseVue.class),
+            Map.entry("DemandeInscription", CompanyController.DemandeInscription.class),
+            Map.entry("DemandeConnexion", CompanyController.DemandeConnexion.class));
 
     @Test
     void chaque_interface_du_front_porte_exactement_les_champs_de_son_dto() throws IOException {

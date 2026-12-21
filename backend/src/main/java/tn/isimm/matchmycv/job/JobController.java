@@ -1,5 +1,6 @@
 package tn.isimm.matchmycv.job;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RestController;
+import tn.isimm.matchmycv.company.CompanyController;
 import tn.isimm.matchmycv.domain.Job;
 import tn.isimm.matchmycv.repository.JobRepository;
 
@@ -107,14 +109,21 @@ public class JobController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public OffreVue publier(@Valid @RequestBody DemandePublication demande) {
+    public OffreVue publier(
+            @Valid @RequestBody DemandePublication demande, HttpServletRequest requete) {
+        // D-052 : 401 si personne n'est connecte, AVANT tout appel au moteur.
+        // Extraire les competences d'une offre qu'on refusera ensuite ferait
+        // travailler le moteur pour rien -- et renseignerait sur son
+        // comportement sans etre authentifie.
+        Long entrepriseId = CompanyController.identifiantEnSession(requete);
         return vue(publication.publier(new PublicationService.DonneesOffre(
-                demande.titre(),
-                demande.entreprise(),
-                demande.description(),
-                demande.type(),
-                demande.domaine(),
-                demande.localisation())));
+                        demande.titre(),
+                        demande.entreprise(),
+                        demande.description(),
+                        demande.type(),
+                        demande.domaine(),
+                        demande.localisation()),
+                entrepriseId));
     }
 
     /**

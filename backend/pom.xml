@@ -57,6 +57,27 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!--
+            BCrypt, et RIEN D'AUTRE de Spring Security (D-052).
+
+            `spring-boot-starter-security` n'est PAS pris : il installe une
+            chaine de filtres qui verrouille tous les endpoints par defaut, donc
+            il faudrait reconfigurer l'acces des routes candidate - qui doivent
+            rester ouvertes, le parcours candidate etant sans compte (§18,
+            D-014). Le risque pour les 135 tests existants est sans rapport avec
+            le gain : on a besoin d'une fonction de hachage, pas d'un cadre
+            d'authentification.
+
+            `spring-security-crypto` n'apporte que des classes utilitaires,
+            aucun filtre et aucune configuration automatique. On ne hache pas un
+            mot de passe a la main ; en revanche la session, elle, est celle du
+            conteneur (HttpSession), configuree plus bas dans application.yml.
+        -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-crypto</artifactId>
+        </dependency>
+
         <!-- Flyway : les migrations vivent dans database/migrations/ (§16), pas
              dans src/main/resources/db/migration. application.yml le dit. -->
         <dependency>

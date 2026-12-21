@@ -122,6 +122,21 @@ honnête : elle **retire le mécanisme** auquel la signature est imputée, au li
 d'en anticiper le contenu — un lanceur de tests n'a aucun besoin d'un cache de
 pré-bundling. Si l'aléa revient malgré elle, c'est que la cause est ailleurs.
 
+**2026-12-21 — CINQ ÉCHECS DE SUITE, ET UNE FAUSSE PISTE ÉCARTÉE PAR LA MESURE.**
+Vider `node_modules/.vite` a débloqué la suite une première fois : la signature
+disparaissait, 28 tests passaient. C'était tentant d'y voir la cause. **Ce n'en
+est pas une** : la signature est revenue ensuite **malgré le cache vidé**, puis
+une sonde minimale — un fichier de deux lignes qui rend le même écran — a échoué
+**trois fois d'affilée**, dont deux après un vidage de cache, et a **passé** à la
+quatrième sans qu'une ligne change. Écrire que le cache est en cause reviendrait
+à attribuer un effet à une cause sans l'avoir mesuré, exactement ce qu'on s'est
+interdit sur `S_global`.
+
+Ce qui a **réellement** servi ce jour-là, c'est la conduite à tenir ci-dessus :
+elle a séparé l'aléa de **deux vrais échecs** — deux tests rendus faux par D-052,
+qu'il fallait retourner et non relancer. Sans la règle « vérifier qu'un fichier
+seul passe », les deux auraient pu être pris pour l'aléa et ignorés.
+
 Effets secondaires **réels et mesurés** sur la durée de la suite : 22 s avant le
 2026-12-06, 2,6 s avec le pré-bundling, **8 s** sans optimiseur (36 s sur cache
 vidé, où `jsdom` pèse les trois quarts du temps). On paie donc ~5 s par exécution

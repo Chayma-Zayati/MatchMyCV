@@ -68,6 +68,20 @@ py -3 ai-engine/scripts/tests_image.py
 py -3 backend/scripts/tests_java.py
 ```
 
+The Java suite talks to the **running** `ai` container, and one of its tests
+(`ImageAiAJourTest`) fails when that container was built without the
+`ai-engine/` fingerprint — it then reports `image_empreinte: "inconnue"`, and the
+guard is right to refuse it rather than trust a possibly stale image. A plain
+`docker compose up` does not pass the fingerprint, so start the stack like this
+before running the Java suite (not needed for the demo itself, where no Java test
+runs):
+
+```bash
+# Git Bash / Linux / macOS
+export EMPREINTE_AI_ENGINE=$(py -3 ai-engine/scripts/empreinte.py | tail -1)
+docker compose up -d --build ai
+```
+
 Tuning scripts, development split only:
 
 ```bash

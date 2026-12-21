@@ -38,6 +38,7 @@ export class ErreurApi extends Error {
  */
 const SECOURS: Record<number, string> = {
   400: "La demande n'est pas valide.",
+  401: "Vous n'êtes pas connecté·e. Connectez-vous, puis réessayez.",
   404: "Cet élément est introuvable.",
   409: 'Cette action entre en conflit avec ce qui est déjà enregistré.',
   413: 'Ce fichier dépasse la taille maximale de 5 Mo.',
@@ -73,7 +74,12 @@ async function lire<T>(reponse: Response): Promise<T> {
 async function envoyer<T>(chemin: string, init?: RequestInit): Promise<T> {
   let reponse: Response
   try {
-    reponse = await fetch(`${BASE}${chemin}`, init)
+    // `credentials: 'same-origin'` est DEJA le defaut de fetch, et il est
+    // ecrit ici pour que le cookie de session (D-052) ne depende pas d'un
+    // defaut implicite : le front et l'API sont servis par la meme origine
+    // (relais `/api` de nginx et de Vite), donc le navigateur joint le cookie
+    // seul -- le script ne le lit jamais, il est `HttpOnly`.
+    reponse = await fetch(`${BASE}${chemin}`, { credentials: 'same-origin', ...init })
   } catch {
     throw new ErreurApi(
       0,
@@ -99,4 +105,9 @@ export function postForm<T>(chemin: string, corps: FormData): Promise<T> {
   // Pas d'en-tête Content-Type : le navigateur doit poser lui-même la
   // frontière multipart, et l'écrire à la main la casse.
   return envoyer<T>(chemin, { method: 'POST', body: corps })
+}
+
+/** Les requêtes sans corps : la déconnexion (D-052). */
+export function supprimer(chemin: string): Promise<void> {
+  return envoyer<void>(chemin, { method: 'DELETE' })
 }

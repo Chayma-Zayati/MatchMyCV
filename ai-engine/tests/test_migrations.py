@@ -44,7 +44,16 @@ from matching_engine import skills as mod_skills  # noqa: E402
 MIGRATIONS = RACINE / "database" / "migrations"
 SCHEMA_OFFRE = RACINE / "dataset" / "schema" / "job.schema.json"
 
-#: Les 9 tables de la section 16, sans `users`.
+#: Les 9 tables de la section 16, plus `companies` (D-052) — et toujours
+#: AUCUNE table `users`.
+#:
+#: §16 écrit « 9 tables, pas de table `users` ». La seconde moitié de cette
+#: phrase est inchangée et le test l'affirme encore explicitement ; la première
+#: est amendée par **D-052** du 2026-12-21, qui ajoute l'espace entreprise sur
+#: demande explicite de l'étudiante (§0.3 exige une validation, et cette
+#: demande en est une). La table ne s'appelle pas `users` et ce n'est pas une
+#: ruse de nommage : le parcours candidate reste SANS compte (§18, D-014), seul
+#: le parcours 4 de §17.1 — la publication — en demande un.
 TABLES_ATTENDUES = {
     "cvs",
     "projects",
@@ -55,6 +64,7 @@ TABLES_ATTENDUES = {
     "job_skills",
     "match_results",
     "match_skill_results",
+    "companies",
 }
 
 
@@ -124,7 +134,7 @@ def test_l_extension_vector_est_creee_avant_son_premier_usage(fichiers):
 # =============================================================================
 
 
-def test_les_neuf_tables_sont_creees_et_il_n_y_a_pas_de_table_users(sql_complet):
+def test_les_dix_tables_sont_creees_et_il_n_y_a_pas_de_table_users(sql_complet):
     creees = set(re.findall(r"CREATE TABLE (\w+)", _sans_commentaires(sql_complet)))
     assert creees == TABLES_ATTENDUES, {
         "manquantes": sorted(TABLES_ATTENDUES - creees),

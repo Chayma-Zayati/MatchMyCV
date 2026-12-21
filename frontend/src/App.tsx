@@ -8,8 +8,13 @@ import { Classement as EcranClassement } from '@/ecrans/Classement'
 import { DepotCv } from '@/ecrans/DepotCv'
 import { AnalyseOffre } from '@/ecrans/AnalyseOffre'
 import { MonCv } from '@/ecrans/MonCv'
-import { lireConfiguration } from '@/api/matchmycv'
-import type { Classement, ConfigurationGelee, Cv } from '@/api/types'
+import { EspaceEntreprise } from '@/ecrans/EspaceEntreprise'
+import {
+  deconnecterEntreprise,
+  lireConfiguration,
+  lireEntrepriseCourante,
+} from '@/api/matchmycv'
+import type { Classement, ConfigurationGelee, Cv, Entreprise } from '@/api/types'
 
 /**
  * L'état partagé tient en trois valeurs : la configuration gelée, le CV déposé
@@ -23,6 +28,17 @@ export default function App() {
   const [configuration, setConfiguration] = useState<ConfigurationGelee | null>(null)
   const [cv, setCv] = useState<Cv | null>(null)
   const [classement, setClassement] = useState<Classement | null>(null)
+  /*
+    LE COMPTE CONNECTE VIENT DU SERVEUR, PAS D'UN ETAT LOCAL (D-052).
+
+    `sessionLue` distingue « pas encore demande » de « personne n'est
+    connecte » : sans cette distinction, l'ecran de publication afficherait
+    « connectez-vous » pendant le premier aller-retour, y compris a une
+    entreprise qui l'est deja. Le cookie etant `HttpOnly`, le script ne peut
+    pas le lire -- la seule facon de savoir est de demander.
+  */
+  const [entreprise, setEntreprise] = useState<Entreprise | null>(null)
+  const [sessionLue, setSessionLue] = useState(false)
   const naviguer = useNavigate()
 
   // La configuration est lue une fois, au démarrage. Son absence n'empêche pas
@@ -43,6 +59,41 @@ export default function App() {
     }
   }, [])
 
+  // La session est relue une fois au demarrage. Un 401 est la REPONSE NORMALE
+  // quand personne n'est connecte : ce n'est pas une panne, et il ne doit rien
+  // afficher.
+  useEffect(() => {
+    let annule = false
+    lireEntrepriseCourante()
+      .then((compte) => {
+        if (!annule) setEntreprise(compte)
+      })
+      .catch(() => {
+        if (!annule) setEntreprise(null)
+      })
+      .finally(() => {
+        if (!annule) setSessionLue(true)
+      })
+    return () => {
+      annule = true
+    }
+  }, [])
+
+  /*
+    La deconnexion efface l'etat local APRES la reponse du serveur, et elle
+    l'efface meme en cas d'echec : une session qu'on ne parvient pas a detruire
+    cote serveur ne doit pas continuer a s'afficher comme active ici. Le
+    serveur reste seul juge -- la prochaine requete d'ecriture rendra 401.
+  */
+  async function surDeconnexion() {
+    try {
+      await deconnecterEntreprise()
+    } finally {
+      setEntreprise(null)
+      naviguer('/', { replace: true })
+    }
+  }
+
   function surDepot(depose: Cv) {
     setCv(depose)
     setClassement(null)
@@ -59,6 +110,8 @@ export default function App() {
             versionConfiguration={
               classement?.versionConfiguration ?? configuration?.configVersion ?? null
             }
+            entreprise={entreprise}
+            onDeconnexion={surDeconnexion}
           />
         }
       >
@@ -104,7 +157,36 @@ export default function App() {
           pas d'une candidate (D-050). Sans compte pour autant -- §28 maintient
           l'authentification hors perimetre.
         */}
-        <Route path="/publier" element={<PublierOffre />} />
+        <Route
+          path="/publier"
+          element={
+            /*
+              `key` : l'ecran est REMONTE quand le compte change, donc son
+              champ « Entreprise » s'initialise avec le nom du compte sans
+              passer par un effet (voir `PublierOffre`). Et une connexion sous
+              un autre compte n'herite pas d'un formulaire a moitie rempli.
+            */
+            <PublierOffre
+              key={entreprise?.id ?? 'anonyme'}
+              compte={entreprise}
+              sessionLue={sessionLue}
+            />
+          }
+        />
+
+        {/*
+          L'espace entreprise (D-052). Les deux chemins rendent le MEME ecran :
+          les deux formulaires partagent l'adresse, le mot de passe et la
+          gestion d'erreur, et les separer les aurait recopies.
+        */}
+        <Route
+          path="/connexion"
+          element={<EspaceEntreprise mode="connexion" onConnexion={setEntreprise} />}
+        />
+        <Route
+          path="/inscription"
+          element={<EspaceEntreprise mode="inscription" onConnexion={setEntreprise} />}
+        />
 
         {/* Le catalogue s'ouvre SANS CV (D-048) : c'est sa raison d'etre. */}
         <Route path="/offres" element={<Catalogue cvCharge={cv !== null} />} />

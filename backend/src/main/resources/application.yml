@@ -55,6 +55,32 @@ matchmycv:
 
 server:
   port: 8080
+  servlet:
+    session:
+      # LE COOKIE DE SESSION DE L'ESPACE ENTREPRISE (D-052).
+      #
+      # `http-only` : le cookie est invisible a `document.cookie`, donc un script
+      # injecte dans la page ne peut pas le lire et l'emporter. Le front n'en a
+      # aucun besoin -- il interroge `GET /api/companies/me` pour savoir qui est
+      # connecte, et le navigateur joint le cookie tout seul.
+      #
+      # `same-site: strict` : le navigateur ne joint PAS le cookie a une requete
+      # declenchee depuis un autre site. C'est ce qui protege `POST /api/jobs`
+      # d'une requete forgee -- sans cela, une page tierce visitee par une
+      # personne connectee pourrait publier une offre en son nom. `strict`
+      # plutot que `lax` : il n'y a aucun lien entrant a menager, l'application
+      # est locale et n'a pas de page publique partagee.
+      #
+      # `secure` reste FAUX, et c'est delibere : la demonstration tourne en HTTP
+      # sur localhost (§27, MVP local, pas de deploiement public). Le poser a
+      # vrai empecherait le cookie d'etre emis du tout, donc rendrait la
+      # connexion impossible. A passer a vrai le jour d'un deploiement HTTPS --
+      # et ce jour-la, c'est la seule ligne a changer.
+      cookie:
+        http-only: true
+        same-site: strict
+        secure: false
+      timeout: 2h
 
 springdoc:
   api-docs:

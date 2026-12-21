@@ -13,6 +13,7 @@ import {
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { cn } from 'cn'
 import { MarqueMatchMyCV } from '@/composants/MarqueMatchMyCV'
+import type { Entreprise } from '@/api/types'
 
 /**
  * La navigation principale : une barre HORIZONTALE, en haut.
@@ -175,12 +176,76 @@ function LienPublier({ onNavigation }: { onNavigation?: () => void }) {
   )
 }
 
+/**
+ * Le groupe « espace entreprise » : publier, et qui est connecte (D-052).
+ *
+ * LE LIEN « PUBLIER » RESTE VISIBLE MEME SANS COMPTE, et c'est le meme choix
+ * que pour les entrees qui exigent un CV : masquer une entree fait disparaitre
+ * la structure de l'application, et un lecteur d'ecran n'apprendrait jamais
+ * qu'on peut publier. L'ecran de publication explique alors qu'un compte est
+ * necessaire, au lieu de laisser une absence muette.
+ *
+ * L'ADRESSE DU COMPTE N'EST PAS AFFICHEE, le nom suffit : la barre est visible
+ * a la projection et pendant la video de soutenance.
+ */
+function BlocEntreprise({
+  entreprise,
+  onDeconnexion,
+  onNavigation,
+}: {
+  entreprise: Entreprise | null
+  onDeconnexion: () => void
+  onNavigation?: () => void
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <LienPublier onNavigation={onNavigation} />
+      {entreprise === null ? (
+        <NavLink
+          to="/connexion"
+          onClick={() => onNavigation?.()}
+          className={({ isActive }) =>
+            cn(
+              'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+              isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+            )
+          }
+        >
+          Se connecter
+        </NavLink>
+      ) : (
+        <>
+          <span className="max-w-[12rem] truncate text-sm text-muted-foreground">
+            {entreprise.nom}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              onDeconnexion()
+              onNavigation?.()
+            }}
+            className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            Se déconnecter
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
+
 export function BarreNavigation({
   cvCharge,
   nombreOffres,
+  entreprise,
+  onDeconnexion,
 }: {
   cvCharge: boolean
   nombreOffres: number | null
+  /** Le compte connecté, ou `null`. Vient de `GET /api/companies/me` (D-052). */
+  entreprise: Entreprise | null
+  onDeconnexion: () => void
 }) {
   const { pathname } = useLocation()
   /*
@@ -234,7 +299,7 @@ export function BarreNavigation({
           aria-label="Espace entreprise"
           className="hidden lg:block"
         >
-          <LienPublier />
+          <BlocEntreprise entreprise={entreprise} onDeconnexion={onDeconnexion} />
         </div>
 
         <button
@@ -278,7 +343,11 @@ export function BarreNavigation({
           </ul>
           <div className="mt-4 border-t border-border pt-4">
             <p className="eyebrow mb-2">Espace entreprise</p>
-            <LienPublier onNavigation={() => setMenuOuvert(false)} />
+            <BlocEntreprise
+              entreprise={entreprise}
+              onDeconnexion={onDeconnexion}
+              onNavigation={() => setMenuOuvert(false)}
+            />
           </div>
         </nav>
       )}

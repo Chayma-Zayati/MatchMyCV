@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { PublierOffre } from '@/ecrans/PublierOffre'
 import { ErreurApi } from '@/api/client'
-import type { Offre } from '@/api/types'
+import type { Entreprise, Offre } from '@/api/types'
 
 /*
   L'ecran de publication (D-050). Quatre proprietes comptent plus que
@@ -58,10 +58,20 @@ const PUBLIEE: Offre = {
   ],
 }
 
-function afficher() {
+/**
+ * Le compte connecte des tests (D-052).
+ *
+ * Depuis D-052, l'ecran EXIGE une session : sans compte, il rend l'invitation
+ * a se connecter et non le formulaire. Les tests du formulaire en posent donc
+ * un, et deux tests dedies verifient l'autre moitie -- sans quoi on pourrait
+ * retirer le garde sans qu'aucun test ne tombe.
+ */
+const COMPTE: Entreprise = { id: 42, email: 'contact@entreprise.tn', nom: 'Entreprise' }
+
+function afficher(compte: Entreprise | null = COMPTE, sessionLue = true) {
   return render(
     <MemoryRouter>
-      <PublierOffre />
+      <PublierOffre compte={compte} sessionLue={sessionLue} />
     </MemoryRouter>,
   )
 }
@@ -98,12 +108,68 @@ describe("l'écran Publier une opportunité", () => {
     expect(screen.getByText(/le moteur en extrait les compétences/i)).toBeInTheDocument()
   })
 
-  it('ne demande ni compte ni mot de passe, et le dit', () => {
+  /*
+    CE TEST A CHANGE DE REGLE LE 2026-12-21 (D-052), ET LA PRECEDENTE EST
+    CONSERVEE ICI POUR MEMOIRE.
+
+    Il verifiait que l'ecran « ne demande ni compte ni mot de passe, et le
+    dit » -- la regle de D-050, vraie jusqu'au 20 decembre. D-052 l'inverse :
+    publier exige desormais un compte. Le test n'est pas supprime mais
+    RETOURNE, et ce qu'il garde est ce qui reste vrai : le formulaire de
+    publication ne demande AUCUN mot de passe (la connexion se fait sur son
+    propre ecran), et l'ecran ne promet plus l'inverse de ce qu'il fait --
+    c'est la lecon de D-047.
+  */
+  it('ne demande aucun mot de passe, et ne promet plus l’absence de compte', () => {
     const { container } = afficher()
 
     expect(container.querySelector('input[type="password"]')).toBeNull()
-    expect(screen.queryByLabelText(/mot de passe|identifiant|courriel|e-?mail/i)).toBeNull()
-    expect(screen.getByText(/pas de compte à créer/i)).toBeInTheDocument()
+    expect(screen.queryByLabelText(/mot de passe/i)).toBeNull()
+    expect(screen.queryByText(/pas de compte à créer/i)).toBeNull()
+  })
+
+  /*
+    LE GARDE (D-052), et ses deux moities.
+
+    Sans compte, l'ecran ne montre PAS le formulaire : il explique qu'un compte
+    est necessaire et donne les deux chemins. Un test qui ne verifierait que
+    l'absence de formulaire laisserait passer un ecran muet, qui est la pire
+    des reponses -- on ne saurait pas quoi faire.
+
+    Rappel de ce que ce garde n'est pas : une protection. Il epargne un 401
+    inutile. C'est `POST /api/jobs` qui refuse, et c'est un test Java qui le
+    verifie.
+  */
+  it('sans compte, n’affiche pas le formulaire mais explique et oriente', () => {
+    afficher(null)
+
+    expect(screen.queryByLabelText(/intitulé du poste/i)).toBeNull()
+    expect(screen.queryByRole('button', { name: /publier l’offre/i })).toBeNull()
+    expect(screen.getByRole('link', { name: /se connecter/i })).toHaveAttribute(
+      'href',
+      '/connexion',
+    )
+    expect(screen.getByRole('link', { name: /créer un compte/i })).toHaveAttribute(
+      'href',
+      '/inscription',
+    )
+  })
+
+  it('tant que la session n’est pas lue, n’annonce RIEN — ni formulaire, ni refus', () => {
+    // Annoncer « connectez-vous » a quelqu'un qui l'est deja, le temps d'un
+    // aller-retour, serait une information fausse.
+    afficher(null, false)
+
+    expect(screen.queryByLabelText(/intitulé du poste/i)).toBeNull()
+    expect(screen.queryByRole('link', { name: /se connecter/i })).toBeNull()
+    expect(screen.getByRole('status')).toHaveTextContent(/vérification/i)
+  })
+
+  it('affiche le nom du compte connecté et en pré-remplit l’entreprise', () => {
+    afficher()
+
+    expect(screen.getByText(/espace entreprise · entreprise/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Entreprise/)).toHaveValue('Entreprise')
   })
 
   it('refuse d’envoyer tant qu’un champ obligatoire manque', async () => {

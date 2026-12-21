@@ -1,9 +1,12 @@
-import { get, postForm, postJson } from './client'
+import { get, postForm, postJson, supprimer } from './client'
 import type {
   Classement,
   ConfigurationGelee,
   Cv,
+  DemandeConnexion,
+  DemandeInscription,
   DemandePublication,
+  Entreprise,
   Match,
   Offre,
 } from './types'
@@ -20,6 +23,18 @@ import type {
 
 export const TAILLE_MAX_PDF = 5 * 1024 * 1024
 export const LONGUEUR_MAX_OFFRE = 20_000
+
+/**
+ * Le minimum du mot de passe d'un compte entreprise (D-052).
+ *
+ * **C'est une recopie de `CompanyService.LONGUEUR_MINIMALE_MOT_DE_PASSE`, et
+ * elle ne protège rien** : le serveur vérifie la règle deux fois (annotation du
+ * record, puis service). Cette valeur sert uniquement à écrire le message du
+ * formulaire et à éviter un aller-retour. Si les deux divergeaient, c'est le
+ * serveur qui tranche — et l'écran afficherait un refus qu'il n'avait pas
+ * annoncé, ce qui est désagréable mais jamais dangereux.
+ */
+export const LONGUEUR_MINIMALE_MOT_DE_PASSE = 8
 
 /** Le motif de §27 : un libellé de CV est anonyme par construction. */
 export const MOTIF_LIBELLE = /^[A-Za-z0-9_-]{1,32}$/
@@ -52,12 +67,17 @@ export function lireConfiguration(): Promise<ConfigurationGelee> {
  * Aucun score : il n'en existe pas sans CV.
  */
 /**
- * `POST /api/jobs` — publication d'une offre, sans compte (D-050).
+ * `POST /api/jobs` — publication d'une offre, par une entreprise CONNECTÉE
+ * (D-050, puis D-052).
  *
  * Rend l'offre telle que le catalogue la rendra : l'entreprise voit donc
  * aussitôt CE QUE LE MOTEUR A COMPRIS de son texte. C'est la contrepartie du
  * refus à moins de trois compétences, et le seul moyen de corriger une annonce
  * mal rédigée.
+ *
+ * **Exige une session depuis D-052** : sans compte connecté, le serveur rend
+ * 401. Le propriétaire de l'offre est lu DANS LA SESSION et n'apparaît nulle
+ * part dans le corps — l'envoyer permettrait de publier au nom d'autrui.
  */
 export function publierOffre(demande: DemandePublication): Promise<Offre> {
   return postJson<Offre>('/jobs', demande)
@@ -120,4 +140,46 @@ export function analyser(
     jobText: texteOffre,
     ...(domaine ? { domain: domaine } : {}),
   })
+}
+
+/* ------------------------------------------------------------------ *
+ * L'espace entreprise (D-052)
+ *
+ * Aucune de ces fonctions ne manipule de cookie : il est `HttpOnly`, donc
+ * illisible par le script, et le navigateur le joint seul. « Qui est
+ * connecté » se demande au serveur, il ne se déduit jamais d'un état gardé
+ * dans la page — un état local resterait « connecté » après l'expiration de
+ * la session, et l'écran promettrait un droit que le serveur refuse.
+ * ------------------------------------------------------------------ */
+
+/** `POST /api/companies` — inscription, et connexion dans la foulée. */
+export function inscrireEntreprise(demande: DemandeInscription): Promise<Entreprise> {
+  return postJson<Entreprise>('/companies', demande)
+}
+
+/**
+ * `POST /api/sessions` — connexion.
+ *
+ * Un échec rend 401 avec un message INDIFFÉRENCIÉ : adresse inconnue et mot de
+ * passe faux se répondent pareil, pour qu'on ne puisse pas énumérer les
+ * entreprises inscrites. L'écran affiche ce message tel quel.
+ */
+export function connecterEntreprise(demande: DemandeConnexion): Promise<Entreprise> {
+  return postJson<Entreprise>('/sessions', demande)
+}
+
+/** `DELETE /api/sessions` — déconnexion. Détruit la session côté serveur. */
+export function deconnecterEntreprise(): Promise<void> {
+  return supprimer('/sessions')
+}
+
+/**
+ * `GET /api/companies/me` — qui est connecté, ou 401.
+ *
+ * C'est la SEULE source de vérité de l'état connecté. L'écran de publication
+ * l'interroge au chargement : un garde qui se fierait à une variable de la
+ * page laisserait voir le formulaire, et l'envoi échouerait ensuite en 401.
+ */
+export function lireEntrepriseCourante(): Promise<Entreprise> {
+  return get<Entreprise>('/companies/me')
 }

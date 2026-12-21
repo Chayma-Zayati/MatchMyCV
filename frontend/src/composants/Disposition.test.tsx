@@ -27,6 +27,8 @@ function rendre(cvCharge = true) {
               cvCharge={cvCharge}
               nombreOffres={7}
               versionConfiguration="frozen-v1"
+              entreprise={null}
+              onDeconnexion={() => {}}
             />
           }
         >
@@ -119,7 +121,11 @@ describe('le tiroir des petits écrans', () => {
     // On part du DERNIER element focusable de la barre et on tabule une fois :
     // balayer toute la page a coups de `tab()` prendrait des minutes.
     rendre()
-    screen.getByRole('link', { name: /publier une offre/i }).focus()
+    // Le DERNIER lien du groupe entreprise. Depuis D-052, « Publier une offre »
+    // n'est plus le dernier : « Se connecter » le suit, et partir de l'ancien
+    // ferait passer ce test pour la mauvaise raison -- il tabulerait vers un
+    // lien, pas vers le bouton.
+    screen.getByRole('link', { name: /se connecter/i }).focus()
 
     await userEvent.tab()
 

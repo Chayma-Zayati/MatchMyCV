@@ -7,8 +7,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tn.isimm.matchmycv.ai.AiIndisponible;
 import tn.isimm.matchmycv.ai.AiRefus;
-import tn.isimm.matchmycv.job.PublicationService;
+import tn.isimm.matchmycv.company.CompanyService;
 import tn.isimm.matchmycv.cv.CvService;
+import tn.isimm.matchmycv.job.PublicationService;
 import tn.isimm.matchmycv.match.AnalyseService;
 import tn.isimm.matchmycv.match.MatchService;
 
@@ -140,6 +141,53 @@ public class GestionnaireErreurs {
      */
     @ExceptionHandler(PublicationService.ChampInvalide.class)
     public ResponseEntity<Probleme> champInvalide(PublicationService.ChampInvalide erreur) {
+        return reponse(HttpStatus.BAD_REQUEST, erreur.getMessage());
+    }
+
+    /**
+     * Connexion refusee, ou requete sans session sur un endpoint qui en exige
+     * une : 401, et TOUJOURS le meme message (D-052).
+     *
+     * <p>Les trois cas passent par ici et deviennent indistinguables -- adresse
+     * inconnue, mot de passe faux, et absence de session. C'est voulu :
+     * distinguer les deux premiers permettrait d'enumerer les entreprises
+     * inscrites, en demandant simplement a l'application si telle adresse
+     * existe.
+     */
+    @ExceptionHandler(CompanyService.IdentifiantsRefuses.class)
+    public ResponseEntity<Probleme> identifiantsRefuses(
+            CompanyService.IdentifiantsRefuses erreur) {
+        return reponse(HttpStatus.UNAUTHORIZED, erreur.getMessage());
+    }
+
+    /**
+     * Session qui designe un compte disparu : 401 et non 404. Rendre 404
+     * laisserait croire que la connexion tient encore alors qu'elle ne vaut
+     * plus rien.
+     */
+    @ExceptionHandler(CompanyService.CompteIntrouvable.class)
+    public ResponseEntity<Probleme> compteIntrouvable(CompanyService.CompteIntrouvable erreur) {
+        return reponse(HttpStatus.UNAUTHORIZED, erreur.getMessage());
+    }
+
+    /**
+     * Adresse deja inscrite : 409, comme un libelle de CV deja pris. L'adresse
+     * sert d'identifiant de connexion, elle ne peut pas servir deux fois.
+     *
+     * <p>Ce message-la, lui, N'EST PAS indifferencie, et c'est assume : une
+     * inscription doit dire pourquoi elle echoue, sinon elle est inutilisable.
+     * L'information divulguee est la meme dans les deux conceptions -- un
+     * formulaire d'inscription dit toujours si une adresse est prise.
+     */
+    @ExceptionHandler(CompanyService.AdresseDejaPrise.class)
+    public ResponseEntity<Probleme> adresseDejaPrise(CompanyService.AdresseDejaPrise erreur) {
+        return reponse(HttpStatus.CONFLICT, erreur.getMessage());
+    }
+
+    /** Mot de passe sous les huit caracteres, verifie cote serveur : 400. */
+    @ExceptionHandler(CompanyService.MotDePasseTropCourt.class)
+    public ResponseEntity<Probleme> motDePasseTropCourt(
+            CompanyService.MotDePasseTropCourt erreur) {
         return reponse(HttpStatus.BAD_REQUEST, erreur.getMessage());
     }
 

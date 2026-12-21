@@ -16,6 +16,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.mock.web.MockHttpSession;
+import tn.isimm.matchmycv.company.CompanyController;
 import tn.isimm.matchmycv.domain.Job;
 import tn.isimm.matchmycv.domain.JobSkill;
 import tn.isimm.matchmycv.domain.Skill;
@@ -42,6 +44,23 @@ class JobControllerTest {
     /** Simule pour les lectures ; les tests de POST le programment. */
     @MockitoBean
     private PublicationService publication;
+
+    /**
+     * UNE SESSION D'ENTREPRISE CONNECTEE (D-052).
+     *
+     * <p>Depuis D-052, {@code POST /api/jobs} exige une session : sans elle, la
+     * reponse est 401. Les tests qui verifient la publication en posent donc
+     * une, et {@code publier_sans_session_est_un_401} verifie l'autre moitie --
+     * sans quoi on pourrait retirer le garde sans qu'aucun test ne tombe.
+     *
+     * <p>Une session NEUVE a chaque appel : la partager entre deux tests les
+     * coupleraient par un etat que ni l'un ni l'autre n'a cree.
+     */
+    private static MockHttpSession sessionConnectee() {
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute(CompanyController.ATTRIBUT_SESSION, 42L);
+        return session;
+    }
 
     /**
      * La lecture passe par l'origine, jamais par {@code findAll}.
@@ -134,9 +153,9 @@ class JobControllerTest {
         // La reponse est une OffreVue : l'entreprise voit AUSSITOT ce que le
         // moteur a compris de son texte. C'est la contrepartie du refus a moins
         // de 3 competences, et le seul moyen de corriger une annonce mal redigee.
-        when(publication.publier(any())).thenReturn(uneOffre("JOB-108", "internship", "backend"));
+        when(publication.publier(any(), any())).thenReturn(uneOffre("JOB-108", "internship", "backend"));
 
-        mvc.perform(post("/api/jobs").contentType(MediaType.APPLICATION_JSON).content(CORPS))
+        mvc.perform(post("/api/jobs").session(sessionConnectee()).contentType(MediaType.APPLICATION_JSON).content(CORPS))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.offreId").value("JOB-108"))
                 .andExpect(jsonPath("$.competences[0].competenceId").value("selenium"))
@@ -148,10 +167,10 @@ class JobControllerTest {
         // Section 28 : l'URL d'offre est hors perimetre M1, et la colonne
         // n'existe meme pas en base. Le controle porte sur le CORPS ENTIER, pas
         // sur une liste de champs attendus : un champ ajoute un jour serait vu.
-        when(publication.publier(any())).thenReturn(uneOffre("JOB-108", "job", "fullstack"));
+        when(publication.publier(any(), any())).thenReturn(uneOffre("JOB-108", "job", "fullstack"));
 
         String corps = mvc.perform(
-                        post("/api/jobs").contentType(MediaType.APPLICATION_JSON).content(CORPS))
+                        post("/api/jobs").session(sessionConnectee()).contentType(MediaType.APPLICATION_JSON).content(CORPS))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
 
@@ -166,10 +185,10 @@ class JobControllerTest {
         // contraire -- c'est le defaut corrige le 2026-12-06 sur un libelle de CV.
         String sansTitre = CORPS.replace("\"Stage developpeur backend\"", "\"   \"");
 
-        mvc.perform(post("/api/jobs").contentType(MediaType.APPLICATION_JSON).content(sansTitre))
+        mvc.perform(post("/api/jobs").session(sessionConnectee()).contentType(MediaType.APPLICATION_JSON).content(sansTitre))
                 .andExpect(status().isBadRequest());
 
-        verify(publication, never()).publier(any());
+        verify(publication, never()).publier(any(), any());
     }
 
     @Test
@@ -179,18 +198,18 @@ class JobControllerTest {
         // changerait les competences extraites sans le dire.
         String trop = CORPS.replace("Java, Spring Boot et PostgreSQL requis.", "a".repeat(20_001));
 
-        mvc.perform(post("/api/jobs").contentType(MediaType.APPLICATION_JSON).content(trop))
+        mvc.perform(post("/api/jobs").session(sessionConnectee()).contentType(MediaType.APPLICATION_JSON).content(trop))
                 .andExpect(status().isBadRequest());
 
-        verify(publication, never()).publier(any());
+        verify(publication, never()).publier(any(), any());
     }
 
     @Test
     void un_type_inconnu_est_un_400_qui_nomme_les_valeurs_admises() throws Exception {
-        when(publication.publier(any())).thenThrow(
+        when(publication.publier(any(), any())).thenThrow(
                 new PublicationService.ChampInvalide("type", "stage", TypesOffre.VALEURS));
 
-        mvc.perform(post("/api/jobs")
+        mvc.perform(post("/api/jobs").session(sessionConnectee())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(CORPS.replace("internship", "stage")))
                 .andExpect(status().isBadRequest())
@@ -204,10 +223,10 @@ class JobControllerTest {
         // sait pourquoi l'offre est trop pauvre. Cas reels du corpus : un poste
         // de chef de projet senior, un poste de relation client intitule
         // « informaticien ».
-        when(publication.publier(any())).thenThrow(
+        when(publication.publier(any(), any())).thenThrow(
                 new tn.isimm.matchmycv.ai.AiRefus("2 competences extraites, minimum 3"));
 
-        mvc.perform(post("/api/jobs").contentType(MediaType.APPLICATION_JSON).content(CORPS))
+        mvc.perform(post("/api/jobs").session(sessionConnectee()).contentType(MediaType.APPLICATION_JSON).content(CORPS))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.message").value(
                         org.hamcrest.Matchers.containsString("minimum 3")));
@@ -233,9 +252,9 @@ class JobControllerTest {
         // permettrait d'ECRASER JOB-103, l'upsert etant idempotent. Jackson
         // ignore les champs inconnus par defaut -- ce test fixe ce comportement,
         // pour qu'une configuration future ne le change pas en silence.
-        when(publication.publier(any())).thenReturn(uneOffre("JOB-108", "internship", "backend"));
+        when(publication.publier(any(), any())).thenReturn(uneOffre("JOB-108", "internship", "backend"));
 
-        mvc.perform(post("/api/jobs")
+        mvc.perform(post("/api/jobs").session(sessionConnectee())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(CORPS_AVEC_CHAMPS_EN_TROP))
                 .andExpect(status().isCreated())
@@ -260,5 +279,66 @@ class JobControllerTest {
         ligne.setRequirement("REQUIRED");
         offre.addSkill(ligne);
         return offre;
+    }
+
+    /**
+     * SANS SESSION, 401 -- ET LE SERVICE DE PUBLICATION N'EST PAS APPELE (D-052).
+     *
+     * <p>C'est l'autre moitie du garde, et c'est celle qui compte : les autres
+     * tests de POST posent une session, donc ils passeraient tous si le garde
+     * etait retire. Celui-ci est le seul a tomber dans ce cas.
+     *
+     * <p>Le corps envoye est VALIDE. Un corps invalide rendrait 400 par la
+     * validation, qui s'applique avant la methode : le test prouverait alors que
+     * la validation fonctionne, pas que l'acces est garde.
+     */
+    @Test
+    void publier_sans_session_est_un_401_et_le_moteur_n_est_pas_appele() throws Exception {
+        mvc.perform(post("/api/jobs").contentType(MediaType.APPLICATION_JSON).content(CORPS))
+                .andExpect(status().isUnauthorized());
+
+        verify(publication, never()).publier(any(), any());
+    }
+
+    /**
+     * Une session qui ne porte PAS l'attribut d'entreprise ne vaut pas une
+     * connexion.
+     *
+     * <p>Un cookie de session existe des la premiere requete, bien avant toute
+     * connexion : si le garde se contentait de constater qu'une session existe,
+     * il laisserait passer n'importe quel visiteur. C'est l'ATTRIBUT qui fait
+     * foi.
+     */
+    @Test
+    void une_session_sans_attribut_d_entreprise_ne_vaut_pas_une_connexion() throws Exception {
+        mvc.perform(post("/api/jobs")
+                        .session(new MockHttpSession())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(CORPS))
+                .andExpect(status().isUnauthorized());
+
+        verify(publication, never()).publier(any(), any());
+    }
+
+    /**
+     * L'IDENTIFIANT DU PUBLIEUR VIENT DE LA SESSION, et il atteint le service.
+     *
+     * <p>Sans cette verification, le garde pourrait etre pose sans que l'offre
+     * soit jamais attribuee : elle entrerait en base avec
+     * {@code company_id = NULL}, donc sans proprietaire, et la propriete -- la
+     * seule chose qu'un compte prouve reellement -- serait perdue en silence.
+     */
+    @Test
+    void l_identifiant_du_publieur_vient_de_la_session_et_non_du_corps() throws Exception {
+        when(publication.publier(any(), any()))
+                .thenReturn(uneOffre("JOB-108", "internship", "backend"));
+
+        mvc.perform(post("/api/jobs")
+                        .session(sessionConnectee())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(CORPS))
+                .andExpect(status().isCreated());
+
+        verify(publication).publier(any(), org.mockito.ArgumentMatchers.eq(42L));
     }
 }

@@ -90,8 +90,27 @@ public class PublicationService {
      */
     @Transactional
     public Job publier(DonneesOffre donnees) {
+        return publier(donnees, null);
+    }
+
+    /**
+     * Publie en attribuant l'offre a une entreprise (D-052).
+     *
+     * <p>L'identifiant du proprietaire vient de LA SESSION, jamais du corps de
+     * la requete : {@code JobController.DemandePublication} n'a aucun champ pour
+     * le porter, et un test verifie la forme de ce record pour qu'un champ
+     * ajoute un jour fasse echouer la suite avant que le trou n'existe.
+     *
+     * @param entrepriseId {@code null} pour le chargeur du catalogue, qui n'a
+     *     pas de compte : les sept offres de demonstration n'ont donc aucun
+     *     proprietaire, et leur en inventer un serait faux.
+     */
+    @Transactional
+    public Job publier(DonneesOffre donnees, Long entrepriseId) {
         valider(donnees);
-        return enregistrer(prochainIdentifiant(), donnees);
+        Job offre = enregistrer(prochainIdentifiant(), donnees);
+        offre.setCompanyId(entrepriseId);
+        return offre;
     }
 
     /**

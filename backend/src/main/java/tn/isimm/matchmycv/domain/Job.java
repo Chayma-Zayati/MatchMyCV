@@ -58,6 +58,25 @@ public class Job {
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
+    /**
+     * L'entreprise qui a publie cette offre (D-052, colonne ajoutee par
+     * {@code V8}).
+     *
+     * <p>NULLABLE, et ce n'est pas un relachement : les sept offres du catalogue
+     * de demonstration ({@code JOB-101} a {@code JOB-107}) sont chargees par
+     * script, sans compte, et n'ont donc aucun proprietaire. Leur en inventer un
+     * serait faux. Une offre du CORPUS ne peut jamais en avoir -- la contrainte
+     * {@code corpus_sans_proprietaire} de {@code V8} le rend structurel.
+     *
+     * <p>Une association {@code @ManyToOne} n'apporterait rien ici : on n'a
+     * jamais besoin de l'entreprise a partir de l'offre, seulement de comparer
+     * l'identifiant a celui de la session. Un identifiant nu evite un
+     * chargement paresseux de plus sur un trajet -- le classement -- qui lit
+     * toutes les offres.
+     */
+    @Column(name = "company_id")
+    private Long companyId;
+
     @OneToMany(mappedBy = "job", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<JobSkill> skills = new ArrayList<>();
 
@@ -140,5 +159,13 @@ public class Job {
     public void addSkill(JobSkill competence) {
         competence.setJob(this);
         skills.add(competence);
+    }
+
+    public Long getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(Long companyId) {
+        this.companyId = companyId;
     }
 }

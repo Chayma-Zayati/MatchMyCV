@@ -248,3 +248,47 @@ export interface DemandePublication {
   domaine: string
   localisation: string
 }
+
+/**
+ * `CompanyController.EntrepriseVue` — le compte entreprise connecté (D-052).
+ *
+ * **AUCUN CHAMP DE MOT DE PASSE, et ce n'est pas un oubli** : le serveur ne
+ * stocke qu'une empreinte BCrypt et ne la rend jamais. Un champ ici, même
+ * nommé `empreinte`, ferait traverser au navigateur une donnée qui n'a aucune
+ * raison d'y arriver.
+ *
+ * Le cookie de session n'apparaît pas non plus : il est `HttpOnly`, donc
+ * illisible par le script. Le front sait qui est connecté en demandant
+ * `GET /api/companies/me`, jamais en lisant un cookie.
+ */
+export interface Entreprise {
+  id: number
+  email: string
+  nom: string
+}
+
+/**
+ * `CompanyController.DemandeInscription` — le formulaire d'inscription.
+ *
+ * Le mot de passe fait au moins 8 caractères, et la règle est vérifiée **deux
+ * fois côté serveur** : par l'annotation du record, puis par le service. Le
+ * contrôle fait ici n'est qu'un confort — il évite un aller-retour, il ne
+ * protège rien.
+ */
+export interface DemandeInscription {
+  email: string
+  motDePasse: string
+  nom: string
+}
+
+/**
+ * `CompanyController.DemandeConnexion` — le formulaire de connexion.
+ *
+ * Une connexion refusée rend **401 avec le même message** que l'adresse soit
+ * inconnue ou le mot de passe faux : l'écran rend ce message tel quel et ne
+ * doit surtout pas chercher à deviner lequel des deux champs est en cause.
+ */
+export interface DemandeConnexion {
+  email: string
+  motDePasse: string
+}

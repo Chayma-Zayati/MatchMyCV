@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Building2, Check, Loader2 } from 'lucide-react'
+import { Building2, Check, Loader2, LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CarteExplication } from '@/composants/CarteExplication'
 import { EnTetePage } from '@/composants/EnTetePage'
@@ -8,7 +8,7 @@ import { EtatErreur } from '@/composants/EtatErreur'
 import { ChampSelect, ChampTexte, ChampZoneTexte } from '@/composants/champs'
 import { Surligne } from '@/composants/Surligne'
 import { DOMAINES, LONGUEUR_MAX_OFFRE, TYPES_OFFRE, publierOffre } from '@/api/matchmycv'
-import type { Offre } from '@/api/types'
+import type { Entreprise, Offre } from '@/api/types'
 
 /**
  * Écran 6 — « Publier une opportunité » (§17.1, parcours 4).
@@ -19,10 +19,21 @@ import type { Offre } from '@/api/types'
  * §18 d'origine portait une page « Publier une opportunité » — mais rien de
  * tout cela n'avait été écrit, ni l'endpoint ni l'écran.
  *
- * CE QUI NE REVIENT PAS : il n'y a **ni compte, ni session, ni rôle**. §17.1
- * l'écrit (« sans compte, démonstration locale ») et §28 maintient
- * l'authentification hors périmètre M1. Une entreprise ne se connecte pas,
- * ne possède pas ses offres et ne peut pas les modifier ensuite.
+ * UN COMPTE EST DÉSORMAIS NÉCESSAIRE (D-052, 2026-12-21). Cet écran écrivait
+ * « ni compte, ni session, ni rôle » — c'était vrai jusqu'au 20 décembre, et
+ * ça ne l'est plus. La phrase est corrigée ici plutôt que laissée en place :
+ * une interface qui affirme le contraire de ce qu'elle fait est exactement le
+ * défaut que D-047 a coûté une fois, et il avait été trouvé par quelqu'un qui
+ * REGARDAIT L'ÉCRAN, pas par une mesure.
+ *
+ * CE QUE LE COMPTE CHANGE, ET CE QU'IL NE CHANGE PAS. Il établit **qui a
+ * publié** une offre — le propriétaire est lu dans la session et n'apparaît
+ * nulle part dans le corps de la requête, sans quoi on publierait au nom
+ * d'autrui. Il n'établit **pas** que l'entreprise existe : rien ne vérifie
+ * qu'une adresse appartient à la société qu'elle nomme (§31, « publication
+ * sans vérification de l'entreprise »). Et il ne concerne **que l'écriture** :
+ * déposer un CV, lire le classement et analyser une offre collée restent sans
+ * compte.
  *
  * TROIS CHAMPS N'EXISTENT PAS, ET CHACUN POUR UNE RAISON :
  * - **aucune adresse** (§28 hors périmètre, §29 critère d'acceptation, et la
@@ -60,9 +71,30 @@ import type { Offre } from '@/api/types'
 /** Pas de valeur par défaut déguisée : on choisit, on ne laisse pas choisir. */
 const NON_CHOISI = ''
 
-export function PublierOffre() {
+export function PublierOffre({
+  compte,
+  sessionLue,
+}: {
+  /** Le compte connecté, ou `null`. Vient de `GET /api/companies/me` (D-052). */
+  compte: Entreprise | null
+  /** Faux tant que la session n'a pas été demandée au serveur. */
+  sessionLue: boolean
+}) {
   const [titre, setTitre] = useState('')
-  const [entreprise, setEntreprise] = useState('')
+  /*
+    Le nom du compte PRE-REMPLIT le champ, sans le remplacer : il reste
+    modifiable, parce que c'est le nom AFFICHE sur l'offre et qu'une societe
+    peut publier sous une marque. Le proprietaire de l'offre, lui, ne se
+    saisit pas -- il vient de la session.
+
+    Pre-rempli A L'INITIALISATION et non dans un effet : un `setState` dans un
+    effet declenche un second rendu pour une valeur qu'on connait deja (c'est
+    ce qu'`oxlint` signale par `set-state-in-effect`). L'ecran est REMONTE
+    quand le compte change -- `key` sur la route dans `App.tsx` --, donc cette
+    initialisation suffit, et une connexion sous un autre compte n'herite pas
+    d'un formulaire a moitie rempli.
+  */
+  const [entreprise, setEntreprise] = useState(compte?.nom ?? '')
   const [description, setDescription] = useState('')
   const [type, setType] = useState<string>(NON_CHOISI)
   const [domaine, setDomaine] = useState<string>(NON_CHOISI)
@@ -114,16 +146,68 @@ export function PublierOffre() {
   const requises = publiee?.competences.filter((c) => c.exigence === 'REQUIRED') ?? []
   const souhaitees = publiee?.competences.filter((c) => c.exigence === 'PREFERRED') ?? []
 
+  /*
+    LE GARDE. Tant que la session n'est pas lue, on n'affiche NI le formulaire
+    NI l'invitation a se connecter : annoncer « connectez-vous » a quelqu'un
+    qui l'est deja, le temps d'un aller-retour, est une information fausse.
+
+    Et c'est bien le SERVEUR qui garde l'ecriture : ce bloc epargne un 401
+    inutile, il ne protege rien. Un garde cote navigateur se contourne en
+    appelant l'API directement -- c'est pourquoi `POST /api/jobs` exige la
+    session, et pourquoi un test Java verifie qu'il la refuse.
+  */
+  if (!sessionLue) {
+    return (
+      <p role="status" className="text-sm text-muted-foreground">
+        Vérification de votre session…
+      </p>
+    )
+  }
+
+  if (compte === null) {
+    return (
+      <div className="space-y-8">
+        <EnTetePage
+          eyebrow="Espace entreprise"
+          titre={
+            <>
+              Publier une <Surligne>opportunité</Surligne>.
+            </>
+          }
+          introduction="Publier une offre demande un compte : il établit qui l’a publiée. La création prend quelques secondes et ne demande rien d’autre qu’une adresse et un mot de passe."
+        />
+        <div className="grid gap-4 rounded-2xl bg-card p-6 ring-1 ring-foreground/10 sm:max-w-xl">
+          <p className="text-sm leading-relaxed">
+            Vous n’êtes pas connecté·e. Les écrans destinés aux candidates — dépôt du CV,
+            classement, analyse d’une offre collée — restent accessibles sans compte : seule
+            l’écriture dans le catalogue en demande un.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild>
+              <Link to="/connexion">
+                <LogIn aria-hidden="true" className="size-4" />
+                Se connecter
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/inscription">Créer un compte</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-8">
       <EnTetePage
-        eyebrow="Espace entreprise · sans compte"
+        eyebrow={`Espace entreprise · ${compte.nom}`}
         titre={
           <>
             Publier une <Surligne>opportunité</Surligne>.
           </>
         }
-        introduction="Collez le texte de votre offre : le moteur en extrait les compétences, et l’offre rejoint le catalogue. Vous n’avez aucune compétence à saisir, et il n’y a pas de compte à créer — cette démonstration est locale."
+        introduction="Collez le texte de votre offre : le moteur en extrait les compétences, et l’offre rejoint le catalogue. Vous n’avez aucune compétence à saisir — le moteur les lit dans le texte."
       />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
