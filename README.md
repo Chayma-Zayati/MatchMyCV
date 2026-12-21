@@ -11,6 +11,20 @@ demonstrator. The full specification is in [CLAUDE.md](CLAUDE.md) (French), the
 academic reference in [docs/cahier-des-charges/](docs/cahier-des-charges/), and
 the decision log in [docs/decisions.md](docs/decisions.md).
 
+## Just want to see it run?
+
+Docker Desktop is the only requirement — no Python, Java or Node on the host:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Then open **http://localhost:8081** and upload one of the CVs in [demo/](demo/).
+The first build is long (it embeds the embedding model); later runs are fast.
+Details, and how to check you are running the frozen engine, in
+[Running the application](#running-the-application).
+
 ## What it computes
 
 ```text
@@ -155,13 +169,16 @@ Python, no Java, no Node on the host: everything builds inside the images.
 git clone <this repository>
 cd MatchMyCV
 cp .env.example .env
-# then open .env and give POSTGRES_PASSWORD any value, e.g. POSTGRES_PASSWORD=demo
 docker compose up --build
 ```
 
-`POSTGRES_PASSWORD` is **deliberately empty** in `.env.example` and the stack
-**fails fast** without it: a default password eventually becomes the real one.
-Any value works — the database exposes no port to the host.
+That is the whole setup: `.env.example` ships a working local value for
+`POSTGRES_PASSWORD`, so the copy above is enough and nothing has to be filled
+in. The value is public by construction — it is versioned — and that is
+acceptable *here only*: the database exposes no port to the host (§15), the
+MVP is local and never deployed (§27), and no personal data enters it, every
+CV in the repository being synthetic (D-013). **A real deployment must change
+it.**
 
 Then open **http://localhost:8081**.
 
