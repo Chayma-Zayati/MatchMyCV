@@ -1,8 +1,32 @@
 # Rapport de PFA — rédaction
 
-Les chapitres sont rédigés **en Markdown dans le dépôt** (versionné, rapide à
-relire), puis convertis en Word avec pandoc en fin de semaine, en appliquant le
-modèle de l'ISIMM s'il en existe un.
+**Format arrêté le 2026-12-23 : un COMPTE RENDU de 10 pages au maximum**, police 11
+ou 12. Le plan en huit chapitres (30 à 45 pages) est abandonné : le chapitre 4 déjà
+rédigé faisait à lui seul 10 à 12 pages. Il reste dans ce dossier comme **document de
+travail**, non rendu, et a servi de matière première au protocole du compte rendu.
+
+| Fichier | État |
+|---|---|
+| `compte-rendu.md` | **le rendu** — 10 pages max, à convertir en Word |
+| `04-protocole.md` | document de travail, non rendu |
+
+## Budget de pages
+
+| Section | Pages prévues |
+|---|---|
+| Résumé | 0,25 |
+| 1 — Introduction et objectifs | 0,75 |
+| 2 — Approche et architecture | 1,5 |
+| 3 — Protocole | 1,5 |
+| 4 — Résultats | 2,5 |
+| 5 — Analyse d'erreurs et limites | 1,5 |
+| 6 — Réalisation | 1 |
+| 7 — Conclusion et perspectives | 0,75 |
+| 8 — Références | 0,25 |
+| **Total** | **10** |
+
+**En cas de dépassement, on coupe des mots** — jamais la taille de police, jamais les
+marges.
 
 ## Les trois règles de rédaction
 
@@ -21,19 +45,22 @@ modèle de l'ISIMM s'il en existe un.
 
 ## État
 
-| Chapitre | Fichier | État |
-|---|---|---|
-| 1 — État de l'art | `01-etat-de-l-art.md` | à écrire (mercredi) |
-| 2 — Spécification | `02-specification.md` | à écrire (mercredi) |
-| 3 — Conception | `03-conception.md` | à écrire (mardi après-midi) |
-| 4 — Protocole expérimental | `04-protocole.md` | **écrit** |
-| 5 — Résultats et analyse d'erreurs | `05-resultats.md` | à écrire (mardi matin) |
-| 6 — Réalisation | `06-realisation.md` | à écrire (mardi après-midi) |
-| 7 — Menaces à la validité | `07-menaces-validite.md` | à écrire (mardi matin) |
-| Introduction, conclusion, résumés | `00-introduction.md`, `08-conclusion.md` | à écrire (mercredi) |
+`compte-rendu.md` est **assemblé** : les neuf sections sont écrites, les douze
+tableaux portent leur commentaire de source, et les chiffres viennent tous de
+`evaluation/results/`.
 
-Le **journal complet des décisions** (D-001 à D-052) ira en annexe du rapport :
-il est déjà tenu dans `docs/decisions.md` et dans `CLAUDE.md` §36.
+Reste à faire, et ce sont **deux tâches de l'étudiante** :
+
+1. **La section 8, Références.** Elle liste les huit sources réellement utilisées par
+   le projet, mais **aucune n'est rédigée** : il faut relever la référence exacte de
+   chacune après l'avoir ouverte. Une référence inventée a l'air vraie.
+2. **La conversion en Word et le comptage réel des pages.** L'estimation est de 8,5 à
+   9,5 pages en 11 points ; seule la conversion la confirme. Si cela dépasse, couper
+   d'abord le tableau NDCG par CV (§4.1), puis le tableau des limites (§5.3), qui sont
+   les deux plus denses.
+
+Le journal des décisions (D-001 à D-052) reste dans `docs/decisions.md` : il n'entre
+pas dans les 10 pages, et peut être cité comme pièce jointe du dépôt.
 
 ## Deux points à vérifier par l'étudiante
 
