@@ -150,7 +150,7 @@ chargement.
 **Tous les CV sont synthétiques, développement et test.** Le plan initial prévoyait
 douze vrais CV anonymisés ; il a été abandonné faute de pouvoir obtenir des
 consentements écrits dans le délai. Le statut synthétique est déclaré partout, et la
-conséquence est écrite en §6 : les résultats sont probablement meilleurs que sur de
+conséquence est écrite en §5.3 : les résultats sont probablement meilleurs que sur de
 vrais CV. L'atténuation retenue est que le générateur des CV de test diffère de celui
 du développement et n'a eu accès ni aux offres ni au dictionnaire.
 
@@ -196,8 +196,8 @@ Exécution **unique** sur le test, le 2026-12-05, avec la configuration gelée.
 | NDCG@5 médian | 0,8646 | 0,7822 | 0,6700 |
 | P@5 moyen (10 CV) | 0,40 | 0,38 | 0,28 |
 | R@5 moyen (10 CV) | 0,7333 | 0,70 | 0,475 |
-| Écart moyen face à l'hybride | — | +0,0933 | +0,2302 |
-| CV gagnés / égalité / perdus | — | 7 / 0 / 5 | 10 / 0 / 2 |
+| Avance moyenne de l'hybride | — | +0,0933 | +0,2302 |
+| CV où l'hybride gagne / égale / perd | — | 7 / 0 / 5 | 10 / 0 / 2 |
 | Wilcoxon apparié (*indicatif*) | — | p = 0,2661 | p = 0,0093 |
 
 **H2 est nettement soutenue** : l'hybride dépasse B2 de 0,2302 et gagne sur 10 CV
@@ -209,7 +209,9 @@ CV. Sur 12 CV, c'est une indication et non une démonstration.
 Une **analyse de sensibilité préenregistrée** complète ces chiffres : les mêmes
 métriques ont été calculées avec deux autres jeux de poids, décidés avant d'avoir vu
 un seul chiffre du test et ne servant **jamais** à choisir. Les trois jeux dépassent
-les deux baselines (A : 0,8564 ; B, gelé : 0,8417 ; C : 0,8585). La conclusion de QR1
+les deux baselines (A : 0,8564 ; B, gelé : 0,8417 ; C : 0,8585) — **A et C font donc
+légèrement mieux que la configuration gelée sur le test**, ce qui ne change rien au
+résultat rapporté, la règle ayant été écrite avant la mesure. La conclusion de QR1
 est donc **robuste au choix des poids** — argument plus solide que l'écart de 0,0051
 qui avait départagé les jeux au développement.
 
@@ -232,7 +234,7 @@ venait d'un seul CV. L'ablation ne mesure que le classement : la normalisation r
 indispensable au F1 d'extraction et aux preuves affichées.
 
 **Retirer `S_global` améliore le classement**, au développement comme au test, et
-améliore aussi P@5 et R@5. La cause est mesurée et expliquée en §5. Le moteur **n'a
+améliore aussi P@5 et R@5. La cause est mesurée et expliquée en §5.2. Le moteur **n'a
 pas été modifié** pour autant : l'évaluation était close, et corriger après avoir vu
 le test aurait invalidé le protocole.
 
@@ -302,7 +304,7 @@ comparaison hybride / B2 reste valide, les deux subissant la même contrainte, m
 n'est pas « la similarité d'embeddings » en général.
 
 **La segmentation des projets se dégrade hors du développement.** Les 7 CV de
-développement ont exactement deux projets chacun et aucun avertissement ; au test, 4
+développement annotés ont exactement deux projets chacun et aucun avertissement ; au test, 4
 CV sur 12 en ont **zéro**, un en a **19**, et le moteur signale lui-même 6 CV sur 12
 comme non fiables. `S_projects` y est donc soit plat à 0, soit saturé — jusqu'à 63 %
 des paires exactement à 1 — ce qui explique la neutralité de son ablation.
@@ -410,11 +412,9 @@ ce qui permet de reprendre le projet sans redécouvrir les impasses.
 
 ## 8. Références
 
-> **À COMPLÉTER APRÈS VÉRIFICATION.** Aucune référence n'est écrite ici sans avoir
-> été ouverte et contrôlée — titre, auteurs, année, éditeur. Les entrées ci-dessous
-> sont les sources **réellement utilisées par le projet** ; il reste à en relever la
-> référence exacte avant le rendu. Une référence inventée a l'air vraie : mieux vaut
-> huit entrées justes que vingt-cinq douteuses.
+> **À COMPLÉTER APRÈS VÉRIFICATION.** Aucune référence n'est écrite sans avoir été
+> ouverte et contrôlée. Les entrées ci-dessous sont les sources **réellement
+> utilisées** ; il reste à en relever la référence exacte.
 
 <!-- Source : dépendances réellement utilisées, relevées dans ai-engine/requirements.txt et config/frozen.yaml. Aucune référence bibliographique n'est rédigée tant qu'elle n'a pas été vérifiée. -->
 
