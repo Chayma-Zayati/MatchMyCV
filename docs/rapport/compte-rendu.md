@@ -1,16 +1,10 @@
-# MatchMyCV — matching explicable entre un CV et une offre
-
-**Projet de fin d'année, Master 1 informatique — ISIMM, 2026–2027**
-
----
-
 ## Résumé
 
 MatchMyCV classe des opportunités professionnelles pour un CV en combinant trois
 signaux — correspondance de compétences normalisées, similarité de projets et
 similarité globale — et justifie chaque rang compétence par compétence. L'approche
-hybride a été réglée sur 10 CV de développement, gelée, puis évaluée **une seule
-fois** sur 12 CV de test et 30 offres de stage réelles. Elle obtient un **NDCG@5
+hybride a été réglée sur un développement de 10 CV, dont 7 annotés, gelée, puis
+évaluée **une seule fois** sur 12 CV de test et 30 offres de stage réelles. Elle obtient un **NDCG@5
 moyen de 0,8417**, contre 0,7484 pour une baseline lexicale TF-IDF et 0,6115 pour
 une similarité d'embeddings seule. Le F1 d'extraction des compétences atteint
 **0,9363**, au-dessus du seuil de 0,80 fixé à l'avance. Avec 12 CV, ces écarts sont
@@ -212,18 +206,7 @@ faiblement** : l'écart moyen de +0,0933 est porté par deux CV où B1 s'effondr
 (`CVT-02` 0,4120 → 1,0000 ; `CVT-05` 0,4073 → 0,8620), et B1 bat l'hybride sur cinq
 CV. Sur 12 CV, c'est une indication et non une démonstration.
 
-<!-- Source : evaluation/results/evaluation_test.json, champ par_cv de chaque méthode. -->
-
-| CV | Hybride | B1 | B2 | | CV | Hybride | B1 | B2 |
-|---|---|---|---|---|---|---|---|---|
-| CVT-01 | 0,7991 | 0,8318 | 0,7796 | | CVT-07 | 0,8705 | 0,9089 | 0,7816 |
-| CVT-02 | **1,0000** | 0,4120 | 0,6153 | | CVT-08 | **0,5742** | 0,7961 | 0,6918 |
-| CVT-03 | 0,7881 | 0,7457 | 0,8319 | | CVT-09 | 0,9428 | 0,7527 | 0,1178 |
-| CVT-04 | 0,8763 | 0,9414 | 0,5144 | | CVT-10 | 0,8672 | 0,7683 | 0,5443 |
-| CVT-05 | 0,8620 | 0,4073 | 0,7388 | | CVT-11 | 0,7668 | 0,6597 | 0,6989 |
-| CVT-06 | 0,9070 | 0,8474 | 0,6481 | | CVT-12 | 0,8464 | 0,9094 | 0,3752 |
-
-Une **analyse de sensibilité préenregistrée** complète ce tableau : les mêmes
+Une **analyse de sensibilité préenregistrée** complète ces chiffres : les mêmes
 métriques ont été calculées avec deux autres jeux de poids, décidés avant d'avoir vu
 un seul chiffre du test et ne servant **jamais** à choisir. Les trois jeux dépassent
 les deux baselines (A : 0,8564 ; B, gelé : 0,8417 ; C : 0,8585). La conclusion de QR1
@@ -446,9 +429,5 @@ ce qui permet de reprendre le projet sans redécouvrir les impasses.
 | 7 | Mesure NDCG en recherche d'information | définition de la métrique | article d'origine |
 | 8 | Loi organique tunisienne n° 2004-63 | cadre de protection des données personnelles | référence officielle |
 
----
-
-*Les chiffres de ce compte rendu proviennent de `evaluation/results/`. Chaque tableau
-porte en commentaire, dans le fichier source, le nom du fichier d'où viennent ses
-valeurs. L'exécution sur le test a eu lieu une seule fois, le 2026-12-05, avec la
-configuration `frozen-v1`.*
+*Tous les chiffres proviennent de `evaluation/results/` ; l'exécution sur le test a eu
+lieu une seule fois, le 2026-12-05, avec la configuration `frozen-v1`.*

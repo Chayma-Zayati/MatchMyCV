@@ -7,8 +7,25 @@ travail**, non rendu, et a servi de matière première au protocole du compte re
 
 | Fichier | État |
 |---|---|
-| `compte-rendu.md` | **le rendu** — 10 pages max, à convertir en Word |
+| `MatchMyCV-compte-rendu.docx` | **LE RENDU** — 10 pages, converti et mesuré le 2026-12-23 |
+| `compte-rendu.md` | la source Markdown, à rééditer puis reconvertir |
+| `page-de-garde.md` | la page de garde, concaténée devant le corps |
 | `04-protocole.md` | document de travail, non rendu |
+
+## Reconvertir après une modification
+
+```bash
+pandoc docs/rapport/page-de-garde.md docs/rapport/compte-rendu.md \
+  -o docs/rapport/MatchMyCV-compte-rendu.docx --from=gfm+raw_attribute
+```
+
+La mise en forme de la page de garde (centrage, corps 30 pt du titre) est appliquée
+**dans Word** après conversion : pandoc la rend à plat. Une reconversion l'écrase, il
+faut donc la refaire. Fermer le document dans Word avant de reconvertir, sinon pandoc
+refuse d'écrire le fichier.
+
+**Mesuré le 2026-12-23** : **10 pages**, page de garde comprise. Corps en **Aptos
+12 pt**, marges de **2,5 cm** sur les quatre côtés. 3 276 mots.
 
 ## Budget de pages
 
@@ -54,10 +71,14 @@ Reste à faire, et ce sont **deux tâches de l'étudiante** :
 1. **La section 8, Références.** Elle liste les huit sources réellement utilisées par
    le projet, mais **aucune n'est rédigée** : il faut relever la référence exacte de
    chacune après l'avoir ouverte. Une référence inventée a l'air vraie.
-2. **La conversion en Word et le comptage réel des pages.** L'estimation est de 8,5 à
-   9,5 pages en 11 points ; seule la conversion la confirme. Si cela dépasse, couper
-   d'abord le tableau NDCG par CV (§4.1), puis le tableau des limites (§5.3), qui sont
-   les deux plus denses.
+2. ~~La conversion en Word et le comptage réel des pages.~~ **Faite le 2026-12-23** :
+   11 pages au premier jet, ramenées à **10** par trois coupes de mots — le titre du
+   corps, devenu un doublon de la page de garde ; le tableau NDCG par CV (§4.1) ; et la
+   note de clôture, ramenée à une ligne. Ni la police ni les marges n'ont été touchées.
+   Si une modification future fait repasser à 11, couper le tableau des limites (§5.3),
+   le plus dense de ceux qui restent.
+3. **Le nom de l'encadrant ou de l'encadrante**, laissé en « [à compléter] » sur la page
+   de garde : rien dans le dépôt ne le donne, et il ne s'invente pas.
 
 Le journal des décisions (D-001 à D-052) reste dans `docs/decisions.md` : il n'entre
 pas dans les 10 pages, et peut être cité comme pièce jointe du dépôt.
