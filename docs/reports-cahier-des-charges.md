@@ -5,11 +5,54 @@
 > cinq décisions ont été prises depuis, et le Word ne les porte pas. Ce fichier dit, pour
 > chacune, **quelle section réécrire** et **ce qu'il faut y mettre**.
 >
-> **Hypothèse à vérifier en premier** : la numérotation des sections du Word est supposée
-> identique à celle de `CLAUDE.md` (§5 périmètres, §9 formules, §11 réglage, §17 API,
-> §18 interface, §21 métriques, §24 protocole, §26 tests, §29 critères, §31 limites,
-> §32 perspectives). Si le Word numérote autrement, corriger les renvois ci-dessous avant de
-> commencer.
+> **ÉTAT : LA v3.0 EST ÉCRITE — 2026-12-24.** `MatchMyCV-cahier-des-charges-v3.docx`,
+> 38 pages, 11 145 mots. La v2.0 est conservée telle quelle, sans une retouche. Ce fichier
+> reste la liste de travail d'origine ; ce qui suit dit ce qui a été fait et ce qui ne l'a
+> pas été.
+>
+> **L'hypothèse de numérotation était FAUSSE, et c'était bien la première chose à vérifier.**
+> Le Word ne numérote pas comme `CLAUDE.md` : il est en **01 à 09 plus deux annexes**, et non
+> en §1 à §37. Correspondance relevée dans le document :
+>
+> | `CLAUDE.md` | Word v2.0 / v3.0 | | `CLAUDE.md` | Word v2.0 / v3.0 |
+> |---|---|---|---|---|
+> | §1 à §3 identité, problématique, QR | 1.1 à 1.5 | | §20 à §24 méthodes, protocole | 6.1 |
+> | §4 hypothèses | 2.1 | | §21, §22 métriques, extraction | 6.2 |
+> | §5 périmètres | 2.2, 2.3 | | §23 ablation | 6.3 |
+> | §6 données | 2.3 | | §25 reproductibilité | 7.4 |
+> | §19 annotation | 2.4 | | §26 tests | 7.3 |
+> | §7 pipeline | 3.1 | | §27 sécurité, confidentialité | 7.1, 7.2 |
+> | §8 cascade | 3.2 | | §34 planning | 8.1 |
+> | §9 à §13 formules, réglage, explication | 3.3 | | §29 critères d'acceptation | 8.3 |
+> | §15 architecture | 4.1 | | §30 risques | 8.4 |
+> | §12 modèle, technologies | 4.2 | | §31 limites | 9.1 |
+> | §16 base de données | 4.3 | | §32 perspectives | 9.2 |
+> | §17 API | 4.4 | | §33 MVP de secours | annexe B |
+> | §18, §28 interface, priorités | 5.1 à 5.3 | | D-013 à D-052 | **annexe C (nouvelle)** |
+>
+> **Ce que porte la v3.0.** Un chapitre **« Historique des versions »** en tête — tableau
+> v2.0 / v3.0, et les deux règles qui valent partout (aucune validation par l'encadrant,
+> aucun CV réel) —, **49 passages réécrits** dans le corps, une **annexe C** qui énumère les
+> 40 décisions avec la section qu'elles touchent, et un **sommaire remis à jour**, ses
+> 45 lignes renumérotées d'après la pagination réelle.
+>
+> **Les passages réécrits, par nature de l'erreur.** Onze disaient « vrais CV » (D-013) ;
+> cinq annonçaient la comparaison du « CV entier à l'offre entière », que la troncature à
+> 128 tokens dément (D-047) ; sept décrivaient un réglage qui n'a pas eu lieu ainsi
+> (quatre bornes, grille de τ, jeu de poids B, 7 CV annotés) ; sept annonçaient un périmètre
+> abandonné (LLM, module de conditions, recherche vectorielle, graphiques) ; et les comptes
+> étaient faux — « neuf tables », « onze endpoints », « quatre pages » sont devenus **dix
+> tables, quinze endpoints, un accueil et six écrans**. Une affirmation de l'annexe d'audit
+> (« 13 fonctionnalités P0, 4 pages, 11 endpoints, 9 tables ») est corrigée en disant que le
+> compte final est **plus élevé** que prévu, et pourquoi.
+>
+> **Ce qui N'A PAS été fait, et qu'il faut savoir.** Les passages de la v2.0 qui ne sont pas
+> faux mais seulement incomplets n'ont pas été enrichis un par un : les limites mesurées
+> après coup (§31 de `CLAUDE.md`, une quarantaine) ne figurent dans la v3.0 que pour les plus
+> structurantes — troncature, τ = 0,85, CV synthétiques, 7 CV de réglage, rareté des paires
+> pertinentes. Les autres vivent dans `CLAUDE.md` §31 et dans le compte rendu. **La page de
+> garde porte toujours « Shay » comme nom et « À compléter » comme encadrant** : à remplir
+> avant l'envoi.
 >
 > **Forme du document : une version 3.0, pas une v2.0 réécrite** (demandé le 2026-12-08).
 > Garder le fichier v2.0 **tel quel** et créer une **v3.0**, ouverte par un tableau
