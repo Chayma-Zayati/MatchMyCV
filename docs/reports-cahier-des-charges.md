@@ -6,7 +6,8 @@
 > chacune, **quelle section réécrire** et **ce qu'il faut y mettre**.
 >
 > **ÉTAT : LA v3.0 EST ÉCRITE — 2026-12-24.** `MatchMyCV-cahier-des-charges-v3.docx`,
-> 38 pages, 11 145 mots. La v2.0 est conservée telle quelle, sans une retouche. Ce fichier
+> **26 pages, 11 348 mots** (v2.0 : 23 pages, 8 903 mots). La v2.0 est conservée telle quelle,
+> sans une retouche. Ce fichier
 > reste la liste de travail d'origine ; ce qui suit dit ce qui a été fait et ce qui ne l'a
 > pas été.
 >
@@ -31,28 +32,63 @@
 > | §18, §28 interface, priorités | 5.1 à 5.3 | | D-013 à D-052 | **annexe C (nouvelle)** |
 >
 > **Ce que porte la v3.0.** Un chapitre **« Historique des versions »** en tête — tableau
-> v2.0 / v3.0, et les deux règles qui valent partout (aucune validation par l'encadrant,
-> aucun CV réel) —, **49 passages réécrits** dans le corps, une **annexe C** qui énumère les
+> v2.0 / v3.0, et les deux règles qui valent partout (version non encore soumise à la
+> validation de l'encadrant et aucune validation sur les éléments du projet, aucun CV
+> réel) —, **49 paragraphes réécrits** dans le corps, une **annexe C** qui énumère les
 > 40 décisions avec la section qu'elles touchent, et un **sommaire remis à jour**, ses
 > 45 lignes renumérotées d'après la pagination réelle.
 >
-> **Les passages réécrits, par nature de l'erreur.** Onze disaient « vrais CV » (D-013) ;
-> cinq annonçaient la comparaison du « CV entier à l'offre entière », que la troncature à
-> 128 tokens dément (D-047) ; sept décrivaient un réglage qui n'a pas eu lieu ainsi
-> (quatre bornes, grille de τ, jeu de poids B, 7 CV annotés) ; sept annonçaient un périmètre
-> abandonné (LLM, module de conditions, recherche vectorielle, graphiques) ; et les comptes
-> étaient faux — « neuf tables », « onze endpoints », « quatre pages » sont devenus **dix
-> tables, quinze endpoints, un accueil et six écrans**. Une affirmation de l'annexe d'audit
-> (« 13 fonctionnalités P0, 4 pages, 11 endpoints, 9 tables ») est corrigée en disant que le
-> compte final est **plus élevé** que prévu, et pourquoi.
+> **Les 49, par nature de l'erreur — décompte RELU DANS LE DOCUMENT FINAL le 2026-12-24,
+> et non d'après des notes.** Un premier décompte publié le même jour annonçait 49 mais
+> n'en détaillait que 33 : il nommait cinq catégories et en oubliait deux, et sous-comptait
+> les écrans. Le voici complet, les index étant ceux de la v3.0 finale.
+>
+> | nature de l'erreur | nb | paragraphes |
+> |---|---|---|
+> | « vrais CV », alors que développement **et** test sont synthétiques (D-013) | 12 | 207–209, 221, 229, 972, 1216, 1238, 1382, 1383, 1390, 1391 |
+> | comptes faux : « neuf tables », « onze endpoints », « quatre pages » → **dix tables, quinze endpoints, un accueil et six écrans** | 8 | 542, 582, 650, 795, 844, 1057, 1322, 1426 |
+> | un réglage décrit autrement qu'il n'a eu lieu (quatre bornes, grille de τ, règle de correction, jeu B, modèle non comparé, k = 2) | 8 | 458, 471–474, 476, 578, 1232 |
+> | les écrans ajoutés après la v2.0, décrits (D-044, D-048, D-050, D-051, D-052) | 8 | 845–848, 850–853 |
+> | un périmètre abandonné annoncé comme à venir (LLM, module de conditions, recherche vectorielle, graphiques) | 7 | 803, 807, 811, 815, 819, 827, 1394 |
+> | « le CV **entier** comparé à l'offre **entière** », que la troncature à 128 tokens dément (D-047) | 4 | 360, 437, 463, 466 |
+> | deux autres : le cloisonnement corpus / catalogue et la session exigée pour publier (699) ; la taille de l'échantillon et la rareté des paires pertinentes (1226) | 2 | 699, 1226 |
+>
+> **Deux de ces passages sont une vraie trouvaille** : ¶360 (embeddings) et ¶463 (score
+> global) affirmaient encore la comparaison des textes entiers. La correction du
+> 2026-12-09 (D-047) ne portait que sur `CLAUDE.md` et sur l'interface, donc la phrase
+> fausse vivait dans le document académique depuis quinze jours.
+>
+> **HUIT PASSAGES DE PLUS, CORRIGÉS LE 2026-12-24 : le corps suivait encore D-014 seule
+> alors que l'annexe C portait D-052.** Contrôle demandé après coup, et il a trouvé six
+> affirmations devenues fausses le 21 décembre — le périmètre disait « formulaire de
+> publication (sans compte entreprise) » (¶189) et mettait « comptes entreprises et
+> authentification » hors périmètre M1 (¶194) ; le tableau des fonctionnalités P0 disait
+> « sans compte entreprise » (¶787) ; **le chapitre Sécurité affirmait « il n'a pas
+> d'authentification »** (¶940) et « le formulaire de publication, sans compte » (¶957) ;
+> et les limites disaient « la publication sans compte ne vérifie pas l'identité »
+> (¶1244). La conclusion de cette dernière reste vraie, sa prémisse non : le compte
+> établit la **propriété** d'une offre, pas l'identité d'une société. ¶940 et ¶957 portent
+> désormais les quatre protections (BCrypt, cookie `HttpOnly` + `SameSite=Strict`,
+> identifiant de session changé, message de refus indifférencié, huit caractères).
+> **C'est le même défaut que D-047**, dans un document au lieu d'un écran. Plus la page de
+> garde (¶9) et la règle sur l'encadrant (¶104). **Et la couverture annonçait encore
+> « Version 2.0, octobre 2026 »** (¶1) : la vérification du matin cherchait « version 3.0 »,
+> la trouvait dans le corps de la page 4, et concluait à tort. **Total : 58 paragraphes de
+> contenu**, plus 4 de forme (¶45 et ¶87, numéros de page ; ¶89 et ¶1435, typographie de
+> l'annexe C).
+>
+> **Pagination revérifiée CONTRE LE PDF le 2026-12-24 : 45 lignes sur 45, zéro écart.**
+> Deux numéros étaient faux avant correction — l'historique des versions (4 au lieu de 3) et
+> l'annexe A (22 au lieu de 23, décalée par l'allongement des passages corrigés le jour même).
 >
 > **Ce qui N'A PAS été fait, et qu'il faut savoir.** Les passages de la v2.0 qui ne sont pas
 > faux mais seulement incomplets n'ont pas été enrichis un par un : les limites mesurées
 > après coup (§31 de `CLAUDE.md`, une quarantaine) ne figurent dans la v3.0 que pour les plus
 > structurantes — troncature, τ = 0,85, CV synthétiques, 7 CV de réglage, rareté des paires
 > pertinentes. Les autres vivent dans `CLAUDE.md` §31 et dans le compte rendu. **La page de
-> garde porte toujours « Shay » comme nom et « À compléter » comme encadrant** : à remplir
-> avant l'envoi.
+> garde porte désormais « Chayma Zayati », mais « À compléter » reste à la ligne
+> Encadrant** (¶15) — le seul « à compléter » des deux documents avec celui du compte
+> rendu : à remplir **à l'identique dans les deux** avant l'envoi.
 >
 > **Forme du document : une version 3.0, pas une v2.0 réécrite** (demandé le 2026-12-08).
 > Garder le fichier v2.0 **tel quel** et créer une **v3.0**, ouverte par un tableau
