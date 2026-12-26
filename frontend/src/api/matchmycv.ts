@@ -176,9 +176,17 @@ export function deconnecterEntreprise(): Promise<void> {
 /**
  * `GET /api/companies/me` — qui est connecté, ou 401.
  *
- * C'est la SEULE source de vérité de l'état connecté. L'écran de publication
- * l'interroge au chargement : un garde qui se fierait à une variable de la
- * page laisserait voir le formulaire, et l'envoi échouerait ensuite en 401.
+ * C'est la SEULE source de vérité de l'état connecté : le cookie étant
+ * `HttpOnly`, le script ne peut pas le lire, et un garde qui se fierait à une
+ * variable de la page laisserait voir le formulaire alors que l'envoi
+ * échouerait en 401.
+ *
+ * **Le front ne l'appelle plus depuis le 2026-12-26.** À la demande de
+ * l'étudiante, un rafraîchissement ne doit pas reconnecter : `App` détruit la
+ * session au démarrage (`DELETE /api/sessions`) au lieu de la relire, donc
+ * l'état connecté ne survit pas à un rechargement et il n'y a plus rien à
+ * demander. La fonction reste écrite parce que l'endpoint existe (§17.2) et
+ * qu'il est la bonne porte si la session devait un jour être restaurée.
  */
 export function lireEntrepriseCourante(): Promise<Entreprise> {
   return get<Entreprise>('/companies/me')

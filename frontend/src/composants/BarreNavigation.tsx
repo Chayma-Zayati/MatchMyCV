@@ -68,6 +68,36 @@ export const ENTREES: EntreeNavigation[] = [
   { vers: '/analyse', libelle: 'Analyser une offre', exigeCv: true, icone: ScanSearch },
 ]
 
+/**
+ * Les entrees VISIBLES, selon qu'une entreprise est connectee ou non
+ * (demande de l'etudiante du 2026-12-26).
+ *
+ * Connectee en tant qu'entreprise, on ne voit plus le parcours candidate :
+ * ni depot de CV, ni classement, ni « Mon CV », ni analyse d'une offre collee.
+ * Reste le catalogue -- c'est la qu'une entreprise verifie que son offre est
+ * bien publiee -- et le groupe « espace entreprise ».
+ *
+ * POURQUOI MASQUER ICI, ALORS QUE LE RESTE DU FICHIER NE MASQUE JAMAIS RIEN.
+ * Une entree desactivee annonce « pas encore disponible » : c'est juste pour
+ * « Classement » sans CV, qui s'ouvrira des qu'un CV sera depose. Pour une
+ * entreprise connectee, ces ecrans ne sont pas indisponibles, ils s'adressent
+ * a QUELQU'UN D'AUTRE -- les laisser en `aria-disabled` promettrait un ecran
+ * qui ne s'ouvrira jamais pour cette visiteuse.
+ *
+ * MASQUER N'EST PAS INTERDIRE, et la nuance compte. Les routes restent
+ * servies et le serveur ne refuse rien : un compte entreprise n'est pas un
+ * ROLE, et §28 maintient les roles hors perimetre. Quelqu'un qui se connecte
+ * pour publier puis veut deposer son propre CV y arrive encore par l'accueil
+ * ou par l'adresse directe. Ce n'est donc pas un cloisonnement, c'est une
+ * barre de navigation qui parle au public qu'elle a devant elle.
+ */
+function entreesVisibles(entreprise: Entreprise | null): EntreeNavigation[] {
+  if (entreprise === null) return ENTREES
+  // `/depot` est nomme explicitement : il n'exige pas de CV (c'est l'ecran qui
+  // en depose un), donc le filtre sur `exigeCv` ne suffirait pas a l'ecarter.
+  return ENTREES.filter((entree) => !entree.exigeCv && entree.vers !== '/depot')
+}
+
 function classesLien(actif: boolean, inactif: boolean): string {
   return cn(
     'group/lien relative flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200',
@@ -263,6 +293,10 @@ export function BarreNavigation({
   const menuOuvert = ouvertDepuis === pathname
   const setMenuOuvert = (ouvert: boolean) => setOuvertDepuis(ouvert ? pathname : null)
 
+  /* Les memes entrees pour la barre et pour le tiroir : deux listes
+     differentes selon la taille de l'ecran serait une divergence certaine. */
+  const entrees = entreesVisibles(entreprise)
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-3">
@@ -278,7 +312,7 @@ export function BarreNavigation({
           aria-label="Navigation principale"
           className="ml-4 hidden flex-1 items-center gap-1 lg:flex"
         >
-          {ENTREES.map((entree) => (
+          {entrees.map((entree) => (
             <Lien
               key={entree.vers}
               entree={entree}
@@ -330,7 +364,7 @@ export function BarreNavigation({
           className="anime-apparition border-t border-border bg-card px-6 py-4 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {ENTREES.map((entree) => (
+            {entrees.map((entree) => (
               <li key={entree.vers}>
                 <Lien
                   entree={entree}

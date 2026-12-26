@@ -4,6 +4,10 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
 import { Disposition } from '@/composants/Disposition'
+import type { Entreprise } from '@/api/types'
+
+/** Un compte entreprise connecté, tel que `GET /api/companies/me` le rend. */
+const COMPTE: Entreprise = { id: 7, email: 'rh@societe.tn', nom: 'Société' }
 
 /*
   Le cadre, apres la refonte du 2026-12-15 : barre HORIZONTALE en haut, pied de
@@ -17,7 +21,7 @@ import { Disposition } from '@/composants/Disposition'
   4. la version de configuration affichee est celle RECUE (§13).
 */
 
-function rendre(cvCharge = true) {
+function rendre(cvCharge = true, entreprise: Entreprise | null = null) {
   return render(
     <MemoryRouter initialEntries={['/classement']}>
       <Routes>
@@ -27,7 +31,7 @@ function rendre(cvCharge = true) {
               cvCharge={cvCharge}
               nombreOffres={7}
               versionConfiguration="frozen-v1"
-              entreprise={null}
+              entreprise={entreprise}
               onDeconnexion={() => {}}
             />
           }
@@ -265,5 +269,40 @@ describe('les icônes de la navigation', () => {
         'true',
       )
     }
+  })
+})
+
+/*
+  CONNECTÉE EN TANT QU'ENTREPRISE, LA BARRE NE MONTRE PLUS LE PARCOURS
+  CANDIDATE (demande de l'etudiante du 2026-12-26).
+
+  La propriete testee n'est pas « il manque des liens » mais « il reste
+  exactement ceux qui ont un sens pour ce public » : le catalogue, ou l'on
+  verifie que son offre est bien publiee, et le groupe entreprise. Comparer la
+  liste EN BLOC est ce qui rend le test utile -- verifier l'absence de
+  « Classement » laisserait passer un depot de CV oublie dans la barre.
+*/
+describe('la barre s’adresse au public connecté', () => {
+  it('retire le parcours candidate quand une entreprise est connectée', () => {
+    rendre(true, COMPTE)
+
+    expect(within(navigation()).getAllByRole('link').map((l) => l.textContent)).toEqual([
+      'Catalogue',
+    ])
+
+    // Et ce qui sert a publier reste atteignable, compte compris.
+    const entreprise = screen.getByRole('group', { name: /espace entreprise/i })
+    expect(
+      within(entreprise).getByRole('link', { name: /publier une offre/i }),
+    ).toBeInTheDocument()
+    expect(within(entreprise).getByText('Société')).toBeInTheDocument()
+  })
+
+  it('garde le parcours candidate entier tant qu’aucun compte n’est connecté', () => {
+    // La moitie qui empeche la regle de deborder : sans session, rien ne
+    // change, et le parcours candidate reste accessible SANS COMPTE (§17.2).
+    rendre(true, null)
+
+    expect(within(navigation()).getAllByRole('link')).toHaveLength(5)
   })
 })

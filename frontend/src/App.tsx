@@ -12,7 +12,6 @@ import { EspaceEntreprise } from '@/ecrans/EspaceEntreprise'
 import {
   deconnecterEntreprise,
   lireConfiguration,
-  lireEntrepriseCourante,
 } from '@/api/matchmycv'
 import type { Classement, ConfigurationGelee, Cv, Entreprise } from '@/api/types'
 
@@ -59,20 +58,38 @@ export default function App() {
     }
   }, [])
 
-  // La session est relue une fois au demarrage. Un 401 est la REPONSE NORMALE
-  // quand personne n'est connecte : ce n'est pas une panne, et il ne doit rien
-  // afficher.
+  /*
+    AU DEMARRAGE, LA SESSION EST DETRUITE -- elle n'est plus relue.
+
+    Demande de l'etudiante du 2026-12-26 : un rafraichissement ne doit pas
+    reconnecter. Avant, la page interrogeait `GET /api/companies/me` et
+    retrouvait le compte, parce que le cookie `HttpOnly` survit a un
+    rechargement. Une session dure donc desormais le temps d'une page : se
+    connecter, publier, voir ce que le moteur a compris -- et tout
+    rechargement ramene a l'etat deconnecte.
+
+    POURQUOI DETRUIRE PLUTOT QU'IGNORER, et c'est le seul point delicat.
+    Ne plus appeler `me` aurait suffi a AFFICHER « non connectee », mais la
+    session serait restee vivante cote serveur : `POST /api/jobs` aurait
+    continue a reussir pendant que la barre annonce le contraire. L'interface
+    aurait menti sur ce que l'application fait -- exactement le defaut de
+    D-047. En appelant `DELETE /api/sessions`, l'affichage redevient vrai :
+    personne n'est connecte, ni a l'ecran ni cote serveur.
+
+    `DELETE /api/sessions` est IDEMPOTENT (204 meme sans session), donc cet
+    appel ne produit aucune erreur quand personne n'etait connecte. Une panne
+    reseau n'affiche rien non plus : l'etat deconnecte est de toute facon
+    celui qu'on veut, et le serveur reste seul juge d'une ecriture.
+  */
   useEffect(() => {
     let annule = false
-    lireEntrepriseCourante()
-      .then((compte) => {
-        if (!annule) setEntreprise(compte)
-      })
-      .catch(() => {
-        if (!annule) setEntreprise(null)
-      })
+    deconnecterEntreprise()
+      .catch(() => {})
       .finally(() => {
-        if (!annule) setSessionLue(true)
+        if (!annule) {
+          setEntreprise(null)
+          setSessionLue(true)
+        }
       })
     return () => {
       annule = true
