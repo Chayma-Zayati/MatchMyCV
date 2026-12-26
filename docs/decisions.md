@@ -1,11 +1,11 @@
 # Journal des décisions — MatchMyCV
 
 Une ligne par décision : **date, décision, raison**. Annoncé par la section 35 du
-`CLAUDE.md`. Ne consigner ici que ce qui engage le projet : un choix qu'on pourrait
+la spécification du projet. Ne consigner ici que ce qui engage le projet : un choix qu'on pourrait
 remettre en cause plus tard et qu'il faudra pouvoir justifier devant l'encadrant ou
 le jury.
 
-Les décisions encore **ouvertes** restent dans la section 36 du `CLAUDE.md` ; elles
+Les décisions encore **ouvertes** restent dans la section 36 de la spécification du projet ; elles
 ne descendent ici qu'une fois tranchées.
 
 ---
@@ -382,7 +382,7 @@ qu'elle fait**.
    (« un CV entier face à une offre entière ») et **D-031** (« qui comparent des textes
    entiers »), tous deux écrits **avant** la découverte du 2026-12-05. Ce sont des traces datées
    de ce qu'on croyait alors : les corriger après coup effacerait précisément ce que le journal
-   sert à montrer. La présente entrée dit comment les lire. En revanche `CLAUDE.md` est la
+   sert à montrer. La présente entrée dit comment les lire. En revanche la spécification du projet est la
    spécification **en vigueur** : §9.6 et §31 sont corrigées, en signalant la correction.
 
 **Garde-fou.** `DepotCv.test.tsx` échoue si « cv entier », « offre entière » ou « textes
@@ -513,7 +513,7 @@ rapport qui les compare trouverait trois périmètres sans explication :
 
 | Source | Ce qu'elle dit |
 |---|---|
-| §18 du `CLAUDE.md` | **4 pages**, dont « Publier une opportunité » (formulaire entreprise) |
+| §18 de la spécification du projet | **4 pages**, dont « Publier une opportunité » (formulaire entreprise) |
 | D-014 | réduction à **1 page**, publication par script, côté entreprise abandonné |
 | L'application | **4 écrans, tous côté candidate**, aucune publication |
 
@@ -773,7 +773,7 @@ plus.
 - **Garder « 30 » et charger le corpus** : **exclu**. Ce serait contourner R12 en changeant
   la règle plutôt qu'en la respectant.
 
-**Conséquence** : la section 29 est modifiée dans `CLAUDE.md`, et la reformulation s'ajoute
+**Conséquence** : la section 29 est modifiée dans la spécification du projet, et la reformulation s'ajoute
 à la liste des mises à jour du cahier des charges Word, prévues pour la semaine du rapport
 (14 au 20 décembre). Le cloisonnement reste vérifié par `ai-engine/tests/test_catalogue.py`.
 
@@ -1426,7 +1426,7 @@ inconnue sur un cinquième de l'ensemble de test.
 développement ». Leur **raisonnement est inchangé** — plusieurs familles
 d'hyperparamètres réglées sur un très petit échantillon, donc risque de surapprentissage
 — mais le compte juste est **7**. Les textes datés ne sont pas réécrits ; la section 31
-du `CLAUDE.md` porte la valeur corrigée, avec la nuance qui compte : 6 des 7 seulement
+de la spécification du projet porte la valeur corrigée, avec la nuance qui compte : 6 des 7 seulement
 ont une offre pertinente, donc le signal qui guide le réglage reste mince.
 
 **Note sur les notes fractionnaires.** La résolution produit des notes à 0,5 (écart de 1
@@ -1806,7 +1806,7 @@ les bornes sont estimées sur un échantillon petit, et un échantillon petit re
 centiles instables. Elles ne sont jamais recalculées sur le test.
 
 **Portée.** `matching_engine/config.py` lisait déjà les deux formes sans trancher
-(commit `e65a37f`). Aucun code n'est à défaire ; c'est le remplissage de
+(commit `1619872`). Aucun code n'est à défaire ; c'est le remplissage de
 `config/frozen.yaml` qui applique la décision.
 
 ### D-018 — Une compétence à la fois requise et souhaitée est comptée comme requise
@@ -1964,7 +1964,7 @@ Jusqu'à la fin de l'annotation : aucun lancement du moteur ni des baselines sur
 CV de test, aucun score regardé. Si un outil affiche malgré tout un résultat
 d'extraction ou de matching sur un CVT, l'incident est consigné dans ce journal.
 
-> Hash du commit de `cv_skills_gold.json` : **f1c5ff1** (2026-11-30). À partir de ce
+> Hash du commit de `cv_skills_gold.json` : **2dd17c6** (2026-11-30). À partir de ce
 > point, l'extracteur peut tourner sur les CV de test.
 
 ### D-014 — Coupes de périmètre décidées le 2026-11-30, et ce qui attend le 2 décembre
@@ -2161,7 +2161,7 @@ le moins coûteux pour le changer.
 > **Ce qui reste vrai, et qui est la vraie limite à déclarer** : une offre qui décrit
 > une architecture au lieu de nommer des outils n'est pas extractible, et le corpus
 > en exclut donc une classe entière — y compris des offres techniquement riches. La
-> formulation corrigée figure dans la section 31 du `CLAUDE.md` et dans
+> formulation corrigée figure dans la section 31 de la spécification du projet et dans
 > `dataset/README.md`.
 >
 > **Leçon de méthode** : le diagnostic a été posé sur cinq cas tous issus du même
@@ -2290,7 +2290,7 @@ date de gel, on ne peut pas dire quelle version a produit les résultats rapport
 
 ## Décisions postérieures au gel
 
-> Les décisions D-012 à D-051 sont consignées dans `CLAUDE.md` §36, où elles ont
+> Les décisions D-012 à D-051 sont consignées dans la spécification du projet §36, où elles ont
 > été prises au fil du travail. Celle-ci est reportée ici **parce qu'elle touche
 > une règle que ce journal porte explicitement** : l'absence de comptes.
 

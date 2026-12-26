@@ -14,7 +14,7 @@ import type { Etiquette } from '@/api/types'
  * d'explication : 0,76 de score, les sous-scores 0,79 / 0,66 / 1,00 / 0,58, et
  * les quatre compétences `spring-boot` EXACT, `postgresql` ALIAS,
  * `api-development` SEMANTIC, `kafka` MISSING. Les mêmes valeurs sont dans
- * `CLAUDE.md` et dans le rapport ; aucune n'est produite ici.
+ * la spécification du projet et dans le rapport ; aucune n'est produite ici.
  *
  * La carte porte la mention « exemple » AVANT le nombre, dans l'ordre du
  * document, pour qu'un lecteur d'écran l'annonce en premier. C'est la même

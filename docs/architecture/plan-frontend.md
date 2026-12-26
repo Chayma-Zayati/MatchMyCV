@@ -33,7 +33,7 @@ chose, et le plan ci-dessous suit un troisième :
 
 | Source | Ce qu'elle dit |
 |---|---|
-| §18 du `CLAUDE.md` | **4 pages**, dont « Publier une opportunité » (formulaire entreprise) |
+| §18 de la spécification du projet | **4 pages**, dont « Publier une opportunité » (formulaire entreprise) |
 | D-014 | réduction à **1 page**, publication par script, côté entreprise abandonné |
 | Ce plan | **4 écrans, tous côté candidate** ; aucune publication |
 

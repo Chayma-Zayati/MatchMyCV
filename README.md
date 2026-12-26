@@ -7,9 +7,9 @@ skill by skill.
 
 Master 1 final-year project (PFA), ISIMM. The scientific core is the **hybrid
 matching engine and its experimental evaluation**; the web application is a
-demonstrator. The full specification is in [CLAUDE.md](CLAUDE.md) (French), the
-academic reference in [docs/cahier-des-charges/](docs/cahier-des-charges/), and
-the decision log in [docs/decisions.md](docs/decisions.md).
+demonstrator. The full specification is the academic brief in
+[docs/cahier-des-charges/](docs/cahier-des-charges/) (French), and the decision
+log is in [docs/decisions.md](docs/decisions.md).
 How an AI coding
 assistant was used is declared in [AI assistance](#ai-assistance) below.
 
@@ -120,9 +120,9 @@ py -m evaluation.run --split test --raison "single evaluation run, section 24"
 
 **That run has already taken place**, on 2026-12-05 (tags `eval-test-v1`, then
 `eval-test-v2` after one proven bug fix that changed no metric). The figures are
-reported in §36 of [CLAUDE.md](CLAUDE.md), the console output is kept in
+reported in [docs/rapport/](docs/rapport/), the console output is kept in
 `evaluation/results/`, and the evaluation is **closed**: any defect found since
-goes to the declared limitations (§31) or to future work (§32), never into
+goes to the declared limitations or to future work, never into
 another run.
 
 ### A `Makefile` is available as a shortcut only
@@ -222,22 +222,21 @@ someone.
 ## Status
 
 The engine is frozen at tag `eval-test-v2` and the single test run is done
-(§36 of [CLAUDE.md](CLAUDE.md) reports the figures). The Spring Boot API, the
+([docs/rapport/](docs/rapport/) reports the figures). The Spring Boot API, the
 React front end and the Docker Compose stack are built; what remains is the
 written report.
 
 ## Scope
 
 Decision support for a candidate. **Not** a candidate-screening or ranking tool
-for recruiters, and no fairness analysis is provided. See §31 of
-[CLAUDE.md](CLAUDE.md) for the full list of declared limitations.
+for recruiters, and no fairness analysis is provided. See
+[docs/rapport/](docs/rapport/) for the full list of declared limitations.
 
 ## AI assistance
 
 An AI coding assistant (Claude) was used to write part of the code and to draft
-the project documents, under my direction and review. This repository records
-that rather than hiding it: [CLAUDE.md](CLAUDE.md) is the working specification
-it was given, and the commits from those sessions are co-signed.
+the project documents, under my direction and review. I write it here rather
+than leave it unsaid.
 
 What could not be delegated is what the results rest on — the **570**
 hand-annotated CV × offer pairs, 100 of them scored by a second annotator

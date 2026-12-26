@@ -111,7 +111,7 @@ rendrait une fois et `GET /api/cvs/{id}` ne les retrouverait jamais ; les recalc
 serait la seconde segmentation que §15 interdit.
 
 **`mvn test` est cassé sur cette machine, pas dans le code : c'est un faux positif de
-Kaspersky** (diagnostic du 2026-12-06, détail dans `CLAUDE.md` §36). Le fichier de classe d'un
+Kaspersky** (diagnostic du 2026-12-06, détail dans la spécification du projet §36). Le fichier de classe d'un
 seul test est supprimé quelques secondes après que Maven l'a écrit, alors que le build annonce
 `BUILD SUCCESS` ; Surefire déclare alors `Unable to create test class`. Ni OneDrive — le dépôt
 est hors de tout dossier synchronisé — ni Defender, dont la protection en temps réel est
@@ -163,12 +163,12 @@ tables — compté, pas supposé.
 
 **Écart §26 / §17.2 signalé** : un texte collé ne porte pas de domaine, donc `S_education = 0`,
 donc l'égalité « exacte » que §26 demande n'est pas atteignable pour une offre à domaine. Les
-tests mesurent les deux cas. Détail et décision à prendre : `CLAUDE.md` §36.
+tests mesurent les deux cas. Détail et décision à prendre : la spécification du projet §36.
 
 **Trois défauts trouvés en écrivant pour de bon en base**, qu'aucun test à dépôt simulé ne
 pouvait voir : clés composites non instanciées, `@Transactional` inerte par auto-invocation
 dans le chargeur de catalogue, et une contrainte de similarité trop stricte pour `MISSING`
-(migration `V6`). Détail dans `CLAUDE.md` §36.
+(migration `V6`). Détail dans la spécification du projet §36.
 
 **Commande de vérification**, avec `db` et `ai` démarrés par `docker compose up -d db ai` :
 
@@ -327,7 +327,7 @@ n'affiche **aucune condition à vérifier**. Les trois parcours qui restent sont
 portent le cœur scientifique : analyser un CV, classer le catalogue, analyser un texte
 d'offre collé.
 
-Cinq règles non négociables, reprises de `CLAUDE.md` :
+Cinq règles non négociables, reprises de la spécification du projet :
 
 1. **Aucune requête sortante, aucune URL, aucun scraping.** Aucun champ URL dans aucun
    formulaire, aucun DTO, aucune table. `source_url` existe dans le corpus pour la

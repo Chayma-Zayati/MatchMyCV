@@ -74,7 +74,7 @@ déjà, et elle consomme une place sans ajouter de pouvoir discriminant.
 
 **Exception : la couverture de domaine l'emporte.** La redondance de vecteur ne
 justifie un rejet que si le **domaine de l'offre est déjà représenté**. L'équilibre
-des domaines est un objectif de collecte explicite du `CLAUDE.md` ; une offre qui
+des domaines est un objectif de collecte explicite de la spécification du projet ; une offre qui
 double un domaine à une seule entrée apporte de la variété de classement même si
 toutes ses compétences existent ailleurs.
 
@@ -234,7 +234,7 @@ listé **explicitement**, alias par alias.
 
 Cas voisin à ne pas confondre, qui se règle dans le code et non dans le
 dictionnaire : `C` reconnu à tort dans `C#` et `C++`, parce que `#` et `+` ne sont
-pas des caractères de mot. Voir la section 26 du CLAUDE.md.
+pas des caractères de mot. Voir la section 26 de la spécification du projet.
 
 ### Faux négatifs qu'aucun alias ne corrige
 
@@ -310,7 +310,7 @@ mal étiquetées. Un jury accepte une limite mesurée ; il n'accepte pas un corp
 les étiquettes de domaine ont été arrangées. `JOB-28` y est entrée sur le seul
 fondement de son texte.
 
-À reprendre dans la section 31 du `CLAUDE.md`.
+À reprendre dans la section 31 de la spécification du projet.
 
 ### `JOB-04` : exception antérieure aux critères
 
@@ -334,7 +334,7 @@ ouvertes, à trancher avant le gel :
 Distinct des deux types du tableau C5. Quand une offre nomme une compétence **déjà
 présente** avec une formulation que le dictionnaire ignore, ajouter l'alias est
 non seulement légitime mais **c'est exactement l'objet de la normalisation**
-(section 4 du CLAUDE.md).
+(section 4 de la spécification du projet).
 
 | Alias ajouté | Entrée existante | Offre |
 |---|---|---|

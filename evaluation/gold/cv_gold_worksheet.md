@@ -1,6 +1,6 @@
 # Feuille de travail — compétences de référence des CV de test
 
-Destination : `evaluation/gold/cv_skills_gold.json` (section 22 du CLAUDE.md).
+Destination : `evaluation/gold/cv_skills_gold.json` (section 22 de la spécification du projet).
 C'est la mesure **principale** de QR3 : quelle part des erreurs de classement vient
 de l'extraction plutôt que du moteur.
 

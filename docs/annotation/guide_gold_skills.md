@@ -2,7 +2,7 @@
 
 `gold_skills` est la liste des compétences que **toi, en tant qu'humaine**, tu lis
 dans l'offre. Elle sert de référence pour mesurer plus tard si l'extracteur trouve
-les bonnes compétences (précision, rappel, F1 — section 22 du `CLAUDE.md`).
+les bonnes compétences (précision, rappel, F1 — section 22 de la spécification du projet).
 
 C'est pour cela que tu dois la remplir **avant** d'avoir écrit ou lancé
 l'extracteur, et sans t'aider de lui.

@@ -133,7 +133,7 @@
               exclusion de l'antivirus sur le dossier du projet, donc hors de
               ce fichier ; en attendant, la suite compile et passe entièrement
               quand les sources sont COPIÉES dans un conteneur Maven — 32
-              tests, 0 échec. Diagnostic complet dans CLAUDE.md §36, route de
+              tests, 0 échec. Diagnostic complet dans la spécification du projet §36, route de
               vérification dans docs/architecture/plan-backend.md.
 
               Le réglage est néanmoins conservé : le module compte quelques

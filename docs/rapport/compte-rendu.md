@@ -36,7 +36,7 @@ expérimentale** ; l'application web est un démonstrateur. L'évaluation est
 volontairement étroite — les stages en informatique — là où le produit accepte tout
 type d'offre.
 
-<!-- Source : CLAUDE.md §3 et §4 ; hypothèses figées avant toute exécution. -->
+<!-- Source : docs/cahier-des-charges/ ; hypothèses figées avant toute exécution. -->
 
 | Id | Question de recherche | Hypothèse testée | Mesure |
 |---|---|---|---|
@@ -75,7 +75,7 @@ Chaque compétence demandée par l'offre reçoit une étiquette, de la plus sûr
 sûre. Sous le seuil τ, la compétence est absente : une similarité basse ne vaut pas un
 demi-point.
 
-<!-- Source : CLAUDE.md §8 ; τ = 0,85 lu dans config/frozen.yaml. -->
+<!-- Source : config/frozen.yaml ; τ = 0,85 et la cascade des quatre étiquettes. -->
 
 | Étiquette | Condition | Crédit mᵢ |
 |---|---|---|
@@ -163,7 +163,7 @@ test qui ont au moins une offre pertinente ; NDCG@5 porte sur les 12, leurs note
 n'étant pas toutes nulles. Les notes 0 à 4 servent de gains linéaires, comme dans
 `ndcg_score` de scikit-learn, auquel un test compare mon implémentation.
 
-<!-- Source : CLAUDE.md §20 ; code des deux baselines dans evaluation/baselines/. -->
+<!-- Source : evaluation/baselines/ ; code des deux baselines. -->
 
 Je compare trois méthodes : **B1**, lexicale, cosinus TF-IDF (unigrammes et bigrammes)
 entre les deux textes, sans dictionnaire ; **B2**, sémantique, cosinus entre les deux
@@ -310,7 +310,7 @@ pas écrits.
 
 ### 5.3 Limites principales
 
-<!-- Source : CLAUDE.md §31 ; chaque limite y renvoie à la mesure ou à la décision qui l'établit. -->
+<!-- Source : docs/decisions.md et evaluation/results/ ; chaque limite renvoie à la mesure ou à la décision qui l'établit. -->
 
 | Limite | Portée |
 |---|---|

@@ -1,7 +1,7 @@
 # Reports à faire dans le cahier des charges Word — D-014 à D-052
 
 > **À quoi sert ce fichier.** Le cahier des charges v2.0 (Word) est le document académique ;
-> `CLAUDE.md` en est la version opérationnelle, et c'est lui qui a suivi les décisions. Trente-
+> la spécification du projet en est la version opérationnelle, et c'est lui qui a suivi les décisions. Trente-
 > cinq décisions ont été prises depuis, et le Word ne les porte pas. Ce fichier dit, pour
 > chacune, **quelle section réécrire** et **ce qu'il faut y mettre**.
 >
@@ -12,10 +12,10 @@
 > pas été.
 >
 > **L'hypothèse de numérotation était FAUSSE, et c'était bien la première chose à vérifier.**
-> Le Word ne numérote pas comme `CLAUDE.md` : il est en **01 à 09 plus deux annexes**, et non
+> Le Word ne numérote pas comme la spécification du projet : il est en **01 à 09 plus deux annexes**, et non
 > en §1 à §37. Correspondance relevée dans le document :
 >
-> | `CLAUDE.md` | Word v2.0 / v3.0 | | `CLAUDE.md` | Word v2.0 / v3.0 |
+> | Spécification | Word v2.0 / v3.0 | | Spécification | Word v2.0 / v3.0 |
 > |---|---|---|---|---|
 > | §1 à §3 identité, problématique, QR | 1.1 à 1.5 | | §20 à §24 méthodes, protocole | 6.1 |
 > | §4 hypothèses | 2.1 | | §21, §22 métriques, extraction | 6.2 |
@@ -55,7 +55,7 @@
 >
 > **Deux de ces passages sont une vraie trouvaille** : ¶360 (embeddings) et ¶463 (score
 > global) affirmaient encore la comparaison des textes entiers. La correction du
-> 2026-12-09 (D-047) ne portait que sur `CLAUDE.md` et sur l'interface, donc la phrase
+> 2026-12-09 (D-047) ne portait que sur la spécification du projet et sur l'interface, donc la phrase
 > fausse vivait dans le document académique depuis quinze jours.
 >
 > **HUIT PASSAGES DE PLUS, CORRIGÉS LE 2026-12-24 : le corps suivait encore D-014 seule
@@ -83,9 +83,9 @@
 >
 > **Ce qui N'A PAS été fait, et qu'il faut savoir.** Les passages de la v2.0 qui ne sont pas
 > faux mais seulement incomplets n'ont pas été enrichis un par un : les limites mesurées
-> après coup (§31 de `CLAUDE.md`, une quarantaine) ne figurent dans la v3.0 que pour les plus
+> après coup (§31 de la spécification du projet, une quarantaine) ne figurent dans la v3.0 que pour les plus
 > structurantes — troncature, τ = 0,85, CV synthétiques, 7 CV de réglage, rareté des paires
-> pertinentes. Les autres vivent dans `CLAUDE.md` §31 et dans le compte rendu. **La page de
+> pertinentes. Les autres vivent dans la spécification du projet §31 et dans le compte rendu. **La page de
 > garde porte désormais « Chayma Zayati », mais « À compléter » reste à la ligne
 > Encadrant** (¶15) — le seul « à compléter » des deux documents avec celui du compte
 > rendu : à remplir **à l'identique dans les deux** avant l'envoi.
@@ -191,11 +191,11 @@ décisions, au lieu de la rouvrir dix fois.
 | **§26** tests | D-028, D-039, D-043, D-045 | Fixtures ; gel ; « si le même domaine est fourni » |
 | **§28** priorités | D-014 | Conditions et LLM hors périmètre, pas en P1 |
 | **§29** critères | **D-040** | **Réécrire** : le catalogue entier, quel que soit son effectif |
-| **§31** limites | presque toutes | La section la plus longue ; reprendre §31 de `CLAUDE.md`, qui est à jour |
+| **§31** limites | presque toutes | La section la plus longue ; reprendre §31 de la spécification du projet, qui est à jour |
 | **§32** perspectives | D-014, D-017, D-044, D-046 | Conditions, LLM, comptes entreprises, pondération par centralité, empreintes normalisées |
 | **§34** planning | — | Constater l'avance : intégration et Docker prévus les 12–13, faits le 8 |
 
-**Le plus gros morceau est §31.** Ne pas la réécrire de mémoire : la section §31 de `CLAUDE.md`
+**Le plus gros morceau est §31.** Ne pas la réécrire de mémoire : la section §31 de la spécification du projet
 est à jour et contient déjà chaque limite avec sa mesure. La recopier et l'adapter au style du
 Word est plus sûr et plus rapide que de la reconstruire.
 
@@ -227,7 +227,7 @@ ce qu'on a construit.
 
 Il ne dit pas **comment rédiger le rapport** — c'est un autre travail, et le plan chapitre par
 chapitre viendra de l'encadrement. Il ne contient **aucun résultat qui n'ait été mesuré** : tous
-les chiffres cités viennent de `CLAUDE.md` §36, de `docs/decisions.md` ou de
+les chiffres cités viennent de la spécification du projet §36, de `docs/decisions.md` ou de
 `evaluation/results/`. Et il ne remplace pas la relecture du Word : une décision peut toucher une
 section que ce tableau n'a pas prévue, parce que le Word dit parfois les choses à un endroit où
-`CLAUDE.md` ne les dit pas.
+la spécification du projet ne les dit pas.

@@ -154,7 +154,7 @@ L'annotatrice répond à une question unique, volontairement étroite :
 > *Quel niveau de pertinence est justifié par les informations **explicitement
 > présentes** dans ce CV, au regard des exigences de cette offre ?*
 
-<!-- Source : docs/annotation/ (guide v1.1), repris dans CLAUDE.md §19.1 -->
+<!-- Source : docs/annotation/ (guide v1.1), repris dans la spécification du projet §19.1 -->
 
 | Note | Repère |
 |---|---|
