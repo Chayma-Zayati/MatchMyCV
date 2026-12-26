@@ -1806,7 +1806,7 @@ les bornes sont estimées sur un échantillon petit, et un échantillon petit re
 centiles instables. Elles ne sont jamais recalculées sur le test.
 
 **Portée.** `matching_engine/config.py` lisait déjà les deux formes sans trancher
-(commit `fd05b56`). Aucun code n'est à défaire ; c'est le remplissage de
+(commit `e65a37f`). Aucun code n'est à défaire ; c'est le remplissage de
 `config/frozen.yaml` qui applique la décision.
 
 ### D-018 — Une compétence à la fois requise et souhaitée est comptée comme requise
@@ -1964,7 +1964,7 @@ Jusqu'à la fin de l'annotation : aucun lancement du moteur ni des baselines sur
 CV de test, aucun score regardé. Si un outil affiche malgré tout un résultat
 d'extraction ou de matching sur un CVT, l'incident est consigné dans ce journal.
 
-> Hash du commit de `cv_skills_gold.json` : **078136c** (2026-11-30). À partir de ce
+> Hash du commit de `cv_skills_gold.json` : **f1c5ff1** (2026-11-30). À partir de ce
 > point, l'extracteur peut tourner sur les CV de test.
 
 ### D-014 — Coupes de périmètre décidées le 2026-11-30, et ce qui attend le 2 décembre

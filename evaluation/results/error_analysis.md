@@ -28,7 +28,7 @@ git diff --stat frozen-v1 eval-test-v1 -- ai-engine/matching_engine/ config/ ai-
 
 **Le moteur, la configuration et les fichiers de données sont intacts entre le gel et les
 résultats.** Les quatre premiers fichiers sont les résultats eux-mêmes et le journal
-d'accès. Le cinquième, `run.py`, porte le correctif `12b93f8` : le diff est **uniquement
+d'accès. Le cinquième, `run.py`, porte le correctif `044502a` : le diff est **uniquement
 une indentation**, le bloc d'extraction passant à l'intérieur du `with unlock_test(...)`.
 Aucune ligne de logique ne change — vérifiable ligne à ligne dans le diff.
 
