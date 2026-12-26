@@ -7,7 +7,7 @@ travail**, non rendu, et a servi de matière première au protocole du compte re
 
 | Fichier | État |
 |---|---|
-| `MatchMyCV-compte-rendu.docx` | **LE RENDU** — 10 pages, converti et mesuré le 2026-12-23 |
+| `MatchMyCV-compte-rendu.docx` | **LE RENDU** — 10 pages, réécrit à la première personne et remesuré le 2026-12-24 |
 | `compte-rendu.md` | la source Markdown, à rééditer puis reconvertir |
 | `page-de-garde.md` | la page de garde, concaténée devant le corps |
 | `04-protocole.md` | document de travail, non rendu |
@@ -24,8 +24,41 @@ La mise en forme de la page de garde (centrage, corps 30 pt du titre) est appliq
 faut donc la refaire. Fermer le document dans Word avant de reconvertir, sinon pandoc
 refuse d'écrire le fichier.
 
-**Mesuré le 2026-12-23** : **10 pages**, page de garde comprise. Corps en **Aptos
-12 pt**, marges de **2,5 cm** sur les quatre côtés. 3 276 mots.
+**Mesuré le 2026-12-26** : **10 pages**, page de garde comprise. Corps en **Aptos
+12 pt**, marges de **2,5 cm** sur les quatre côtés. 3 862 mots de source Markdown.
+
+**Déclaration d'usage de l'IA, ajoutée le 2026-12-26.** Elle ferme la question que ce
+fichier posait ci-dessous : l'usage d'un assistant de programmation est **déclaré dans le
+compte rendu**, à la fin de la section 6, et non seulement détectable dans le dépôt. Elle
+nomme ce qui a été fait avec assistance (une partie du code, la rédaction) et ce qui ne
+pouvait pas l'être : les 570 paires annotées, les 101 verdicts sémantiques, la collecte
+des 30 offres et leurs 276 compétences de référence, et les décisions de
+`docs/decisions.md`. **Reste à vérifier auprès de l'établissement** si une forme
+particulière est attendue.
+
+**Coût en pages, payé en mots.** Les 80 mots de la déclaration ont fait passer le document
+à 11 pages. Rendus par quinze coupes, toutes des redites — la pré-inscription des
+hypothèses redite trois fois, la première des « trois propriétés vérifiées » de §6 déjà
+établie en §2.5, la seconde anecdote de garde-fou de §3.1 qui portait la même leçon que
+celle de §6, les rôles des références resserrés, et la ligne finale devenue inutile
+puisque la déclaration dit déjà d'où viennent les chiffres. **Aucun chiffre retiré** :
+les 29 valeurs clés sont revérifiées dans le PDF. Ni la police ni les marges n'ont bougé.
+À retenir si l'exercice se représente : **reformuler ne rend presque pas de lignes**, seule
+la suppression d'une redite en rend.
+
+Le comptage de pages de Word (`ComputeStatistics`, `Range.Information`) n'est **pas
+fiable** dans un Word piloté sans interface — 23, 26, 38 ou 77 pour un même fichier. La
+seule méthode retenue : exporter en PDF (`ExportAsFixedFormat`) puis compter les
+`/Type /Page`.
+
+**Réécriture du 2026-12-24 — la voix.** Le corps est passé à la **première personne** :
+les décisions, les hésitations et les erreurs sont attribuées, parce qu'un compte rendu
+de projet est le récit d'un travail et non une notice. Deux règles tenues : aucune
+anecdote personnelle inventée — chaque épisode raconté est tracé dans le dépôt ou dans
+`docs/decisions.md` — et **aucun chiffre modifié**. Le coût en pages a été rendu par des
+coupes de mots : les deux schémas ASCII sont devenus des phrases, le tableau des méthodes
+comparées aussi, le tableau des références est devenu un paragraphe, et trois passages
+redondants ont été supprimés. Ni la police ni les marges n'ont été touchées.
 
 ## Budget de pages
 
@@ -68,9 +101,10 @@ tableaux portent leur commentaire de source, et les chiffres viennent tous de
 
 Reste à faire, et ce sont **deux tâches de l'étudiante** :
 
-1. **La section 8, Références.** Elle liste les huit sources réellement utilisées par
+1. **La section 8, Références.** Elle nomme les huit sources réellement utilisées par
    le projet, mais **aucune n'est rédigée** : il faut relever la référence exacte de
-   chacune après l'avoir ouverte. Une référence inventée a l'air vraie.
+   chacune après l'avoir ouverte, **y compris la date de consultation d'ESCO**, qui
+   n'existe nulle part dans le dépôt. Une référence inventée a l'air vraie.
 2. ~~La conversion en Word et le comptage réel des pages.~~ **Faite le 2026-12-23** :
    11 pages au premier jet, ramenées à **10** par trois coupes de mots — le titre du
    corps, devenu un doublon de la page de garde ; le tableau NDCG par CV (§4.1) ; et la

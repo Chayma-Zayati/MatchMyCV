@@ -10,6 +10,8 @@ matching engine and its experimental evaluation**; the web application is a
 demonstrator. The full specification is in [CLAUDE.md](CLAUDE.md) (French), the
 academic reference in [docs/cahier-des-charges/](docs/cahier-des-charges/), and
 the decision log in [docs/decisions.md](docs/decisions.md).
+How an AI coding
+assistant was used is declared in [AI assistance](#ai-assistance) below.
 
 ## Just want to see it run?
 
@@ -229,3 +231,21 @@ written report.
 Decision support for a candidate. **Not** a candidate-screening or ranking tool
 for recruiters, and no fairness analysis is provided. See §31 of
 [CLAUDE.md](CLAUDE.md) for the full list of declared limitations.
+
+## AI assistance
+
+An AI coding assistant (Claude) was used to write part of the code and to draft
+the project documents, under my direction and review. This repository records
+that rather than hiding it: [CLAUDE.md](CLAUDE.md) is the working specification
+it was given, and the commits from those sessions are co-signed.
+
+What could not be delegated is what the results rest on — the **570**
+hand-annotated CV × offer pairs, 100 of them scored by a second annotator
+(weighted kappa **0.861**); the **101** semantic pairs judged one by one, which
+set τ = 0.85 *against* my own metric; the collection and transcription of the
+**30** real offers with their **276** ground-truth skills; the development /
+test split, frozen before any annotation; and every decision recorded in
+[docs/decisions.md](docs/decisions.md). Every figure reported comes from
+`evaluation/results/` and is reproducible from a clean clone.
+
+The same declaration appears in the written report (section 6).
